@@ -28,7 +28,18 @@ python3 -I pilot/pilot.py fetch diff build hash jnorm scan
 python3 -I pilot/fixclasses.py         # class bản vá theo fix commit (cần kết quả bước hash)
 python3 -I pilot/pilot.py analyze
 
-# 4) Tỉ lệ obfuscation trong JAR thật (mục 4.7 của báo cáo; chỉ cần Python, đọc JAR từ xa qua repo1.maven.org)
+# 4) Experiment 1: mở rộng kho tham chiếu (cần bước 3 và obfscan sample-popular/scan cho thư viện nhiễu)
+python3 -I pilot/scaling.py refs        # tải ~900 JAR tham chiếu từ repo1
+python3 -I pilot/scaling.py hash
+python3 -I pilot/scaling.py jnorm 1     # ~45 s/JAR, chạy lại được; số JVM song song tùy RAM
+python3 -I pilot/scaling.py analyze
+python3 -I pilot/negatives.py fetch    # Experiment 2: ~300 thư viện mới + 60 cặp ServiceMix
+python3 -I pilot/negatives.py hash
+python3 -I pilot/negatives.py analyze
+python3 -I pilot/vulnevidence.py methods   # Experiment 3: method do fix commit chạm tới
+python3 -I pilot/vulnevidence.py analyze
+
+# 5) Tỉ lệ obfuscation trong JAR thật (mục 4.7 của báo cáo; chỉ cần Python, đọc JAR từ xa qua repo1.maven.org)
 python3 -I pilot/obfscan.py validate             # kiểm tra bộ phát hiện trên biến thể pilot
 python3 -I pilot/obfscan.py sample-popular 700   # mẫu từ top 10.000 package của ecosyste.ms
 python3 -I pilot/obfscan.py scan
@@ -46,6 +57,9 @@ python3 -I pilot/obfscan.py report
 | `pilot/java/HashDump.java` | Xuất fingerprint từng class bằng chính `JarProcessingServiceImpl.processJar` của Unshade |
 | `pilot/java/JNormDump.java` | Fingerprint sau khi chuẩn hóa bằng jNorm (`-o -n -a`): hash của Jimple qualified và unqualified (dùng unqualifier của jNorm) |
 | `pilot/fixclasses.py` | Trích class bản vá từ fix commit (Vul4J → Project KB → link OSV → tìm issue key), ghi `results/fix_classes.json`; chạy trước `analyze` |
+| `pilot/scaling.py` | Experiment 1: mở rộng kho tham chiếu S1 (20) → S2 (mọi phiên bản) → S3 (thư viện liên quan, bản sao theo OSV, thư viện phổ biến); 5 cách so khớp + oracle; ghi `results/scaling.md` |
+| `pilot/negatives.py` | Experiment 2: mẫu âm (ngẫu nhiên, dùng chung mã, fork), phiên bản có/không có trong kho + luật "chắc chắn", kiểm tra lại luật nguồn gốc trên bundle ServiceMix, artifact nhiều thành phần; ghi `results/negatives.md` |
+| `pilot/vulnevidence.py` | Experiment 3: method do fix commit chạm tới → fingerprint thân method trong bytecode → quyết định CVE 3 trạng thái theo mã lỗi; so với quyết định theo tọa độ; ghi `results/vulnevidence.md`, `results/fix_methods.json` |
 | `pilot/obfscan.py` | Đo tỉ lệ obfuscation: lấy mẫu (ecosyste.ms hoặc `search.maven.org`), quét JAR/AAR từ xa bằng 3 tín hiệu (tên class, tên member, khuôn tên), ghi `results/obfuscation_prevalence.md` |
 | `pilot/unshade-compose.override.yml` | Sửa mount volume cho `postgres:18` (compose gốc của Unshade không chạy được) |
 | `pilot/results/` | `variants.csv`, `containment.csv`, `summary.md`, `class_diff.md` |

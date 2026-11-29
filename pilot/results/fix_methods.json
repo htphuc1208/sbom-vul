@@ -1,0 +1,389 @@
+{
+ "commons-text": {
+  "cve": "CVE-2022-42889",
+  "methods": [
+   {
+    "class": "org/apache/commons/text/lookup/DefaultStringLookup",
+    "method": "main",
+    "kind": "removed",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/InterpolatorStringLookup",
+    "method": "lookup",
+    "kind": "changed",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/InterpolatorStringLookup",
+    "method": "toKey",
+    "kind": "removed",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/StringLookupFactory",
+    "method": "addDefaultStringLookups",
+    "kind": "changed",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/StringLookupFactory",
+    "method": "loadProperties",
+    "kind": "removed",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/StringLookupFactory",
+    "method": "toKey",
+    "kind": "added",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/StringLookupFactory$DefaultStringLookupsHolder",
+    "method": "DefaultStringLookupsHolder",
+    "kind": "added",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/StringLookupFactory$DefaultStringLookupsHolder",
+    "method": "addLookup",
+    "kind": "added",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/StringLookupFactory$DefaultStringLookupsHolder",
+    "method": "createDefaultStringLookups",
+    "kind": "added",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/StringLookupFactory$DefaultStringLookupsHolder",
+    "method": "getDefaultStringLookups",
+    "kind": "added",
+    "commits": [
+     "b9b40b903e"
+    ]
+   },
+   {
+    "class": "org/apache/commons/text/lookup/StringLookupFactory$DefaultStringLookupsHolder",
+    "method": "parseStringLookups",
+    "kind": "added",
+    "commits": [
+     "b9b40b903e"
+    ]
+   }
+  ]
+ },
+ "commons-collections": {
+  "cve": "CVE-2015-7501",
+  "methods": [
+   {
+    "class": "org/apache/commons/collections/functors/CloneTransformer",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/CloneTransformer",
+    "method": "writeObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/ForClosure",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/ForClosure",
+    "method": "writeObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/FunctorUtils",
+    "method": "checkUnsafeSerialization",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/InstantiateFactory",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/InstantiateFactory",
+    "method": "writeObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/InstantiateTransformer",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/InstantiateTransformer",
+    "method": "writeObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/InvokerTransformer",
+    "method": "readObject",
+    "kind": "changed",
+    "commits": [
+     "bce4d022f2",
+     "5ec476b0b7",
+     "1642b00d67"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/InvokerTransformer",
+    "method": "writeObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/PrototypeFactory$PrototypeCloneFactory",
+    "method": "create",
+    "kind": "changed",
+    "commits": [
+     "d9a00134f1"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/PrototypeFactory$PrototypeCloneFactory",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "d9a00134f1"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/PrototypeFactory$PrototypeCloneFactory",
+    "method": "writeObject",
+    "kind": "added",
+    "commits": [
+     "d9a00134f1"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/PrototypeFactory$PrototypeSerializationFactory",
+    "method": "create",
+    "kind": "changed",
+    "commits": [
+     "d9a00134f1"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/PrototypeFactory$PrototypeSerializationFactory",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "d9a00134f1"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/PrototypeFactory$PrototypeSerializationFactory",
+    "method": "writeObject",
+    "kind": "added",
+    "commits": [
+     "d9a00134f1"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/WhileClosure",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   },
+   {
+    "class": "org/apache/commons/collections/functors/WhileClosure",
+    "method": "writeObject",
+    "kind": "added",
+    "commits": [
+     "bce4d022f2"
+    ]
+   }
+  ]
+ },
+ "commons-io": {
+  "cve": "CVE-2021-29425",
+  "methods": [
+   {
+    "class": "org/apache/commons/io/FilenameUtils",
+    "method": "getPrefixLength",
+    "kind": "changed",
+    "commits": [
+     "2736b6fe0b"
+    ]
+   },
+   {
+    "class": "org/apache/commons/io/FilenameUtils",
+    "method": "isIPv4Address",
+    "kind": "added",
+    "commits": [
+     "2736b6fe0b"
+    ]
+   },
+   {
+    "class": "org/apache/commons/io/FilenameUtils",
+    "method": "isIPv6Address",
+    "kind": "added",
+    "commits": [
+     "2736b6fe0b"
+    ]
+   },
+   {
+    "class": "org/apache/commons/io/FilenameUtils",
+    "method": "isRFC3986HostName",
+    "kind": "added",
+    "commits": [
+     "2736b6fe0b"
+    ]
+   },
+   {
+    "class": "org/apache/commons/io/FilenameUtils",
+    "method": "isValidHostName",
+    "kind": "added",
+    "commits": [
+     "2736b6fe0b"
+    ]
+   }
+  ]
+ },
+ "snakeyaml": {
+  "cve": "CVE-2022-38752",
+  "methods": [
+   {
+    "class": "org/yaml/snakeyaml/constructor/BaseConstructor",
+    "method": "constructMapping2ndStep",
+    "kind": "changed",
+    "commits": [
+     "5056a448f0"
+    ]
+   },
+   {
+    "class": "org/yaml/snakeyaml/constructor/BaseConstructor",
+    "method": "constructObject",
+    "kind": "changed",
+    "commits": [
+     "5056a448f0"
+    ]
+   },
+   {
+    "class": "org/yaml/snakeyaml/constructor/BaseConstructor",
+    "method": "constructObjectNoCheck",
+    "kind": "changed",
+    "commits": [
+     "5056a448f0"
+    ]
+   },
+   {
+    "class": "org/yaml/snakeyaml/constructor/Constructor$ConstructMapping",
+    "method": "newInstance",
+    "kind": "changed",
+    "commits": [
+     "5056a448f0"
+    ]
+   },
+   {
+    "class": "org/yaml/snakeyaml/constructor/SafeConstructor",
+    "method": "processDuplicateKeys",
+    "kind": "changed",
+    "commits": [
+     "5056a448f0"
+    ]
+   }
+  ]
+ },
+ "gson": {
+  "cve": "CVE-2022-25647",
+  "methods": [
+   {
+    "class": "com/google/gson/internal/LazilyParsedNumber",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "4906461db7"
+    ]
+   },
+   {
+    "class": "com/google/gson/internal/LinkedHashTreeMap",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "4906461db7"
+    ]
+   },
+   {
+    "class": "com/google/gson/internal/LinkedHashTreeMap",
+    "method": "writeReplace",
+    "kind": "changed",
+    "commits": [
+     "4906461db7"
+    ]
+   },
+   {
+    "class": "com/google/gson/internal/LinkedTreeMap",
+    "method": "readObject",
+    "kind": "added",
+    "commits": [
+     "4906461db7"
+    ]
+   },
+   {
+    "class": "com/google/gson/internal/LinkedTreeMap",
+    "method": "writeReplace",
+    "kind": "changed",
+    "commits": [
+     "4906461db7"
+    ]
+   }
+  ]
+ }
+}

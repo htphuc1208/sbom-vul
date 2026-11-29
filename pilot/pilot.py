@@ -145,7 +145,7 @@ def hash_dump(jars: list[Path]) -> None:
     rel = " ".join(f"/work/{p.relative_to(WORK)}" for p in jars)
     docker_java(
         f"mkdir -p /work/hashdump && javac -nowarn -cp {CLI_JAR} -d /work/hashdump /pilotjava/HashDump.java && "
-        f"java -cp {CLI_JAR}:/work/hashdump HashDump /work/hashes {rel} 2>/dev/null")
+        f"java -cp {CLI_JAR}:/work/hashdump HashDump /work/hashes {rel} 2>/dev/null | grep HASHDUMP_FAIL; exit 0")
 
 
 def load_hashes(jar: Path) -> list[tuple[str, str, int, int]]:
@@ -702,20 +702,41 @@ def summarize(rows: list[dict]) -> None:
         jmu = f"{sum(ju) / len(ju):.2f}" if ju else "-"
         cells = " | ".join(f"{c(t + '_component_found')}/{n} / {c(t + '_exact_version')}/{n}" for t, _ in TOOLS)
         out.append(f"| {f} | {n} | {mu:.2f} | {jmu} | {cells} |")
-    out += ["", "### CVE level (all variants)", "",
-            "| Approach | TP | FN | FP | TN | Precision | Recall | wrong other library |", "|---|---:|---:|---:|---:|---:|---:|---:|"]
-    for t, label in TOOLS + [("jnorm_patch", "jNorm+partial+patch vote (manual list)"),
-                             ("jnorm_patch_auto", "jNorm+partial+patch vote (fix-commit list)")]:
-        vc = lambda r: truthy(r["vulnerable_code_present"])
-        fl = lambda r: truthy(r[f"{t}_flags_cve"])
-        tp = sum(vc(r) and fl(r) for r in rows)
-        fn = sum(vc(r) and not fl(r) for r in rows)
-        fp = sum(not vc(r) and fl(r) for r in rows)
-        tn = sum(not vc(r) and not fl(r) for r in rows)
-        other = sum(bool(r[f"{t}_other_libs"]) for r in rows)
-        prec = f"{tp / (tp + fp):.2f}" if tp + fp else "-"
-        rec = f"{tp / (tp + fn):.2f}" if tp + fn else "-"
-        out.append(f"| {label} | {tp} | {fn} | {fp} | {tn} | {prec} | {rec} | {other}/{len(rows)} |")
+    disputed = {l["key"] for l in CONFIG if l.get("disputed")}
+    chains = TOOLS + [("jnorm_patch", "jNorm+partial+patch vote (manual list)"),
+                      ("jnorm_patch_auto", "jNorm+partial+patch vote (fix-commit list)")]
+    groups = [("CVE level, undisputed CVEs", [r for r in rows if r["library"] not in disputed]),
+              (f"CVE level, disputed CVEs only ({', '.join(sorted(disputed))})", [r for r in rows if r["library"] in disputed]),
+              ("CVE level, all variants (as reported before)", rows)]
+    for title, rs in groups:
+        if not rs:
+            continue
+        out += ["", f"### {title} ({len(rs)} variants)", "",
+                "| Approach | TP | FN | FP | TN | Precision | Recall | wrong other library |",
+                "|---|---:|---:|---:|---:|---:|---:|---:|"]
+        for t, label in chains:
+            vc = lambda r: truthy(r["vulnerable_code_present"])
+            fl = lambda r: truthy(r[f"{t}_flags_cve"])
+            tp = sum(vc(r) and fl(r) for r in rs)
+            fn = sum(vc(r) and not fl(r) for r in rs)
+            fp = sum(not vc(r) and fl(r) for r in rs)
+            tn = sum(not vc(r) and not fl(r) for r in rs)
+            other = sum(bool(r[f"{t}_other_libs"]) for r in rs)
+            prec = f"{tp / (tp + fp):.2f}" if tp + fp else "-"
+            rec = f"{tp / (tp + fn):.2f}" if tp + fn else "-"
+            out.append(f"| {label} | {tp} | {fn} | {fp} | {tn} | {prec} | {rec} | {other}/{len(rs)} |")
+    # provenance vs security status: a consumer that only reads the recovered SBOM (one version per component)
+    # flags the CVE iff that version is in the affected range; the patch vote may disagree with it
+    out += ["", "### Recovered SBOM version vs patch-vote CVE decision (fix-commit list, all variants)", "",
+            "| SBOM version says | patch vote says | variants | vulnerable code present (truth) | example |",
+            "|---|---|---:|---:|---|"]
+    cells = defaultdict(list)
+    for r in rows:
+        cells[(truthy(r["jnorm_partial_flags_cve"]), truthy(r["jnorm_patch_auto_flags_cve"]))].append(r)
+    for (sbom, vote), rs in sorted(cells.items(), key=lambda kv: (not kv[0][0], not kv[0][1])):
+        ex = ", ".join(sorted({f"{r['library']} {r['variant']} ({r['jnorm_partial_versions'] or '-'})" for r in rs})[:3])
+        out.append(f"| {'affected' if sbom else 'not affected / not found'} | {'vulnerable' if vote else 'not vulnerable'} | "
+                   f"{len(rs)} | {sum(truthy(r['vulnerable_code_present']) for r in rs)} | {ex} |")
     (RESULTS / "summary.md").write_text("\n".join(out) + "\n")
     print("\n".join(out))
 

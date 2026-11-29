@@ -23,12 +23,18 @@ public class HashDump {
         for (int i = 1; i < args.length; i++) {
             Path jar = Path.of(args[i]);
             Path out = outDir.resolve(jar.getFileName().toString() + ".tsv");
-            try (PrintWriter w = new PrintWriter(Files.newBufferedWriter(out))) {
+            Path tmp = outDir.resolve(jar.getFileName().toString() + ".tsv.tmp");
+            try (PrintWriter w = new PrintWriter(Files.newBufferedWriter(tmp))) {
                 svc.processJar(jar).stream()
                         .sorted(Comparator.comparing(ClassInfo::getClassName))
                         .forEach(c -> w.println(c.getClassName() + "\t" + c.getUnqualifiedClassName() + "\t"
                                 + c.getQualifiedHash() + "\t" + c.getUnqualifiedHash()));
+            } catch (Throwable t) {   // one unreadable JAR must not stop the batch; no .tsv = not fingerprinted
+                System.out.println("HASHDUMP_FAIL " + jar.getFileName() + " " + t);
+                Files.deleteIfExists(tmp);
+                continue;
             }
+            Files.move(tmp, out, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
         }
     }
 }

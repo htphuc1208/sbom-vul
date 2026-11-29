@@ -98,6 +98,7 @@
       "vuln": "1.31",
       "fixed": "1.32",
       "cve": "CVE-2022-38752",
+      "disputed": "upstream: false positive when properly configured (snakeyaml issue 531); Debian security tracker: Deemed a false positive by upstream, only added a test",
       "reference": [
         "1.30",
         "1.31",
