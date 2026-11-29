@@ -1,0 +1,6 @@
+# Unshade's docker-compose.yml mounts pgdata at /var/lib/postgresql/data, which postgres:18 refuses
+# ("PostgreSQL data in /var/lib/postgresql/data (unused mount)"). Postgres 18+ expects /var/lib/postgresql.
+services:
+  db:
+    volumes: !override
+      - pgdata:/var/lib/postgresql

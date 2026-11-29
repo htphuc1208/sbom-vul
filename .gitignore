@@ -1,0 +1,5 @@
+third_party/
+pilot/work/
+__pycache__/
+*.pyc
+.env

@@ -1,0 +1,143 @@
+{
+  "_comment": "Pilot library set. 'vuln' = version that is embedded in test artifacts, 'fixed' = first release that fixes the CVE, 'reference' = versions imported into the fingerprint DB (neighbours included to measure version ambiguity). 'backport' = classes swapped from 'fixed' into 'vuln' to simulate a vendor-applied security patch without a version bump (chosen from the class-level diff, see pilot/results/class_diff.md). 'relocate' = package prefix to relocate.",
+  "libraries": [
+    {
+      "key": "commons-text",
+      "group": "org.apache.commons",
+      "artifact": "commons-text",
+      "vuln": "1.9",
+      "fixed": "1.10.0",
+      "cve": "CVE-2022-42889",
+      "reference": [
+        "1.8",
+        "1.9",
+        "1.10.0",
+        "1.11.0"
+      ],
+      "relocate": "org.apache.commons.text",
+      "deps": [
+        [
+          "org.apache.commons",
+          "commons-lang3",
+          "3.11"
+        ]
+      ],
+      "app": "org.apache.commons.text.StringSubstitutor.createInterpolator().replace(args.length > 0 ? args[0] : \"${sys:user.home}\")",
+      "backport": [
+        "org/apache/commons/text/lookup/StringLookupFactory.class",
+        "org/apache/commons/text/lookup/StringLookupFactory$DefaultStringLookupsHolder.class",
+        "org/apache/commons/text/lookup/InterpolatorStringLookup.class"
+      ],
+      "orig_release": "8",
+      "fixed_deps": [
+        [
+          "org.apache.commons",
+          "commons-lang3",
+          "3.12.0"
+        ]
+      ]
+    },
+    {
+      "key": "commons-collections",
+      "group": "commons-collections",
+      "artifact": "commons-collections",
+      "vuln": "3.2.1",
+      "fixed": "3.2.2",
+      "cve": "CVE-2015-7501",
+      "reference": [
+        "3.1",
+        "3.2",
+        "3.2.1",
+        "3.2.2"
+      ],
+      "relocate": "org.apache.commons.collections",
+      "deps": [],
+      "app": "org.apache.commons.collections.TransformerUtils.invokerTransformer(\"toString\").transform(new org.apache.commons.collections.map.LRUMap(4))",
+      "backport": [
+        "org/apache/commons/collections/functors/FunctorUtils.class",
+        "org/apache/commons/collections/functors/FunctorUtils$1.class",
+        "org/apache/commons/collections/functors/InvokerTransformer.class",
+        "org/apache/commons/collections/functors/InstantiateTransformer.class",
+        "org/apache/commons/collections/functors/InstantiateFactory.class",
+        "org/apache/commons/collections/functors/CloneTransformer.class",
+        "org/apache/commons/collections/functors/ForClosure.class",
+        "org/apache/commons/collections/functors/WhileClosure.class",
+        "org/apache/commons/collections/functors/PrototypeFactory$PrototypeCloneFactory.class",
+        "org/apache/commons/collections/functors/PrototypeFactory$PrototypeSerializationFactory.class"
+      ],
+      "compile_release": "7",
+      "orig_release": "1.2",
+      "fixed_deps": []
+    },
+    {
+      "key": "commons-io",
+      "group": "commons-io",
+      "artifact": "commons-io",
+      "vuln": "2.6",
+      "fixed": "2.7",
+      "cve": "CVE-2021-29425",
+      "reference": [
+        "2.5",
+        "2.6",
+        "2.7",
+        "2.8.0"
+      ],
+      "relocate": "org.apache.commons.io",
+      "deps": [],
+      "app": "org.apache.commons.io.FilenameUtils.normalize(args.length > 0 ? args[0] : \"//../foo\")",
+      "backport": [
+        "org/apache/commons/io/FilenameUtils.class"
+      ],
+      "orig_release": "7",
+      "fixed_deps": []
+    },
+    {
+      "key": "snakeyaml",
+      "group": "org.yaml",
+      "artifact": "snakeyaml",
+      "vuln": "1.31",
+      "fixed": "1.32",
+      "cve": "CVE-2022-38752",
+      "reference": [
+        "1.30",
+        "1.31",
+        "1.32",
+        "1.33"
+      ],
+      "relocate": "org.yaml.snakeyaml",
+      "deps": [],
+      "app": "new org.yaml.snakeyaml.Yaml().load(args.length > 0 ? args[0] : \"a: 1\")",
+      "backport": [
+        "org/yaml/snakeyaml/LoaderOptions.class",
+        "org/yaml/snakeyaml/parser/ParserImpl.class",
+        "org/yaml/snakeyaml/scanner/ScannerImpl.class"
+      ],
+      "orig_release": "7",
+      "fixed_deps": []
+    },
+    {
+      "key": "gson",
+      "group": "com.google.code.gson",
+      "artifact": "gson",
+      "vuln": "2.8.8",
+      "fixed": "2.8.9",
+      "cve": "CVE-2022-25647",
+      "reference": [
+        "2.8.7",
+        "2.8.8",
+        "2.8.9",
+        "2.9.0"
+      ],
+      "relocate": "com.google.gson",
+      "deps": [],
+      "app": "new com.google.gson.Gson().fromJson(args.length > 0 ? args[0] : \"{}\", java.util.Map.class)",
+      "backport": [
+        "com/google/gson/internal/LazilyParsedNumber.class",
+        "com/google/gson/internal/LinkedTreeMap.class",
+        "com/google/gson/internal/LinkedHashTreeMap.class"
+      ],
+      "orig_release": "6",
+      "fixed_deps": []
+    }
+  ]
+}

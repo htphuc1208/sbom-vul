@@ -1,0 +1,309 @@
+{
+  "commons-text": {
+    "cve": "CVE-2022-42889",
+    "source": "Project KB",
+    "commits": [
+      {
+        "repository": "https://github.com/apache/commons-text",
+        "sha": "b9b40b903e2d1f9935039803c9852439576780ea",
+        "evidence": "Project KB CVE-2022-42889"
+      }
+    ],
+    "changed_sources": [
+      {
+        "commit": "b9b40b903e2d1f9935039803c9852439576780ea",
+        "file": "src/main/java/org/apache/commons/text/StringSubstitutor.java",
+        "maps_to": "org/apache/commons/text/StringSubstitutor"
+      },
+      {
+        "commit": "b9b40b903e2d1f9935039803c9852439576780ea",
+        "file": "src/main/java/org/apache/commons/text/lookup/DefaultStringLookup.java",
+        "maps_to": "org/apache/commons/text/lookup/DefaultStringLookup"
+      },
+      {
+        "commit": "b9b40b903e2d1f9935039803c9852439576780ea",
+        "file": "src/main/java/org/apache/commons/text/lookup/InterpolatorStringLookup.java",
+        "maps_to": "org/apache/commons/text/lookup/InterpolatorStringLookup"
+      },
+      {
+        "commit": "b9b40b903e2d1f9935039803c9852439576780ea",
+        "file": "src/main/java/org/apache/commons/text/lookup/StringLookupFactory.java",
+        "maps_to": "org/apache/commons/text/lookup/StringLookupFactory"
+      }
+    ],
+    "fix_classes": [
+      "org/apache/commons/text/StringSubstitutor",
+      "org/apache/commons/text/StringSubstitutor$1",
+      "org/apache/commons/text/StringSubstitutor$Result",
+      "org/apache/commons/text/lookup/DefaultStringLookup",
+      "org/apache/commons/text/lookup/InterpolatorStringLookup",
+      "org/apache/commons/text/lookup/StringLookupFactory"
+    ],
+    "manual_classes": [
+      "org/apache/commons/text/lookup/InterpolatorStringLookup",
+      "org/apache/commons/text/lookup/StringLookupFactory"
+    ],
+    "overlap_with_manual": 2
+  },
+  "commons-collections": {
+    "cve": "CVE-2015-7501",
+    "source": "issue-key search",
+    "commits": [
+      {
+        "repository": "https://github.com/apache/commons-collections",
+        "sha": "753354073b2bcf0d134d10f18e9a34cc09343a48",
+        "evidence": "issue-key search collections-3.2.1..collections-3.2.2 matched ['COLLECTIONS\\\\-580']"
+      },
+      {
+        "repository": "https://github.com/apache/commons-collections",
+        "sha": "d9a00134f16d685bea11b2b12de824845e6473e3",
+        "evidence": "issue-key search collections-3.2.1..collections-3.2.2 matched ['COLLECTIONS\\\\-580']"
+      },
+      {
+        "repository": "https://github.com/apache/commons-collections",
+        "sha": "bce4d022f27a723fa0e0b7484dcbf0afa2dd210a",
+        "evidence": "issue-key search collections-3.2.1..collections-3.2.2 matched ['COLLECTIONS\\\\-580']"
+      },
+      {
+        "repository": "https://github.com/apache/commons-collections",
+        "sha": "5ec476b0b756852db865b2e442180f091f8209ee",
+        "evidence": "issue-key search collections-3.2.1..collections-3.2.2 matched ['COLLECTIONS\\\\-580']"
+      },
+      {
+        "repository": "https://github.com/apache/commons-collections",
+        "sha": "1642b00d67b96de87cad44223efb9ab5b4fb7be5",
+        "evidence": "issue-key search collections-3.2.1..collections-3.2.2 matched ['COLLECTIONS\\\\-580']"
+      }
+    ],
+    "changed_sources": [
+      {
+        "commit": "d9a00134f16d685bea11b2b12de824845e6473e3",
+        "file": "src/java/org/apache/commons/collections/functors/PrototypeFactory.java",
+        "maps_to": "org/apache/commons/collections/functors/PrototypeFactory"
+      },
+      {
+        "commit": "bce4d022f27a723fa0e0b7484dcbf0afa2dd210a",
+        "file": "src/java/org/apache/commons/collections/functors/CloneTransformer.java",
+        "maps_to": "org/apache/commons/collections/functors/CloneTransformer"
+      },
+      {
+        "commit": "bce4d022f27a723fa0e0b7484dcbf0afa2dd210a",
+        "file": "src/java/org/apache/commons/collections/functors/ForClosure.java",
+        "maps_to": "org/apache/commons/collections/functors/ForClosure"
+      },
+      {
+        "commit": "bce4d022f27a723fa0e0b7484dcbf0afa2dd210a",
+        "file": "src/java/org/apache/commons/collections/functors/FunctorUtils.java",
+        "maps_to": "org/apache/commons/collections/functors/FunctorUtils"
+      },
+      {
+        "commit": "bce4d022f27a723fa0e0b7484dcbf0afa2dd210a",
+        "file": "src/java/org/apache/commons/collections/functors/InstantiateFactory.java",
+        "maps_to": "org/apache/commons/collections/functors/InstantiateFactory"
+      },
+      {
+        "commit": "bce4d022f27a723fa0e0b7484dcbf0afa2dd210a",
+        "file": "src/java/org/apache/commons/collections/functors/InstantiateTransformer.java",
+        "maps_to": "org/apache/commons/collections/functors/InstantiateTransformer"
+      },
+      {
+        "commit": "bce4d022f27a723fa0e0b7484dcbf0afa2dd210a",
+        "file": "src/java/org/apache/commons/collections/functors/InvokerTransformer.java",
+        "maps_to": "org/apache/commons/collections/functors/InvokerTransformer"
+      },
+      {
+        "commit": "bce4d022f27a723fa0e0b7484dcbf0afa2dd210a",
+        "file": "src/java/org/apache/commons/collections/functors/WhileClosure.java",
+        "maps_to": "org/apache/commons/collections/functors/WhileClosure"
+      },
+      {
+        "commit": "5ec476b0b756852db865b2e442180f091f8209ee",
+        "file": "src/java/org/apache/commons/collections/functors/InvokerTransformer.java",
+        "maps_to": "org/apache/commons/collections/functors/InvokerTransformer"
+      },
+      {
+        "commit": "1642b00d67b96de87cad44223efb9ab5b4fb7be5",
+        "file": "src/java/org/apache/commons/collections/functors/InvokerTransformer.java",
+        "maps_to": "org/apache/commons/collections/functors/InvokerTransformer"
+      }
+    ],
+    "fix_classes": [
+      "org/apache/commons/collections/functors/CloneTransformer",
+      "org/apache/commons/collections/functors/ForClosure",
+      "org/apache/commons/collections/functors/FunctorUtils",
+      "org/apache/commons/collections/functors/InstantiateFactory",
+      "org/apache/commons/collections/functors/InstantiateTransformer",
+      "org/apache/commons/collections/functors/InvokerTransformer",
+      "org/apache/commons/collections/functors/PrototypeFactory",
+      "org/apache/commons/collections/functors/PrototypeFactory$1",
+      "org/apache/commons/collections/functors/PrototypeFactory$PrototypeCloneFactory",
+      "org/apache/commons/collections/functors/PrototypeFactory$PrototypeSerializationFactory",
+      "org/apache/commons/collections/functors/WhileClosure"
+    ],
+    "manual_classes": [
+      "org/apache/commons/collections/functors/CloneTransformer",
+      "org/apache/commons/collections/functors/ForClosure",
+      "org/apache/commons/collections/functors/FunctorUtils",
+      "org/apache/commons/collections/functors/InstantiateFactory",
+      "org/apache/commons/collections/functors/InstantiateTransformer",
+      "org/apache/commons/collections/functors/InvokerTransformer",
+      "org/apache/commons/collections/functors/PrototypeFactory$PrototypeCloneFactory",
+      "org/apache/commons/collections/functors/PrototypeFactory$PrototypeSerializationFactory",
+      "org/apache/commons/collections/functors/WhileClosure"
+    ],
+    "overlap_with_manual": 9
+  },
+  "commons-io": {
+    "cve": "CVE-2021-29425",
+    "source": "Vul4J",
+    "commits": [
+      {
+        "repository": "https://github.com/apache/commons-io",
+        "sha": "2736b6fe0b3fa22ec8e2b4184897ecadb021fc78",
+        "evidence": "Vul4J VUL4J-14"
+      }
+    ],
+    "changed_sources": [
+      {
+        "commit": "2736b6fe0b3fa22ec8e2b4184897ecadb021fc78",
+        "file": "src/main/java/org/apache/commons/io/FilenameUtils.java",
+        "maps_to": "org/apache/commons/io/FilenameUtils"
+      }
+    ],
+    "fix_classes": [
+      "org/apache/commons/io/FilenameUtils"
+    ],
+    "manual_classes": [
+      "org/apache/commons/io/FilenameUtils"
+    ],
+    "overlap_with_manual": 1
+  },
+  "snakeyaml": {
+    "cve": "CVE-2022-38752",
+    "source": "issue-key search",
+    "commits": [
+      {
+        "repository": "https://bitbucket.org/snakeyaml/snakeyaml",
+        "sha": "481078991274c1c8a0a550634164a230b4c23334",
+        "evidence": "issue-key search snakeyaml-1.31..snakeyaml-1.32 matched ['[Ii]ssue 531\\\\b']"
+      },
+      {
+        "repository": "https://bitbucket.org/snakeyaml/snakeyaml",
+        "sha": "5056a448f09c46250346c338e821386caa751182",
+        "evidence": "issue-key search snakeyaml-1.31..snakeyaml-1.32 matched ['[Ii]ssue 531\\\\b']"
+      },
+      {
+        "repository": "https://bitbucket.org/snakeyaml/snakeyaml",
+        "sha": "4ef36c5b15429bca51f04ac00f5559570a22822f",
+        "evidence": "issue-key search snakeyaml-1.31..snakeyaml-1.32 matched ['[Ii]ssue 531\\\\b']"
+      },
+      {
+        "repository": "https://bitbucket.org/snakeyaml/snakeyaml",
+        "sha": "14a9a8d2ceffe9e9b37a0027bd70d47f157b851b",
+        "evidence": "issue-key search snakeyaml-1.31..snakeyaml-1.32 matched ['[Ii]ssue 531\\\\b']"
+      }
+    ],
+    "changed_sources": [
+      {
+        "commit": "5056a448f09c46250346c338e821386caa751182",
+        "file": "src/main/java/org/yaml/snakeyaml/constructor/BaseConstructor.java",
+        "maps_to": "org/yaml/snakeyaml/constructor/BaseConstructor"
+      },
+      {
+        "commit": "5056a448f09c46250346c338e821386caa751182",
+        "file": "src/main/java/org/yaml/snakeyaml/constructor/Constructor.java",
+        "maps_to": "org/yaml/snakeyaml/constructor/Constructor"
+      },
+      {
+        "commit": "5056a448f09c46250346c338e821386caa751182",
+        "file": "src/main/java/org/yaml/snakeyaml/constructor/SafeConstructor.java",
+        "maps_to": "org/yaml/snakeyaml/constructor/SafeConstructor"
+      }
+    ],
+    "fix_classes": [
+      "org/yaml/snakeyaml/constructor/BaseConstructor",
+      "org/yaml/snakeyaml/constructor/BaseConstructor$RecursiveTuple",
+      "org/yaml/snakeyaml/constructor/Constructor",
+      "org/yaml/snakeyaml/constructor/Constructor$ConstructMapping",
+      "org/yaml/snakeyaml/constructor/Constructor$ConstructScalar",
+      "org/yaml/snakeyaml/constructor/Constructor$ConstructSequence",
+      "org/yaml/snakeyaml/constructor/Constructor$ConstructYamlObject",
+      "org/yaml/snakeyaml/constructor/SafeConstructor",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$1",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructUndefined",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlBinary",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlBool",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlFloat",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlInt",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlMap",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlNull",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlOmap",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlPairs",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlSeq",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlSet",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlStr",
+      "org/yaml/snakeyaml/constructor/SafeConstructor$ConstructYamlTimestamp"
+    ],
+    "manual_classes": [
+      "org/yaml/snakeyaml/LoaderOptions",
+      "org/yaml/snakeyaml/parser/ParserImpl",
+      "org/yaml/snakeyaml/scanner/ScannerImpl"
+    ],
+    "overlap_with_manual": 0
+  },
+  "gson": {
+    "cve": "CVE-2022-25647",
+    "source": "OSV links",
+    "commits": [
+      {
+        "repository": "https://github.com/google/gson",
+        "sha": "4906461db7dff60889ead0c03b84b3fc6aea150a",
+        "evidence": "OSV pull request https://github.com/google/gson/pull/1991"
+      }
+    ],
+    "changed_sources": [
+      {
+        "commit": "4906461db7dff60889ead0c03b84b3fc6aea150a",
+        "file": "gson/src/main/java/com/google/gson/internal/LazilyParsedNumber.java",
+        "maps_to": "com/google/gson/internal/LazilyParsedNumber"
+      },
+      {
+        "commit": "4906461db7dff60889ead0c03b84b3fc6aea150a",
+        "file": "gson/src/main/java/com/google/gson/internal/LinkedHashTreeMap.java",
+        "maps_to": "com/google/gson/internal/LinkedHashTreeMap"
+      },
+      {
+        "commit": "4906461db7dff60889ead0c03b84b3fc6aea150a",
+        "file": "gson/src/main/java/com/google/gson/internal/LinkedTreeMap.java",
+        "maps_to": "com/google/gson/internal/LinkedTreeMap"
+      }
+    ],
+    "fix_classes": [
+      "com/google/gson/internal/LazilyParsedNumber",
+      "com/google/gson/internal/LinkedHashTreeMap",
+      "com/google/gson/internal/LinkedHashTreeMap$1",
+      "com/google/gson/internal/LinkedHashTreeMap$AvlBuilder",
+      "com/google/gson/internal/LinkedHashTreeMap$AvlIterator",
+      "com/google/gson/internal/LinkedHashTreeMap$EntrySet",
+      "com/google/gson/internal/LinkedHashTreeMap$EntrySet$1",
+      "com/google/gson/internal/LinkedHashTreeMap$KeySet",
+      "com/google/gson/internal/LinkedHashTreeMap$KeySet$1",
+      "com/google/gson/internal/LinkedHashTreeMap$LinkedTreeMapIterator",
+      "com/google/gson/internal/LinkedHashTreeMap$Node",
+      "com/google/gson/internal/LinkedTreeMap",
+      "com/google/gson/internal/LinkedTreeMap$1",
+      "com/google/gson/internal/LinkedTreeMap$EntrySet",
+      "com/google/gson/internal/LinkedTreeMap$EntrySet$1",
+      "com/google/gson/internal/LinkedTreeMap$KeySet",
+      "com/google/gson/internal/LinkedTreeMap$KeySet$1",
+      "com/google/gson/internal/LinkedTreeMap$LinkedTreeMapIterator",
+      "com/google/gson/internal/LinkedTreeMap$Node"
+    ],
+    "manual_classes": [
+      "com/google/gson/internal/LazilyParsedNumber",
+      "com/google/gson/internal/LinkedHashTreeMap",
+      "com/google/gson/internal/LinkedTreeMap"
+    ],
+    "overlap_with_manual": 3
+  }
+}
