@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sbom-proof"
+version = "0.3.0"
+description = "Zero-Docker Java bytecode proof, on-demand Auto-VEX, static reachability, and shaded dependency hunter"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "packageurl-python>=0.15.0",
+]
+
+[project.optional-dependencies]
+studio = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+    "jsonschema>=4.20.0",
+]
+
+[project.scripts]
+sbom-proof = "sbom_recovery.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["sbom_recovery*"]
