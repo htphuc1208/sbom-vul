@@ -1,8 +1,50 @@
-"""Re-score labeled pilot rows with separate version and advisory outcomes."""
+"""Re-score labeled pilot rows and serve structured E2E / Ablation / Risk-Coverage benchmark suites."""
+
+from __future__ import annotations
 
 import csv
+import json
+from pathlib import Path
+from typing import Any
 
 METHODS = {"raw": "partial", "jnorm": "jnorm_partial", "exact": "unshade"}
+
+SUITES = {
+    "pilot-ablation": {
+        "title": "Ablation công bằng với Unshade (107 biến thể)",
+        "file": "pilot/results/ablation_unshade.json",
+    },
+    "heldout-e2e": {
+        "title": "End-to-End Scanner Benchmark — Held-out (30 JAR thật)",
+        "file": "pilot/results/e2e_heldout_summary.json",
+    },
+    "real-e2e": {
+        "title": "End-to-End Scanner Benchmark — Tập thực tế mở rộng (Zero-Oracle, Zero-Leakage)",
+        "file": "pilot/results/e2e_real_summary.json",
+    },
+    "ondemand-scale": {
+        "title": "On-Demand Automation Benchmark — 120 CVE Maven thật từ OSV",
+        "file": "pilot/results/ondemand_scale_summary.json",
+    },
+}
+
+
+def list_suites(root: Path) -> list[dict[str, Any]]:
+    out = []
+    for sid, meta in SUITES.items():
+        path = root / meta["file"]
+        out.append({"id": sid, "title": meta["title"], "available": path.is_file()})
+    return out
+
+
+def load_suite(root: Path, suite_id: str) -> dict[str, Any]:
+    if suite_id not in SUITES:
+        raise KeyError(suite_id)
+    path = root / SUITES[suite_id]["file"]
+    if not path.is_file():
+        raise FileNotFoundError(str(path))
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {"id": suite_id, "title": SUITES[suite_id]["title"], "data": data}
 
 
 def metrics(source, selectors):
@@ -34,4 +76,4 @@ def metrics(source, selectors):
         })
     return {"samples": len(rows), "scored": len(labeled), "methods": methods,
             "limitations": "Nhãn advisory dùng proxy hiện diện class; loại ca snakeyaml đang tranh chấp."
-                           " Kết quả được chấm lại từ CSV pilot. Thời gian JVM và chi phí LLM chưa được ghi trong dataset."}
+                           " Kết quả được chấm lại từ CSV pilot. Xem thêm tab Ablation & End-to-End Scanner."}

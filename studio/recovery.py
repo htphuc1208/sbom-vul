@@ -1,4 +1,4 @@
-"""Static Maven/JAR evidence and pluggable fingerprint adapters."""
+"""Static Maven/JAR evidence, outer build-trace identity, per-GA scoped origin5 matcher, and method VEX."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import io
 import json
 import os
 import re
+import sqlite3
 import subprocess
 import tempfile
 import urllib.error
@@ -16,7 +17,14 @@ import zipfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
-from typing import Protocol
+from typing import Any, Protocol
+
+from sbom_recovery.bytecode import analyze_jar
+from sbom_recovery.matcher import ReferenceEntry, ReferenceIndex
+from sbom_recovery.method_evidence import BytecodeMethodEvidenceProvider
+from sbom_recovery.ondemand import OnDemandMethodVerifier
+from sbom_recovery.outer_identity import OuterIdentity, inspect_outer_identity
+from sbom_recovery.reachability import analyze_reachability
 
 from .domain import exact_version, issue, parse_purl, purl_for, valid_part
 
@@ -81,29 +89,34 @@ def jar_metadata(archive: zipfile.ZipFile, entries: tuple, name: str, sha: str) 
     return coordinates
 
 
+def inspect_jar_full(
+    path: Path, name: str, *, allow_checksum_lookup: bool = False
+) -> tuple[list[dict], list[dict], OuterIdentity]:
+    """Inspect JAR for outer distribution identity, embedded pom.properties, META-INF/DEPENDENCIES, and nested JARs."""
+    outer = inspect_outer_identity(path, allow_checksum_lookup=allow_checksum_lookup, inspect_nested=True)
+    warnings = [issue("JAR_SCOPE", w) for w in outer.warnings]
+    result: list[dict] = []
+    sha = outer.digests.get("sha256", "")
+
+    for gav in outer.pom_properties:
+        g, a, v = gav.split(":")
+        result.append(candidate(g, a, v, "medium", [
+            evidence("Maven metadata", "pom.properties nhất quán với đường dẫn trong archive.", name),
+            evidence("SHA-256", sha, name),
+        ]))
+
+    for nested in outer.nested_jars:
+        result.append(candidate(nested["group"], nested["artifact"], nested["version"], "medium", [
+            evidence("Nested JAR metadata", f"pom.properties trong {nested['path']}.", nested["path"]),
+            evidence("SHA-256", nested["sha256"], nested["path"]),
+        ]))
+
+    return result, warnings, outer
+
+
 def inspect_jar(path: Path, name: str) -> tuple[list[dict], list[dict]]:
-    budget = [MAX_EXPANDED]
-    warnings = []
-    try:
-        with zipfile.ZipFile(path) as archive:
-            entries = validate_archive(archive, budget)
-            result = jar_metadata(archive, entries, name, digest(path))
-            nested = [e for e in entries if e.filename.lower().endswith(".jar")]
-            if len(nested) > MAX_NESTED:
-                warnings.append(issue("JAR_SCOPE", f"Đọc metadata của {MAX_NESTED} trong {len(nested)} JAR lồng."))
-            for item in nested[:MAX_NESTED]:
-                if item.file_size > 32 * 1024 * 1024:
-                    warnings.append(issue("NESTED_SKIPPED", f"JAR lồng vượt giới hạn: {item.filename}"))
-                    continue
-                try:
-                    payload = archive.read(item)
-                    with zipfile.ZipFile(io.BytesIO(payload)) as inner:
-                        inner_entries = validate_archive(inner, budget)
-                        result.extend(jar_metadata(inner, inner_entries, item.filename, hashlib.sha256(payload).hexdigest()))
-                except (zipfile.BadZipFile, ValueError, RuntimeError) as err:
-                    warnings.append(issue("NESTED_SKIPPED", f"{item.filename}: {err}"))
-    except (zipfile.BadZipFile, RuntimeError, NotImplementedError) as err:
-        raise ValueError("Không đọc được cấu trúc JAR.") from err
+    """Backward-compatible wrapper returning (candidates, warnings)."""
+    result, warnings, _ = inspect_jar_full(path, name)
     return result, warnings
 
 
@@ -123,23 +136,71 @@ def fingerprint_rows(path: Path) -> tuple[dict[str, set[str]], int]:
     return dict(rows), failures
 
 
+class PurePythonNormFingerprint:
+    """Zero-Docker, zero-JDK normalized bytecode recovery engine using SQLite watchlist DB."""
+
+    def __init__(self, runtime: Path):
+        self.runtime = runtime
+        self.profile = "norm"
+        self.last_observed_hashes: set[int] = set()
+        self.last_obfuscated: bool = False
+        self.last_profile: Any = None
+
+    def recover(self, artifact: Path, db_path: Path) -> list[dict]:
+        prof = analyze_jar(artifact, inspect_nested=True, collect_calls=True, keep_classes=True)
+        self.last_observed_hashes = prof.norm_hashes
+        self.last_obfuscated = prof.obfuscated
+        self.last_profile = prof
+
+        index = ReferenceIndex.load_sqlite(db_path)
+        recovered = index.match_scoped_origin5(prof.norm_hashes, query_hash_to_names=prof.hash_to_names)
+        result: list[dict] = []
+        for comp in recovered:
+            for ver in comp.candidate_versions:
+                conf = "high" if comp.certain_in_db else "medium"
+                reloc = f" · reloc={comp.relocation_rule}" if comp.relocation_rule else ""
+                ev_list = [
+                    evidence(
+                        "Bytecode (Pure-Python Norm + Per-GA)",
+                        f"{comp.matched_classes}/{comp.reference_classes} class khớp "
+                        f"(containment {comp.containment:.2f}, affinity {comp.affinity:.2f}, "
+                        f"{len(comp.candidate_versions)} ứng viên{reloc}) · {prof.parse_errors} lỗi đọc.",
+                        "Watchlist SQLite " + db_path.name,
+                    ),
+                ]
+                if comp.matched_class_names:
+                    ev_list.append(evidence("Class khớp", ", ".join(comp.matched_class_names[:25]), "norm"))
+                match = candidate(comp.group, comp.artifact, ver, conf, ev_list)
+                match["matched"] = comp.matched_classes
+                match["reference_classes"] = comp.reference_classes
+                match["containment"] = comp.containment
+                match["affinity"] = comp.affinity
+                match["confidence_score"] = comp.confidence_score
+                match["certain_in_db"] = comp.certain_in_db
+                result.append(match)
+        return result
+
+
 class DockerFingerprint:
+    """Runs HashDump / JNormDump inside isolated Docker container and matches using Per-GA Scoped + origin5."""
+
     def __init__(self, runtime: Path, profile: str):
         self.runtime = runtime
         self.profile = profile
+        self.last_observed_hashes: set[int] = set()
 
     def recover(self, artifact: Path, reference: dict) -> list[dict]:
         tools = self.runtime / "java"
         lock = json.loads((tools / "runtime.json").read_text())
         result = []
         sha = digest(artifact)
+        # Note: Do NOT return early on SHA-256 match, because a wrapper JAR in the reference DB
+        # still embeds hidden upstream components that must be recovered via bytecode matching!
         for item in reference["references"]:
-            if item["jar_sha256"] == sha:
+            if item.get("jar_sha256") and item["jar_sha256"] == sha:
                 result.append(candidate(item["group"], item["name"], item["version"], "high", [
-                    evidence("SHA-256 tham chiếu", sha, item["url"]),
+                    evidence("SHA-256 tham chiếu", sha, item.get("url", "")),
                 ]))
-        if result:
-            return result
 
         with tempfile.TemporaryDirectory(prefix="studio-fingerprint-") as outdir:
             name = "sbom-studio-" + uuid.uuid4().hex[:14]
@@ -170,30 +231,180 @@ class DockerFingerprint:
             output = Path(outdir) / "source.jar.tsv"
             if completed.returncode or not output.is_file():
                 raise ValueError("Bộ fingerprint không xử lý được JAR.")
-            observed, failed = fingerprint_rows(output)
+            observed_str, failed = fingerprint_rows(output)
 
+        observed_int = {int(k) for k in observed_str}
+        hash_to_names = {int(k): v for k, v in observed_str.items()}
+        self.last_observed_hashes = observed_int
+
+        # Build ReferenceIndex and run Per-GA Scoped + origin5 matching
+        entries = []
         for item in reference["references"]:
-            reference_keys = set(item["hashes"])
-            overlap = reference_keys.intersection(observed)
-            if len(overlap) < 3 or len(overlap) / len(reference_keys) < 0.10:
-                continue
-            classes = sorted({name for key in overlap for name in observed[key]})
-            match = candidate(item["group"], item["name"], item["version"], "medium", [
-                evidence("Bytecode", f"{len(overlap)}/{len(reference_keys)} fingerprint khớp · {failed} mục không xử lý được.",
-                         "Kho tham chiếu " + reference["id"]),
-                evidence("Class khớp", ", ".join(classes[:30]), self.profile),
-            ])
-            match["matched"] = len(overlap)
-            match["overlap"] = sorted(overlap)
-            result.append(match)
+            unq = {int(h) for h in item["hashes"]}
+            hp = {int(k): v for k, v in (item.get("hash_pkg") or {}).items()}
+            entries.append(
+                ReferenceEntry(
+                    group=item["group"],
+                    artifact=item["name"],
+                    version=item["version"],
+                    unqualified_hashes=unq,
+                    hash_to_pkg=hp,
+                    jar_sha256=item.get("jar_sha256", ""),
+                    url=item.get("url", ""),
+                )
+            )
+        index = ReferenceIndex(entries)
+        recovered = index.match_scoped_origin5(observed_int, query_hash_to_names=hash_to_names)
+
+        for comp in recovered:
+            for ver in comp.candidate_versions:
+                conf = "high" if comp.certain_in_db else "medium"
+                ev_list = [
+                    evidence(
+                        "Bytecode (Per-GA + origin5)",
+                        f"{comp.matched_classes}/{comp.reference_classes} class khớp "
+                        f"(containment {comp.containment:.2f}, affinity {comp.affinity:.2f}, "
+                        f"{len(comp.candidate_versions)} ứng viên) · {failed} lỗi đọc.",
+                        "Kho tham chiếu " + reference["id"],
+                    ),
+                ]
+                if comp.matched_class_names:
+                    ev_list.append(evidence("Class khớp", ", ".join(comp.matched_class_names[:25]), self.profile))
+                match = candidate(comp.group, comp.artifact, ver, conf, ev_list)
+                match["matched"] = comp.matched_classes
+                match["reference_classes"] = comp.reference_classes
+                match["containment"] = comp.containment
+                match["affinity"] = comp.affinity
+                match["confidence_score"] = comp.confidence_score
+                match["certain_in_db"] = comp.certain_in_db
+                result.append(match)
         return result
 
 
+def evaluate_method_vex(
+    runtime: Path,
+    artifact: Path,
+    retrieved_gas: set[str],
+    *,
+    declared_affected_gas: set[str] | None = None,
+    declared_cves_by_ga: dict[str, set[str]] | None = None,
+    class_hashes: set[int] | None = None,
+    norm_class_hashes: set[int] | None = None,
+    jar_obfuscated: bool | None = None,
+    outer: OuterIdentity | None = None,
+    bytecode_profile: Any | None = None,
+    allow_online_ondemand: bool = False,
+) -> list[dict[str, Any]]:
+    """Run pluggable method-level bytecode VEX + static reachability (plus optional on-demand OSV resolution)."""
+    forms_path = method_forms_path(runtime)
+    provider = BytecodeMethodEvidenceProvider.from_json(forms_path) if forms_path.is_file() else BytecodeMethodEvidenceProvider({})
+    out: list[dict[str, Any]] = []
+    aff_gas = declared_affected_gas or set()
+    seen_ga_cve: set[tuple[str, str]] = set()
+
+    # Reuse or lazily compute call-graph profile once for reachability across all CVEs
+    prof = bytecode_profile
+    if prof is None and (retrieved_gas & set(provider.forms_by_ga.keys()) or declared_cves_by_ga):
+        try:
+            prof = analyze_jar(artifact, inspect_nested=True, collect_calls=True, keep_classes=True)
+        except Exception:
+            prof = None
+    eff_obf = jar_obfuscated if jar_obfuscated is not None else (prof.obfuscated if prof is not None else None)
+
+    for ga in sorted(retrieved_gas):
+        if ga not in provider.forms_by_ga:
+            continue
+        for form in provider.forms_by_ga[ga]:
+            ev = provider.evaluate_form(
+                artifact,
+                form,
+                declared_affected=(ga in aff_gas),
+                class_hashes=class_hashes,
+                norm_class_hashes=norm_class_hashes or (prof.norm_hashes if prof else None),
+                allow_class_absence_clear=True,
+                jar_obfuscated=eff_obf,
+            )
+            if prof is not None:
+                rr = analyze_reachability(artifact, form.touched_methods, outer=outer, profile=prof)
+                ev.reachability = rr.status
+                ev.call_chain = rr.call_chain
+            seen_ga_cve.add((ga, ev.cve))
+            out.append(ev.to_dict())
+
+    # On-demand fallback for scanner-reported CVEs outside the curated seed forms
+    if declared_cves_by_ga:
+        osv_zip = runtime / "osv" / "osv-scalibr" / "Maven" / "all.zip"
+        od_verifier = OnDemandMethodVerifier(
+            cache_dir=runtime / "ondemand-cache",
+            osv_zip=osv_zip if osv_zip.is_file() else None,
+            seed_forms_path=forms_path if forms_path.is_file() else None,
+            online=allow_online_ondemand,
+        )
+        for ga, cves in sorted(declared_cves_by_ga.items()):
+            for cve in sorted(cves):
+                if (ga, cve) in seen_ga_cve:
+                    continue
+                ev, res = od_verifier.verify_finding(
+                    artifact,
+                    ga,
+                    cve,
+                    declared_affected=True,
+                    allow_class_absence_clear=True,
+                    jar_obfuscated=eff_obf,
+                )
+                if res.form is not None and prof is not None:
+                    rr = analyze_reachability(artifact, res.form.touched_methods, outer=outer, profile=prof)
+                    ev.reachability = rr.status
+                    ev.call_chain = rr.call_chain
+                seen_ga_cve.add((ga, ev.cve))
+                out.append(ev.to_dict())
+    return out
+
+
 def reference_manifest(runtime: Path, profile: str) -> Path:
+    if profile == "norm":
+        return runtime / "references" / "norm_watchlist.db"
     return runtime / "references" / (profile + ".json")
 
 
+def method_forms_path(runtime: Path) -> Path:
+    return runtime / "references" / "method_forms.json"
+
+
+def reference_info(runtime: Path, profile: str) -> dict[str, Any]:
+    path = reference_manifest(runtime, profile)
+    if not path.is_file():
+        return {"available": False, "id": None, "count": 0}
+    if profile == "norm":
+        try:
+            conn = sqlite3.connect(path)
+            try:
+                cnt = conn.execute("SELECT COUNT(*) FROM refs").fetchone()[0]
+                return {"available": True, "id": "norm-watchlist-sqlite", "count": int(cnt)}
+            finally:
+                conn.close()
+        except sqlite3.Error:
+            return {"available": False, "id": None, "count": 0}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {"available": True, "id": data.get("id"), "count": len(data.get("references", []))}
+    except (OSError, ValueError):
+        return {"available": False, "id": None, "count": 0}
+
+
+def method_forms_count(runtime: Path) -> int:
+    path = method_forms_path(runtime)
+    if not path.is_file():
+        return 0
+    try:
+        return int(json.loads(path.read_text(encoding="utf-8")).get("count", 0))
+    except (OSError, ValueError):
+        return 0
+
+
 def engine_available(runtime: Path, profile: str) -> bool:
+    if profile == "norm":
+        return reference_manifest(runtime, "norm").is_file()
     return (runtime / "java" / "runtime.json").is_file() and reference_manifest(runtime, profile).is_file()
 
 
@@ -202,7 +413,7 @@ def registry_check(key: tuple[str, str, str]) -> tuple[str, str]:
     prefix = MAVEN + group.replace(".", "/") + "/" + name + "/"
     url = prefix + f"{version}/{name}-{version}.pom" if version else prefix + "maven-metadata.xml"
     try:
-        request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "SBOM-Studio/0.1"})
+        request = urllib.request.Request(url, method="HEAD", headers={"User-Agent": "SBOM-Studio/0.2"})
         with urllib.request.urlopen(request, timeout=4) as response:
             if response.geturl() != url:
                 return "unavailable", url
@@ -237,7 +448,9 @@ def suggest(
         old = versions.get(match["version"])
         if old:
             match = {
-                **match, "confidence": "high" if "high" in (old["confidence"], match["confidence"]) else "medium",
+                **old,
+                **match,
+                "confidence": "high" if "high" in (old["confidence"], match["confidence"]) else "medium",
                 "evidence": [*old["evidence"], *match["evidence"]],
             }
         versions[match["version"]] = match
@@ -259,8 +472,13 @@ def suggest(
         proposals.append({
             "id": pid, "component": item["id"] if item else "studio-recovered-" + pid,
             "pointer": item["pointer"] if item else None, "name": item["name"] if item else choices[0]["name"],
+            "key": item["key"] if item and item.get("key") else choices[0]["key"],
             "previous": item["version"] if item else None, "reason": reason,
             "candidates": choices, "default": standard,
+            "advisory_equivalence": "UNASSESSED",
+            "equivalence_classes": [],
+            "disputed_advisories": [],
+            "common_advisories": [],
         })
 
     for key, components in item_by_key.items():
@@ -293,15 +511,5 @@ def suggest(
                     ])], reason="Bổ sung PURL")
     new = {key: list(choices.values()) for key, choices in by_key.items() if key not in item_by_key}
     for key, choices in new.items():
-        fingerprints = {tuple(c["overlap"]) for c in choices if c.get("overlap")}
-        if fingerprints and any(
-            any(tuple(c.get("overlap", [])) in fingerprints for c in other_choices)
-            for other, other_choices in new.items() if other != key
-        ):
-            for c in choices:
-                c["evidence"].append(evidence("Giới hạn", "Một định danh khác có cùng fingerprint trong kho tham chiếu."))
-            put(None, choices, reason="Định danh cần phân giải")
-            proposals[-1]["default"] = None
-        else:
-            put(None, choices, reason="Inventory từ JAR" if artifact_only else "Component có bằng chứng trong JAR")
+        put(None, choices, reason="Inventory từ JAR" if artifact_only else "Component có bằng chứng trong JAR")
     return proposals

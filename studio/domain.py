@@ -1,4 +1,4 @@
-"""CycloneDX inventory, audit, and deterministic revision handling."""
+"""CycloneDX 1.4-1.7 inventory, audit, deterministic revision, and CycloneDX 1.6 + VEX / OpenVEX export."""
 
 from __future__ import annotations
 
@@ -16,6 +16,11 @@ from jsonschema import Draft7Validator
 from packageurl import PackageURL
 from referencing import Registry, Resource
 from referencing.exceptions import Unresolvable
+
+from sbom_recovery.emitter import EMISSION_POLICIES, emit_bundle
+from sbom_recovery.matcher import RecoveredComponent
+from sbom_recovery.method_evidence import VexEvidence
+from sbom_recovery.outer_identity import OuterIdentity
 
 SCHEMAS = Path(__file__).with_name("schemas")
 VERSIONS = {"1.4", "1.5", "1.6", "1.7"}
@@ -250,6 +255,134 @@ def build_revision(original: dict, proposals: list, decisions: dict, *, preview:
             else:
                 component.update(change)
     return document
+
+
+def build_enriched_bundle(
+    original: dict,
+    proposals: list[dict],
+    decisions: dict[str, dict],
+    *,
+    artifact_name: str,
+    outer_dict: dict[str, Any] | None = None,
+    vex_dicts: list[dict[str, Any]] | None = None,
+    policy: str = "P4_representative_vex",
+    preview: bool = False,
+) -> dict[str, Any]:
+    """Build a full CycloneDX 1.6 + CycloneDX VEX + OpenVEX + OSV-TOML bundle from Studio state.
+
+    Respects human review decisions (accept / edit / reject) and applies the selected uncertainty
+    emission policy (P1..P4) for candidate sets and method-level VEX evidence.
+    """
+    if policy not in EMISSION_POLICIES:
+        policy = "P4_representative_vex"
+
+    # Collect existing components from original SBOM (preserving SBOM-assisted baseline)
+    base_doc = build_revision(original, proposals, decisions, preview=preview)
+    base_inv = inventory(base_doc)
+
+    recovered: list[RecoveredComponent] = []
+    seen_gas: set[str] = set()
+
+    # 1) Add proposals (taking into account review decisions & full candidate version sets!)
+    for prop in proposals:
+        dec = decisions.get(prop["id"])
+        if dec and dec["action"] == "reject":
+            continue
+        if dec and dec["action"] in {"accept", "edit"} and dec.get("candidate"):
+            chosen = dec["candidate"]
+            cands = [chosen]
+        elif preview:
+            cands = prop["candidates"]
+        else:
+            # Approved mode: include accepted/edited proposals only
+            continue
+        if not cands:
+            continue
+        first = cands[0]
+        ga = first["key"]
+        seen_gas.add(ga)
+        versions = sorted({c["version"] for c in cands})
+        sources = list({e["kind"] for c in cands for e in c.get("evidence", [])})
+        rc = RecoveredComponent(
+            group=first["group"],
+            artifact=first["name"],
+            ga=ga,
+            candidate_versions=versions,
+            matched_classes=int(first.get("matched", 0)),
+            reference_classes=int(first.get("reference_classes", 0)),
+            containment=float(first.get("containment", 1.0)),
+            affinity=float(first.get("affinity", 1.0)),
+            certain_in_db=bool(first.get("certain_in_db", len(versions) == 1)),
+            sources=["bytecode" if any("Bytecode" in s for s in sources) else "metadata"],
+            advisory_equivalence=prop.get("advisory_equivalence", "SINGLETON" if len(versions) == 1 else "UNASSESSED"),
+            equivalence_classes=prop.get("equivalence_classes", []),
+            disputed_advisories=prop.get("disputed_advisories", []),
+            common_advisories=prop.get("common_advisories", []),
+            confidence_score=float(first.get("confidence_score", 0.9 if first.get("confidence") == "high" else 0.7)),
+        )
+        recovered.append(rc)
+
+    # 2) Preserve baseline SBOM components that weren't replaced by proposals
+    for item in base_inv["components"]:
+        if item["ready"] and item["key"] and item["key"] not in seen_gas:
+            seen_gas.add(item["key"])
+            recovered.append(
+                RecoveredComponent(
+                    group=item["group"],
+                    artifact=item["artifact"],
+                    ga=item["key"],
+                    candidate_versions=[item["scan_version"]],
+                    matched_classes=0,
+                    reference_classes=0,
+                    containment=1.0,
+                    affinity=1.0,
+                    certain_in_db=True,
+                    sources=["sbom"],
+                    advisory_equivalence="SINGLETON",
+                    confidence_score=0.95,
+                )
+            )
+
+    outer = None
+    if outer_dict:
+        outer = OuterIdentity(
+            gav=outer_dict.get("gav", ""),
+            group=outer_dict.get("group", ""),
+            artifact=outer_dict.get("artifact", ""),
+            version=outer_dict.get("version", ""),
+            confidence=outer_dict.get("confidence", "none"),
+            tier=outer_dict.get("tier", "none"),
+            reason=outer_dict.get("reason", ""),
+            is_spring_boot=bool(outer_dict.get("is_spring_boot", False)),
+            digests=outer_dict.get("digests", {}),
+        )
+
+    vex_items = [
+        VexEvidence(
+            cve=v["cve"],
+            osv_id=v.get("osv_id", v["cve"]),
+            ga=v["ga"],
+            state=v["state"],
+            justification=v.get("justification", ""),
+            confidence=float(v.get("confidence", 0.5)),
+            vuln_votes=int(v.get("vuln_votes", 0)),
+            fixed_votes=int(v.get("fixed_votes", 0)),
+            weak_vuln_votes=int(v.get("weak_vuln_votes", 0)),
+            present_methods=int(v.get("present_methods", 0)),
+            provider=v.get("provider", "bytecode-method-v2"),
+            detail=v.get("detail", ""),
+            matched_methods=v.get("matched_methods", []),
+        )
+        for v in (vex_dicts or [])
+    ]
+
+    return emit_bundle(
+        artifact_name=artifact_name,
+        outer=outer,
+        components=recovered,
+        vex_items=vex_items,
+        policy=policy,
+    )
 
 
 def prepare_export(document: dict) -> dict:

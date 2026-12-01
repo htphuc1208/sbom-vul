@@ -1,42 +1,48 @@
-# SBOM Studio
+# SBOM Studio (v3)
 
-App cục bộ cho kiểm định và khôi phục CycloneDX JSON, Java JAR và so sánh advisory Maven.
+App cục bộ cho khôi phục SBOM (+ VEX + Reachability + SARIF 2.1.0) từ Java JAR/WAR/Spring Boot bằng lõi **bytecode chuẩn hóa thuần Python (không cần Docker/JDK)** và đánh giá end-to-end qua nhiều vulnerability scanner thật (**OSV-Scanner**, **Trivy**, **Grype**).
 
 ## Chạy app
 
-Từ thư mục gốc của repo, dùng Python 3.12 trên Linux.
+Từ thư mục gốc của repo, dùng Python 3.12 trên Linux:
 
 ```bash
 python3 -m venv .studio-venv
 .studio-venv/bin/python -m pip install -r studio/requirements.txt
-.studio-venv/bin/python -m studio.bootstrap --osv
+.studio-venv/bin/python -m studio.bootstrap --osv --scanners --java-from-pilot --tier all
 .studio-venv/bin/python -m studio
 ```
 
-Mở [http://127.0.0.1:8765](http://127.0.0.1:8765). Vào **New Analysis**, tạo
-project và release, rồi nộp tệp. Nút **Tải bộ mẫu CycloneDX** cung cấp một SBOM
-để thử với dữ liệu OSV thật.
+Mở [http://127.0.0.1:8765](http://127.0.0.1:8765). Vào **New Analysis**, tạo project và release, chọn engine mặc định **`norm` (Pure-Python Normalized Bytecode — không cần Docker)**, chọn **chính sách xuất SBOM/VEX** (`P1_conservative`..`P4_representative_vex`) và các **scanner đánh giá**, rồi nộp tệp CycloneDX JSON hoặc Java JAR/WAR.
 
-## Tài nguyên dùng khi phân tích
+Nếu cần chạy trong CI/CD không qua giao diện web, xem CLI **`sbom-proof`** ở [README gốc](../README.md).
 
-- CycloneDX 1.4–1.7 có schema JSON đóng gói trong `studio/schemas/`.
-- OSV-Scanner 2.7.1 chạy offline. App lưu snapshot Maven và binary theo SHA-256
-  khi tạo lượt phân tích. Chạy lại lệnh bootstrap để cài snapshot mới cho các
-  lượt sau.
-- Hai chế độ fingerprint đọc kho tham chiếu S1. Nếu máy đã chuẩn bị pilot theo
-  [hướng dẫn của repo](../README.md), chạy lệnh dưới để sao chép các tài nguyên
-  đã dựng vào workspace của app. App lưu metadata JAR và trạng thái rõ ràng khi
-  một runtime chưa được cấu hình hoặc một bước fingerprint gặp lỗi.
+## Tính năng & Tài nguyên v3
+
+- **Động cơ Bytecode Chuẩn hóa thuần Python (`norm`, mặc định — không cần Docker/JDK):** dùng `sbom_recovery.bytecode` đọc trực tiếp `.class` (kể cả `BOOT-INF/lib/*.jar` và `META-INF/versions/*`), so khớp trên chỉ mục SQLite `norm_watchlist.db` (~400 ms nạp, 0 phụ thuộc JVM/Docker). Vẫn hỗ trợ tùy chọn `raw` và `jnorm` khi có Docker.
+- **Nhận dạng gói phân phối ngoài trung thực (`sbom_recovery.outer_identity`):** đọc dấu vết build nội tại (`pom.properties`, `pom.xml`, `MANIFEST.MF`, `META-INF/DEPENDENCIES`, `BOOT-INF/lib/*.jar`, `<relocations>`), không tự bịa GAV khi không có bằng chứng xác thực.
+- **Per-GA Scoped + `origin5` Matcher (`sbom_recovery.matcher`):** chống wrapper che khuất upstream, có **Relocation-Prefix Coherence**, **Core-vs-Relocated Balance Guard**, và **Automatic Container Suppression**; phân loại ứng viên theo **Lớp tương đương Advisory** (`SINGLETON`, `ADVISORY_EQUIVALENT`, `ADVISORY_AMBIGUOUS`).
+- **Bằng chứng mức Method + Reachability tĩnh + On-Demand OSV (`sbom_recovery.method_evidence`, `reachability`, `ondemand`):**
+  - Đánh giá per-class-copy fail-safe (bản lỗi thắng nếu fat JAR chứa nhiều bản sao), có guard `is_serializable` và obfuscation.
+  - Gắn trạng thái Reachability tĩnh (`REACHABLE`, `REACHABLE_REFLECTION`, `LIBRARY_API_EXPOSED`, `UNREACHABLE_STATIC`) cho từng CVE.
+  - Hỗ trợ phân giải **on-demand** các CVE ngoài tập mẫu thông qua `OSV → .patch → Maven Central`.
+- **Xuất chuẩn CycloneDX 1.6 + Companion VEX + SARIF 2.1.0 (`sbom_recovery.emitter`):**
+  - CycloneDX 1.6 (`*.cdx.json`, kiểm định qua JSON Schema trong `studio/schemas/`).
+  - CycloneDX VEX rời (`*.vex.cdx.json` dùng BOM-Link cho **Trivy**).
+  - OpenVEX v0.2.0 (`*.openvex.json` có `products[].subcomponents` cho **Grype**).
+  - `osv-scanner.toml` (`[[IgnoredVulns]]` có guard chống xung đột nhiều phiên bản cùng GA cho **OSV-Scanner**).
+  - **SARIF 2.1.0** (`/api/v1/analyses/{id}/exports/sarif`) tương thích GitHub Code Scanning.
+- **Multi-Scanner Offline:** OSV-Scanner 2.7.1, Trivy 0.76.2 và Grype 0.122.1 chạy offline với DB cục bộ kiểm tra SHA-256.
+- **Research Lab:** hiển thị trực tiếp 4 bộ thí nghiệm v3:
+  - `pilot-ablation`: Ablation công bằng 2×2 với Unshade (`binary` & `source` truth).
+  - `e2e-heldout`: Strict Zero-Oracle E2E trên 30 JAR + held-back 16 phiên bản.
+  - `e2e-real`: Strict Zero-Oracle E2E trên 79 JAR Zero-Leakage kèm phân tách 3 split độc lập (`real_new`, `synthetic_shade`, `heldout_overlap`).
+  - `ondemand-scale`: Đánh giá tự động hóa 120 CVE Maven thật trên 111 thư viện.
+
+## Kiểm thử
 
 ```bash
-.studio-venv/bin/python -m studio.bootstrap --java-from-pilot
+.studio-venv/bin/python -m unittest discover -s studio/tests -v
 ```
 
-- Maven Central được bật theo lượt phân tích. Bộ quét advisory truy vấn nội bộ.
-- Lưu trữ mặc định nằm ở `.studio-data/`. Đặt `SBOM_STUDIO_DATA` để dùng một
-  workspace riêng. Chạy một instance cho mỗi workspace. `--port` đổi cổng local.
-- Research Lab chấm lại dữ liệu pilot có nhãn. Advisory recall ở đây dùng proxy
-  hiện diện class trong CSV. Settings hiển thị tài nguyên đã cài.
-
-Các API cục bộ và schema request được trình bày tại
-[OpenAPI](http://127.0.0.1:8765/docs).
+Các API cục bộ và schema request được trình bày tại [OpenAPI](http://127.0.0.1:8765/docs).

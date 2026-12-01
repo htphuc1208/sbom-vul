@@ -1,4 +1,4 @@
-"""FastAPI entry point for the single-user, loopback SBOM Studio."""
+"""FastAPI entry point for the single-user, loopback SBOM Studio (v2: CycloneDX 1.6 + VEX + Multi-Scanner)."""
 
 from __future__ import annotations
 
@@ -25,6 +25,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
+from sbom_recovery.emitter import EMISSION_POLICIES, emit_sarif
+from sbom_recovery.method_evidence import VexEvidence
+from sbom_recovery.outer_identity import OuterIdentity
+
 from . import assessment, domain, recovery, research
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +38,8 @@ UI = ROOT / "ui"
 MAX_SBOM = 20 * 1024 * 1024
 MAX_JAR = 100 * 1024 * 1024
 MODES = {"sbom-only", "artifact-assisted", "artifact-only"}
-PROFILES = {"raw", "jnorm"}
+PROFILES = {"norm", "raw", "jnorm"}
+ALL_SCANNERS = ("osv", "trivy", "grype")
 logger = logging.getLogger(__name__)
 
 
@@ -172,10 +177,16 @@ def prepare(row: dict) -> dict:
     metadata = []
     diagnostics = []
     runtime_used = None
+    outer_dict = None
+    observed_class_hashes: list[int] = []
+
     if "jar" in inputs:
         artifact = DATA / "uploads" / inputs["jar"]["file"]
         try:
-            metadata, warnings = recovery.inspect_jar(artifact, inputs["jar"]["name"])
+            metadata, warnings, outer = recovery.inspect_jar_full(
+                artifact, inputs["jar"]["name"], allow_checksum_lookup=bool(config.get("registry"))
+            )
+            outer_dict = outer.to_dict()
             diagnostics.extend(warnings)
         except ValueError as err:
             diagnostics.append(domain.issue("INVALID_JAR", str(err)))
@@ -185,15 +196,25 @@ def prepare(row: dict) -> dict:
                 if recovery.engine_available(RUNTIME, profile):
                     try:
                         path = recovery.reference_manifest(RUNTIME, profile)
-                        if config["references"] != recovery.digest(path):
+                        if config["references"] and config["references"] != recovery.digest(path):
                             raise ValueError("Kho tham chiếu đã thay đổi trước khi phân tích.")
-                        manifest = json.loads(path.read_text())
-                        metadata.extend(recovery.DockerFingerprint(RUNTIME, profile).recover(artifact, manifest))
-                        runtime_used = {"engine": profile, "reference": manifest["id"], "size": len(manifest["references"])}
+                        if profile == "norm":
+                            fp_engine = recovery.PurePythonNormFingerprint(RUNTIME)
+                            metadata.extend(fp_engine.recover(artifact, path))
+                            observed_class_hashes = sorted(fp_engine.last_observed_hashes)
+                            rinfo = recovery.reference_info(RUNTIME, "norm")
+                            runtime_used = {"engine": "norm", "reference": rinfo["id"], "size": rinfo["count"]}
+                        else:
+                            manifest = json.loads(path.read_text())
+                            fp_engine = recovery.DockerFingerprint(RUNTIME, profile)
+                            metadata.extend(fp_engine.recover(artifact, manifest))
+                            observed_class_hashes = sorted(fp_engine.last_observed_hashes)
+                            runtime_used = {"engine": profile, "reference": manifest["id"], "size": len(manifest["references"])}
                     except (OSError, ValueError, subprocess.SubprocessError) as err:
                         diagnostics.append(domain.issue("ENGINE_UNAVAILABLE", str(err)))
                 else:
                     diagnostics.append(domain.issue("ENGINE_UNAVAILABLE", "Fingerprint chưa được cấu hình. Đã sử dụng metadata JAR."))
+
     registry = recovery.probe_registry(items) if config["registry"] else {}
     observed = {}
     for result in metadata:
@@ -215,7 +236,17 @@ def prepare(row: dict) -> dict:
         proposals = []
         diagnostics.append(domain.issue("ARTIFACT_INVENTORY_SCOPE", f"Đã nhận diện {len(observed)} tọa độ Maven từ metadata."))
     audit["issues"].extend(diagnostics)
-    return {"document": original, "audit": audit, "baseline": baseline is not None, "proposals": proposals, "runtime": runtime_used}
+    return {
+        "document": original,
+        "audit": audit,
+        "baseline": baseline is not None,
+        "proposals": proposals,
+        "runtime": runtime_used,
+        "outer_identity": outer_dict,
+        "vex_evidence": [],
+        "observed_hash_count": len(observed_class_hashes),
+        "_observed_hashes": observed_class_hashes,
+    }
 
 
 def automatic(payload: dict, decisions: dict, events: list) -> None:
@@ -228,7 +259,8 @@ def automatic(payload: dict, decisions: dict, events: list) -> None:
             events.append({"id": pid, "action": "accept", "before": None, "decision": decision, "at": now(), "actor": "automatic"})
 
 
-def evaluate(payload: dict, decisions: dict, snapshot: dict | None) -> None:
+def evaluate(payload: dict, decisions: dict, snapshot: dict | None, config: dict | None = None) -> None:
+    config = config or {}
     proposals = payload["proposals"]
     variants = {
         mode: domain.inventory(domain.build_revision(payload["document"], proposals, decisions, preview=mode == "preview"))
@@ -240,6 +272,10 @@ def evaluate(payload: dict, decisions: dict, snapshot: dict | None) -> None:
         for item in inventory if (coordinate := assessment.coordinate(item))
     }
     coords.update((item["key"], item["version"]) for p in proposals for item in p["candidates"])
+    outer_dict = payload.get("outer_identity")
+    if outer_dict and outer_dict.get("gav"):
+        coords.add((f"{outer_dict['group']}:{outer_dict['artifact']}", outer_dict["version"]))
+
     results = {}
     scan_error = None
     if snapshot:
@@ -255,8 +291,70 @@ def evaluate(payload: dict, decisions: dict, snapshot: dict | None) -> None:
             scan_error = str(err)
     elif coords:
         scan_error = "Chưa cài snapshot OSV Maven."
+
+    # 1) Annotate Advisory-Equivalence classes on all proposals
+    assessment.annotate_advisory_equivalence(proposals, results)
+
+    # 2) Run pluggable Method-Level VEX Evidence Engine when a JAR was supplied
+    vex_evidence: list[dict] = []
+    inputs = config.get("inputs") or {}
+    if "jar" in inputs:
+        artifact = DATA / "uploads" / inputs["jar"]["file"]
+        if artifact.is_file():
+            retrieved_gas = {c["key"] for p in proposals for c in p.get("candidates", []) if c.get("key")}
+            if outer_dict and outer_dict.get("gav"):
+                retrieved_gas.add(f"{outer_dict['group']}:{outer_dict['artifact']}")
+            declared_affected_gas = {key for (key, _ver), advs in results.items() if advs}
+            declared_cves_by_ga: dict[str, set[str]] = {}
+            for (key, _ver), advs in results.items():
+                if advs:
+                    declared_cves_by_ga.setdefault(key, set()).update(a["id"] for a in advs if a.get("id"))
+            class_hashes = set(payload.get("_observed_hashes") or [])
+            eng_used = (payload.get("runtime") or {}).get("engine")
+            outer_obj = OuterIdentity(**{k: v for k, v in outer_dict.items() if k in OuterIdentity.__dataclass_fields__}) if outer_dict else None
+            vex_evidence = recovery.evaluate_method_vex(
+                RUNTIME,
+                artifact,
+                retrieved_gas,
+                declared_affected_gas=declared_affected_gas,
+                declared_cves_by_ga=declared_cves_by_ga,
+                class_hashes=class_hashes if eng_used != "norm" else None,
+                norm_class_hashes=class_hashes if eng_used == "norm" else None,
+                outer=outer_obj,
+                allow_online_ondemand=bool(config.get("registry")),
+            )
+    payload["vex_evidence"] = vex_evidence
+
+    # 3) Build enriched CycloneDX 1.6 + VEX bundles and run multi-scanner comparison (OSV, Trivy, Grype)
+    policy = config.get("emission_policy") or "P4_representative_vex"
+    if policy not in EMISSION_POLICIES:
+        policy = "P4_representative_vex"
+    selected_scanners = config.get("scanners") or [s for s, ok in assessment.scanner_availability(RUNTIME).items() if ok]
+    artifact_name = (inputs.get("jar") or {}).get("name") or (inputs.get("sbom") or {}).get("name") or "artifact"
+
+    multi_scanner = {}
+    for mode in ("preview", "approved"):
+        bundle = domain.build_enriched_bundle(
+            payload["document"],
+            proposals,
+            decisions,
+            artifact_name=artifact_name,
+            outer_dict=outer_dict,
+            vex_dicts=vex_evidence,
+            policy=policy,
+            preview=(mode == "preview"),
+        )
+        multi_scanner[mode] = assessment.scan_bundle_multi_scanner(
+            RUNTIME,
+            bundle,
+            vex_items=vex_evidence,
+            selected_scanners=selected_scanners,
+        )
+
     payload["scan_error"] = scan_error
+    payload["emission_policy"] = policy
     payload["variants"] = variants
+    payload["multi_scanner"] = multi_scanner
     payload["impact"] = {
         mode: assessment.make_impact(original, v["components"], proposals, decisions, results)
         for mode, v in variants.items()
@@ -287,7 +385,7 @@ def worker(stop: threading.Event, signal: threading.Event) -> None:
                 with db(write=True) as connection:
                     connection.execute("UPDATE analyses SET payload=?, decisions=?, events=?, revision=? WHERE id=?",
                                        (json_string(payload), json_string(decisions), json_string(events), len(events), id))
-            evaluate(payload, decisions, config["snapshot"])
+            evaluate(payload, decisions, config["snapshot"], config=config)
             with db(write=True) as connection:
                 connection.execute("UPDATE analyses SET payload=?, status='complete', error=NULL WHERE id=?",
                                    (json_string(payload), id))
@@ -315,7 +413,7 @@ async def lifespan(app: FastAPI):
         thread.join(timeout=3)
 
 
-app = FastAPI(title="SBOM Studio", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="SBOM Studio", version="0.2.0", lifespan=lifespan)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1", "testserver"])
 
 
@@ -344,8 +442,17 @@ class Review(BaseModel):
 
 @app.get("/api/v1/config")
 def config():
-    return {"application": "SBOM Studio", "schema": 1, "snapshot": current_snapshot(),
-            "engines": {profile: recovery.engine_available(RUNTIME, profile) for profile in sorted(PROFILES)}}
+    return {
+        "application": "SBOM Studio",
+        "schema": 2,
+        "snapshot": current_snapshot(),
+        "engines": {profile: recovery.engine_available(RUNTIME, profile) for profile in sorted(PROFILES)},
+        "references": {profile: recovery.reference_info(RUNTIME, profile) for profile in sorted(PROFILES)},
+        "method_forms": recovery.method_forms_count(RUNTIME),
+        "scanners": assessment.scanner_availability(RUNTIME),
+        "emission_policies": list(EMISSION_POLICIES),
+        "research_suites": research.list_suites(ROOT),
+    }
 
 
 @app.get("/api/v1/workspace")
@@ -387,16 +494,20 @@ def create_release(project: str, request: Name):
 
 @app.post("/api/v1/analyses", status_code=202)
 def create_analysis(
-    release: str = Form(), mode: str = Form(), workflow: str = Form("recover"), engine: str = Form("raw"),
-    policy: str = Form("review"), registry: bool = Form(False),
+    release: str = Form(), mode: str = Form(), workflow: str = Form("recover"), engine: str = Form("norm"),
+    policy: str = Form("review"), emission_policy: str = Form("P4_representative_vex"),
+    scanners: str = Form("osv,trivy,grype"), registry: bool = Form(False),
     sbom: UploadFile | None = File(None), jar: UploadFile | None = File(None),
 ):
     if mode not in MODES or workflow not in {"recover", "audit"} or engine not in PROFILES or policy not in {"review", "auto"}:
         raise HTTPException(422, "Cấu hình phân tích chưa hợp lệ.")
+    if emission_policy not in EMISSION_POLICIES:
+        raise HTTPException(422, "Chính sách xuất SBOM/VEX chưa hợp lệ.")
     if bool(sbom) != (mode != "artifact-only") or bool(jar) != (mode != "sbom-only"):
         raise HTTPException(422, "Tệp đầu vào chưa khớp chế độ phân tích.")
     if mode == "artifact-only" and workflow == "audit":
         raise HTTPException(422, "JAR-only cần tạo inventory trước khi audit.")
+    chosen_scanners = [s.strip() for s in scanners.split(",") if s.strip() in ALL_SCANNERS] or ["osv"]
     with db() as connection:
         if not connection.execute("SELECT id FROM releases WHERE id=?", (release,)).fetchone():
             raise HTTPException(404, "Release không tồn tại.")
@@ -407,7 +518,8 @@ def create_analysis(
         inputs["jar"] = save_upload(jar, ".jar", MAX_JAR)
     manifest = recovery.reference_manifest(RUNTIME, engine)
     configuration = {
-        "mode": mode, "workflow": workflow, "engine": engine, "policy": policy, "registry": registry,
+        "mode": mode, "workflow": workflow, "engine": engine, "policy": policy,
+        "emission_policy": emission_policy, "scanners": chosen_scanners, "registry": registry,
         "inputs": inputs, "snapshot": freeze_snapshot(current_snapshot()),
         "references": recovery.digest(manifest) if manifest.is_file() and jar else None,
     }
@@ -425,6 +537,7 @@ def get_analysis(id: str):
         row = decode_row(analysis_row(connection, id))
     if row["payload"]:
         row["payload"].pop("document", None)
+        row["payload"].pop("_observed_hashes", None)
     return row
 
 
@@ -480,23 +593,71 @@ def review(id: str, request: Review):
     return {"id": id, "status": "queued"}
 
 
+def _export_bundle(row: dict, target: str) -> dict:
+    payload = row["payload"]
+    config = row["config"]
+    inputs = config.get("inputs") or {}
+    artifact_name = (inputs.get("jar") or {}).get("name") or (inputs.get("sbom") or {}).get("name") or row["release_name"]
+    policy = config.get("emission_policy") or "P4_representative_vex"
+    return domain.build_enriched_bundle(
+        payload["document"],
+        payload["proposals"],
+        row["decisions"],
+        artifact_name=artifact_name,
+        outer_dict=payload.get("outer_identity"),
+        vex_dicts=payload.get("vex_evidence") or [],
+        policy=policy,
+        preview=(target == "preview"),
+    )
+
+
 @app.get("/api/v1/analyses/{id}/exports/{kind}")
-def export(id: str, kind: str, target: str = "approved"):
+def export(id: str, kind: str, target: str = "preview"):
     with db() as connection:
         row = decode_row(analysis_row(connection, id))
     if row["status"] != "complete" or target not in {"preview", "approved"}:
         raise HTTPException(409, "Chờ kết quả của revision trước khi xuất.")
     payload = row["payload"]
     if kind == "cyclonedx":
-        result = domain.prepare_export(domain.build_revision(payload["document"], payload["proposals"], row["decisions"], preview=False))
+        bundle = _export_bundle(row, target)
+        result = domain.prepare_export(bundle["sbom"])
         problems = domain.inventory(result)["issues"]
         blocking = [issue for issue in problems if issue["code"] in {"SCHEMA", "UNSUPPORTED_FORMAT", "DUPLICATE_REF", "UNRESOLVED_REF"}]
         if blocking:
-            raise HTTPException(422, "CycloneDX còn lỗi chặn xuất. Xem SBOM Audit.")
+            raise HTTPException(422, "CycloneDX còn lỗi chặn xuất: " + blocking[0]["detail"])
         content, media, suffix = json_string(result), "application/json", "cdx.json"
+    elif kind == "cyclonedx-vex":
+        bundle = _export_bundle(row, target)
+        vex = bundle.get("cyclonedx_vex") or {
+            "bomFormat": "CycloneDX", "specVersion": "1.6", "serialNumber": "urn:uuid:" + str(uuid.uuid4()),
+            "version": 1, "vulnerabilities": [],
+        }
+        content, media, suffix = json_string(vex), "application/json", "vex.cdx.json"
+    elif kind == "openvex":
+        bundle = _export_bundle(row, target)
+        ov = bundle.get("openvex") or {
+            "@context": "https://openvex.dev/ns/v0.2.0",
+            "@id": "https://sbom-recovery.local/vex/" + id,
+            "author": "sbom-recovery-studio", "version": 1, "statements": [],
+        }
+        content, media, suffix = json_string(ov), "application/json", "openvex.json"
+    elif kind == "osv-toml":
+        bundle = _export_bundle(row, target)
+        content = bundle.get("osv_toml") or "# No VEX suppressions generated for this analysis.\n"
+        media, suffix = "text/plain; charset=utf-8", "osv-scanner.toml"
+    elif kind == "sarif":
+        inputs = row["config"].get("inputs") or {}
+        artifact_name = (inputs.get("jar") or {}).get("name") or (inputs.get("sbom") or {}).get("name") or row["release_name"]
+        vex_objs = [
+            VexEvidence(**{k: v for k, v in ev.items() if k in VexEvidence.__dataclass_fields__})
+            for ev in (payload.get("vex_evidence") or [])
+        ]
+        sarif = emit_sarif(artifact_uri=artifact_name, vex_items=vex_objs)
+        content, media, suffix = json_string(sarif), "application/sarif+json", "sarif"
     elif kind == "review":
         content, media, suffix = json_string({
-            "revision": row["revision"], "config": row["config"], "proposals": payload["proposals"],
+            "revision": row["revision"], "config": row["config"], "outer_identity": payload.get("outer_identity"),
+            "proposals": payload["proposals"], "vex_evidence": payload.get("vex_evidence"),
             "decisions": row["decisions"], "history": row["events"],
         }), "application/json", "review.json"
     elif kind == "audit":
@@ -509,7 +670,11 @@ def export(id: str, kind: str, target: str = "approved"):
     elif kind in {"json", "csv"}:
         impact = payload["impact"][target]
         if kind == "json":
-            content = json_string({"revision": row["revision"], "snapshot": row["config"]["snapshot"], "target": target, **impact})
+            content = json_string({
+                "revision": row["revision"], "snapshot": row["config"]["snapshot"], "target": target,
+                "emission_policy": payload.get("emission_policy"), "multi_scanner": (payload.get("multi_scanner") or {}).get(target),
+                "vex_evidence": payload.get("vex_evidence"), **impact,
+            })
             media, suffix = "application/json", "findings.json"
         else:
             buffer = io.StringIO()
@@ -547,6 +712,21 @@ def score_pilot(method: str = "jnorm", baseline: str = "exact"):
     recorded = ROOT / "pilot/results/variants.csv"
     with recorded.open(newline="", encoding="utf-8") as handle:
         return research.metrics(handle, (method, baseline))
+
+
+@app.get("/api/v1/research/suites")
+def list_research_suites():
+    return {"suites": research.list_suites(ROOT)}
+
+
+@app.get("/api/v1/research/suites/{suite_id}")
+def get_research_suite(suite_id: str):
+    try:
+        return research.load_suite(ROOT, suite_id)
+    except KeyError as err:
+        raise HTTPException(404, "Không tìm thấy bộ benchmark này.") from err
+    except FileNotFoundError as err:
+        raise HTTPException(404, "Chưa có dữ liệu benchmark. Hãy chạy script đánh giá trước.") from err
 
 
 @app.get("/api/v1/compare")

@@ -1,7 +1,8 @@
-"""Offline advisory matching and before/after assessment."""
+"""Offline multi-scanner advisory matching (OSV-Scanner, Trivy, Grype), Advisory-Equivalence, and VEX impact."""
 
 from __future__ import annotations
 
+import collections
 import json
 import os
 import re
@@ -9,7 +10,10 @@ import subprocess
 import tempfile
 from collections import Counter
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
+
+from sbom_recovery.scanners import GrypeAdapter, OSVScannerAdapter, TrivyAdapter
 
 from .domain import purl_for
 
@@ -31,6 +35,14 @@ def advisory_links(record: dict) -> list[str]:
         if parsed.scheme == "https" and parsed.hostname and entry.get("type") in {"ADVISORY", "FIX"}:
             links.append(url)
     return links[:8]
+
+
+def scanner_availability(runtime: Path) -> dict[str, bool]:
+    return {
+        "osv": OSVScannerAdapter(runtime / "osv-scanner", runtime / "osv").available(),
+        "trivy": TrivyAdapter(runtime / "trivy", runtime / "trivy-cache").available(),
+        "grype": GrypeAdapter(runtime / "grype", runtime / "grype-cache").available(),
+    }
 
 
 def scan(binary: Path, snapshot_dir: Path, coordinates: set[tuple[str, str]]) -> dict:
@@ -100,6 +112,101 @@ def scan(binary: Path, snapshot_dir: Path, coordinates: set[tuple[str, str]]) ->
             current["fixed"] = list(dict.fromkeys([*current["fixed"], *fixes]))
         result[key, version] = list(matched.values())
     return result
+
+
+def annotate_advisory_equivalence(proposals: list[dict], results: dict[tuple[str, str], list[dict]]) -> None:
+    """Partition each proposal's candidate versions into Advisory-Equivalence classes."""
+    for prop in proposals:
+        cands = prop.get("candidates") or []
+        if not cands:
+            continue
+        pairs = [(c["key"], c["version"]) for c in cands]
+        if any(pair not in results for pair in pairs):
+            prop["advisory_equivalence"] = "UNASSESSED"
+            continue
+        buckets: dict[frozenset[str], list[str]] = collections.defaultdict(list)
+        for key, ver in pairs:
+            ids = frozenset(a["id"] for a in results.get((key, ver), []))
+            buckets[ids].append(ver)
+        eq_classes = [
+            {
+                "advisories": sorted(advs),
+                "versions": sorted(vs),
+                "representative": sorted(vs)[0],
+                "advisory_count": len(advs),
+            }
+            for advs, vs in sorted(buckets.items(), key=lambda it: (-len(it[0]), sorted(it[1])[0]))
+        ]
+        all_adv = set().union(*(set(a["id"] for a in results.get(p, [])) for p in pairs))
+        common_adv = set.intersection(*(set(a["id"] for a in results.get(p, [])) for p in pairs))
+        prop["equivalence_classes"] = eq_classes
+        prop["common_advisories"] = sorted(common_adv)
+        prop["disputed_advisories"] = sorted(all_adv - common_adv)
+        if len(pairs) == 1:
+            prop["advisory_equivalence"] = "SINGLETON"
+        elif len(eq_classes) == 1:
+            prop["advisory_equivalence"] = "ADVISORY_EQUIVALENT"
+        else:
+            prop["advisory_equivalence"] = "ADVISORY_AMBIGUOUS"
+
+
+def scan_bundle_multi_scanner(
+    runtime: Path,
+    bundle: dict[str, Any],
+    *,
+    vex_items: list[dict[str, Any]] | None = None,
+    selected_scanners: list[str] | None = None,
+) -> dict[str, Any]:
+    """Run real downstream scanners (OSV-Scanner, Trivy, Grype) on an emitted SBOM+VEX bundle.
+
+    For each available scanner, runs BOTH without VEX and with VEX (when VEX exists) so the
+    UI directly displays the real downstream impact of VEX suppression (and Scanner Consumption Gap).
+    """
+    wanted = selected_scanners or ["osv", "trivy", "grype"]
+    sbom = bundle["sbom"]
+    has_vex = bool(bundle.get("cyclonedx_vex") or bundle.get("openvex") or bundle.get("osv_toml"))
+    out: dict[str, Any] = {}
+
+    adapters = {
+        "osv": OSVScannerAdapter(runtime / "osv-scanner", runtime / "osv"),
+        "trivy": TrivyAdapter(runtime / "trivy", runtime / "trivy-cache"),
+        "grype": GrypeAdapter(runtime / "grype", runtime / "grype-cache"),
+    }
+
+    for name in wanted:
+        adapter = adapters.get(name)
+        if not adapter or not adapter.available():
+            out[name] = {"available": False, "error": f"{name} chưa được cài đặt."}
+            continue
+        try:
+            if name == "osv":
+                no_vex = adapter.scan_sbom(sbom, osv_toml=None, vex_items=None)
+                with_vex = adapter.scan_sbom(sbom, osv_toml=bundle.get("osv_toml"), vex_items=vex_items) if has_vex else no_vex
+            elif name == "trivy":
+                no_vex = adapter.scan_sbom(sbom, cyclonedx_vex=None, vex_items=None)
+                with_vex = adapter.scan_sbom(sbom, cyclonedx_vex=bundle.get("cyclonedx_vex"), vex_items=vex_items) if has_vex else no_vex
+            else:  # grype
+                no_vex = adapter.scan_sbom(sbom, openvex=None, vex_items=None)
+                with_vex = adapter.scan_sbom(sbom, openvex=bundle.get("openvex"), vex_items=vex_items) if has_vex else no_vex
+
+            before_ids = {f["cve_id"] for f in no_vex["findings"]}
+            after_confirmed = [f for f in with_vex["findings"] if f["status"] == "affected"]
+            after_triage = [f for f in with_vex["findings"] if f["status"] == "in_triage"]
+            after_ids = {f["cve_id"] for f in with_vex["findings"]}
+            suppressed = sorted(before_ids - after_ids)
+
+            out[name] = {
+                "available": True,
+                "vex_mechanism": with_vex["vex_mechanism"],
+                "no_vex_count": len(no_vex["findings"]),
+                "with_vex_confirmed": len(after_confirmed),
+                "with_vex_in_triage": len(after_triage),
+                "suppressed_by_vex": suppressed,
+                "findings": with_vex["findings"],
+            }
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as err:
+            out[name] = {"available": True, "error": str(err)[:300]}
+    return out
 
 
 def component_index(items: list) -> dict:

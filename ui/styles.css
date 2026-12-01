@@ -190,6 +190,14 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .dl { display: grid; grid-template-columns: minmax(95px, .65fr) minmax(0, 1fr); gap: 7px 10px; margin: 0; font-size: 12px; }
 .dl dt { color: var(--muted); }
 .dl dd { margin: 0; overflow-wrap: anywhere; }
+.tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab-bar .button.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+.check-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding-top: 4px; }
+.check-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 560; cursor: pointer; }
+.svg-chart { width: 100%; height: auto; max-height: 280px; display: block; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 11px; color: var(--text); }
+.chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
 dialog { width: min(680px, calc(100vw - 28px)); max-height: 90dvh; padding: 0; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); color: var(--ink); box-shadow: 0 24px 100px #24203a42; }
 dialog::backdrop { background: #1b1e3880; }
