@@ -3,3 +3,7 @@ pilot/work/
 __pycache__/
 *.pyc
 .env
+
+.studio-data/
+.studio-venv/
+.claude/

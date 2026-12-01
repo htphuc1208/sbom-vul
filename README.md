@@ -63,3 +63,7 @@ python3 -I pilot/obfscan.py report
 | `pilot/obfscan.py` | Đo tỉ lệ obfuscation: lấy mẫu (ecosyste.ms hoặc `search.maven.org`), quét JAR/AAR từ xa bằng 3 tín hiệu (tên class, tên member, khuôn tên), ghi `results/obfuscation_prevalence.md` |
 | `pilot/unshade-compose.override.yml` | Sửa mount volume cho `postgres:18` (compose gốc của Unshade không chạy được) |
 | `pilot/results/` | `variants.csv`, `containment.csv`, `summary.md`, `class_diff.md` |
+
+## Kiểm tra trên JAR phát hành
+
+Bộ kiểm tra ngoại mẫu so sánh metadata và fingerprint class với bằng chứng ở mức method trên 30 JAR phát hành. [Thiết kế, kết quả và cách chạy lại](docs/heldout_report.md).
