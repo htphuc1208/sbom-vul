@@ -1,0 +1,3941 @@
+{
+  "osv": {
+    "B0_metadata": {
+      "points": [
+        {
+          "threshold": 0.85,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.1515,
+          "weighted_risk": 0.1515,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.2785,
+          "weighted_risk": 0.4937,
+          "fp": 5,
+          "fn": 17
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.2785,
+      "aurc": 0.18848,
+      "normalized_aurc": 0.18848,
+      "weighted_aurc": 0.25113
+    },
+    "B1_syft": {
+      "points": [
+        {
+          "threshold": 0.85,
+          "decided": 32,
+          "coverage": 0.4051,
+          "risk": 0.1562,
+          "weighted_risk": 0.1562,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.2911,
+          "weighted_risk": 0.519,
+          "fp": 5,
+          "fn": 18
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.2911,
+      "aurc": 0.19633,
+      "normalized_aurc": 0.19633,
+      "weighted_aurc": 0.26411
+    },
+    "B2_unshade": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.1515,
+          "weighted_risk": 0.1515,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.2785,
+          "weighted_risk": 0.4937,
+          "fp": 5,
+          "fn": 17
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.2785,
+      "aurc": 0.13958,
+      "normalized_aurc": 0.13958,
+      "weighted_aurc": 0.20223
+    },
+    "B3_greedy_origin5": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 8,
+          "coverage": 0.1013,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9981,
+          "decided": 9,
+          "coverage": 0.1139,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.998,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 15,
+          "coverage": 0.1899,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 16,
+          "coverage": 0.2025,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 17,
+          "coverage": 0.2152,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9866,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9847,
+          "decided": 23,
+          "coverage": 0.2911,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9815,
+          "decided": 25,
+          "coverage": 0.3165,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0385,
+          "weighted_risk": 0.0385,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 27,
+          "coverage": 0.3418,
+          "risk": 0.037,
+          "weighted_risk": 0.037,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 28,
+          "coverage": 0.3544,
+          "risk": 0.0357,
+          "weighted_risk": 0.0357,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 29,
+          "coverage": 0.3671,
+          "risk": 0.0345,
+          "weighted_risk": 0.0345,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0333,
+          "weighted_risk": 0.0333,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 31,
+          "coverage": 0.3924,
+          "risk": 0.0323,
+          "weighted_risk": 0.0323,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 32,
+          "coverage": 0.4051,
+          "risk": 0.0312,
+          "weighted_risk": 0.0312,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0571,
+          "weighted_risk": 0.0571,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0833,
+          "weighted_risk": 0.0833,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.1081,
+          "weighted_risk": 0.1081,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 46,
+          "coverage": 0.5823,
+          "risk": 0.1087,
+          "weighted_risk": 0.1087,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8481,
+          "decided": 52,
+          "coverage": 0.6582,
+          "risk": 0.1154,
+          "weighted_risk": 0.1154,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8327,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.05897,
+      "normalized_aurc": 0.05897,
+      "weighted_aurc": 0.05897
+    },
+    "P1_conservative": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 11,
+          "coverage": 0.1392,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9946,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9942,
+          "decided": 21,
+          "coverage": 0.2658,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9941,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0286,
+          "weighted_risk": 0.0286,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0278,
+          "weighted_risk": 0.0278,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.027,
+          "weighted_risk": 0.027,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0263,
+          "weighted_risk": 0.0263,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 39,
+          "coverage": 0.4937,
+          "risk": 0.0256,
+          "weighted_risk": 0.0256,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 40,
+          "coverage": 0.5063,
+          "risk": 0.025,
+          "weighted_risk": 0.025,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 42,
+          "coverage": 0.5316,
+          "risk": 0.0238,
+          "weighted_risk": 0.0238,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 43,
+          "coverage": 0.5443,
+          "risk": 0.0465,
+          "weighted_risk": 0.0465,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 44,
+          "coverage": 0.557,
+          "risk": 0.0682,
+          "weighted_risk": 0.0682,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 45,
+          "coverage": 0.5696,
+          "risk": 0.0889,
+          "weighted_risk": 0.0889,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 49,
+          "coverage": 0.6203,
+          "risk": 0.102,
+          "weighted_risk": 0.102,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 54,
+          "coverage": 0.6835,
+          "risk": 0.1111,
+          "weighted_risk": 0.1111,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8442,
+          "decided": 55,
+          "coverage": 0.6962,
+          "risk": 0.1091,
+          "weighted_risk": 0.1091,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8441,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8413,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.3673,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0923,
+          "weighted_risk": 0.0923,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.04625,
+      "normalized_aurc": 0.04625,
+      "weighted_aurc": 0.04625
+    },
+    "P2_multi_version": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 11,
+          "coverage": 0.1392,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9946,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9942,
+          "decided": 21,
+          "coverage": 0.2658,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9941,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0286,
+          "weighted_risk": 0.0286,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0278,
+          "weighted_risk": 0.0278,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.027,
+          "weighted_risk": 0.027,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0263,
+          "weighted_risk": 0.0263,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 39,
+          "coverage": 0.4937,
+          "risk": 0.0256,
+          "weighted_risk": 0.0256,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 40,
+          "coverage": 0.5063,
+          "risk": 0.025,
+          "weighted_risk": 0.025,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 42,
+          "coverage": 0.5316,
+          "risk": 0.0238,
+          "weighted_risk": 0.0238,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 43,
+          "coverage": 0.5443,
+          "risk": 0.0465,
+          "weighted_risk": 0.0465,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 44,
+          "coverage": 0.557,
+          "risk": 0.0682,
+          "weighted_risk": 0.0682,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 45,
+          "coverage": 0.5696,
+          "risk": 0.0889,
+          "weighted_risk": 0.0889,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 49,
+          "coverage": 0.6203,
+          "risk": 0.102,
+          "weighted_risk": 0.102,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 54,
+          "coverage": 0.6835,
+          "risk": 0.1111,
+          "weighted_risk": 0.1111,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8442,
+          "decided": 55,
+          "coverage": 0.6962,
+          "risk": 0.1091,
+          "weighted_risk": 0.1091,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8441,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8413,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.3673,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0923,
+          "weighted_risk": 0.0923,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.04625,
+      "normalized_aurc": 0.04625,
+      "weighted_aurc": 0.04625
+    },
+    "P3_representative_pedigree": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 11,
+          "coverage": 0.1392,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9946,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9942,
+          "decided": 21,
+          "coverage": 0.2658,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9941,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0286,
+          "weighted_risk": 0.0286,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0278,
+          "weighted_risk": 0.0278,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.027,
+          "weighted_risk": 0.027,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0263,
+          "weighted_risk": 0.0263,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 39,
+          "coverage": 0.4937,
+          "risk": 0.0256,
+          "weighted_risk": 0.0256,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 40,
+          "coverage": 0.5063,
+          "risk": 0.025,
+          "weighted_risk": 0.025,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 42,
+          "coverage": 0.5316,
+          "risk": 0.0238,
+          "weighted_risk": 0.0238,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 43,
+          "coverage": 0.5443,
+          "risk": 0.0465,
+          "weighted_risk": 0.0465,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 44,
+          "coverage": 0.557,
+          "risk": 0.0682,
+          "weighted_risk": 0.0682,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 45,
+          "coverage": 0.5696,
+          "risk": 0.0889,
+          "weighted_risk": 0.0889,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 49,
+          "coverage": 0.6203,
+          "risk": 0.102,
+          "weighted_risk": 0.102,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 54,
+          "coverage": 0.6835,
+          "risk": 0.1111,
+          "weighted_risk": 0.1111,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8442,
+          "decided": 55,
+          "coverage": 0.6962,
+          "risk": 0.1091,
+          "weighted_risk": 0.1091,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8441,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8413,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.3673,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0923,
+          "weighted_risk": 0.0923,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.04625,
+      "normalized_aurc": 0.04625,
+      "weighted_aurc": 0.04625
+    },
+    "P4_representative_vex": {
+      "points": [
+        {
+          "threshold": 0.99,
+          "decided": 32,
+          "coverage": 0.4051,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.97,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.89,
+          "decided": 56,
+          "coverage": 0.7089,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.78,
+          "decided": 60,
+          "coverage": 0.7595,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.72,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0,
+      "aurc": 0.0,
+      "normalized_aurc": 0.0,
+      "weighted_aurc": 0.0
+    }
+  },
+  "trivy": {
+    "B0_metadata": {
+      "points": [
+        {
+          "threshold": 0.85,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.1515,
+          "weighted_risk": 0.1515,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.2785,
+          "weighted_risk": 0.4937,
+          "fp": 5,
+          "fn": 17
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.2785,
+      "aurc": 0.18848,
+      "normalized_aurc": 0.18848,
+      "weighted_aurc": 0.25113
+    },
+    "B1_syft": {
+      "points": [
+        {
+          "threshold": 0.85,
+          "decided": 32,
+          "coverage": 0.4051,
+          "risk": 0.1562,
+          "weighted_risk": 0.1562,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.2911,
+          "weighted_risk": 0.519,
+          "fp": 5,
+          "fn": 18
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.2911,
+      "aurc": 0.19633,
+      "normalized_aurc": 0.19633,
+      "weighted_aurc": 0.26411
+    },
+    "B2_unshade": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.1515,
+          "weighted_risk": 0.1515,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.2785,
+          "weighted_risk": 0.4937,
+          "fp": 5,
+          "fn": 17
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.2785,
+      "aurc": 0.13958,
+      "normalized_aurc": 0.13958,
+      "weighted_aurc": 0.20223
+    },
+    "B3_greedy_origin5": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 8,
+          "coverage": 0.1013,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9981,
+          "decided": 9,
+          "coverage": 0.1139,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.998,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 15,
+          "coverage": 0.1899,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 16,
+          "coverage": 0.2025,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 17,
+          "coverage": 0.2152,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9866,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9847,
+          "decided": 23,
+          "coverage": 0.2911,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9815,
+          "decided": 25,
+          "coverage": 0.3165,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0385,
+          "weighted_risk": 0.0385,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 27,
+          "coverage": 0.3418,
+          "risk": 0.037,
+          "weighted_risk": 0.037,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 28,
+          "coverage": 0.3544,
+          "risk": 0.0357,
+          "weighted_risk": 0.0357,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 29,
+          "coverage": 0.3671,
+          "risk": 0.0345,
+          "weighted_risk": 0.0345,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0333,
+          "weighted_risk": 0.0333,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 31,
+          "coverage": 0.3924,
+          "risk": 0.0323,
+          "weighted_risk": 0.0323,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 32,
+          "coverage": 0.4051,
+          "risk": 0.0312,
+          "weighted_risk": 0.0312,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0571,
+          "weighted_risk": 0.0571,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0833,
+          "weighted_risk": 0.0833,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.1081,
+          "weighted_risk": 0.1081,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 46,
+          "coverage": 0.5823,
+          "risk": 0.1087,
+          "weighted_risk": 0.1087,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8481,
+          "decided": 52,
+          "coverage": 0.6582,
+          "risk": 0.1154,
+          "weighted_risk": 0.1154,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8327,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.05897,
+      "normalized_aurc": 0.05897,
+      "weighted_aurc": 0.05897
+    },
+    "P1_conservative": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 11,
+          "coverage": 0.1392,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9946,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9942,
+          "decided": 21,
+          "coverage": 0.2658,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9941,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0286,
+          "weighted_risk": 0.0286,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0278,
+          "weighted_risk": 0.0278,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.027,
+          "weighted_risk": 0.027,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0263,
+          "weighted_risk": 0.0263,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 39,
+          "coverage": 0.4937,
+          "risk": 0.0256,
+          "weighted_risk": 0.0256,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 40,
+          "coverage": 0.5063,
+          "risk": 0.025,
+          "weighted_risk": 0.025,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 42,
+          "coverage": 0.5316,
+          "risk": 0.0238,
+          "weighted_risk": 0.0238,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 43,
+          "coverage": 0.5443,
+          "risk": 0.0465,
+          "weighted_risk": 0.0465,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 44,
+          "coverage": 0.557,
+          "risk": 0.0682,
+          "weighted_risk": 0.0682,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 45,
+          "coverage": 0.5696,
+          "risk": 0.0889,
+          "weighted_risk": 0.0889,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 49,
+          "coverage": 0.6203,
+          "risk": 0.102,
+          "weighted_risk": 0.102,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 54,
+          "coverage": 0.6835,
+          "risk": 0.1111,
+          "weighted_risk": 0.1111,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8442,
+          "decided": 55,
+          "coverage": 0.6962,
+          "risk": 0.1091,
+          "weighted_risk": 0.1091,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8441,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8413,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.3673,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0923,
+          "weighted_risk": 0.0923,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.04625,
+      "normalized_aurc": 0.04625,
+      "weighted_aurc": 0.04625
+    },
+    "P2_multi_version": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 11,
+          "coverage": 0.1392,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9946,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9942,
+          "decided": 21,
+          "coverage": 0.2658,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9941,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0286,
+          "weighted_risk": 0.0286,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0278,
+          "weighted_risk": 0.0278,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.027,
+          "weighted_risk": 0.027,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0263,
+          "weighted_risk": 0.0263,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 39,
+          "coverage": 0.4937,
+          "risk": 0.0256,
+          "weighted_risk": 0.0256,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 40,
+          "coverage": 0.5063,
+          "risk": 0.025,
+          "weighted_risk": 0.025,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 42,
+          "coverage": 0.5316,
+          "risk": 0.0238,
+          "weighted_risk": 0.0238,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 43,
+          "coverage": 0.5443,
+          "risk": 0.0465,
+          "weighted_risk": 0.0465,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 44,
+          "coverage": 0.557,
+          "risk": 0.0682,
+          "weighted_risk": 0.0682,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 45,
+          "coverage": 0.5696,
+          "risk": 0.0889,
+          "weighted_risk": 0.0889,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 49,
+          "coverage": 0.6203,
+          "risk": 0.102,
+          "weighted_risk": 0.102,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 54,
+          "coverage": 0.6835,
+          "risk": 0.1111,
+          "weighted_risk": 0.1111,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8442,
+          "decided": 55,
+          "coverage": 0.6962,
+          "risk": 0.1091,
+          "weighted_risk": 0.1091,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8441,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8413,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.3673,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0923,
+          "weighted_risk": 0.0923,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.04625,
+      "normalized_aurc": 0.04625,
+      "weighted_aurc": 0.04625
+    },
+    "P3_representative_pedigree": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 11,
+          "coverage": 0.1392,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9946,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9942,
+          "decided": 21,
+          "coverage": 0.2658,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9941,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0286,
+          "weighted_risk": 0.0286,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0278,
+          "weighted_risk": 0.0278,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.027,
+          "weighted_risk": 0.027,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0263,
+          "weighted_risk": 0.0263,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 39,
+          "coverage": 0.4937,
+          "risk": 0.0256,
+          "weighted_risk": 0.0256,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 40,
+          "coverage": 0.5063,
+          "risk": 0.025,
+          "weighted_risk": 0.025,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 42,
+          "coverage": 0.5316,
+          "risk": 0.0238,
+          "weighted_risk": 0.0238,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 43,
+          "coverage": 0.5443,
+          "risk": 0.0465,
+          "weighted_risk": 0.0465,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 44,
+          "coverage": 0.557,
+          "risk": 0.0682,
+          "weighted_risk": 0.0682,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 45,
+          "coverage": 0.5696,
+          "risk": 0.0889,
+          "weighted_risk": 0.0889,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 49,
+          "coverage": 0.6203,
+          "risk": 0.102,
+          "weighted_risk": 0.102,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 54,
+          "coverage": 0.6835,
+          "risk": 0.1111,
+          "weighted_risk": 0.1111,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8442,
+          "decided": 55,
+          "coverage": 0.6962,
+          "risk": 0.1091,
+          "weighted_risk": 0.1091,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8441,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8413,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.3673,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0923,
+          "weighted_risk": 0.0923,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.04625,
+      "normalized_aurc": 0.04625,
+      "weighted_aurc": 0.04625
+    },
+    "P4_representative_vex": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 1,
+          "coverage": 0.0127,
+          "risk": 1.0,
+          "weighted_risk": 2.0,
+          "fp": 0,
+          "fn": 1
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 3,
+          "coverage": 0.038,
+          "risk": 1.0,
+          "weighted_risk": 2.0,
+          "fp": 0,
+          "fn": 3
+        },
+        {
+          "threshold": 0.99,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0909,
+          "weighted_risk": 0.1818,
+          "fp": 0,
+          "fn": 3
+        },
+        {
+          "threshold": 0.97,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0789,
+          "weighted_risk": 0.1579,
+          "fp": 0,
+          "fn": 3
+        },
+        {
+          "threshold": 0.89,
+          "decided": 56,
+          "coverage": 0.7089,
+          "risk": 0.0536,
+          "weighted_risk": 0.1071,
+          "fp": 0,
+          "fn": 3
+        },
+        {
+          "threshold": 0.78,
+          "decided": 60,
+          "coverage": 0.7595,
+          "risk": 0.05,
+          "weighted_risk": 0.1,
+          "fp": 0,
+          "fn": 3
+        },
+        {
+          "threshold": 0.72,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0462,
+          "weighted_risk": 0.0923,
+          "fp": 0,
+          "fn": 3
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.038,
+          "weighted_risk": 0.0759,
+          "fp": 0,
+          "fn": 3
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.038,
+      "aurc": 0.27871,
+      "normalized_aurc": 0.27871,
+      "weighted_aurc": 0.55739
+    }
+  },
+  "grype": {
+    "B0_metadata": {
+      "points": [
+        {
+          "threshold": 0.85,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.1515,
+          "weighted_risk": 0.1515,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.2785,
+          "weighted_risk": 0.4937,
+          "fp": 5,
+          "fn": 17
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.2785,
+      "aurc": 0.18848,
+      "normalized_aurc": 0.18848,
+      "weighted_aurc": 0.25113
+    },
+    "B1_syft": {
+      "points": [
+        {
+          "threshold": 0.85,
+          "decided": 32,
+          "coverage": 0.4051,
+          "risk": 0.1562,
+          "weighted_risk": 0.1562,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.2911,
+          "weighted_risk": 0.519,
+          "fp": 5,
+          "fn": 18
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.2911,
+      "aurc": 0.19633,
+      "normalized_aurc": 0.19633,
+      "weighted_aurc": 0.26411
+    },
+    "B2_unshade": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.1515,
+          "weighted_risk": 0.1515,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.2785,
+          "weighted_risk": 0.4937,
+          "fp": 5,
+          "fn": 17
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.2785,
+      "aurc": 0.13958,
+      "normalized_aurc": 0.13958,
+      "weighted_aurc": 0.20223
+    },
+    "B3_greedy_origin5": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 8,
+          "coverage": 0.1013,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9981,
+          "decided": 9,
+          "coverage": 0.1139,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.998,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 15,
+          "coverage": 0.1899,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 16,
+          "coverage": 0.2025,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 17,
+          "coverage": 0.2152,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9866,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9847,
+          "decided": 23,
+          "coverage": 0.2911,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9815,
+          "decided": 25,
+          "coverage": 0.3165,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0385,
+          "weighted_risk": 0.0385,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 27,
+          "coverage": 0.3418,
+          "risk": 0.037,
+          "weighted_risk": 0.037,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 28,
+          "coverage": 0.3544,
+          "risk": 0.0357,
+          "weighted_risk": 0.0357,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 29,
+          "coverage": 0.3671,
+          "risk": 0.0345,
+          "weighted_risk": 0.0345,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0333,
+          "weighted_risk": 0.0333,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 31,
+          "coverage": 0.3924,
+          "risk": 0.0323,
+          "weighted_risk": 0.0323,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 32,
+          "coverage": 0.4051,
+          "risk": 0.0312,
+          "weighted_risk": 0.0312,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0571,
+          "weighted_risk": 0.0571,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0833,
+          "weighted_risk": 0.0833,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.1081,
+          "weighted_risk": 0.1081,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 46,
+          "coverage": 0.5823,
+          "risk": 0.1087,
+          "weighted_risk": 0.1087,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8481,
+          "decided": 52,
+          "coverage": 0.6582,
+          "risk": 0.1154,
+          "weighted_risk": 0.1154,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8327,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.05897,
+      "normalized_aurc": 0.05897,
+      "weighted_aurc": 0.05897
+    },
+    "P1_conservative": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 11,
+          "coverage": 0.1392,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9946,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9942,
+          "decided": 21,
+          "coverage": 0.2658,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9941,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0286,
+          "weighted_risk": 0.0286,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0278,
+          "weighted_risk": 0.0278,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.027,
+          "weighted_risk": 0.027,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0263,
+          "weighted_risk": 0.0263,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 39,
+          "coverage": 0.4937,
+          "risk": 0.0256,
+          "weighted_risk": 0.0256,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 40,
+          "coverage": 0.5063,
+          "risk": 0.025,
+          "weighted_risk": 0.025,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 42,
+          "coverage": 0.5316,
+          "risk": 0.0238,
+          "weighted_risk": 0.0238,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 43,
+          "coverage": 0.5443,
+          "risk": 0.0465,
+          "weighted_risk": 0.0465,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 44,
+          "coverage": 0.557,
+          "risk": 0.0682,
+          "weighted_risk": 0.0682,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 45,
+          "coverage": 0.5696,
+          "risk": 0.0889,
+          "weighted_risk": 0.0889,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 49,
+          "coverage": 0.6203,
+          "risk": 0.102,
+          "weighted_risk": 0.102,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 54,
+          "coverage": 0.6835,
+          "risk": 0.1111,
+          "weighted_risk": 0.1111,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8442,
+          "decided": 55,
+          "coverage": 0.6962,
+          "risk": 0.1091,
+          "weighted_risk": 0.1091,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8441,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8413,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.3673,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0923,
+          "weighted_risk": 0.0923,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.04625,
+      "normalized_aurc": 0.04625,
+      "weighted_aurc": 0.04625
+    },
+    "P2_multi_version": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 11,
+          "coverage": 0.1392,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9946,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9942,
+          "decided": 21,
+          "coverage": 0.2658,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9941,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0286,
+          "weighted_risk": 0.0286,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0278,
+          "weighted_risk": 0.0278,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.027,
+          "weighted_risk": 0.027,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0263,
+          "weighted_risk": 0.0263,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 39,
+          "coverage": 0.4937,
+          "risk": 0.0256,
+          "weighted_risk": 0.0256,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 40,
+          "coverage": 0.5063,
+          "risk": 0.025,
+          "weighted_risk": 0.025,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 42,
+          "coverage": 0.5316,
+          "risk": 0.0238,
+          "weighted_risk": 0.0238,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 43,
+          "coverage": 0.5443,
+          "risk": 0.0465,
+          "weighted_risk": 0.0465,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 44,
+          "coverage": 0.557,
+          "risk": 0.0682,
+          "weighted_risk": 0.0682,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 45,
+          "coverage": 0.5696,
+          "risk": 0.0889,
+          "weighted_risk": 0.0889,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 49,
+          "coverage": 0.6203,
+          "risk": 0.102,
+          "weighted_risk": 0.102,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 54,
+          "coverage": 0.6835,
+          "risk": 0.1111,
+          "weighted_risk": 0.1111,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8442,
+          "decided": 55,
+          "coverage": 0.6962,
+          "risk": 0.1091,
+          "weighted_risk": 0.1091,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8441,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8413,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.3673,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0923,
+          "weighted_risk": 0.0923,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.04625,
+      "normalized_aurc": 0.04625,
+      "weighted_aurc": 0.04625
+    },
+    "P3_representative_pedigree": {
+      "points": [
+        {
+          "threshold": 1.0,
+          "decided": 11,
+          "coverage": 0.1392,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9979,
+          "decided": 14,
+          "coverage": 0.1772,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9978,
+          "decided": 18,
+          "coverage": 0.2278,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.996,
+          "decided": 19,
+          "coverage": 0.2405,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9946,
+          "decided": 20,
+          "coverage": 0.2532,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9942,
+          "decided": 21,
+          "coverage": 0.2658,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9941,
+          "decided": 26,
+          "coverage": 0.3291,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9939,
+          "decided": 30,
+          "coverage": 0.3797,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9926,
+          "decided": 33,
+          "coverage": 0.4177,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9567,
+          "decided": 34,
+          "coverage": 0.4304,
+          "risk": 0.0294,
+          "weighted_risk": 0.0294,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9375,
+          "decided": 35,
+          "coverage": 0.443,
+          "risk": 0.0286,
+          "weighted_risk": 0.0286,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9356,
+          "decided": 36,
+          "coverage": 0.4557,
+          "risk": 0.0278,
+          "weighted_risk": 0.0278,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9346,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.027,
+          "weighted_risk": 0.027,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9344,
+          "decided": 38,
+          "coverage": 0.481,
+          "risk": 0.0263,
+          "weighted_risk": 0.0263,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9341,
+          "decided": 39,
+          "coverage": 0.4937,
+          "risk": 0.0256,
+          "weighted_risk": 0.0256,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9324,
+          "decided": 40,
+          "coverage": 0.5063,
+          "risk": 0.025,
+          "weighted_risk": 0.025,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9321,
+          "decided": 42,
+          "coverage": 0.5316,
+          "risk": 0.0238,
+          "weighted_risk": 0.0238,
+          "fp": 1,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9308,
+          "decided": 43,
+          "coverage": 0.5443,
+          "risk": 0.0465,
+          "weighted_risk": 0.0465,
+          "fp": 2,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9281,
+          "decided": 44,
+          "coverage": 0.557,
+          "risk": 0.0682,
+          "weighted_risk": 0.0682,
+          "fp": 3,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9257,
+          "decided": 45,
+          "coverage": 0.5696,
+          "risk": 0.0889,
+          "weighted_risk": 0.0889,
+          "fp": 4,
+          "fn": 0
+        },
+        {
+          "threshold": 0.9,
+          "decided": 47,
+          "coverage": 0.5949,
+          "risk": 0.1064,
+          "weighted_risk": 0.1064,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8935,
+          "decided": 48,
+          "coverage": 0.6076,
+          "risk": 0.1042,
+          "weighted_risk": 0.1042,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8902,
+          "decided": 49,
+          "coverage": 0.6203,
+          "risk": 0.102,
+          "weighted_risk": 0.102,
+          "fp": 5,
+          "fn": 0
+        },
+        {
+          "threshold": 0.85,
+          "decided": 51,
+          "coverage": 0.6456,
+          "risk": 0.1176,
+          "weighted_risk": 0.1176,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.848,
+          "decided": 54,
+          "coverage": 0.6835,
+          "risk": 0.1111,
+          "weighted_risk": 0.1111,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8442,
+          "decided": 55,
+          "coverage": 0.6962,
+          "risk": 0.1091,
+          "weighted_risk": 0.1091,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8441,
+          "decided": 58,
+          "coverage": 0.7342,
+          "risk": 0.1034,
+          "weighted_risk": 0.1034,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.8413,
+          "decided": 61,
+          "coverage": 0.7722,
+          "risk": 0.0984,
+          "weighted_risk": 0.0984,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.7821,
+          "decided": 62,
+          "coverage": 0.7848,
+          "risk": 0.0968,
+          "weighted_risk": 0.0968,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.3673,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0923,
+          "weighted_risk": 0.0923,
+          "fp": 6,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0759,
+          "weighted_risk": 0.0759,
+          "fp": 6,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0759,
+      "aurc": 0.04625,
+      "normalized_aurc": 0.04625,
+      "weighted_aurc": 0.04625
+    },
+    "P4_representative_vex": {
+      "points": [
+        {
+          "threshold": 0.99,
+          "decided": 32,
+          "coverage": 0.4051,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.97,
+          "decided": 37,
+          "coverage": 0.4684,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.89,
+          "decided": 56,
+          "coverage": 0.7089,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.78,
+          "decided": 60,
+          "coverage": 0.7595,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.72,
+          "decided": 65,
+          "coverage": 0.8228,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        },
+        {
+          "threshold": 0.2,
+          "decided": 79,
+          "coverage": 1.0,
+          "risk": 0.0,
+          "weighted_risk": 0.0,
+          "fp": 0,
+          "fn": 0
+        }
+      ],
+      "max_coverage": 1.0,
+      "final_risk": 0.0,
+      "aurc": 0.0,
+      "normalized_aurc": 0.0,
+      "weighted_aurc": 0.0
+    }
+  }
+}

@@ -1,0 +1,721 @@
+query_id,split,cohort,family,target_ga,target_cve,actual,state_label,method,scanner,decision,silent_miss,confidence,spurious_components,spurious_list,total_scanner_alerts,detail
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B2_unshade,osv,affected,False,0.85,0,,1,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B2_unshade,trivy,affected,False,0.85,0,,1,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B2_unshade,grype,affected,False,0.85,0,,1,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B3_greedy_origin5,osv,affected,False,0.85,0,,1,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B3_greedy_origin5,trivy,affected,False,0.85,0,,1,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B3_greedy_origin5,grype,affected,False,0.85,0,,1,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P1_conservative,osv,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P1_conservative,trivy,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P1_conservative,grype,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P2_multi_version,osv,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P2_multi_version,trivy,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P2_multi_version,grype,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P3_representative_pedigree,osv,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P3_representative_pedigree,trivy,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P3_representative_pedigree,grype,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P4_representative_vex,osv,affected,False,0.89,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P4_representative_vex,trivy,affected,False,0.89,0,,9,scanner flagged confirmed alert
+q01,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P4_representative_vex,grype,affected,False,0.89,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B3_greedy_origin5,osv,affected,False,0.85,0,,1,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B3_greedy_origin5,trivy,affected,False,0.85,0,,1,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B3_greedy_origin5,grype,affected,False,0.85,0,,1,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P1_conservative,osv,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P1_conservative,trivy,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P1_conservative,grype,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P2_multi_version,osv,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P2_multi_version,trivy,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P2_multi_version,grype,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P3_representative_pedigree,osv,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P3_representative_pedigree,trivy,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P3_representative_pedigree,grype,affected,False,0.848,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P4_representative_vex,osv,affected,False,0.89,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P4_representative_vex,trivy,affected,False,0.89,0,,9,scanner flagged confirmed alert
+q02,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P4_representative_vex,grype,affected,False,0.89,0,,9,scanner flagged confirmed alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P1_conservative,osv,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P1_conservative,trivy,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P1_conservative,grype,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P2_multi_version,osv,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P2_multi_version,trivy,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P2_multi_version,grype,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P3_representative_pedigree,osv,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P3_representative_pedigree,trivy,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P3_representative_pedigree,grype,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P4_representative_vex,osv,clear,False,0.89,0,,7,suppressed/cleared by method-VEX (not_affected)
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P4_representative_vex,trivy,clear,False,0.89,0,,7,suppressed/cleared by method-VEX (not_affected)
+q03,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P4_representative_vex,grype,clear,False,0.89,0,,7,suppressed/cleared by method-VEX (not_affected)
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P1_conservative,osv,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P1_conservative,trivy,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P1_conservative,grype,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P2_multi_version,osv,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P2_multi_version,trivy,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P2_multi_version,grype,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P3_representative_pedigree,osv,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P3_representative_pedigree,trivy,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P3_representative_pedigree,grype,clear,False,0.998,0,,7,component in SBOM; scanner reported no alert
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P4_representative_vex,osv,clear,False,0.89,0,,7,suppressed/cleared by method-VEX (not_affected)
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P4_representative_vex,trivy,clear,False,0.89,0,,7,suppressed/cleared by method-VEX (not_affected)
+q04,heldout,grpc-shaded,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P4_representative_vex,grype,clear,False,0.89,0,,7,suppressed/cleared by method-VEX (not_affected)
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P1_conservative,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P1_conservative,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P1_conservative,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P2_multi_version,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P2_multi_version,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P2_multi_version,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P3_representative_pedigree,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P3_representative_pedigree,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P3_representative_pedigree,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P4_representative_vex,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P4_representative_vex,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q05,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P4_representative_vex,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P1_conservative,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P1_conservative,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P1_conservative,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P2_multi_version,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P2_multi_version,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P2_multi_version,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P3_representative_pedigree,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P3_representative_pedigree,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P3_representative_pedigree,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P4_representative_vex,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P4_representative_vex,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q06,heldout,grpc-thin,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,absent,P4_representative_vex,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P1_conservative,osv,affected,False,0.998,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P1_conservative,trivy,affected,False,0.998,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P1_conservative,grype,affected,False,0.998,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P2_multi_version,osv,affected,False,0.998,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P2_multi_version,trivy,affected,False,0.998,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P2_multi_version,grype,affected,False,0.998,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P3_representative_pedigree,osv,affected,False,0.998,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P3_representative_pedigree,trivy,affected,False,0.998,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P3_representative_pedigree,grype,affected,False,0.998,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P4_representative_vex,osv,affected,False,0.89,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P4_representative_vex,trivy,affected,False,0.89,0,,8,scanner flagged confirmed alert
+q07,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,True,affected,P4_representative_vex,grype,affected,False,0.89,0,,8,scanner flagged confirmed alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B3_greedy_origin5,osv,clear,False,0.5526,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B3_greedy_origin5,trivy,clear,False,0.5526,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,B3_greedy_origin5,grype,clear,False,0.5526,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P1_conservative,osv,clear,False,0.9981,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P1_conservative,trivy,clear,False,0.9981,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P1_conservative,grype,clear,False,0.9981,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P2_multi_version,osv,clear,False,0.9981,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P2_multi_version,trivy,clear,False,0.9981,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P2_multi_version,grype,clear,False,0.9981,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P3_representative_pedigree,osv,clear,False,0.9981,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P3_representative_pedigree,trivy,clear,False,0.9981,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P3_representative_pedigree,grype,clear,False,0.9981,0,,7,component in SBOM; scanner reported no alert
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P4_representative_vex,osv,clear,False,0.89,0,,7,suppressed/cleared by method-VEX (not_affected)
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P4_representative_vex,trivy,clear,False,0.89,0,,7,suppressed/cleared by method-VEX (not_affected)
+q08,heldout,flink-netty,netty,io.netty:netty-codec-http2,CVE-2025-55163,False,fixed,P4_representative_vex,grype,clear,False,0.89,0,,7,suppressed/cleared by method-VEX (not_affected)
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B0_metadata,osv,affected,False,0.85,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B0_metadata,trivy,affected,False,0.85,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B0_metadata,grype,affected,False,0.85,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B1_syft,osv,affected,False,0.85,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B1_syft,trivy,affected,False,0.85,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B1_syft,grype,affected,False,0.85,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B2_unshade,osv,affected,False,1.0,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B2_unshade,trivy,affected,False,1.0,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B2_unshade,grype,affected,False,1.0,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B3_greedy_origin5,osv,affected,False,0.85,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B3_greedy_origin5,trivy,affected,False,0.85,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B3_greedy_origin5,grype,affected,False,0.85,0,,30,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P1_conservative,osv,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,29,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P1_conservative,trivy,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,29,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P1_conservative,grype,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,29,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P2_multi_version,osv,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,41,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P2_multi_version,trivy,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,41,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P2_multi_version,grype,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,41,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P3_representative_pedigree,osv,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,29,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P3_representative_pedigree,trivy,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,29,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P3_representative_pedigree,grype,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,29,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P4_representative_vex,osv,affected,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,29,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P4_representative_vex,trivy,affected,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,29,scanner flagged confirmed alert
+q09,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P4_representative_vex,grype,affected,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,29,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B0_metadata,osv,affected,False,0.85,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B0_metadata,trivy,affected,False,0.85,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B0_metadata,grype,affected,False,0.85,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B1_syft,osv,affected,False,0.85,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B1_syft,trivy,affected,False,0.85,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B1_syft,grype,affected,False,0.85,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B2_unshade,osv,affected,False,1.0,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B2_unshade,trivy,affected,False,1.0,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B2_unshade,grype,affected,False,1.0,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B3_greedy_origin5,osv,affected,False,0.9,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B3_greedy_origin5,trivy,affected,False,0.9,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,B3_greedy_origin5,grype,affected,False,0.9,0,,28,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P1_conservative,osv,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,27,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P1_conservative,trivy,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,27,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P1_conservative,grype,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,27,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P2_multi_version,osv,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,39,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P2_multi_version,trivy,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,39,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P2_multi_version,grype,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,39,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P3_representative_pedigree,osv,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,27,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P3_representative_pedigree,trivy,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,27,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P3_representative_pedigree,grype,affected,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,27,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P4_representative_vex,osv,affected,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,27,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P4_representative_vex,trivy,affected,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,27,scanner flagged confirmed alert
+q10,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,True,affected,P4_representative_vex,grype,affected,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,27,scanner flagged confirmed alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B0_metadata,osv,clear,False,0.85,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B0_metadata,trivy,clear,False,0.85,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B0_metadata,grype,clear,False,0.85,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B1_syft,osv,clear,False,0.85,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B1_syft,trivy,clear,False,0.85,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B1_syft,grype,clear,False,0.85,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B2_unshade,osv,clear,False,1.0,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B2_unshade,trivy,clear,False,1.0,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B2_unshade,grype,clear,False,1.0,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B3_greedy_origin5,osv,clear,False,0.9,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B3_greedy_origin5,trivy,clear,False,0.9,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B3_greedy_origin5,grype,clear,False,0.9,0,,27,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P1_conservative,osv,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P1_conservative,trivy,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P1_conservative,grype,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P2_multi_version,osv,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,38,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P2_multi_version,trivy,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,38,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P2_multi_version,grype,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,38,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P3_representative_pedigree,osv,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P3_representative_pedigree,trivy,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P3_representative_pedigree,grype,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P4_representative_vex,osv,clear,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,26,suppressed/cleared by method-VEX (not_affected)
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P4_representative_vex,trivy,clear,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,0,suppressed/cleared by method-VEX (not_affected)
+q11,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P4_representative_vex,grype,clear,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,26,suppressed/cleared by method-VEX (not_affected)
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B0_metadata,osv,clear,False,0.85,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B0_metadata,trivy,clear,False,0.85,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B0_metadata,grype,clear,False,0.85,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B1_syft,osv,clear,False,0.85,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B1_syft,trivy,clear,False,0.85,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B1_syft,grype,clear,False,0.85,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B2_unshade,osv,clear,False,1.0,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B2_unshade,trivy,clear,False,1.0,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B2_unshade,grype,clear,False,1.0,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B3_greedy_origin5,osv,clear,False,0.85,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B3_greedy_origin5,trivy,clear,False,0.85,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,B3_greedy_origin5,grype,clear,False,0.85,0,,28,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P1_conservative,osv,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P1_conservative,trivy,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P1_conservative,grype,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P2_multi_version,osv,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,39,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P2_multi_version,trivy,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,39,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P2_multi_version,grype,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,39,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P3_representative_pedigree,osv,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P3_representative_pedigree,trivy,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P3_representative_pedigree,grype,clear,False,1.0,1,org.glassfish.jaxb:jaxb-jxc,26,component in SBOM; scanner reported no alert
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P4_representative_vex,osv,clear,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,26,suppressed/cleared by method-VEX (not_affected)
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P4_representative_vex,trivy,clear,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,26,suppressed/cleared by method-VEX (not_affected)
+q12,heldout,tika-app,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,fixed,P4_representative_vex,grype,clear,False,0.99,1,org.glassfish.jaxb:jaxb-jxc,26,suppressed/cleared by method-VEX (not_affected)
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B0_metadata,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B0_metadata,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B0_metadata,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B1_syft,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B1_syft,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B1_syft,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B2_unshade,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B2_unshade,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B2_unshade,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B3_greedy_origin5,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B3_greedy_origin5,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P1_conservative,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P1_conservative,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P1_conservative,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P2_multi_version,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P2_multi_version,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P2_multi_version,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P3_representative_pedigree,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P3_representative_pedigree,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P3_representative_pedigree,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P4_representative_vex,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P4_representative_vex,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q13,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P4_representative_vex,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B0_metadata,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B0_metadata,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B0_metadata,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B1_syft,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B1_syft,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B1_syft,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B2_unshade,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B2_unshade,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B2_unshade,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B3_greedy_origin5,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,B3_greedy_origin5,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P1_conservative,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P1_conservative,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P1_conservative,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P2_multi_version,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P2_multi_version,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P2_multi_version,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P3_representative_pedigree,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P3_representative_pedigree,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P3_representative_pedigree,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P4_representative_vex,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P4_representative_vex,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q14,heldout,tika-core,compress,org.apache.commons:commons-compress,CVE-2024-25710,False,absent,P4_representative_vex,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P1_conservative,osv,affected,False,0.8413,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P1_conservative,trivy,affected,False,0.8413,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P1_conservative,grype,affected,False,0.8413,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P2_multi_version,osv,affected,False,0.8413,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P2_multi_version,trivy,affected,False,0.8413,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P2_multi_version,grype,affected,False,0.8413,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P3_representative_pedigree,osv,affected,False,0.8413,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P3_representative_pedigree,trivy,affected,False,0.8413,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P3_representative_pedigree,grype,affected,False,0.8413,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P4_representative_vex,osv,affected,False,0.99,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P4_representative_vex,trivy,affected,False,0.99,0,,15,scanner flagged confirmed alert
+q15,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P4_representative_vex,grype,affected,False,0.99,0,,15,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B3_greedy_origin5,osv,affected,False,0.6272,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B3_greedy_origin5,trivy,affected,False,0.6272,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B3_greedy_origin5,grype,affected,False,0.6272,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P1_conservative,osv,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P1_conservative,trivy,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P1_conservative,grype,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P2_multi_version,osv,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P2_multi_version,trivy,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P2_multi_version,grype,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P3_representative_pedigree,osv,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P3_representative_pedigree,trivy,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P3_representative_pedigree,grype,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P4_representative_vex,osv,affected,False,0.99,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P4_representative_vex,trivy,affected,False,0.99,0,,14,scanner flagged confirmed alert
+q16,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P4_representative_vex,grype,affected,False,0.99,0,,14,scanner flagged confirmed alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P1_conservative,osv,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P1_conservative,trivy,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P1_conservative,grype,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P2_multi_version,osv,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P2_multi_version,trivy,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P2_multi_version,grype,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P3_representative_pedigree,osv,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P3_representative_pedigree,trivy,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P3_representative_pedigree,grype,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P4_representative_vex,osv,clear,False,0.99,0,,14,suppressed/cleared by method-VEX (not_affected)
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P4_representative_vex,trivy,clear,False,0.99,0,,14,suppressed/cleared by method-VEX (not_affected)
+q17,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P4_representative_vex,grype,clear,False,0.99,0,,14,suppressed/cleared by method-VEX (not_affected)
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B3_greedy_origin5,osv,clear,False,0.7585,0,,4,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B3_greedy_origin5,trivy,clear,False,0.7585,0,,4,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B3_greedy_origin5,grype,clear,False,0.7585,0,,4,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P1_conservative,osv,clear,False,0.9946,0,,15,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P1_conservative,trivy,clear,False,0.9946,0,,15,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P1_conservative,grype,clear,False,0.9946,0,,15,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P2_multi_version,osv,clear,False,0.9946,0,,15,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P2_multi_version,trivy,clear,False,0.9946,0,,15,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P2_multi_version,grype,clear,False,0.9946,0,,15,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P3_representative_pedigree,osv,clear,False,0.9946,0,,15,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P3_representative_pedigree,trivy,clear,False,0.9946,0,,15,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P3_representative_pedigree,grype,clear,False,0.9946,0,,15,component in SBOM; scanner reported no alert
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P4_representative_vex,osv,clear,False,0.99,0,,15,suppressed/cleared by method-VEX (not_affected)
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P4_representative_vex,trivy,clear,False,0.99,0,,15,suppressed/cleared by method-VEX (not_affected)
+q18,heldout,flink-jackson,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P4_representative_vex,grype,clear,False,0.99,0,,15,suppressed/cleared by method-VEX (not_affected)
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B3_greedy_origin5,osv,affected,False,0.6272,1,org.apache.flink:flink-shaded-jackson,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B3_greedy_origin5,trivy,affected,False,0.6272,1,org.apache.flink:flink-shaded-jackson,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,B3_greedy_origin5,grype,affected,False,0.6272,1,org.apache.flink:flink-shaded-jackson,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P1_conservative,osv,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P1_conservative,trivy,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P1_conservative,grype,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P2_multi_version,osv,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P2_multi_version,trivy,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P2_multi_version,grype,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P3_representative_pedigree,osv,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P3_representative_pedigree,trivy,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P3_representative_pedigree,grype,affected,False,0.9926,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P4_representative_vex,osv,affected,False,0.99,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P4_representative_vex,trivy,affected,False,0.99,0,,14,scanner flagged confirmed alert
+q19,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,True,affected,P4_representative_vex,grype,affected,False,0.99,0,,14,scanner flagged confirmed alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B3_greedy_origin5,osv,in_triage,True,0.2,1,org.apache.flink:flink-shaded-jackson,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B3_greedy_origin5,trivy,in_triage,True,0.2,1,org.apache.flink:flink-shaded-jackson,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,B3_greedy_origin5,grype,in_triage,True,0.2,1,org.apache.flink:flink-shaded-jackson,0,target component absent from SBOM
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P1_conservative,osv,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P1_conservative,trivy,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P1_conservative,grype,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P2_multi_version,osv,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P2_multi_version,trivy,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P2_multi_version,grype,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P3_representative_pedigree,osv,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P3_representative_pedigree,trivy,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P3_representative_pedigree,grype,clear,False,0.9939,0,,14,component in SBOM; scanner reported no alert
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P4_representative_vex,osv,clear,False,0.99,0,,14,suppressed/cleared by method-VEX (not_affected)
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P4_representative_vex,trivy,clear,False,0.99,0,,14,suppressed/cleared by method-VEX (not_affected)
+q20,heldout,flink-schema,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,fixed,P4_representative_vex,grype,clear,False,0.99,0,,14,suppressed/cleared by method-VEX (not_affected)
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B0_metadata,osv,affected,False,0.85,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B0_metadata,trivy,affected,False,0.85,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B0_metadata,grype,affected,False,0.85,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B1_syft,osv,affected,False,0.85,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B1_syft,trivy,affected,False,0.85,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B1_syft,grype,affected,False,0.85,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B2_unshade,osv,affected,False,0.85,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B2_unshade,trivy,affected,False,0.85,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B2_unshade,grype,affected,False,0.85,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B3_greedy_origin5,osv,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B3_greedy_origin5,trivy,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B3_greedy_origin5,grype,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P1_conservative,osv,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P1_conservative,trivy,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P1_conservative,grype,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P2_multi_version,osv,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P2_multi_version,trivy,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P2_multi_version,grype,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P3_representative_pedigree,osv,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P3_representative_pedigree,trivy,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P3_representative_pedigree,grype,affected,False,0.9356,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P4_representative_vex,osv,affected,False,0.99,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P4_representative_vex,trivy,affected,False,0.99,0,,5,scanner flagged confirmed alert
+q21,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P4_representative_vex,grype,affected,False,0.99,0,,5,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B3_greedy_origin5,osv,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B3_greedy_origin5,trivy,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,B3_greedy_origin5,grype,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P1_conservative,osv,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P1_conservative,trivy,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P1_conservative,grype,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P2_multi_version,osv,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P2_multi_version,trivy,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P2_multi_version,grype,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P3_representative_pedigree,osv,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P3_representative_pedigree,trivy,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P3_representative_pedigree,grype,affected,False,0.7821,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P4_representative_vex,osv,affected,False,0.99,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P4_representative_vex,trivy,affected,False,0.99,0,,1,scanner flagged confirmed alert
+q22,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,True,affected,P4_representative_vex,grype,affected,False,0.99,0,,1,scanner flagged confirmed alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B3_greedy_origin5,osv,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B3_greedy_origin5,trivy,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B3_greedy_origin5,grype,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P1_conservative,osv,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P1_conservative,trivy,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P1_conservative,grype,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P2_multi_version,osv,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P2_multi_version,trivy,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P2_multi_version,grype,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P3_representative_pedigree,osv,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P3_representative_pedigree,trivy,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P3_representative_pedigree,grype,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P4_representative_vex,osv,clear,False,0.99,0,,0,suppressed/cleared by method-VEX (not_affected)
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P4_representative_vex,trivy,clear,False,0.99,0,,0,suppressed/cleared by method-VEX (not_affected)
+q23,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P4_representative_vex,grype,clear,False,0.99,0,,0,suppressed/cleared by method-VEX (not_affected)
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B3_greedy_origin5,osv,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B3_greedy_origin5,trivy,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,B3_greedy_origin5,grype,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P1_conservative,osv,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P1_conservative,trivy,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P1_conservative,grype,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P2_multi_version,osv,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P2_multi_version,trivy,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P2_multi_version,grype,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P3_representative_pedigree,osv,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P3_representative_pedigree,trivy,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P3_representative_pedigree,grype,clear,False,0.9321,0,,0,component in SBOM; scanner reported no alert
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P4_representative_vex,osv,clear,False,0.99,0,,0,suppressed/cleared by method-VEX (not_affected)
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P4_representative_vex,trivy,clear,False,0.99,0,,0,suppressed/cleared by method-VEX (not_affected)
+q24,heldout,hadoop-shaded,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,fixed,P4_representative_vex,grype,clear,False,0.99,0,,0,suppressed/cleared by method-VEX (not_affected)
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B0_metadata,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B0_metadata,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B0_metadata,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B1_syft,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B1_syft,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B1_syft,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B2_unshade,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B2_unshade,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B2_unshade,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B3_greedy_origin5,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B3_greedy_origin5,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P1_conservative,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P1_conservative,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P1_conservative,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P2_multi_version,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P2_multi_version,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P2_multi_version,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P3_representative_pedigree,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P3_representative_pedigree,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P3_representative_pedigree,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P4_representative_vex,osv,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P4_representative_vex,trivy,in_triage,True,0.2,0,,1,target component absent from SBOM
+q25,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P4_representative_vex,grype,in_triage,True,0.2,0,,1,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P1_conservative,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P1_conservative,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P1_conservative,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P2_multi_version,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P2_multi_version,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P2_multi_version,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P3_representative_pedigree,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P3_representative_pedigree,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P3_representative_pedigree,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P4_representative_vex,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P4_representative_vex,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q26,heldout,hadoop-thin,protobuf,com.google.protobuf:protobuf-java,CVE-2024-7254,False,absent,P4_representative_vex,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B0_metadata,osv,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B0_metadata,trivy,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B0_metadata,grype,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B1_syft,osv,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B1_syft,trivy,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B1_syft,grype,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B2_unshade,osv,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B2_unshade,trivy,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B2_unshade,grype,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B3_greedy_origin5,osv,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B3_greedy_origin5,trivy,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,B3_greedy_origin5,grype,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P1_conservative,osv,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P1_conservative,trivy,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P1_conservative,grype,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P2_multi_version,osv,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P2_multi_version,trivy,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P2_multi_version,grype,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P3_representative_pedigree,osv,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P3_representative_pedigree,trivy,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P3_representative_pedigree,grype,affected,False,0.9324,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P4_representative_vex,osv,affected,False,0.99,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P4_representative_vex,trivy,affected,False,0.99,0,,15,scanner flagged confirmed alert
+q27,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,True,affected,P4_representative_vex,grype,affected,False,0.99,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B0_metadata,osv,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B0_metadata,trivy,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B0_metadata,grype,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B1_syft,osv,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B1_syft,trivy,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B1_syft,grype,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B2_unshade,osv,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B2_unshade,trivy,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B2_unshade,grype,affected,False,0.85,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B3_greedy_origin5,osv,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B3_greedy_origin5,trivy,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,B3_greedy_origin5,grype,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P1_conservative,osv,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P1_conservative,trivy,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P1_conservative,grype,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P2_multi_version,osv,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P2_multi_version,trivy,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P2_multi_version,grype,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P3_representative_pedigree,osv,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P3_representative_pedigree,trivy,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P3_representative_pedigree,grype,affected,False,0.9308,0,,15,scanner flagged confirmed alert
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P4_representative_vex,osv,clear,False,0.99,0,,14,suppressed/cleared by method-VEX (resolved_with_pedigree)
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P4_representative_vex,trivy,clear,False,0.99,0,,14,suppressed/cleared by method-VEX (resolved_with_pedigree)
+q28,heldout,debian,databind,com.fasterxml.jackson.core:jackson-databind,CVE-2022-42003,False,fixed,P4_representative_vex,grype,clear,False,0.99,0,,14,suppressed/cleared by method-VEX (resolved_with_pedigree)
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P1_conservative,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P1_conservative,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P1_conservative,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P2_multi_version,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P2_multi_version,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P2_multi_version,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P3_representative_pedigree,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P3_representative_pedigree,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P3_representative_pedigree,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P4_representative_vex,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P4_representative_vex,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q29,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P4_representative_vex,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B0_metadata,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B0_metadata,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B0_metadata,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B1_syft,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B1_syft,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B1_syft,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B2_unshade,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B2_unshade,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B2_unshade,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B3_greedy_origin5,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B3_greedy_origin5,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,B3_greedy_origin5,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P1_conservative,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P1_conservative,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P1_conservative,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P2_multi_version,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P2_multi_version,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P2_multi_version,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P3_representative_pedigree,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P3_representative_pedigree,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P3_representative_pedigree,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P4_representative_vex,osv,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P4_representative_vex,trivy,in_triage,True,0.2,0,,0,target component absent from SBOM
+q30,heldout,flink-core,jackson,com.fasterxml.jackson.core:jackson-core,CVE-2025-52999,False,absent,P4_representative_vex,grype,in_triage,True,0.2,0,,0,target component absent from SBOM
