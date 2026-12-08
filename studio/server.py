@@ -12,6 +12,7 @@ import os
 import shutil
 import sqlite3
 import subprocess
+import tempfile
 import threading
 import uuid
 from contextlib import asynccontextmanager, contextmanager
@@ -325,14 +326,30 @@ def evaluate(payload: dict, decisions: dict, snapshot: dict | None, config: dict
             )
     payload["vex_evidence"] = vex_evidence
 
-    # 3) Build enriched CycloneDX 1.6 + VEX bundles and run multi-scanner comparison (OSV, Trivy, Grype)
+    # 3) Build pre-recovery baseline SBOM + post-recovery enriched CycloneDX 1.6 + VEX bundles
+    #    and run multi-scanner comparison (OSV, Trivy, Grype) on BOTH before and after recovery.
     policy = config.get("emission_policy") or "P4_representative_vex"
     if policy not in EMISSION_POLICIES:
         policy = "P4_representative_vex"
     selected_scanners = config.get("scanners") or [s for s, ok in assessment.scanner_availability(RUNTIME).items() if ok]
     artifact_name = (inputs.get("jar") or {}).get("name") or (inputs.get("sbom") or {}).get("name") or "artifact"
 
+    before_sbom, before_source = domain.build_baseline_sbom(
+        payload["document"],
+        has_uploaded_sbom=bool(payload["baseline"]),
+        artifact_name=artifact_name,
+        outer_dict=outer_dict,
+    )
+    before_components = domain.summarize_sbom_components(before_sbom)
+    before_scanners = assessment.scan_sbom_multi_scanner(
+        RUNTIME,
+        before_sbom,
+        selected_scanners=selected_scanners,
+    )
+
     multi_scanner = {}
+    after_summary = {}
+    scan_cache: dict[tuple[str, str, str], dict] = {}
     for mode in ("preview", "approved"):
         bundle = domain.build_enriched_bundle(
             payload["document"],
@@ -344,13 +361,46 @@ def evaluate(payload: dict, decisions: dict, snapshot: dict | None, config: dict
             policy=policy,
             preview=(mode == "preview"),
         )
-        multi_scanner[mode] = assessment.scan_bundle_multi_scanner(
-            RUNTIME,
-            bundle,
-            vex_items=vex_evidence,
-            selected_scanners=selected_scanners,
+        cache_key = (
+            json_string(bundle["sbom"].get("components") or []),
+            json_string(bundle["sbom"].get("vulnerabilities") or []),
+            bundle.get("osv_toml") or "",
         )
+        if cache_key in scan_cache:
+            ms_res = scan_cache[cache_key]
+        else:
+            ms_res = assessment.scan_bundle_multi_scanner(
+                RUNTIME,
+                bundle,
+                vex_items=vex_evidence,
+                selected_scanners=selected_scanners,
+            )
+            scan_cache[cache_key] = ms_res
+        multi_scanner[mode] = ms_res
+        after_components = domain.summarize_sbom_components(bundle["sbom"])
+        after_summary[mode] = {
+            "policy": policy,
+            "spec_version": bundle["sbom"].get("specVersion", "1.6"),
+            "component_count": len(after_components),
+            "components": after_components,
+            "vex_count": len(vex_evidence),
+            "has_vex": bool(bundle.get("cyclonedx_vex") or bundle.get("openvex") or bundle.get("osv_toml")),
+            "scanners": ms_res,
+            "component_diff": domain.diff_sbom_components(before_components, after_components),
+            "scanner_diff": assessment.diff_scanner_results(before_scanners, ms_res),
+        }
 
+    payload["_before_sbom"] = before_sbom
+    payload["before_after"] = {
+        "before": {
+            "source": before_source,
+            "spec_version": before_sbom.get("specVersion", "1.6"),
+            "component_count": len(before_components),
+            "components": before_components,
+            "scanners": before_scanners,
+        },
+        "after": after_summary,
+    }
     payload["scan_error"] = scan_error
     payload["emission_policy"] = policy
     payload["variants"] = variants
@@ -538,6 +588,7 @@ def get_analysis(id: str):
     if row["payload"]:
         row["payload"].pop("document", None)
         row["payload"].pop("_observed_hashes", None)
+        row["payload"].pop("_before_sbom", None)
     return row
 
 
@@ -593,6 +644,21 @@ def review(id: str, request: Review):
     return {"id": id, "status": "queued"}
 
 
+def _baseline_sbom(row: dict) -> tuple[dict, str]:
+    payload = row["payload"]
+    if payload.get("_before_sbom"):
+        src = (payload.get("before_after") or {}).get("before", {}).get("source")
+        return payload["_before_sbom"], src or ("uploaded_sbom" if payload.get("baseline") else "jar_metadata_baseline")
+    inputs = (row["config"] or {}).get("inputs") or {}
+    artifact_name = (inputs.get("jar") or {}).get("name") or (inputs.get("sbom") or {}).get("name") or row["release_name"]
+    return domain.build_baseline_sbom(
+        payload["document"],
+        has_uploaded_sbom=bool(payload.get("baseline")),
+        artifact_name=artifact_name,
+        outer_dict=payload.get("outer_identity"),
+    )
+
+
 def _export_bundle(row: dict, target: str) -> dict:
     payload = row["payload"]
     config = row["config"]
@@ -611,6 +677,84 @@ def _export_bundle(row: dict, target: str) -> dict:
     )
 
 
+@app.get("/api/v1/analyses/{id}/sbom-diff")
+def sbom_diff(id: str, target: str = "preview"):
+    with db() as connection:
+        row = decode_row(analysis_row(connection, id))
+    if row["status"] != "complete" or target not in {"preview", "approved"}:
+        raise HTTPException(409, "Chờ kết quả của revision trước khi xem SBOM Trước / Sau.")
+    before_sbom, before_source = _baseline_sbom(row)
+    bundle = _export_bundle(row, target)
+    return {
+        "target": target,
+        "before_source": before_source,
+        "before_sbom": before_sbom,
+        "after_sbom": bundle["sbom"],
+        "cyclonedx_vex": bundle.get("cyclonedx_vex"),
+        "openvex": bundle.get("openvex"),
+        "osv_toml": bundle.get("osv_toml"),
+    }
+
+
+def _analysis_jar(row: dict) -> tuple[Path, dict]:
+    jar_info = ((row.get("config") or {}).get("inputs") or {}).get("jar")
+    if not jar_info:
+        raise HTTPException(404, "Lượt phân tích này không có tệp JAR đầu vào.")
+    artifact = DATA / "uploads" / jar_info["file"]
+    if not artifact.is_file():
+        raise HTTPException(404, "Không tìm thấy tệp JAR đã lưu trên đĩa.")
+    return artifact, jar_info
+
+
+@app.get("/api/v1/analyses/{id}/jar-tree")
+def analysis_jar_tree(id: str):
+    with db() as connection:
+        row = decode_row(analysis_row(connection, id))
+    artifact, jar_info = _analysis_jar(row)
+    try:
+        tree = recovery.inspect_jar_tree(artifact, jar_info["name"])
+    except ValueError as err:
+        raise HTTPException(422, str(err)) from err
+    tree["sha256"] = jar_info.get("sha256", "")
+    return tree
+
+
+@app.get("/api/v1/analyses/{id}/jar-entry")
+def analysis_jar_entry(id: str, path: str):
+    with db() as connection:
+        row = decode_row(analysis_row(connection, id))
+    artifact, _ = _analysis_jar(row)
+    try:
+        return recovery.inspect_jar_entry(artifact, path)
+    except KeyError as err:
+        raise HTTPException(404, str(err)) from err
+    except ValueError as err:
+        raise HTTPException(422, str(err)) from err
+
+
+@app.post("/api/v1/inspect-jar-tree")
+def inspect_jar_preview(jar: UploadFile = File(...)):
+    name = Path((jar.filename or "").replace("\\", "/")).name
+    if not name.lower().endswith((".jar", ".war")):
+        raise HTTPException(422, "Cần tệp .jar hoặc .war.")
+    tmp_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(prefix="studio-preview-", suffix=".jar", delete=False) as tmp:
+            tmp_path = Path(tmp.name)
+            size = 0
+            while block := jar.file.read(1024 * 1024):
+                size += len(block)
+                if size > MAX_JAR:
+                    raise HTTPException(413, f"{name} vượt giới hạn dung lượng.")
+                tmp.write(block)
+        return recovery.inspect_jar_tree(tmp_path, name)
+    except ValueError as err:
+        raise HTTPException(422, str(err)) from err
+    finally:
+        if tmp_path is not None:
+            tmp_path.unlink(missing_ok=True)
+
+
 @app.get("/api/v1/analyses/{id}/exports/{kind}")
 def export(id: str, kind: str, target: str = "preview"):
     with db() as connection:
@@ -618,7 +762,10 @@ def export(id: str, kind: str, target: str = "preview"):
     if row["status"] != "complete" or target not in {"preview", "approved"}:
         raise HTTPException(409, "Chờ kết quả của revision trước khi xuất.")
     payload = row["payload"]
-    if kind == "cyclonedx":
+    if kind == "cyclonedx-before":
+        before_sbom, _ = _baseline_sbom(row)
+        content, media, suffix = json_string(before_sbom), "application/json", "before.cdx.json"
+    elif kind == "cyclonedx":
         bundle = _export_bundle(row, target)
         result = domain.prepare_export(bundle["sbom"])
         problems = domain.inventory(result)["issues"]
@@ -670,9 +817,11 @@ def export(id: str, kind: str, target: str = "preview"):
     elif kind in {"json", "csv"}:
         impact = payload["impact"][target]
         if kind == "json":
+            ba = payload.get("before_after") or {}
             content = json_string({
                 "revision": row["revision"], "snapshot": row["config"]["snapshot"], "target": target,
                 "emission_policy": payload.get("emission_policy"), "multi_scanner": (payload.get("multi_scanner") or {}).get(target),
+                "before_after": {"before": ba.get("before"), "after": (ba.get("after") or {}).get(target)} if ba else None,
                 "vex_evidence": payload.get("vex_evidence"), **impact,
             })
             media, suffix = "application/json", "findings.json"

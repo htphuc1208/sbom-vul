@@ -372,6 +372,8 @@ def build_enriched_bundle(
             provider=v.get("provider", "bytecode-method-v2"),
             detail=v.get("detail", ""),
             matched_methods=v.get("matched_methods", []),
+            reachability=v.get("reachability", ""),
+            call_chain=v.get("call_chain", []),
         )
         for v in (vex_dicts or [])
     ]
@@ -383,6 +385,201 @@ def build_enriched_bundle(
         vex_items=vex_items,
         policy=policy,
     )
+
+
+def build_baseline_sbom(
+    original: dict[str, Any],
+    *,
+    has_uploaded_sbom: bool,
+    artifact_name: str,
+    outer_dict: dict[str, Any] | None = None,
+) -> tuple[dict[str, Any], str]:
+    """Build the pre-recovery baseline CycloneDX SBOM for before/after comparison.
+
+    - When the user uploaded an SBOM (`artifact-assisted` / `sbom-only`), the baseline IS that
+      exact input SBOM (`uploaded_sbom`).
+    - When the user uploaded only a JAR (`artifact-only`), build a strict metadata-only CycloneDX
+      1.6 SBOM from intrinsic JAR metadata (`pom.properties` + nested JAR `pom.properties`),
+      without bytecode recovery or VEX (`jar_metadata_baseline`).
+    """
+    if has_uploaded_sbom:
+        return copy.deepcopy(original), "uploaded_sbom"
+
+    by_ga: dict[str, set[str]] = {}
+    if outer_dict:
+        for gav in outer_dict.get("pom_properties") or []:
+            parts = gav.split(":")
+            if len(parts) == 3 and valid_part(parts[0]) and valid_part(parts[1]) and exact_version(parts[2]):
+                by_ga.setdefault(f"{parts[0]}:{parts[1]}", set()).add(parts[2])
+        for nested in outer_dict.get("nested_jars") or []:
+            g, a, v = nested.get("group"), nested.get("artifact"), nested.get("version")
+            if valid_part(g) and valid_part(a) and exact_version(v):
+                by_ga.setdefault(f"{g}:{a}", set()).add(v)
+
+    meta_comps: list[RecoveredComponent] = []
+    for ga, versions in sorted(by_ga.items()):
+        g, a = ga.split(":", 1)
+        vs = sorted(versions)
+        meta_comps.append(
+            RecoveredComponent(
+                group=g,
+                artifact=a,
+                ga=ga,
+                candidate_versions=vs,
+                matched_classes=0,
+                reference_classes=0,
+                containment=1.0,
+                affinity=1.0,
+                certain_in_db=len(vs) == 1,
+                sources=["pom.properties"],
+                advisory_equivalence="SINGLETON" if len(vs) == 1 else "UNASSESSED",
+                confidence_score=0.85 if len(vs) == 1 else 0.5,
+            )
+        )
+
+    outer = None
+    if outer_dict:
+        intrinsic = outer_dict.get("tier") == "intrinsic" and bool(outer_dict.get("gav"))
+        outer = OuterIdentity(
+            gav=outer_dict.get("gav", "") if intrinsic else "",
+            group=outer_dict.get("group", "") if intrinsic else "",
+            artifact=outer_dict.get("artifact", "") if intrinsic else "",
+            version=outer_dict.get("version", "") if intrinsic else "",
+            confidence=outer_dict.get("confidence", "none") if intrinsic else "none",
+            tier="intrinsic" if intrinsic else "none",
+            reason=outer_dict.get("reason", "") if intrinsic else "",
+            is_spring_boot=bool(outer_dict.get("is_spring_boot", False)),
+            digests=outer_dict.get("digests", {}),
+        )
+
+    bundle = emit_bundle(
+        artifact_name=artifact_name,
+        outer=outer,
+        components=meta_comps,
+        vex_items=[],
+        policy="P1_conservative",
+    )
+    return bundle["sbom"], "jar_metadata_baseline"
+
+
+def summarize_sbom_components(sbom: dict[str, Any]) -> list[dict[str, Any]]:
+    """Return a flat, UI-ready summary of components in any CycloneDX JSON document."""
+    out: list[dict[str, Any]] = []
+
+    def walk(entries: list[Any], depth: int = 0) -> None:
+        if depth >= 40:
+            return
+        for raw in entries:
+            if not isinstance(raw, dict):
+                continue
+            purl_str = raw.get("purl") if isinstance(raw.get("purl"), str) else ""
+            purl = parse_purl(purl_str)
+            version = raw.get("version") if isinstance(raw.get("version"), str) else ""
+            group = raw.get("group") if isinstance(raw.get("group"), str) else ""
+            name = raw.get("name") if isinstance(raw.get("name"), str) and raw.get("name") else "(thiếu tên)"
+            maven = purl is not None and purl.type == "maven"
+            eff_group = purl.namespace if maven and purl.namespace else group
+            eff_artifact = purl.name if maven and purl.name else name
+            eff_version = version or (purl.version if purl and purl.version else "")
+            ga = f"{eff_group}:{eff_artifact}" if eff_group else eff_artifact
+            ready = bool(
+                maven
+                and (not group or purl.namespace == group)
+                and not (purl.version and version and purl.version != version)
+                and valid_part(purl.namespace)
+                and valid_part(purl.name)
+                and exact_version(eff_version)
+            )
+            ev = raw.get("evidence") if isinstance(raw.get("evidence"), dict) else {}
+            identities = list_field(ev, "identity")
+            techniques: list[str] = []
+            for ident in identities:
+                if isinstance(ident, dict):
+                    for m in list_field(ident, "methods"):
+                        if isinstance(m, dict) and m.get("technique") and m["technique"] not in techniques:
+                            techniques.append(str(m["technique"]))
+            pedigree = raw.get("pedigree") if isinstance(raw.get("pedigree"), dict) else {}
+            patches = list_field(pedigree, "patches")
+            out.append(
+                {
+                    "group": eff_group,
+                    "name": eff_artifact,
+                    "ga": ga,
+                    "version": eff_version,
+                    "purl": purl_str,
+                    "bom_ref": raw.get("bom-ref") or "",
+                    "ready": ready,
+                    "has_evidence": bool(identities),
+                    "has_pedigree": bool(patches),
+                    "techniques": techniques,
+                }
+            )
+            walk(list_field(raw, "components"), depth + 1)
+
+    walk(list_field(sbom, "components"))
+    meta = sbom.get("metadata") if isinstance(sbom.get("metadata"), dict) else {}
+    root = meta.get("component") if isinstance(meta.get("component"), dict) else {}
+    walk(list_field(root, "components"))
+    return out
+
+
+def diff_sbom_components(
+    before_components: list[dict[str, Any]],
+    after_components: list[dict[str, Any]],
+) -> dict[str, Any]:
+    """Compare component lists between pre-recovery and post-recovery SBOMs."""
+    before_by_ga: dict[str, list[dict[str, Any]]] = {}
+    after_by_ga: dict[str, list[dict[str, Any]]] = {}
+    for c in before_components:
+        before_by_ga.setdefault(c["ga"], []).append(c)
+    for c in after_components:
+        after_by_ga.setdefault(c["ga"], []).append(c)
+
+    rows: list[dict[str, Any]] = []
+    added = updated = unchanged = removed = 0
+    for ga in sorted(before_by_ga.keys() | after_by_ga.keys()):
+        b_list = before_by_ga.get(ga, [])
+        a_list = after_by_ga.get(ga, [])
+        b_vers = sorted({c["version"] for c in b_list if c["version"]})
+        a_vers = sorted({c["version"] for c in a_list if c["version"]})
+        b_ready = any(c["ready"] for c in b_list)
+        a_ready = any(c["ready"] for c in a_list)
+        sample = (a_list or b_list)[0]
+        if not b_list and a_list:
+            status = "added"
+            added += 1
+        elif b_list and not a_list:
+            status = "removed"
+            removed += 1
+        elif b_vers != a_vers or (not b_ready and a_ready):
+            status = "updated"
+            updated += 1
+        else:
+            status = "unchanged"
+            unchanged += 1
+        rows.append(
+            {
+                "ga": ga,
+                "name": sample["name"],
+                "group": sample["group"],
+                "before_versions": b_vers,
+                "after_versions": a_vers,
+                "before_ready": b_ready,
+                "after_ready": a_ready,
+                "purl": sample["purl"],
+                "status": status,
+                "has_evidence": any(c.get("has_evidence") for c in a_list),
+                "has_pedigree": any(c.get("has_pedigree") for c in a_list),
+                "techniques": sorted({t for c in a_list for t in c.get("techniques", [])}),
+            }
+        )
+    return {
+        "added_count": added,
+        "updated_count": updated,
+        "unchanged_count": unchanged,
+        "removed_count": removed,
+        "rows": rows,
+    }
 
 
 def prepare_export(document: dict) -> dict:

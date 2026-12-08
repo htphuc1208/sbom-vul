@@ -150,6 +150,71 @@ def annotate_advisory_equivalence(proposals: list[dict], results: dict[tuple[str
             prop["advisory_equivalence"] = "ADVISORY_AMBIGUOUS"
 
 
+def scan_sbom_multi_scanner(
+    runtime: Path,
+    sbom: dict[str, Any],
+    *,
+    selected_scanners: list[str] | None = None,
+) -> dict[str, Any]:
+    """Run real downstream scanners (OSV-Scanner, Trivy, Grype) on a plain CycloneDX SBOM (no VEX)."""
+    wanted = selected_scanners or ["osv", "trivy", "grype"]
+    out: dict[str, Any] = {}
+    adapters = {
+        "osv": OSVScannerAdapter(runtime / "osv-scanner", runtime / "osv"),
+        "trivy": TrivyAdapter(runtime / "trivy", runtime / "trivy-cache"),
+        "grype": GrypeAdapter(runtime / "grype", runtime / "grype-cache"),
+    }
+    for name in wanted:
+        adapter = adapters.get(name)
+        if not adapter or not adapter.available():
+            out[name] = {"available": False, "error": f"{name} chưa được cài đặt."}
+            continue
+        try:
+            res = adapter.scan_sbom(sbom)
+            out[name] = {
+                "available": True,
+                "count": len(res["findings"]),
+                "findings": res["findings"],
+            }
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as err:
+            out[name] = {"available": True, "error": str(err)[:300]}
+    return out
+
+
+def diff_scanner_results(
+    before_scanners: dict[str, Any],
+    after_scanners: dict[str, Any],
+) -> dict[str, Any]:
+    """Compute per-scanner Before (pre-recovery) vs After (post-recovery + VEX) CVE diffs."""
+    out: dict[str, Any] = {}
+    for name in dict.fromkeys([*before_scanners.keys(), *after_scanners.keys()]):
+        b = before_scanners.get(name) or {}
+        a = after_scanners.get(name) or {}
+        if not a.get("available") or a.get("error"):
+            out[name] = {
+                "available": bool(a.get("available")),
+                "error": a.get("error") or b.get("error") or "Chưa cài đặt.",
+            }
+            continue
+        b_findings = b.get("findings") or [] if (b.get("available") and not b.get("error")) else []
+        a_findings = a.get("findings") or []
+        b_ids = {f["cve_id"] for f in b_findings}
+        a_ids = {f["cve_id"] for f in a_findings}
+        out[name] = {
+            "available": True,
+            "before_error": b.get("error"),
+            "before_count": len(b_findings),
+            "after_no_vex_count": int(a.get("no_vex_count", len(a_findings))),
+            "after_confirmed_count": int(a.get("with_vex_confirmed", 0)),
+            "after_in_triage_count": int(a.get("with_vex_in_triage", 0)),
+            "newly_detected": sorted(a_ids - b_ids),
+            "removed_or_suppressed": sorted(b_ids - a_ids),
+            "suppressed_by_vex": list(a.get("suppressed_by_vex") or []),
+            "unchanged": sorted(b_ids & a_ids),
+        }
+    return out
+
+
 def scan_bundle_multi_scanner(
     runtime: Path,
     bundle: dict[str, Any],
@@ -202,6 +267,7 @@ def scan_bundle_multi_scanner(
                 "with_vex_confirmed": len(after_confirmed),
                 "with_vex_in_triage": len(after_triage),
                 "suppressed_by_vex": suppressed,
+                "no_vex_findings": no_vex["findings"],
                 "findings": with_vex["findings"],
             }
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as err:

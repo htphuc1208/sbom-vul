@@ -32,6 +32,8 @@ Nếu cần chạy trong CI/CD không qua giao diện web, xem CLI **`sbom-proof
   - OpenVEX v0.2.0 (`*.openvex.json` có `products[].subcomponents` cho **Grype**).
   - `osv-scanner.toml` (`[[IgnoredVulns]]` có guard chống xung đột nhiều phiên bản cùng GA cho **OSV-Scanner**).
   - **SARIF 2.1.0** (`/api/v1/analyses/{id}/exports/sarif`) tương thích GitHub Code Scanning.
+- **Đối chiếu SBOM & Quét lỗ hổng Trước / Sau (`#before-after`):** Tự động dựng SBOM trước khi khôi phục (giữ nguyên SBOM tải lên hoặc tạo SBOM *metadata-only* cho JAR-only) và chạy đồng thời **OSV-Scanner / Trivy / Grype** trên cả SBOM trước và sau khi khôi phục + VEX; hiển thị 2 cột song song component, danh sách CVE mới phát hiện (cứu FN), CVE đã lọc nhờ VEX (giảm FP), và trình xem JSON Trước / Sau trực tiếp (`/api/v1/analyses/{id}/sbom-diff`, xuất `cyclonedx-before`).
+- **Khám phá cấu trúc thư mục JAR trực tiếp (`#jar-explorer` & xem trước khi tải tệp):** Duyệt cây thư mục JAR không cần giải nén (`POST /api/v1/inspect-jar-tree`, `GET /api/v1/analyses/{id}/jar-tree`, `/jar-entry`), lọc nhanh `META-INF` / `Relocated` / `.class` / `Nested JAR`, đọc trực tiếp `MANIFEST.MF`, `pom.properties` và giải mã bytecode `.class` (phiên bản JDK, package bị relocate, danh sách method & hash chuẩn hóa).
 - **Multi-Scanner Offline:** OSV-Scanner 2.7.1, Trivy 0.76.2 và Grype 0.122.1 chạy offline với DB cục bộ kiểm tra SHA-256.
 - **Research Lab:** hiển thị trực tiếp 4 bộ thí nghiệm v3:
   - `pilot-ablation`: Ablation công bằng 2×2 với Unshade (`binary` & `source` truth).

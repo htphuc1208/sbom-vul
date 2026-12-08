@@ -4,7 +4,7 @@
   const {components, previous, proposals, advisories, hidden} = window.StudioFixtures;
   const routes = [
     ['Không gian làm việc', [['overview', 'Overview', '◫'], ['projects', 'Projects', '▤'], ['new', 'New Analysis', '+']]],
-    ['Phân tích', [['audit', 'SBOM Audit', '☷'], ['recovery', 'Recovery', '↻'], ['dependencies', 'Dependencies', '⌘'], ['vulnerabilities', 'Vulnerabilities', '◇'], ['remediation', 'Remediation', '↗']]],
+    ['Phân tích', [['before-after', 'Trước / Sau', '⇄'], ['jar-explorer', 'Cấu trúc JAR', '◰'], ['audit', 'SBOM Audit', '☷'], ['recovery', 'Recovery', '↻'], ['dependencies', 'Dependencies', '⌘'], ['vulnerabilities', 'Vulnerabilities', '◇'], ['remediation', 'Remediation', '↗']]],
     ['Quản lý', [['history', 'History', '◷'], ['lab', 'Research Lab', '⊹'], ['settings', 'Settings', '⚙']]],
   ];
   const routeNames = Object.fromEntries(routes.flatMap(([, items]) => items.map(([page, label]) => [page, label])));
@@ -772,8 +772,39 @@
     else render();
   }
 
+  function beforeAfter() {
+    const a = analysis();
+    if (!a?.example) return demoRequired('SBOM & Quét lỗ hổng: Trước vs Sau');
+    const model = compare(a, view.target);
+    const beforeItems = model.before || [];
+    const afterItems = model.after || [];
+    const beforeIds = new Set(beforeItems.map(c => c.id));
+    const beforeMatches = exactMatches(beforeItems);
+    const afterMatches = exactMatches(afterItems);
+    return pageHead('SBOM & Quét lỗ hổng: Trước vs Sau', contextName(), revisionSwitch() + btn('↓ Xuất báo cáo', 'exports')) +
+      `<div class="grid metrics">
+        ${metric('▤', 'Component Trước → Sau', `${beforeItems.length} → ${afterItems.length}`, `+${afterItems.filter(c => !beforeIds.has(c.id)).length} thành phần mới`)}
+        ${metric('⇤', 'Lỗ hổng trước khôi phục', beforeMatches.length, 'Quét trên SBOM gốc', 'amber')}
+        ${metric('⇥', 'Lỗ hổng sau khôi phục', afterMatches.length, 'Quét trên SBOM sau khôi phục', 'red')}
+        ${metric('+', 'Phát hiện mới', model.findings.filter(f => f.status === 'new').length, 'Lỗ hổng từng bị bỏ sót', 'green')}
+      </div>
+      <div class="compare-grid">
+        <div class="compare-pane before">${card('SBOM TRƯỚC khi khôi phục', `${beforeItems.length} component`, beforeItems.length ? table(['Component', 'Version', 'PURL'], beforeItems.map(c => [`<strong>${escape(c.name)}</strong>`, `<code>${escape(c.version || '—')}</code>`, `<code>${escape(c.purl || '—')}</code>`])) : '<p class="empty">Không có SBOM gốc.</p>')}</div>
+        <div class="compare-pane after">${card('SBOM SAU khi khôi phục', `${afterItems.length} component`, table(['Component', 'Version', 'Thay đổi'], afterItems.map(c => [`<strong>${escape(c.name)}</strong>`, `<code>${escape(c.version || '—')}</code>`, !beforeIds.has(c.id) ? pill('Mới khôi phục', 'green') : pill('Giữ nguyên', 'neutral')])))}</div>
+      </div>
+      <div class="compare-grid section-gap">
+        <div class="compare-pane before">${card('Quét lỗ hổng TRƯỚC khi khôi phục', `${beforeMatches.length} phát hiện`, beforeMatches.length ? table(['Advisory', 'Component', 'Mức độ'], beforeMatches.map(m => [`<code>${m.id}</code>`, escape(getComponent(m.component).name), pill(m.severity, severityColors[m.severity])])) : '<p class="empty">0 phát hiện trên SBOM gốc.</p>')}</div>
+        <div class="compare-pane after">${card('Quét lỗ hổng SAU khi khôi phục', `${afterMatches.length} phát hiện`, afterMatches.length ? table(['Advisory', 'Component', 'Mức độ', 'So với trước'], afterMatches.map(m => [`<code>${m.id}</code>`, escape(getComponent(m.component).name), pill(m.severity, severityColors[m.severity]), model.oldMatches.has(m.id) ? pill('Không đổi', 'neutral') : pill('Mới phát hiện', 'green')])) : '<p class="empty">0 phát hiện.</p>')}</div>
+      </div>`;
+  }
+
+  function jarExplorer() {
+    return pageHead('Cấu trúc thư mục JAR', contextName()) +
+      card('Khám phá file JAR', '', '<p class="empty">Chạy SBOM Studio bằng dịch vụ cục bộ (<code>python -m studio</code>) và tải tệp <code>.jar</code> để duyệt cây thư mục, kiểm tra <code>META-INF/pom.properties</code>, nhận diện package bị relocate và giải mã bytecode <code>.class</code>.</p>');
+  }
+
   const screens = {
-    overview, projects, new: newAnalysis, audit, recovery, dependencies,
+    overview, projects, new: newAnalysis, 'before-after': beforeAfter, 'jar-explorer': jarExplorer, audit, recovery, dependencies,
     vulnerabilities, remediation, history, lab: researchLab, settings,
   };
 

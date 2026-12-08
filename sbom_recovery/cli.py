@@ -385,15 +385,18 @@ def cmd_hunt(args: argparse.Namespace) -> int:
                 "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
             })
 
-    print(f"\n{'JAR':28s} | {'RECOVERED COMPONENT':34s} | {'VERSIONS':18s} | {'MATCH':10s} | {'HIDDEN':6s} | {'CVE PROOF'}")
-    print("-" * 132)
+    table_rows = []
     for r in hunt_rows:
         vers = ",".join(r["candidate_versions"][:2]) + ("+" if len(r["candidate_versions"]) > 2 else "")
         cve_s = ", ".join(f"{e['cve']}={e['state']}" + (f"({e['reachability']})" if e.get("reachability") else "") for e in r["vex"]) or "—"
-        print(
-            f"{r['jar'][:28]:28s} | {r['ga'][:34]:34s} | {vers[:18]:18s} | "
-            f"{r['matched']:10s} | {'YES' if r['hidden_from_pom'] else 'no':6s} | {cve_s}"
-        )
+        table_rows.append((r["jar"], r["ga"], vers, r["matched"], "YES" if r["hidden_from_pom"] else "no", cve_s))
+    # Column widths adapt to content (no truncation); the CVE column is last so it needs no padding.
+    heads = ("JAR", "RECOVERED COMPONENT", "VERSIONS", "MATCH", "HIDDEN")
+    widths = [max(len(h), *(len(row[i]) for row in table_rows)) if table_rows else len(h) for i, h in enumerate(heads)]
+    print("\n" + " | ".join(f"{h:{w}s}" for h, w in zip(heads, widths)) + " | CVE PROOF")
+    print("-" * (sum(widths) + 3 * len(widths) + 9))
+    for row in table_rows:
+        print(" | ".join(f"{c:{w}s}" for c, w in zip(row[:5], widths)) + f" | {row[5]}")
 
     summary = {"command": "hunt", "target": str(target), "jars_scanned": len(jars), "findings": hunt_rows}
     if args.emit_dir:

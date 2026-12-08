@@ -29,6 +29,17 @@ window.StudioLive = {
     let benchmark = null;
     let activeSuiteId = 'heldout-e2e';
     let activeScanner = 'trivy';
+    let baScanner = 'osv';
+    let baJsonOpen = false;
+    let baAfterDocTab = 'sbom';
+    let sbomDiffCache = {};
+    let jarTreeCache = {};
+    let jarEntryCache = {};
+    let jarExpanded = new Set(['META-INF']);
+    let jarFilter = 'all';
+    let jarSearch = '';
+    let jarSelectedPath = '';
+    let jarUploadPreview = null;
     let suiteCache = {};
     let timer;
     let generation = 0;
@@ -108,9 +119,192 @@ window.StudioLive = {
       if (tracking !== generation) return;
       row = latest;
       target = 'preview';
+      baJsonOpen = false;
+      baAfterDocTab = 'sbom';
+      jarExpanded = new Set(['META-INF']);
+      jarFilter = 'all';
+      jarSearch = '';
+      jarSelectedPath = '';
       localStorage.setItem('sbom-studio-live-selection', id);
       go(page);
       watch(tracking);
+    }
+
+    function formatBytes(bytes) {
+      const n = Number(bytes || 0);
+      if (n < 1024) return `${n} B`;
+      if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+      return `${(n / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
+    const RELOC_RE = /(?:shaded|relocat|repackaged|shadow|thirdparty|third_party|bundled|vendor|internal)/i;
+
+    function buildJarTrie(entries) {
+      const root = {name: '', path: '', isDir: true, size: 0, fileCount: 0, classCount: 0, hasReloc: false, children: new Map()};
+      for (const [entryPath, size] of entries || []) {
+        const parts = entryPath.split('/').filter(Boolean);
+        let cur = root;
+        const isCls = entryPath.toLowerCase().endsWith('.class');
+        const reloc = RELOC_RE.test(entryPath);
+        cur.fileCount += 1;
+        if (isCls) cur.classCount += 1;
+        if (reloc) cur.hasReloc = true;
+        let acc = '';
+        for (let i = 0; i < parts.length; i++) {
+          const part = parts[i];
+          const isFile = i === parts.length - 1;
+          acc = acc ? `${acc}/${part}` : part;
+          let child = cur.children.get(part);
+          if (!child) {
+            child = {name: part, path: acc, isDir: !isFile, size: isFile ? size : 0, fileCount: 0, classCount: 0, hasReloc: false, children: new Map()};
+            cur.children.set(part, child);
+          }
+          child.fileCount += 1;
+          if (isCls) child.classCount += 1;
+          if (reloc && !isFile && RELOC_RE.test(acc)) child.hasReloc = true;
+          cur = child;
+        }
+      }
+      return root;
+    }
+
+    function compactDir(node) {
+      let cur = node;
+      let label = node.name;
+      while (cur.isDir && cur.children.size === 1) {
+        const only = [...cur.children.values()][0];
+        if (!only.isDir) break;
+        label += '/' + only.name;
+        cur = only;
+      }
+      return {label, node: cur};
+    }
+
+    function filterJarEntries(entries, filter, query) {
+      const q = (query || '').trim().toLowerCase();
+      return (entries || []).filter(([p]) => {
+        const low = p.toLowerCase();
+        if (filter === 'meta' && !(low.startsWith('meta-inf/') || low.endsWith('pom.properties') || low.endsWith('pom.xml'))) return false;
+        if (filter === 'reloc' && !RELOC_RE.test(p)) return false;
+        if (filter === 'class' && !low.endsWith('.class')) return false;
+        if (filter === 'nested' && !low.endsWith('.jar')) return false;
+        if (q && !low.includes(q)) return false;
+        return true;
+      });
+    }
+
+    function fileTag(path) {
+      const low = path.toLowerCase();
+      if (low.endsWith('pom.properties') || low.endsWith('pom.xml') || low.endsWith('manifest.mf')) return '<span class="tree-tag meta">META</span>';
+      if (low.endsWith('.jar')) return '<span class="tree-tag jar">JAR</span>';
+      if (low.endsWith('.class')) return '<span class="tree-tag">CLASS</span>';
+      return '<span class="tree-tag">FILE</span>';
+    }
+
+    function renderJarTreeList(treeData, expandedSet, selectedPath, opts = {}) {
+      const filter = opts.filter || 'all';
+      const query = (opts.query || '').trim();
+      const toggleAction = opts.toggleAction || 'live-jar-toggle';
+      const selectAction = opts.selectAction || 'live-jar-select';
+      const filtered = filterJarEntries(treeData.entries, filter, query);
+      if (!filtered.length) return '<p class="empty">Không có tệp nào khớp bộ lọc hiện tại.</p>';
+
+      if (query || filter === 'class') {
+        const cap = 250;
+        const shown = filtered.slice(0, cap);
+        return shown.map(([p, sz]) =>
+          `<button class="tree-row${selectedPath === p ? ' selected' : ''}" type="button" data-action="${selectAction}" data-value="${escape(p)}">
+            ${fileTag(p)}<span class="tree-name" title="${escape(p)}">${escape(p)}</span><span class="tree-meta">${formatBytes(sz)}</span>
+          </button>`
+        ).join('') + (filtered.length > cap ? `<p class="muted" style="padding:8px 10px">Hiển thị ${cap}/${filtered.length} kết quả khớp. Nhập từ khóa chi tiết hơn để thu hẹp.</p>` : '');
+      }
+
+      const trie = filter === 'all' && opts.trie ? opts.trie : buildJarTrie(filtered);
+      const autoExpandAll = filter !== 'all' && filtered.length <= 200;
+      const lines = [];
+      const MAX_PER_DIR = 160;
+
+      function walk(dirNode, depth) {
+        const items = [...dirNode.children.values()].sort((a, b) => {
+          if (a.isDir !== b.isDir) return a.isDir ? -1 : 1;
+          if (a.name === 'META-INF') return -1;
+          if (b.name === 'META-INF') return 1;
+          return a.name.localeCompare(b.name);
+        });
+        const shown = items.slice(0, MAX_PER_DIR);
+        for (const item of shown) {
+          if (item.isDir) {
+            const {label, node: targetDir} = compactDir(item);
+            const open = autoExpandAll || expandedSet.has(targetDir.path);
+            const relocBadge = RELOC_RE.test(targetDir.path) ? '<span class="tree-tag reloc">Relocated</span>' : '';
+            lines.push(
+              `<button class="tree-row" type="button" style="padding-left:${depth * 14 + 8}px" data-action="${toggleAction}" data-value="${escape(targetDir.path)}">
+                <span class="tree-caret">${open ? '▾' : '▸'}</span><span class="tree-tag dir">DIR</span>
+                <span class="tree-name" title="${escape(targetDir.path)}/">${escape(label)}/</span>
+                ${relocBadge}<span class="tree-meta">${targetDir.fileCount} tệp</span>
+              </button>`
+            );
+            if (open) walk(targetDir, depth + 1);
+          } else {
+            lines.push(
+              `<button class="tree-row${selectedPath === item.path ? ' selected' : ''}" type="button" style="padding-left:${depth * 14 + 22}px" data-action="${selectAction}" data-value="${escape(item.path)}">
+                ${fileTag(item.path)}<span class="tree-name" title="${escape(item.path)}">${escape(item.name)}</span>
+                <span class="tree-meta">${formatBytes(item.size)}</span>
+              </button>`
+            );
+          }
+        }
+        if (items.length > MAX_PER_DIR) {
+          lines.push(`<div class="muted" style="padding:4px 10px 4px ${(depth + 1) * 14 + 8}px;font-size:11px">… và ${items.length - MAX_PER_DIR} mục khác (dùng ô tìm kiếm để lọc nhanh)</div>`);
+        }
+      }
+      walk(trie, 0);
+      return lines.join('');
+    }
+
+    async function loadJarTree(id) {
+      if (jarTreeCache[id]) return jarTreeCache[id];
+      jarTreeCache[id] = {loading: true};
+      try {
+        const data = await request(`/analyses/${id}/jar-tree`);
+        jarTreeCache[id] = {tree: data, trie: buildJarTrie(data.entries)};
+      } catch (err) {
+        jarTreeCache[id] = {error: err.message};
+      }
+      return jarTreeCache[id];
+    }
+
+    async function loadJarEntry(id, path) {
+      const key = `${id}:${path}`;
+      if (jarEntryCache[key]) return jarEntryCache[key];
+      jarEntryCache[key] = {loading: true};
+      try {
+        jarEntryCache[key] = await request(`/analyses/${id}/jar-entry?` + new URLSearchParams({path}));
+      } catch (err) {
+        jarEntryCache[key] = {error: err.message};
+      }
+      return jarEntryCache[key];
+    }
+
+    async function loadSbomDiff() {
+      if (!row || row.status !== 'complete') return null;
+      const key = `${row.id}:${row.revision}:${target}`;
+      if (sbomDiffCache[key]) return sbomDiffCache[key];
+      const data = await request(`/analyses/${row.id}/sbom-diff?target=${target}`);
+      sbomDiffCache[key] = data;
+      return data;
+    }
+
+    function sevTone(sev) {
+      const s = String(sev || '').toLowerCase();
+      if (s === 'critical') return 'red';
+      if (s === 'high') return 'amber';
+      return 'neutral';
+    }
+
+    function formatCvePills(ids, tone, prefix = '') {
+      if (!ids?.length) return '<span class="muted">—</span>';
+      return `<div class="cve-list">${ids.map(id => status(prefix + id, tone)).join('')}</div>`;
     }
 
     function watch(tracking) {
@@ -185,33 +379,496 @@ window.StudioLive = {
     function overview() {
       const unavailable = available('Tổng quan SBOM', link('+ Phân tích mới', 'new', 'button primary'));
       if (unavailable) return unavailable;
-      const {audit, baseline, variants, impact, scan_error: scanError, proposals, outer_identity: outer, vex_evidence: vex = [], emission_policy: ep} = row.payload;
+      const {audit, baseline, variants, impact, scan_error: scanError, proposals, outer_identity: outer, vex_evidence: vex = [], emission_policy: ep, before_after: ba} = row.payload;
       const items = variants[target].components;
       const score = impact[target];
       const ready = countReady(items);
       const filename = Object.values(row.config.inputs).map(file => file.name).join(' + ');
       const eqReady = proposals.filter(p => ['SINGLETON', 'ADVISORY_EQUIVALENT'].includes(p.advisory_equivalence)).length;
-      const totals = table(['Chỉ số', 'SBOM gốc', 'Phiên bản đang xem'], [
-        ['Đủ tọa độ để quét', baseline ? countReady(audit.components) : '—', ready],
-        ['Đã quét bằng OSV', score.assessed.before ?? '—', score.assessed.after],
-        ['Cặp component–advisory', baseline && !scanError ? score.totals.before : '—', scanError ? '—' : score.totals.after],
+      const baBefore = ba?.before;
+      const baAfter = ba?.after?.[target];
+      const primarySc = baAfter ? Object.keys(baAfter.scanner_diff || {}).find(k => baAfter.scanner_diff[k]?.available && !baAfter.scanner_diff[k]?.error) : null;
+      const primaryDiff = primarySc ? baAfter.scanner_diff[primarySc] : null;
+      const primaryAfterActive = primaryDiff ? (primaryDiff.after_confirmed_count + primaryDiff.after_in_triage_count) : null;
+      const totals = table(['Chỉ số', 'Trước khôi phục', 'Sau khôi phục'], [
+        ['Component trong SBOM', baBefore ? baBefore.component_count : (baseline ? audit.components.length : '—'), baAfter ? baAfter.component_count : items.length],
+        ['Đủ tọa độ để quét', baBefore ? countReady(baBefore.components || []) : (baseline ? countReady(audit.components) : '—'), ready],
+        [primarySc ? `Lỗ hổng (${primarySc.toUpperCase()} + VEX)` : 'Cặp component–advisory', primaryDiff ? primaryDiff.before_count : (baseline && !scanError ? score.totals.before : '—'), primaryDiff ? `${primaryAfterActive} (${primaryDiff.after_confirmed_count} khẳng định · ${primaryDiff.after_in_triage_count} triage · ${primaryDiff.suppressed_by_vex.length} lọc VEX)` : (scanError ? '—' : score.totals.after)],
         ['Đề xuất tương đương advisory', '—', proposals.length ? `${eqReady}/${proposals.length}` : '—'],
         ['Bằng chứng VEX mức method', '—', vex.length],
       ]);
       const waiting = proposals.filter(p => !row.decisions[p.id] || row.decisions[p.id].action === 'defer');
       return pageHead('Tổng quan SBOM', context(), overhead()) +
         `<section class="hero"><div><div class="hero-kicker">Phân tích hiện tại · ${escape(ep || 'P4_representative_vex')}</div><h2>${escape(filename)}</h2>
-        <p>${modes[row.config.mode][0]} · ${row.config.workflow === 'audit' ? 'Chỉ kiểm định' : 'Kiểm định và khôi phục'} · Revision ${row.revision}</p></div>${link('Mở SBOM Audit →', 'audit')}</section>
-        <div class="grid metrics">${metric('▤','Component',items.length,baseline ? `${audit.components.length} trong SBOM gốc` : 'Inventory từ JAR')}
+        <p>${modes[row.config.mode][0]} · ${row.config.workflow === 'audit' ? 'Chỉ kiểm định' : 'Kiểm định và khôi phục'} · Revision ${row.revision}</p></div>
+        <div class="actions">${link('⇄ Xem Trước / Sau', 'before-after', 'button primary')}${row.config?.inputs?.jar ? link('◰ Cấu trúc JAR', 'jar-explorer') : ''}${link('Mở SBOM Audit →', 'audit')}</div></section>
+        <div class="grid metrics">${metric('▤','Component (Trước → Sau)',baBefore && baAfter ? `${baBefore.component_count} → ${baAfter.component_count}` : items.length, baAfter ? `+${baAfter.component_diff.added_count} ẩn / mới khôi phục` : (baseline ? `${audit.components.length} trong SBOM gốc` : 'Inventory từ JAR'))}
         ${metric('✓','Đủ dữ liệu để quét',items.length ? Math.round(ready / items.length * 100) + '%' : '—', `${ready}/${items.length} component`, 'green')}
-        ${metric('◈','Bằng chứng Method-VEX',vex.length, vex.filter(v => ['resolved_with_pedigree','not_affected'].includes(v.state)).length + ' ca sạch / backport', 'green')}
-        ${metric('↑','Phát hiện advisory',scanError ? '—' : score.totals.after,'Cặp component–advisory','red')}</div>
+        ${metric('◈','Bằng chứng Method-VEX',vex.filter(v => v.state !== 'in_triage').length || vex.length, vex.filter(v => ['resolved_with_pedigree','not_affected'].includes(v.state)).length + ' đã vá / backport · ' + vex.filter(v => v.state === 'affected').length + ' xác nhận lỗi', 'green')}
+        ${metric('↑', primarySc ? `CVE Trước → Sau (${primarySc.toUpperCase()})` : 'Phát hiện advisory', primaryDiff ? `${primaryDiff.before_count} → ${primaryAfterActive}` : (scanError ? '—' : score.totals.after), primaryDiff ? `+${primaryDiff.newly_detected.length} mới · −${primaryDiff.removed_or_suppressed.length} đã lọc VEX` : 'Cặp component–advisory', primaryDiff?.removed_or_suppressed?.length ? 'green' : 'red')}</div>
         ${outer ? `<div class="section-gap">${outerCard(outer)}</div>` : ''}
-        <div class="grid two section-gap">${card('Tác động của khôi phục', `Snapshot OSV Maven · ${clip(row.config.snapshot?.sha256)}`,
-          (scanError ? `<p class="callout warning">${escape(scanError)}</p>` : '') + totals, choice())}
+        <div class="grid two section-gap">${card('Tác động của khôi phục (Trước vs Sau)', `Snapshot OSV Maven · ${clip(row.config.snapshot?.sha256)}`,
+          (scanError ? `<p class="callout warning">${escape(scanError)}</p>` : '') + totals +
+          `<div class="chart-foot">${link('Mở so sánh chi tiết SBOM & Quét lỗ hổng Trước / Sau →', 'before-after', 'text-link')}</div>`, choice())}
         ${card('Hàng đợi kiểm duyệt', `${waiting.length} đề xuất cần xem xét`,
           waiting.slice(0, 5).map(p => rowDetail(escape(p.name), escape(p.reason), btn('Bằng chứng', 'live-evidence', p.id, 'quiet concise'))).join('') ||
           '<p class="empty">Chưa có đề xuất cần xem xét.</p>', link('Recovery →', 'recovery', 'text-link'))}</div>`;
+    }
+
+    function beforeAfter() {
+      const unavailable = available('SBOM & Quét lỗ hổng: Trước vs Sau', link('+ Phân tích mới', 'new', 'button primary'));
+      if (unavailable) return unavailable;
+      const {before_after: ba, vex_evidence: vex = [], emission_policy: ep} = row.payload;
+      const actionsHead = choice() + (row.config?.inputs?.jar ? link('◰ Cấu trúc JAR', 'jar-explorer') : '') + btn('↓ SBOM trước', 'live-export', 'cyclonedx-before') + btn('↓ SBOM sau', 'live-export', 'cyclonedx') + btn('↓ Xuất đầy đủ', 'live-exports');
+      if (!ba || !ba.after?.[target]) {
+        return pageHead('SBOM & Quét lỗ hổng: Trước vs Sau', context(), actionsHead) +
+          card('Lượt phân tích cũ chưa có dữ liệu đối chiếu Trước / Sau', '',
+            `<p class="callout warning">Lượt phân tích này được lưu trước khi bổ sung chế độ quét song song SBOM trước và sau khôi phục. Hãy chạy lại một lượt phân tích mới để xem đủ bảng quét đa scanner Trước / Sau.</p>
+            <div class="actions section-gap">${link('+ Phân tích mới', 'new', 'button primary')}${btn(baJsonOpen ? 'Ẩn JSON SBOM' : 'Xem JSON SBOM Trước / Sau', 'live-ba-json-toggle')}</div>`) +
+          (baJsonOpen ? renderSbomJsonComparison() : '');
+      }
+
+      const before = ba.before;
+      const after = ba.after[target];
+      const cdiff = after.component_diff || {added_count: 0, updated_count: 0, unchanged_count: 0, removed_count: 0, rows: []};
+      const sdiffMap = after.scanner_diff || {};
+      const scannerNames = Object.keys(sdiffMap);
+      const validScanners = scannerNames.filter(k => sdiffMap[k]?.available && !sdiffMap[k]?.error);
+      if (!validScanners.includes(baScanner)) baScanner = validScanners[0] || scannerNames[0] || 'osv';
+      const activeDiff = sdiffMap[baScanner] || {};
+      const beforeSc = (before.scanners || {})[baScanner] || {};
+      const afterSc = (after.scanners || {})[baScanner] || {};
+
+      const beforeSourceLabel = before.source === 'uploaded_sbom'
+        ? 'SBOM gốc do người dùng tải lên (chưa khôi phục bytecode, chưa có VEX)'
+        : 'Metadata-only JAR (chỉ đọc pom.properties / nested JAR — chưa đọc bytecode, chưa có VEX)';
+
+      const diffByGa = Object.fromEntries((cdiff.rows || []).map(r => [r.ga, r]));
+      const vexByCve = {};
+      for (const v of vex) {
+        if (v.cve) vexByCve[v.cve] = v;
+        if (v.osv_id) vexByCve[v.osv_id] = v;
+      }
+
+      const summaryRows = scannerNames.map(name => {
+        const d = sdiffMap[name] || {};
+        if (!d.available || d.error) {
+          return [`<strong>${escape(name.toUpperCase())}</strong>`, '—', '—', '—', '—', status(d.error || 'Chưa cài', 'neutral')];
+        }
+        const afterTotal = d.after_confirmed_count + d.after_in_triage_count;
+        return [
+          `<strong>${escape(name.toUpperCase())}</strong>`,
+          status(String(d.before_count), d.before_count ? 'amber' : 'neutral'),
+          String(d.after_no_vex_count),
+          `<strong>${afterTotal}</strong> ` +
+            status(`${d.after_confirmed_count} khẳng định`, d.after_confirmed_count ? 'red' : 'green') +
+            (d.after_in_triage_count ? ' ' + status(`${d.after_in_triage_count} triage`, 'amber') : ''),
+          formatCvePills(d.newly_detected, 'red', '+'),
+          formatCvePills(d.removed_or_suppressed, 'green', '−'),
+        ];
+      });
+
+      const beforeCompRows = (before.components || []).map(c => [
+        `<strong>${escape(c.ga)}</strong>`,
+        `<code>${escape(c.version || '—')}</code>`,
+        `<code>${escape(c.purl || '—')}</code>`,
+      ]);
+
+      const afterCompRows = (after.components || []).map(c => {
+        const dr = diffByGa[c.ga];
+        let diffBadge = status('Giữ nguyên', 'neutral');
+        if (dr?.status === 'added') diffBadge = status('Ẩn / Mới khôi phục', 'green');
+        else if (dr?.status === 'updated') {
+          const bv = dr.before_versions?.join(', ') || '—';
+          diffBadge = status(`Cập nhật (${bv} → ${c.version || '—'})`, 'amber');
+        }
+        const tags = [];
+        if (c.techniques?.includes('binary-analysis')) tags.push(status('Bytecode', ''));
+        if (c.techniques?.includes('manifest-analysis')) tags.push(status('Metadata', 'neutral'));
+        if (c.has_pedigree) tags.push(status('Pedigree', 'green'));
+        return [
+          `<strong>${escape(c.ga)}</strong>`,
+          `<code>${escape(c.version || '—')}</code>`,
+          diffBadge,
+          tags.length ? `<div class="cve-list">${tags.join('')}</div>` : '<span class="muted">—</span>',
+        ];
+      });
+
+      const beforeFindings = (beforeSc.available && !beforeSc.error) ? (beforeSc.findings || []) : [];
+      const afterFindings = (afterSc.available && !afterSc.error) ? (afterSc.findings || []) : [];
+      const afterNoVexFindings = (afterSc.available && !afterSc.error) ? (afterSc.no_vex_findings || []) : [];
+      const afterActiveIds = new Set(afterFindings.map(f => f.cve_id));
+      const newIdSet = new Set(activeDiff.newly_detected || []);
+      const removedIdSet = new Set(activeDiff.removed_or_suppressed || []);
+      const suppressedIdSet = new Set(activeDiff.suppressed_by_vex || []);
+
+      const beforeFindingsSorted = [...beforeFindings].sort((a, b) => {
+        const scoreOf = f => {
+          if (removedIdSet.has(f.cve_id)) return 0;
+          const ve = vexByCve[f.cve_id] || (f.aliases || []).map(x => vexByCve[x]).find(Boolean);
+          if (ve && ve.state === 'affected') return 1;
+          return 2;
+        };
+        return scoreOf(a) - scoreOf(b) || a.cve_id.localeCompare(b.cve_id);
+      });
+
+      const beforeScanRows = beforeFindingsSorted.map(f => {
+        const ve = vexByCve[f.cve_id] || (f.aliases || []).map(x => vexByCve[x]).find(Boolean);
+        let outcome = status('Cần rà soát (In-Triage)', 'amber');
+        if (removedIdSet.has(f.cve_id)) outcome = status('Cảnh báo giả — đã loại nhờ VEX', 'green');
+        else if (ve?.state === 'affected') outcome = status('Xác nhận còn lỗi thật', 'red');
+        return [
+          `<code>${escape(f.cve_id)}</code>`,
+          `<strong>${escape(f.component_ga || '—')}</strong>`,
+          `<code>${escape(f.component_version || '—')}</code>`,
+          status(f.severity || 'Unknown', sevTone(f.severity)),
+          outcome,
+        ];
+      });
+
+      const afterRowItems = [];
+      // Put VEX-suppressed findings at priority 0 so eliminated FPs appear right at the top!
+      for (const f of afterNoVexFindings) {
+        if (!afterActiveIds.has(f.cve_id) && suppressedIdSet.has(f.cve_id)) {
+          const ve = vexByCve[f.cve_id] || (f.aliases || []).map(a => vexByCve[a]).find(Boolean);
+          afterRowItems.push({
+            priority: 0,
+            id: f.cve_id,
+            cells: [
+              `<code>${escape(f.cve_id)}</code>`,
+              `<strong>${escape(f.component_ga || '—')}</strong>`,
+              `<code>${escape(f.component_version || '—')}</code>`,
+              status(f.severity || 'Unknown', 'neutral'),
+              `<div class="cve-list">${status('Đã lọc nhờ VEX (Giảm FP)', 'green')}${ve ? status(vexLabels[ve.state] || ve.state, 'green') : ''}</div>` +
+                (ve?.detail ? `<span class="subline">${escape(ve.detail)}</span>` : ''),
+            ],
+          });
+        }
+      }
+      for (const f of afterFindings) {
+        const ve = vexByCve[f.cve_id] || (f.aliases || []).map(a => vexByCve[a]).find(Boolean);
+        const badges = [];
+        if (newIdSet.has(f.cve_id)) badges.push(status('Mới phát hiện (Cứu FN)', 'red'));
+        else badges.push(status('Giữ nguyên', 'neutral'));
+        if (f.status === 'in_triage') badges.push(status('In-Triage', 'amber'));
+        if (ve) badges.push(status(vexLabels[ve.state] || ve.state, accent[ve.state] || 'neutral'));
+        if (ve?.reachability) badges.push(status(ve.reachability, ve.reachability === 'UNREACHABLE_STATIC' ? 'amber' : 'red'));
+        const prio = (ve?.state === 'affected' || f.status === 'affected') ? 1 : 2;
+        afterRowItems.push({
+          priority: prio,
+          id: f.cve_id,
+          cells: [
+            `<code>${escape(f.cve_id)}</code>`,
+            `<strong>${escape(f.component_ga || '—')}</strong>`,
+            `<code>${escape(f.component_version || '—')}</code>`,
+            status(f.severity || 'Unknown', sevTone(f.severity)),
+            `<div class="cve-list">${badges.join('')}</div>` +
+              (ve?.state === 'affected' && ve?.detail ? `<span class="subline">${escape(ve.detail)}</span>` : ''),
+          ],
+        });
+      }
+      const afterScanRows = afterRowItems
+        .sort((a, b) => a.priority - b.priority || a.id.localeCompare(b.id))
+        .map(item => item.cells);
+
+      const scannerTabs = scannerNames.map(s =>
+        `<button class="button concise ${s === baScanner ? 'active' : ''}" type="button" data-action="live-ba-scanner" data-value="${escape(s)}">${escape(s.toUpperCase())}</button>`
+      ).join('');
+
+      const beforeScanBody = beforeSc.error
+        ? `<p class="callout warning">${escape(beforeSc.error)}</p>`
+        : beforeScanRows.length
+          ? table(['CVE', 'Component', 'Version', 'Mức độ', 'Đối chiếu sau'], beforeScanRows)
+          : (activeDiff.newly_detected?.length
+            ? `<p class="callout danger"><strong>Bỏ lọt lỗ hổng (False Negative):</strong> ${escape(baScanner.toUpperCase())} báo <strong>0 lỗ hổng</strong> trên SBOM trước khôi phục, nhưng thực tế bỏ sót <strong>${activeDiff.newly_detected.length} CVE</strong> (${escape(activeDiff.newly_detected.join(', '))}) nằm trong thư viện bị ẩn!</p>`
+            : '<p class="empty">0 lỗ hổng trên SBOM trước khi khôi phục.</p>');
+
+      const afterScanBanners = [];
+      if (activeDiff.newly_detected?.length) {
+        afterScanBanners.push(`<p class="callout card-head">Khôi phục thành phần ẩn giúp phát hiện thêm <strong>${activeDiff.newly_detected.length} lỗ hổng</strong> từng bị bỏ sót: <strong>${escape(activeDiff.newly_detected.join(', '))}</strong>.</p>`);
+      }
+      if (activeDiff.removed_or_suppressed?.length) {
+        afterScanBanners.push(`<p class="callout success card-head">Đã loại <strong>${activeDiff.removed_or_suppressed.length} cảnh báo giả</strong> nhờ bằng chứng Method-VEX / khôi phục: <strong>${escape(activeDiff.removed_or_suppressed.join(', '))}</strong>.</p>`);
+      }
+      const afterScanBanner = afterScanBanners.join('');
+
+      const afterScanBody = afterSc.error
+        ? `<p class="callout warning">${escape(afterSc.error)}</p>`
+        : afterScanBanner + (afterScanRows.length
+          ? table(['CVE', 'Component', 'Version', 'Mức độ', 'Trạng thái & Method-VEX'], afterScanRows)
+          : '<p class="empty">0 lỗ hổng khẳng định sau khi khôi phục + VEX.</p>');
+
+      const activeAfterTotal = (activeDiff.available && !activeDiff.error)
+        ? (activeDiff.after_confirmed_count + activeDiff.after_in_triage_count)
+        : '—';
+
+      return pageHead('SBOM & Quét lỗ hổng: Trước vs Sau', context() + ' · ' + escape(ep || 'P4_representative_vex'), actionsHead) +
+        `<div class="grid metrics">
+          ${metric('▤', 'Component Trước → Sau', `${before.component_count} → ${after.component_count}`, `+${cdiff.added_count} ẩn/mới · ${cdiff.updated_count} cập nhật`, cdiff.added_count ? 'green' : '')}
+          ${metric('⇤', `CVE TRƯỚC (${baScanner.toUpperCase()})`, activeDiff.available && !activeDiff.error ? activeDiff.before_count : '—', 'Quét trực tiếp SBOM trước khôi phục', 'amber')}
+          ${metric('⇥', `CVE SAU (${baScanner.toUpperCase()} + VEX)`, activeAfterTotal, `${activeDiff.after_confirmed_count ?? 0} khẳng định · ${activeDiff.after_in_triage_count ?? 0} in-triage · ${activeDiff.suppressed_by_vex?.length ?? 0} lọc VEX`, activeDiff.after_confirmed_count ? 'red' : 'green')}
+          ${metric('⇄', `Chênh lệch (${baScanner.toUpperCase()})`, activeDiff.available && !activeDiff.error ? `+${activeDiff.newly_detected.length} / −${activeDiff.removed_or_suppressed.length}` : '—', 'Phát hiện mới (cứu FN) / Đã lọc (giảm FP)', 'green')}
+        </div>` +
+        `<div class="section-gap">${card('Tổng hợp quét lỗ hổng đa Scanner (Trước vs Sau khôi phục)',
+          'Cùng bộ scanner thực tế (OSV-Scanner / Trivy / Grype) chạy trực tiếp trên SBOM trước và sau khi khôi phục + VEX',
+          summaryRows.length ? table(['Scanner', 'Trước khôi phục', 'Sau khôi phục (chưa VEX)', 'Sau khôi phục (+ VEX)', 'Mới phát hiện (Cứu FN)', 'Đã lọc / loại (Giảm FP)'], summaryRows) : '<p class="empty">Chưa có scanner nào được cấu hình.</p>')}</div>` +
+        `<div class="compare-grid section-gap">
+          <div class="compare-pane before">${card(`SBOM TRƯỚC khi khôi phục (${before.component_count} component)`, beforeSourceLabel,
+            beforeCompRows.length
+              ? table(['Component (GA)', 'Version', 'PURL'], beforeCompRows)
+              : '<p class="callout warning">Không đọc được tọa độ Maven nào từ metadata JAR trước khôi phục (thiếu <code>pom.properties</code> hoặc thư viện bị đóng gói gộp/ẩn).</p>',
+            btn('↓ .before.cdx.json', 'live-export', 'cyclonedx-before', 'quiet concise'))}</div>
+          <div class="compare-pane after">${card(`SBOM SAU khi khôi phục (${after.component_count} component)`, `CycloneDX ${escape(after.spec_version)} · ${escape(after.policy)} · ${after.vex_count} bằng chứng Method-VEX`,
+            afterCompRows.length
+              ? table(['Component (GA)', 'Version', 'So với trước', 'Bằng chứng'], afterCompRows)
+              : '<p class="empty">Chưa có component nào trong phiên bản đang xem.</p>',
+            btn('↓ .cdx.json', 'live-export', 'cyclonedx', 'quiet concise'))}</div>
+        </div>` +
+        `<div class="section-gap"><div class="card-head"><div><h2>Chi tiết kết quả quét lỗ hổng: Trước vs Sau</h2><p class="muted">Chọn scanner để đối chiếu từng CVE phát hiện trên SBOM trước và sau khi khôi phục</p></div><div class="tab-bar" style="margin-bottom:0">${scannerTabs}</div></div>
+        <div class="compare-grid">
+          <div class="compare-pane before">${card(`Quét lỗ hổng TRƯỚC khôi phục · ${baScanner.toUpperCase()}`, `${beforeFindings.length} phát hiện từ SBOM trước khôi phục`, beforeScanBody)}</div>
+          <div class="compare-pane after">${card(`Quét lỗ hổng SAU khôi phục (+ VEX) · ${baScanner.toUpperCase()}`, `${activeDiff.after_confirmed_count ?? afterFindings.length} khẳng định · ${activeDiff.after_in_triage_count ?? 0} in-triage · ${activeDiff.suppressed_by_vex?.length ?? 0} đã lọc VEX`, afterScanBody)}</div>
+        </div></div>` +
+        `<div class="section-gap">${card('Nội dung file SBOM CycloneDX JSON (Trước vs Sau)',
+          'Xem trực tiếp file CycloneDX JSON gốc và CycloneDX 1.6 + VEX sau khôi phục',
+          baJsonOpen ? renderSbomJsonComparison() : '<p class="empty">Bấm nút bên phải để tải và đối chiếu trực tiếp nội dung JSON của SBOM trước và sau khi khôi phục.</p>',
+          btn(baJsonOpen ? 'Ẩn JSON' : 'Xem JSON Trước / Sau', 'live-ba-json-toggle', '', baJsonOpen ? '' : 'primary'))}</div>`;
+    }
+
+    function renderSbomJsonComparison() {
+      const key = `${row.id}:${row.revision}:${target}`;
+      const diff = sbomDiffCache[key];
+      if (!diff) return '<p class="empty">Đang tải nội dung SBOM JSON…</p>';
+      const beforeText = JSON.stringify(diff.before_sbom, null, 2);
+      const docTabs = [
+        ['sbom', 'SBOM sau (CycloneDX 1.6)', diff.after_sbom ? JSON.stringify(diff.after_sbom, null, 2) : ''],
+        ['cyclonedx_vex', 'CycloneDX VEX', diff.cyclonedx_vex ? JSON.stringify(diff.cyclonedx_vex, null, 2) : '// Không có CycloneDX VEX rời cho chính sách hoặc artifact này.'],
+        ['openvex', 'OpenVEX', diff.openvex ? JSON.stringify(diff.openvex, null, 2) : '// Không có OpenVEX cho chính sách hoặc artifact này.'],
+        ['osv_toml', 'OSV TOML', diff.osv_toml || '# Không có quy tắc lọc OSV-Scanner TOML cho artifact này.'],
+      ];
+      const currentTab = docTabs.find(([id]) => id === baAfterDocTab) || docTabs[0];
+      const tabButtons = docTabs.map(([id, label]) =>
+        `<button class="button concise ${id === currentTab[0] ? 'active' : ''}" type="button" data-action="live-ba-doc-tab" data-value="${id}">${escape(label)}</button>`
+      ).join('');
+      return `<div class="compare-grid">
+        <div class="compare-pane before">
+          <div class="card-head"><div><h3>SBOM TRƯỚC khôi phục (${escape(diff.before_source === 'uploaded_sbom' ? 'Tệp tải lên' : 'Metadata JAR')})</h3></div>
+          <div class="actions">${btn('Sao chép', 'live-ba-copy', 'before', 'quiet concise')}${btn('↓ Tải', 'live-export', 'cyclonedx-before', 'quiet concise')}</div></div>
+          <pre class="code-box">${escape(beforeText)}</pre>
+        </div>
+        <div class="compare-pane after">
+          <div class="card-head"><div class="sub-tabs" style="margin-bottom:0">${tabButtons}</div>
+          <div class="actions">${btn('Sao chép', 'live-ba-copy', 'after', 'quiet concise')}${btn('↓ Tải', 'live-export', currentTab[0] === 'sbom' ? 'cyclonedx' : currentTab[0] === 'cyclonedx_vex' ? 'cyclonedx-vex' : currentTab[0] === 'openvex' ? 'openvex' : 'osv-toml', 'quiet concise')}</div></div>
+          <pre class="code-box">${escape(currentTab[2])}</pre>
+        </div>
+      </div>`;
+    }
+
+    function renderJarEntryPanel(tree, entry) {
+      const s = tree.summary || {};
+      if (!jarSelectedPath) {
+        const quickLinks = [];
+        if (s.manifest_path) quickLinks.push(btn('META-INF/MANIFEST.MF', 'live-jar-select', s.manifest_path, 'concise'));
+        for (const p of (s.pom_properties || []).slice(0, 6)) {
+          quickLinks.push(btn(p.replace('META-INF/maven/', ''), 'live-jar-select', p, 'concise'));
+        }
+        const relocRows = (s.relocated_prefixes || []).map(r => [
+          `<code>${escape(r.prefix)}/</code>`,
+          status(`${r.class_count} class`, 'amber'),
+          btn('Mở nhánh', 'live-jar-jump', r.prefix, 'quiet concise'),
+        ]);
+        const pkgRows = (s.top_packages || []).map(r => [
+          `<code>${escape(r.prefix)}/</code>`,
+          String(r.class_count),
+          btn('Lọc', 'live-jar-jump', r.prefix, 'quiet concise'),
+        ]);
+        return `<div class="stack">
+          ${quickLinks.length ? `<div><h3>Mở nhanh tệp metadata</h3><div class="chip-bar section-gap">${quickLinks.join('')}</div></div>` : ''}
+          ${s.manifest_preview ? `<div><h3>Nội dung META-INF/MANIFEST.MF</h3><pre class="code-box" style="max-height:170px;margin-top:6px">${escape(s.manifest_preview)}</pre></div>` : ''}
+          ${relocRows.length ? `<div><h3>Nhánh package nghi bị đổi tên (Relocated / Shaded)</h3>${table(['Đường dẫn tiền tố', 'Số .class', ''], relocRows)}</div>` : ''}
+          ${pkgRows.length ? `<div><h3>Các package .class chính</h3>${table(['Package', 'Số .class', ''], pkgRows)}</div>` : ''}
+        </div>`;
+      }
+
+      if (!entry || entry.loading) return `<p class="empty">Đang đọc <code>${escape(jarSelectedPath)}</code>…</p>`;
+      if (entry.error) return `<p class="callout warning">${escape(entry.error)}</p>`;
+
+      if (entry.kind === 'text') {
+        return `<div class="stack">
+          <div class="card-head" style="margin-bottom:0"><div><code>${escape(entry.path)}</code><span class="subline">${formatBytes(entry.size)}${entry.truncated ? ' · Cắt hiển thị ở 128 KB' : ''}</span></div>
+          ${btn('Về tóm tắt', 'live-jar-select', '', 'quiet concise')}</div>
+          <pre class="code-box">${escape(entry.content || '(tệp trống)')}</pre>
+        </div>`;
+      }
+
+      if (entry.kind === 'class') {
+        const ci = entry.class_info;
+        const mRows = (ci.methods || []).map(m => [
+          `<strong>${escape(m.name)}</strong>${m.synthetic ? ' ' + status('synthetic', 'neutral') : ''}`,
+          `<code>${escape(m.desc)}</code>`,
+          `<code>${escape(m.norm_hash || '—')}</code>`,
+          `<code>${escape(m.raw_hash || '—')}</code>`,
+          String(m.calls_count || 0),
+        ]);
+        return `<div class="stack">
+          <div class="card-head" style="margin-bottom:0"><div><code>${escape(entry.path)}</code><span class="subline">Giải mã bytecode thuần Python · ${formatBytes(entry.size)}</span></div>
+          ${btn('Về tóm tắt', 'live-jar-select', '', 'quiet concise')}</div>
+          <dl class="dl">
+            <dt>Internal Name</dt><dd><code>${escape(ci.internal_name)}</code>${RELOC_RE.test(ci.internal_name) ? ' ' + status('Relocated', 'amber') : ''}</dd>
+            <dt>Phiên bản JDK</dt><dd>${status(ci.java_version, 'neutral')}</dd>
+            <dt>Superclass</dt><dd><code>${escape(ci.super_name || 'java/lang/Object')}</code></dd>
+            <dt>Interfaces</dt><dd>${ci.interfaces?.length ? ci.interfaces.map(i => `<code>${escape(i)}</code>`).join(', ') : '—'}${ci.is_serializable ? ' ' + status('Serializable', 'amber') : ''}</dd>
+            <dt>Norm Class Hash</dt><dd><code>${escape(ci.norm_class_hash)}</code> (bất biến đổi package)</dd>
+          </dl>
+          <div><h3>Danh sách Method (${ci.methods_total})</h3>
+          ${mRows.length ? table(['Method', 'Descriptor chuẩn hóa', 'Norm Hash', 'Raw Hash', 'Calls'], mRows) : '<p class="empty">Class không có method.</p>'}</div>
+        </div>`;
+      }
+
+      if (entry.kind === 'nested_jar') {
+        const poms = (entry.pom_properties || []).map(p =>
+          `<div><strong>${escape(p.path)}</strong><pre class="code-box" style="max-height:130px;margin-top:4px">${escape(p.content)}</pre></div>`
+        ).join('');
+        return `<div class="stack">
+          <div class="card-head" style="margin-bottom:0"><div><code>${escape(entry.path)}</code><span class="subline">Nested JAR · ${formatBytes(entry.size)} · ${entry.inner_file_count} tệp (${entry.inner_class_count} .class)</span></div>
+          ${btn('Về tóm tắt', 'live-jar-select', '', 'quiet concise')}</div>
+          ${poms || '<p class="callout warning">Nested JAR này không có <code>pom.properties</code>.</p>'}
+          <div><h3>Danh sách tệp bên trong (tối đa 200)</h3>
+          ${table(['Đường dẫn', 'Dung lượng'], (entry.entries_preview || []).map(([p, sz]) => [`<code>${escape(p)}</code>`, formatBytes(sz)]))}</div>
+        </div>`;
+      }
+
+      return `<div class="stack">
+        <div class="card-head" style="margin-bottom:0"><div><code>${escape(entry.path)}</code><span class="subline">Tệp nhị phân · ${formatBytes(entry.size)}</span></div>
+        ${btn('Về tóm tắt', 'live-jar-select', '', 'quiet concise')}</div>
+        <pre class="code-box">${escape(entry.hex_preview || '')}</pre>
+      </div>`;
+    }
+
+    function jarExplorer() {
+      if (!row) {
+        return pageHead('Cấu trúc thư mục JAR', context(), link('+ Phân tích mới', 'new', 'button primary')) +
+          card('Chưa chọn lượt phân tích', '', '<p class="empty">Tải lên một file JAR trong mục Phân tích mới để duyệt cây thư mục và kiểm tra metadata / bytecode.</p>');
+      }
+      if (!row.config?.inputs?.jar) {
+        return pageHead('Cấu trúc thư mục JAR', context(), link('+ Phân tích mới', 'new', 'button primary')) +
+          card('Lượt phân tích không có tệp JAR', '', '<p class="empty">Lượt phân tích này đang ở chế độ SBOM-only. Hãy tạo lượt phân tích có đính kèm tệp <code>.jar</code> để duyệt cấu trúc thư mục.</p>');
+      }
+      const cached = jarTreeCache[row.id];
+      if (!cached) {
+        loadJarTree(row.id).then(() => { if (route() === 'jar-explorer') render(); });
+      }
+      if (!cached || cached.loading) {
+        return pageHead('Cấu trúc thư mục JAR', context()) + card('Đang đọc cấu trúc file JAR…', escape(row.config.inputs.jar.name), '<p class="empty">Đang liệt kê thư mục, metadata và đường dẫn package bên trong JAR.</p>');
+      }
+      if (cached.error) {
+        return pageHead('Cấu trúc thư mục JAR', context()) + card('Không đọc được JAR', '', `<p class="callout warning">${escape(cached.error)}</p>`);
+      }
+
+      const {tree, trie} = cached;
+      const s = tree.summary || {};
+      const entry = jarSelectedPath ? jarEntryCache[`${row.id}:${jarSelectedPath}`] : null;
+      if (jarSelectedPath && !entry) {
+        loadJarEntry(row.id, jarSelectedPath).then(() => { if (route() === 'jar-explorer') render(); });
+      }
+
+      const banner = s.pom_properties.length === 0 && s.relocated_prefixes.length > 0
+        ? `<p class="callout danger section-gap"><strong>Đặc trưng Shaded / Relocated JAR:</strong> Không có tệp <code>META-INF/maven/.../pom.properties</code> nào (<strong>0 tệp</strong>), trong khi phát hiện <strong>${s.relocated_prefixes.length} nhánh package bị đổi tên</strong> (vd <code>${escape(s.relocated_prefixes[0].prefix)}/</code> chứa ${s.relocated_prefixes[0].class_count} class). Đây là nguyên nhân khiến các công cụ chỉ đọc metadata như Syft bỏ sót thư viện ẩn.</p>`
+        : s.pom_properties.length === 0
+          ? `<p class="callout warning section-gap"><strong>Thiếu metadata Maven:</strong> File JAR này có <strong>0 tệp <code>pom.properties</code></strong> trong <code>META-INF/maven/</code>.</p>`
+          : `<p class="callout success section-gap">Tìm thấy <strong>${s.pom_properties.length} tệp <code>pom.properties</code></strong> trong <code>META-INF/maven/</code>${s.relocated_prefixes.length ? ` và <strong>${s.relocated_prefixes.length} nhánh package có dấu hiệu relocate/shaded</strong>` : ''}. Bấm trực tiếp vào tệp trong cây để đọc nội dung.</p>`;
+
+      const chips = [
+        ['all', `Tất cả (${s.total_files})`],
+        ['meta', `META-INF (${s.meta_inf_count})`],
+        ['reloc', `Relocated (${s.relocated_prefixes.reduce((a, b) => a + b.class_count, 0)})`],
+        ['class', `.class (${s.class_count})`],
+        ['nested', `Nested JAR (${s.nested_jar_count})`],
+      ].map(([id, label]) =>
+        `<button class="button concise ${jarFilter === id ? 'active' : ''}" type="button" data-action="live-jar-filter" data-value="${id}">${escape(label)}</button>`
+      ).join('');
+
+      return pageHead('Cấu trúc thư mục JAR', `${context()} · ${escape(tree.filename)} (${formatBytes(tree.size)})`,
+        link('⇄ Xem Trước / Sau', 'before-after') + btn('↓ Xuất SBOM / VEX', 'live-exports')) +
+        `<div class="grid metrics">
+          ${metric('▤', 'Tổng số tệp trong JAR', s.total_files, `Giải nén: ${formatBytes(s.total_uncompressed_size)}`)}
+          ${metric('☷', 'Tệp pom.properties', s.pom_properties.length, s.pom_properties.length ? 'Metadata Maven gốc' : 'Không có metadata Maven', s.pom_properties.length ? 'green' : 'red')}
+          ${metric('☕', 'Tệp bytecode .class', s.class_count, s.relocated_prefixes.length ? `${s.relocated_prefixes.length} nhánh relocated` : `${s.top_packages.length} package chính`, s.relocated_prefixes.length ? 'amber' : 'green')}
+          ${metric('📦', 'JAR lồng (Nested JAR)', s.nested_jar_count, s.nested_jar_count ? 'BOOT-INF/lib hoặc WEB-INF/lib' : 'Không có JAR lồng')}
+        </div>` +
+        banner +
+        `<div class="explorer-grid section-gap">
+          ${card('Cây thư mục file JAR', 'Bấm thư mục để mở/đóng (tự gom các thư mục rỗng 1 nhánh); bấm tệp để đọc nội dung / giải mã .class',
+            `<div class="chip-bar">${chips}</div>
+            <div class="toolbar card-head"><input type="search" name="jar-tree-search" value="${escape(jarSearch)}" placeholder="Tìm tệp / class / package (vd: http2, MANIFEST, pom.properties)..." style="flex:1">
+            ${btn('Mở cấp 1', 'live-jar-expand-top', '', 'quiet concise')}${btn('Thu gọn', 'live-jar-collapse', '', 'quiet concise')}</div>
+            <div id="jar-tree-list" class="tree-box">${renderJarTreeList(tree, jarExpanded, jarSelectedPath, {filter: jarFilter, query: jarSearch, trie})}</div>`)}
+          ${card(jarSelectedPath ? 'Chi tiết tệp đang chọn' : 'Điểm nổi bật & Metadata trong JAR',
+            jarSelectedPath ? escape(jarSelectedPath) : 'Bấm bất kỳ tệp nào ở cây bên trái để đọc nội dung hoặc giải mã bytecode .class',
+            `<div id="jar-entry-viewer">${renderJarEntryPanel(tree, entry)}</div>`)}
+        </div>`;
+    }
+
+    function renderUploadJarPreview() {
+      const box = document.querySelector('#jar-upload-preview');
+      if (!box) return;
+      if (!jarUploadPreview) {
+        box.innerHTML = '';
+        return;
+      }
+      if (jarUploadPreview.loading) {
+        box.innerHTML = card('Đang đọc cấu trúc tệp JAR vừa chọn…', escape(jarUploadPreview.name || ''), '<p class="empty">Đang quét nhanh cây thư mục (không cần giải nén ra đĩa).</p>');
+        return;
+      }
+      if (jarUploadPreview.error) {
+        box.innerHTML = card('Không đọc trước được JAR', '', `<p class="callout warning">${escape(jarUploadPreview.error)}</p>`);
+        return;
+      }
+      const {tree, trie, expanded, selectedMeta} = jarUploadPreview;
+      const s = tree.summary || {};
+      const metaPreviewPath = selectedMeta || (s.pom_properties[0] || s.manifest_path || '');
+      const metaPreviewText = metaPreviewPath === s.manifest_path
+        ? s.manifest_preview
+        : (s.pom_properties_contents?.[metaPreviewPath] || '');
+      const pomAlert = s.pom_properties.length === 0
+        ? `<p class="callout warning"><strong>0 tệp <code>pom.properties</code></strong>${s.relocated_prefixes.length ? ` · Phát hiện nhánh relocate <code>${escape(s.relocated_prefixes[0].prefix)}/</code> (${s.relocated_prefixes[0].class_count} class)` : ''}</p>`
+        : `<p class="callout success">Có <strong>${s.pom_properties.length} tệp <code>pom.properties</code></strong> (${s.pom_properties.slice(0, 3).map(p => `<code>${escape(p)}</code>`).join(', ')})</p>`;
+      box.innerHTML = card(
+        `Xem trước cấu trúc JAR: ${escape(tree.filename)}`,
+        `${formatBytes(tree.size)} · ${s.total_files} tệp (${s.class_count} .class, ${s.meta_inf_count} META-INF, ${s.nested_jar_count} nested JAR)`,
+        `${pomAlert}
+        <div class="compare-grid section-gap">
+          <div><h3>Cây thư mục</h3><div class="tree-box compact" style="margin-top:6px">${renderJarTreeList(tree, expanded, metaPreviewPath, {trie, toggleAction: 'live-preview-toggle', selectAction: 'live-preview-select'})}</div></div>
+          <div><h3>${escape(metaPreviewPath || 'Metadata xem nhanh')}</h3>
+            ${metaPreviewText ? `<pre class="code-box" style="max-height:300px;margin-top:6px">${escape(metaPreviewText)}</pre>` : '<p class="empty">Bấm <strong>Phân tích tệp</strong> rồi mở tab <strong>◰ Cấu trúc JAR</strong> để đọc chi tiết và giải mã mọi file <code>.class</code>.</p>'}
+          </div>
+        </div>`
+      );
+    }
+
+    async function previewUploadJar(file) {
+      if (!file) {
+        jarUploadPreview = null;
+        renderUploadJarPreview();
+        return;
+      }
+      jarUploadPreview = {loading: true, name: file.name};
+      renderUploadJarPreview();
+      try {
+        const fd = new FormData();
+        fd.append('jar', file);
+        const tree = await post('/inspect-jar-tree', fd);
+        jarUploadPreview = {
+          loading: false,
+          tree,
+          trie: buildJarTrie(tree.entries),
+          expanded: new Set(['META-INF']),
+          selectedMeta: tree.summary?.pom_properties?.[0] || tree.summary?.manifest_path || '',
+        };
+      } catch (err) {
+        jarUploadPreview = {loading: false, error: err.message};
+      }
+      renderUploadJarPreview();
     }
 
     function projects() {
@@ -220,8 +877,11 @@ window.StudioLive = {
           const releases = workspace.releases.filter(r => r.project === p.id);
           const rows = releases.map(r => {
             const last = workspace.analyses.find(a => a.release === r.id);
-            return [escape(r.name), last ? status(stages[last.status], 'neutral') : '—',
-              (last ? btn('Mở phân tích', 'live-open', last.id, 'quiet concise') : '') + btn('+ Phân tích', 'live-new-for', r.id, 'quiet concise')];
+            return [escape(r.name), last ? status(stages[last.status], last.status === 'complete' ? 'green' : 'neutral') : '—',
+              `<div class="actions">` +
+              (last ? btn('Tổng quan', 'live-open', last.id, 'quiet concise') : '') +
+              (last?.status === 'complete' ? btn('⇄ Trước / Sau', 'live-open-ba', last.id, 'concise') + btn('◰ Cấu trúc JAR', 'live-open-jar', last.id, 'quiet concise') : '') +
+              btn('+ Phân tích', 'live-new-for', r.id, 'quiet concise') + `</div>`];
           });
           return card(escape(p.name), `${releases.length} release`, rows.length ? table(['Release','Trạng thái',''], rows) :
             '<p class="empty">Chưa có release.</p>', btn('+ Release', 'live-release', p.id));
@@ -253,6 +913,7 @@ window.StudioLive = {
           `<label class="choice"><input type="radio" name="mode" value="${id}" ${id === 'artifact-only' ? 'checked' : ''}><span><strong>${label}</strong><small>${detail}</small></span></label>`).join('')}</div></fieldset>
           <div class="form-grid section-gap"><label class="field" data-file="sbom"><span class="field-label">SBOM CycloneDX</span><input type="file" name="sbom" accept=".json"></label>
           <label class="field" data-file="jar"><span class="field-label">Java artifact</span><input type="file" name="jar" accept=".jar"></label></div>`, btn('Tải bộ mẫu CycloneDX', 'live-sample'))}
+        <div id="jar-upload-preview"></div>
         ${card('Cấu hình khôi phục & Quét lỗ hổng', '', `<div class="form-grid">
           <label class="field"><span class="field-label">Phạm vi</span>${select('workflow', [['recover','Kiểm định và khôi phục'],['audit','Chỉ kiểm định']],'recover')}</label>
           <label class="field" data-option="engine"><span class="field-label">Core JAR (Per-GA + origin5)</span>${select('engine', engineOptions, defaultEngine)}</label>
@@ -297,7 +958,11 @@ window.StudioLive = {
         status(row.decisions[p.id]?.action || 'Đang chờ', 'neutral'),
         btn('Mở đề xuất', 'live-evidence', p.id, 'concise'),
       ]);
-      const vexRows = vex.map(v => [
+      const vexSorted = [...vex].sort((a, b) => {
+        const rank = s => s === 'resolved_with_pedigree' || s === 'not_affected' ? 0 : s === 'affected' ? 1 : 2;
+        return rank(a.state) - rank(b.state) || (a.cve || '').localeCompare(b.cve || '');
+      });
+      const vexRows = vexSorted.map(v => [
         `<strong>${escape(v.cve)}</strong><span class="subline">${escape(v.osv_id)}</span>`,
         `<code>${escape(v.ga)}</code>`,
         status(vexLabels[v.state] || v.state, accent[v.state] || 'neutral'),
@@ -352,25 +1017,39 @@ window.StudioLive = {
     function vulnerabilities() {
       const unavailable = available('Tác động lỗ hổng');
       if (unavailable) return unavailable;
-      const {impact, scan_error: error, multi_scanner: msAll = {}, vex_evidence: vex = [], emission_policy: ep} = row.payload;
+      const {impact, scan_error: error, multi_scanner: msAll = {}, vex_evidence: vex = [], emission_policy: ep, before_after: ba} = row.payload;
       const details = impact[target];
       const ms = msAll[target] || {};
+      const baAfter = ba?.after?.[target];
+      const sdiffMap = baAfter?.scanner_diff || {};
       const msRows = Object.entries(ms).map(([name, info]) => {
+        const sd = sdiffMap[name];
         if (!info.available || info.error) {
-          return [`<strong>${escape(name.toUpperCase())}</strong>`, '—', '—', '—', '—', status(info.error || 'Chưa cài', 'neutral')];
+          return [`<strong>${escape(name.toUpperCase())}</strong>`, '—', '—', '—', '—', '—', '—', status(info.error || 'Chưa cài', 'neutral')];
         }
         return [
           `<strong>${escape(name.toUpperCase())}</strong>`,
           `<code>${escape(info.vex_mechanism)}</code>`,
+          sd && sd.available && !sd.error ? status(String(sd.before_count), sd.before_count ? 'amber' : 'neutral') : '—',
           String(info.no_vex_count),
           status(String(info.with_vex_confirmed), info.with_vex_confirmed ? 'red' : 'green'),
           status(String(info.with_vex_in_triage), info.with_vex_in_triage ? 'amber' : 'neutral'),
-          info.suppressed_by_vex?.length ? status(info.suppressed_by_vex.join(', '), 'green') : '—',
+          sd?.newly_detected?.length ? formatCvePills(sd.newly_detected, 'red', '+') : '—',
+          info.suppressed_by_vex?.length ? formatCvePills(info.suppressed_by_vex, 'green', '−') : '—',
         ];
       });
 
       const vexByCve = Object.fromEntries(vex.map(v => [v.cve, v]));
-      const rows = [...details.findings, ...details.candidates].map(item => {
+      const sortedItems = [...details.findings, ...details.candidates].sort((a, b) => {
+        const rankOf = item => {
+          const ve = item.advisory ? vexByCve[item.advisory.id] : null;
+          if (ve && (ve.state === 'resolved_with_pedigree' || ve.state === 'not_affected')) return 0;
+          if (ve && ve.state === 'affected') return 1;
+          return item.advisory ? 2 : 3;
+        };
+        return rankOf(a) - rankOf(b) || (a.advisory?.id || '').localeCompare(b.advisory?.id || '');
+      });
+      const rows = sortedItems.map(item => {
         const ve = item.advisory ? vexByCve[item.advisory.id] : null;
         return [
           item.advisory ? `<strong>${escape(item.advisory.id)}</strong><span class="subline">${escape(item.advisory.title)}</span>` : '—',
@@ -384,16 +1063,19 @@ window.StudioLive = {
             item.advisory ? btn('Chi tiết', 'live-advisory', item.advisory.id + '/' + item.component, 'quiet concise') : '—',
         ];
       });
-      return pageHead('Tác động lỗ hổng', context(), choice() + btn('↓ Xuất SBOM / VEX', 'live-exports')) +
+      const firstSc = Object.keys(sdiffMap).find(k => sdiffMap[k]?.available && !sdiffMap[k]?.error);
+      const beforeTotal = firstSc ? sdiffMap[firstSc].before_count : (error ? '—' : details.totals.before ?? '—');
+      return pageHead('Tác động lỗ hổng', context(), choice() + link('⇄ Trước / Sau', 'before-after') + btn('↓ Xuất SBOM / VEX', 'live-exports')) +
         (error ? `<p class="callout warning card-head">${escape(error)}</p>` : '') +
-        `<div class="grid metrics">${metric('⇤','Phát hiện SBOM gốc',error ? '—' : details.totals.before ?? '—','Cặp component–advisory')}
-        ${metric('⇥','Phát hiện theo tọa độ',error ? '—' : details.totals.after,'Chưa áp VEX','amber')}
+        `<div class="grid metrics">${metric('⇤','Phát hiện TRƯỚC khôi phục',beforeTotal, firstSc ? `Quét ${firstSc.toUpperCase()} trên SBOM trước khôi phục` : 'Cặp component–advisory')}
+        ${metric('⇥','Phát hiện SAU (chưa VEX)',firstSc ? sdiffMap[firstSc].after_no_vex_count : (error ? '—' : details.totals.after),'Sau khi khôi phục thành phần ẩn','amber')}
         ${metric('✓','Đã loại FP nhờ VEX',vex.filter(v => ['resolved_with_pedigree','not_affected'].includes(v.state)).length,'Xác minh ở mức method','green')}
         ${metric('◇','Chính sách xuất',escape((ep || 'P4').split('_')[0]),escape(ep || 'P4_representative_vex'),'green')}</div>` +
-        (msRows.length ? `<div class="section-gap">${card('Đối chiếu End-to-End qua Scanner thật (Trước / Sau VEX)',
-          'Chạy trực tiếp trên file CycloneDX 1.6 + companion VEX vừa sinh ra',
-          table(['Scanner','Cơ chế VEX','Chưa áp VEX','Khẳng định (Sau VEX)','In-Triage','Đã lọc nhờ VEX'], msRows))}</div>` : '') +
-        `<div class="section-gap">${card('Chi tiết advisory & Bằng chứng mức Method', row.payload.baseline ? '' : 'Inventory từ JAR · Chưa có SBOM gốc',
+        (msRows.length ? `<div class="section-gap">${card('Đối chiếu End-to-End qua Scanner thật (Trước khôi phục → Sau khôi phục + VEX)',
+          'Chạy trực tiếp trên SBOM trước khôi phục và CycloneDX 1.6 + companion VEX sau khôi phục',
+          table(['Scanner','Cơ chế VEX','Trước khôi phục','Sau (chưa VEX)','Sau (+ VEX)','In-Triage','Mới phát hiện (+FN)','Đã lọc nhờ VEX (-FP)'], msRows),
+          link('Xem chi tiết Trước / Sau →', 'before-after', 'text-link'))}</div>` : '') +
+        `<div class="section-gap">${card('Chi tiết advisory & Bằng chứng mức Method', row.payload.baseline ? '' : 'Inventory từ JAR · Đối chiếu đầy đủ xem ở tab Trước / Sau',
           filterable(['Advisory','Component','Mức độ','Trạng thái tọa độ','Bằng chứng Method-VEX','Phiên bản / lý do',''],rows,'Chưa có advisory khớp trong snapshot đã quét.'))}</div>`;
     }
 
@@ -669,7 +1351,7 @@ window.StudioLive = {
         </dl>`)}</div>`;
     }
 
-    const views = {overview, projects, new: newAnalysis, audit, recovery, vulnerabilities, dependencies, remediation, history, lab: research, settings};
+    const views = {overview, projects, new: newAnalysis, 'before-after': beforeAfter, 'jar-explorer': jarExplorer, audit, recovery, vulnerabilities, dependencies, remediation, history, lab: research, settings};
 
     function syncInputs(form) {
       const mode = form.elements.mode.value;
@@ -705,7 +1387,10 @@ window.StudioLive = {
       if (dialog.open) dialog.close();
       main.innerHTML = views[page]();
       const analysisForm = document.querySelector('[data-form-live=analysis]');
-      if (analysisForm) syncInputs(analysisForm);
+      if (analysisForm) {
+        syncInputs(analysisForm);
+        renderUploadJarPreview();
+      }
       if (focus) {
         window.scrollTo(0,0);
         main.focus();
@@ -742,14 +1427,94 @@ window.StudioLive = {
       'live-project': () => editName(''),
       'live-release': editName,
       'live-open': openAnalysis,
+      'live-open-ba': id => openAnalysis(id, 'before-after'),
+      'live-open-jar': id => openAnalysis(id, 'jar-explorer'),
       'live-new-for': id => { selectedRelease = id; go('new'); },
       'live-evidence': evidence,
       'live-advisory': advisory,
       'live-export': download,
       'live-suite': async id => { activeSuiteId = id; await loadSuite(id); render(); },
       'live-scanner': id => { activeScanner = id; render(); },
+      'live-ba-scanner': id => { baScanner = id; render(); },
+      'live-ba-doc-tab': id => { baAfterDocTab = id; render(); },
+      'live-jar-toggle': dirPath => {
+        if (jarExpanded.has(dirPath)) jarExpanded.delete(dirPath);
+        else jarExpanded.add(dirPath);
+        const list = document.querySelector('#jar-tree-list');
+        const cached = row && jarTreeCache[row.id];
+        if (list && cached?.tree) {
+          list.innerHTML = renderJarTreeList(cached.tree, jarExpanded, jarSelectedPath, {filter: jarFilter, query: jarSearch, trie: cached.trie});
+        } else {
+          render();
+        }
+      },
+      'live-jar-select': entryPath => {
+        jarSelectedPath = entryPath || '';
+        render();
+      },
+      'live-jar-filter': id => { jarFilter = id; render(); },
+      'live-jar-jump': prefix => {
+        jarFilter = 'all';
+        jarSearch = prefix;
+        render();
+      },
+      'live-jar-expand-top': () => {
+        const cached = row && jarTreeCache[row.id];
+        if (cached?.trie) {
+          for (const child of cached.trie.children.values()) {
+            if (child.isDir) jarExpanded.add(compactDir(child).node.path);
+          }
+        }
+        render();
+      },
+      'live-jar-collapse': () => {
+        jarExpanded = new Set();
+        render();
+      },
+      'live-preview-toggle': dirPath => {
+        if (!jarUploadPreview?.expanded) return;
+        if (jarUploadPreview.expanded.has(dirPath)) jarUploadPreview.expanded.delete(dirPath);
+        else jarUploadPreview.expanded.add(dirPath);
+        renderUploadJarPreview();
+      },
+      'live-preview-select': entryPath => {
+        if (!jarUploadPreview?.tree) return;
+        const s = jarUploadPreview.tree.summary || {};
+        if (entryPath === s.manifest_path || s.pom_properties_contents?.[entryPath]) {
+          jarUploadPreview.selectedMeta = entryPath;
+          renderUploadJarPreview();
+        } else {
+          notify('Bấm "Phân tích tệp" rồi mở tab Cấu trúc JAR để xem nội dung / giải mã bytecode tệp này.');
+        }
+      },
+      'live-ba-json-toggle': async () => {
+        baJsonOpen = !baJsonOpen;
+        render();
+        if (baJsonOpen) {
+          await loadSbomDiff();
+          render();
+        }
+      },
+      'live-ba-copy': async side => {
+        const diff = await loadSbomDiff();
+        if (!diff) return;
+        let text = '';
+        if (side === 'before') text = JSON.stringify(diff.before_sbom, null, 2);
+        else if (baAfterDocTab === 'sbom') text = JSON.stringify(diff.after_sbom, null, 2);
+        else if (baAfterDocTab === 'cyclonedx_vex') text = diff.cyclonedx_vex ? JSON.stringify(diff.cyclonedx_vex, null, 2) : '';
+        else if (baAfterDocTab === 'openvex') text = diff.openvex ? JSON.stringify(diff.openvex, null, 2) : '';
+        else text = diff.osv_toml || '';
+        if (!text) return notify('Không có nội dung để sao chép.');
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          notify('Đã sao chép vào clipboard.');
+        } else {
+          notify('Trình duyệt không hỗ trợ clipboard tự động.');
+        }
+      },
       'live-exports': () => showDialog('Xuất SBOM & VEX', `<div class="form-row">${Object.entries({
-        cyclonedx: 'CycloneDX 1.6 (Full + Evidence / Pedigree / VEX)',
+        'cyclonedx-before': 'CycloneDX SBOM TRƯỚC khôi phục (*.before.cdx.json)',
+        cyclonedx: 'CycloneDX 1.6 SAU khôi phục (Full + Evidence / Pedigree / VEX)',
         'cyclonedx-vex': 'CycloneDX VEX rời (*.vex.cdx.json cho Trivy)',
         openvex: 'OpenVEX v0.2.0 (*.openvex.json cho Grype)',
         'osv-toml': 'OSV-Scanner TOML (osv-scanner.toml)',
@@ -782,17 +1547,43 @@ window.StudioLive = {
       if (event.target.closest('.rail a')) toggleMenu(false);
     });
 
-    document.addEventListener('change', event => {
+    document.addEventListener('change', async event => {
       const input = event.target;
       if (input.name === 'live-target') {
         target = input.value;
         render();
+        if (baJsonOpen && route() === 'before-after') {
+          try {
+            await loadSbomDiff();
+            render();
+          } catch (err) {
+            notify(err.message);
+          }
+        }
         document.querySelector('[name=live-target]')?.focus();
       }
-      if (['mode', 'workflow'].includes(input.name) && input.form?.dataset.formLive === 'analysis') syncInputs(input.form);
+      if (['mode', 'workflow'].includes(input.name) && input.form?.dataset.formLive === 'analysis') {
+        syncInputs(input.form);
+        if (input.name === 'mode' && input.value === 'sbom-only') {
+          jarUploadPreview = null;
+          renderUploadJarPreview();
+        }
+      }
+      if (input.name === 'jar' && input.type === 'file' && input.form?.dataset.formLive === 'analysis') {
+        previewUploadJar(input.files?.[0] || null);
+      }
     });
 
     document.addEventListener('input', event => {
+      if (event.target.name === 'jar-tree-search') {
+        jarSearch = event.target.value;
+        const list = document.querySelector('#jar-tree-list');
+        const cached = row && jarTreeCache[row.id];
+        if (list && cached?.tree) {
+          list.innerHTML = renderJarTreeList(cached.tree, jarExpanded, jarSelectedPath, {filter: jarFilter, query: jarSearch, trie: cached.trie});
+        }
+        return;
+      }
       if (event.target.name !== 'live-search') return;
       const container = event.target.closest('[data-live-filter]');
       const query = event.target.value.trim().toLowerCase();
@@ -825,6 +1616,7 @@ window.StudioLive = {
           fields.delete('scanner_opt');
           fields.set('scanners', chosenScanners.join(',') || 'osv');
           const result = await post('/analyses', fields);
+          jarUploadPreview = null;
           await refresh();
           await openAnalysis(result.id);
         } else if (action === 'review') {

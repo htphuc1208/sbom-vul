@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
 from typing import Any, Protocol
 
-from sbom_recovery.bytecode import analyze_jar
+from sbom_recovery.bytecode import analyze_jar, parse_classfile
 from sbom_recovery.matcher import ReferenceEntry, ReferenceIndex
 from sbom_recovery.method_evidence import BytecodeMethodEvidenceProvider
 from sbom_recovery.ondemand import OnDemandMethodVerifier
@@ -513,3 +513,214 @@ def suggest(
     for key, choices in new.items():
         put(None, choices, reason="Inventory từ JAR" if artifact_only else "Component có bằng chứng trong JAR")
     return proposals
+
+
+_RELOC_KEYWORDS = ("shaded", "relocat", "repackaged", "shadow", "thirdparty", "third_party", "bundled", "vendor", "internal")
+_POM_XML_PATH = re.compile(r"META-INF/maven/([^/]+)/([^/]+)/pom\.xml\Z")
+
+
+def _java_version_label(major: int) -> str:
+    if major >= 49:
+        return f"Java {major - 44} (major {major})"
+    if 45 <= major <= 48:
+        return f"Java 1.{major - 44} (major {major})"
+    return f"major {major}"
+
+
+def inspect_jar_tree(path: Path, filename: str = "", *, max_entries: int = 25_000) -> dict[str, Any]:
+    """Inspect a JAR/WAR archive structure safely without extracting to disk.
+
+    Returns a compact entry list `[path, size]` plus key metadata/relocation highlights so the UI
+    can render an interactive file tree and immediately expose missing `pom.properties` or
+    relocated/shaded package paths.
+    """
+    if not path.is_file():
+        raise ValueError("Không tìm thấy tệp JAR.")
+    try:
+        archive = zipfile.ZipFile(path, "r")
+    except zipfile.BadZipFile as err:
+        raise ValueError("Tệp không phải định dạng ZIP/JAR hợp lệ.") from err
+
+    with archive:
+        entries = validate_archive(archive, [MAX_EXPANDED])
+        file_entries: list[list[Any]] = []
+        pom_props: list[str] = []
+        pom_props_contents: dict[str, str] = {}
+        pom_xmls: list[str] = []
+        nested_jars: list[list[Any]] = []
+        manifest_path: str | None = None
+        manifest_preview = ""
+        class_count = 0
+        meta_inf_count = 0
+        total_files = 0
+        total_uncompressed = 0
+        reloc_counts: dict[str, int] = defaultdict(int)
+        pkg_counts: dict[str, int] = defaultdict(int)
+
+        for entry in sorted(entries, key=lambda e: e.filename):
+            name = entry.filename
+            if name.endswith("/"):
+                continue
+            total_files += 1
+            total_uncompressed += entry.file_size
+            if len(file_entries) < max_entries:
+                file_entries.append([name, entry.file_size])
+
+            lower = name.lower()
+            if name.startswith("META-INF/"):
+                meta_inf_count += 1
+            if lower == "meta-inf/manifest.mf" and manifest_path is None:
+                manifest_path = name
+                raw_m = archive.read(entry)[:8192]
+                manifest_preview = raw_m.decode("utf-8", errors="replace").strip()
+            if PROP_PATH.fullmatch(name):
+                pom_props.append(name)
+                if len(pom_props_contents) < 20 and entry.file_size <= 16_384:
+                    pom_props_contents[name] = archive.read(entry).decode("utf-8", errors="replace").strip()
+            elif _POM_XML_PATH.fullmatch(name):
+                pom_xmls.append(name)
+            elif lower.endswith(".jar"):
+                nested_jars.append([name, entry.file_size])
+            elif lower.endswith(".class"):
+                class_count += 1
+                parts = name.split("/")[:-1]
+                if parts:
+                    pkg_key = "/".join(parts[: min(4, len(parts))])
+                    pkg_counts[pkg_key] += 1
+                    for idx, seg in enumerate(parts):
+                        seg_low = seg.lower()
+                        if any(kw in seg_low for kw in _RELOC_KEYWORDS):
+                            reloc_key = "/".join(parts[: min(idx + 3, len(parts))])
+                            reloc_counts[reloc_key] += 1
+                            break
+
+        relocated_prefixes = [
+            {"prefix": prefix, "class_count": count}
+            for prefix, count in sorted(reloc_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:20]
+        ]
+        top_packages = [
+            {"prefix": prefix, "class_count": count}
+            for prefix, count in sorted(pkg_counts.items(), key=lambda kv: (-kv[1], kv[0]))[:12]
+        ]
+
+    return {
+        "filename": filename or path.name,
+        "size": path.stat().st_size,
+        "summary": {
+            "total_files": total_files,
+            "class_count": class_count,
+            "meta_inf_count": meta_inf_count,
+            "nested_jar_count": len(nested_jars),
+            "total_uncompressed_size": total_uncompressed,
+            "pom_properties": pom_props,
+            "pom_properties_contents": pom_props_contents,
+            "pom_xmls": pom_xmls,
+            "manifest_path": manifest_path,
+            "manifest_preview": manifest_preview,
+            "nested_jars": nested_jars[:200],
+            "relocated_prefixes": relocated_prefixes,
+            "top_packages": top_packages,
+            "truncated": total_files > max_entries,
+        },
+        "entries": file_entries,
+    }
+
+
+def inspect_jar_entry(path: Path, member_path: str, *, max_bytes: int = 128 * 1024) -> dict[str, Any]:
+    """Read and decode a single entry inside a JAR (text/metadata, decoded .class bytecode, or nested .jar)."""
+    if not member_path or member_path.startswith("/") or "\\" in member_path or ".." in PurePosixPath(member_path).parts:
+        raise ValueError("Đường dẫn tệp trong JAR không hợp lệ.")
+    if not path.is_file():
+        raise ValueError("Không tìm thấy tệp JAR.")
+    try:
+        archive = zipfile.ZipFile(path, "r")
+    except zipfile.BadZipFile as err:
+        raise ValueError("Tệp không phải định dạng ZIP/JAR hợp lệ.") from err
+
+    with archive:
+        try:
+            info = archive.getinfo(member_path)
+        except KeyError as err:
+            raise KeyError("Không tìm thấy tệp trong JAR.") from err
+        if info.filename.endswith("/"):
+            raise ValueError("Đường dẫn là thư mục, không phải tệp.")
+
+        lower = member_path.lower()
+        if lower.endswith(".class"):
+            if info.file_size > 8 * 1024 * 1024:
+                raise ValueError("Tệp .class quá lớn để giải mã trực tiếp.")
+            data = archive.read(info)
+            try:
+                ci = parse_classfile(data, collect_calls=True)
+            except Exception as err:
+                return {"kind": "class_error", "path": member_path, "size": info.file_size, "error": str(err)}
+            methods = [
+                {
+                    "name": m.name,
+                    "desc": m.desc,
+                    "raw_hash": m.raw_hash,
+                    "norm_hash": m.norm_hash,
+                    "calls_count": len(m.calls),
+                    "has_code": m.has_code,
+                    "synthetic": m.is_synthetic,
+                }
+                for _, m in sorted(ci.methods.items(), key=lambda kv: (kv[0][0], kv[0][1]))
+            ]
+            return {
+                "kind": "class",
+                "path": member_path,
+                "size": info.file_size,
+                "class_info": {
+                    "internal_name": ci.internal_name,
+                    "simple_name": ci.simple_name,
+                    "package": ci.package,
+                    "major_version": ci.major_version,
+                    "java_version": _java_version_label(ci.major_version),
+                    "super_name": ci.super_name,
+                    "interfaces": ci.interfaces,
+                    "is_serializable": ci.is_serializable,
+                    "is_interface": ci.is_interface,
+                    "norm_class_hash": str(ci.norm_class_hash),
+                    "fields_count": len(ci.fields),
+                    "methods": methods[:200],
+                    "methods_total": len(methods),
+                },
+            }
+
+        if lower.endswith(".jar"):
+            if info.file_size > 64 * 1024 * 1024:
+                return {"kind": "binary", "path": member_path, "size": info.file_size, "hex_preview": "(Nested JAR > 64 MB)"}
+            data = archive.read(info)
+            try:
+                with zipfile.ZipFile(io.BytesIO(data), "r") as nested:
+                    n_entries = [e for e in sorted(nested.infolist(), key=lambda e: e.filename) if not e.filename.endswith("/")]
+                    n_classes = sum(1 for e in n_entries if e.filename.lower().endswith(".class"))
+                    n_poms = []
+                    for e in n_entries:
+                        if PROP_PATH.fullmatch(e.filename) and e.file_size <= 16_384:
+                            n_poms.append({"path": e.filename, "content": nested.read(e).decode("utf-8", errors="replace").strip()})
+                    return {
+                        "kind": "nested_jar",
+                        "path": member_path,
+                        "size": info.file_size,
+                        "inner_file_count": len(n_entries),
+                        "inner_class_count": n_classes,
+                        "pom_properties": n_poms[:10],
+                        "entries_preview": [[e.filename, e.file_size] for e in n_entries[:200]],
+                    }
+            except zipfile.BadZipFile:
+                return {"kind": "binary", "path": member_path, "size": info.file_size, "hex_preview": "(Nested JAR không hợp lệ)"}
+
+        with archive.open(info, "r") as stream:
+            raw = stream.read(max_bytes + 1)
+        truncated = len(raw) > max_bytes
+        if truncated:
+            raw = raw[:max_bytes]
+        if b"\x00" not in raw[:8192]:
+            try:
+                text = raw.decode("utf-8")
+            except UnicodeDecodeError:
+                text = raw.decode("latin1")
+            return {"kind": "text", "path": member_path, "size": info.file_size, "truncated": truncated, "content": text}
+        hex_preview = " ".join(f"{b:02x}" for b in raw[:256])
+        return {"kind": "binary", "path": member_path, "size": info.file_size, "hex_preview": hex_preview}
