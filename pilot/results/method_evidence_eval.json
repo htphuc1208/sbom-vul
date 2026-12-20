@@ -1,0 +1,861 @@
+{
+  "generated_at": "2026-12-10 11:08:26",
+  "elapsed_s": 611.9,
+  "axis1_pilot_107": {
+    "total_variants": 107,
+    "modes": {
+      "phase1_exact_only": {
+        "tp": 71,
+        "fp": 0,
+        "fn": 0,
+        "tn": 24,
+        "in_triage": 12,
+        "decided": 95,
+        "coverage": 0.8879,
+        "precision": 1.0,
+        "recall_on_decided": 1.0,
+        "recall_overall": 0.9726,
+        "f1_on_decided": 1.0,
+        "by_category": {
+          "backport": {
+            "tn": 4
+          },
+          "ecj_recompile": {
+            "tn": 4,
+            "tp": 6
+          },
+          "other_build_subset": {
+            "tn": 14,
+            "tp": 55
+          },
+          "proguard_obf": {
+            "triage": 8
+          },
+          "proguard_opt": {
+            "triage": 4,
+            "tp": 4
+          },
+          "proguard_shrink": {
+            "tp": 6,
+            "tn": 2
+          }
+        },
+        "diff_rescued": [],
+        "fp_details": []
+      },
+      "phase1_plus_phase2_diff": {
+        "tp": 72,
+        "fp": 0,
+        "fn": 0,
+        "tn": 26,
+        "in_triage": 9,
+        "decided": 98,
+        "coverage": 0.9159,
+        "precision": 1.0,
+        "recall_on_decided": 1.0,
+        "recall_overall": 0.9863,
+        "f1_on_decided": 1.0,
+        "by_category": {
+          "backport": {
+            "tn": 4
+          },
+          "ecj_recompile": {
+            "tn": 4,
+            "tp": 6
+          },
+          "other_build_subset": {
+            "tn": 14,
+            "tp": 55
+          },
+          "proguard_obf": {
+            "triage": 8
+          },
+          "proguard_opt": {
+            "triage": 1,
+            "tp": 5,
+            "tn": 2
+          },
+          "proguard_shrink": {
+            "tp": 6,
+            "tn": 2
+          }
+        },
+        "diff_rescued": [],
+        "fp_details": []
+      }
+    }
+  },
+  "axis2_ondemand_43_cves": {
+    "resolved_cves_rebuilt": 43,
+    "modes": {
+      "phase1_exact_only": {
+        "total_unseen_jars": 83,
+        "tp": 38,
+        "fp": 4,
+        "fn": 0,
+        "tn": 34,
+        "in_triage": 7,
+        "decided": 76,
+        "coverage": 0.9157,
+        "precision": 0.9048,
+        "recall_on_decided": 1.0,
+        "diff_rescued_count": 0,
+        "diff_rescued": [],
+        "fp_cases": [
+          {
+            "ga": "org.apache.activemq:activemq-openwire-legacy",
+            "cve": "CVE-2025-27533",
+            "ver": "5.17.0",
+            "state": "affected",
+            "detail": "exact normalized method match (28 vulnerable, 0 fixed)",
+            "matched": [
+              "org/apache/activemq/openwire/v2/BaseDataStreamMarshaller.tightUnmarshalByteArray:vulnerable(raw)",
+              "org/apache/activemq/openwire/v2/BaseDataStreamMarshaller.tightUnmarshalByteSequence:vulnerable(raw)"
+            ]
+          },
+          {
+            "ga": "org.apache.openjpa:openjpa",
+            "cve": "CVE-2013-1768",
+            "ver": "2.0.0-beta",
+            "state": "affected",
+            "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+            "matched": [
+              "org/apache/openjpa/kernel/AbstractBrokerFactory.readResolve:vulnerable(raw)",
+              "org/apache/openjpa/lib/conf/PluginValue.instantiate:vulnerable(raw)"
+            ]
+          },
+          {
+            "ga": "org.apache.sshd:sshd-common",
+            "cve": "CVE-2022-45047",
+            "ver": "2.9.3",
+            "state": "affected",
+            "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+            "matched": [
+              "org/apache/sshd/client/config/hosts/HostConfigEntry.append:vulnerable(raw)"
+            ]
+          },
+          {
+            "ga": "org.opencastproject:opencast-kernel",
+            "cve": "CVE-2020-26234",
+            "ver": "8.0",
+            "state": "affected",
+            "detail": "exact normalized method match (3 vulnerable, 0 fixed)",
+            "matched": [
+              "org/opencastproject/kernel/http/impl/HttpClientImpl.makeHttpClient:vulnerable(raw)",
+              "org/opencastproject/kernel/http/impl/HttpClientImpl.createTrustManager:vulnerable(raw)"
+            ]
+          }
+        ],
+        "fn_cases": []
+      },
+      "phase1_plus_phase2_diff": {
+        "total_unseen_jars": 83,
+        "tp": 42,
+        "fp": 4,
+        "fn": 0,
+        "tn": 37,
+        "in_triage": 0,
+        "decided": 83,
+        "coverage": 1.0,
+        "precision": 0.913,
+        "recall_on_decided": 1.0,
+        "diff_rescued_count": 0,
+        "diff_rescued": [],
+        "fp_cases": [
+          {
+            "ga": "org.apache.activemq:activemq-openwire-legacy",
+            "cve": "CVE-2025-27533",
+            "ver": "5.17.0",
+            "state": "affected",
+            "detail": "exact normalized method match (28 vulnerable, 0 fixed)",
+            "matched": [
+              "org/apache/activemq/openwire/v2/BaseDataStreamMarshaller.tightUnmarshalByteArray:vulnerable(raw)",
+              "org/apache/activemq/openwire/v2/BaseDataStreamMarshaller.tightUnmarshalByteSequence:vulnerable(raw)"
+            ]
+          },
+          {
+            "ga": "org.apache.openjpa:openjpa",
+            "cve": "CVE-2013-1768",
+            "ver": "2.0.0-beta",
+            "state": "affected",
+            "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+            "matched": [
+              "org/apache/openjpa/kernel/AbstractBrokerFactory.readResolve:vulnerable(raw)",
+              "org/apache/openjpa/lib/conf/PluginValue.instantiate:vulnerable(raw)"
+            ]
+          },
+          {
+            "ga": "org.apache.sshd:sshd-common",
+            "cve": "CVE-2022-45047",
+            "ver": "2.9.3",
+            "state": "affected",
+            "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+            "matched": [
+              "org/apache/sshd/client/config/hosts/HostConfigEntry.append:vulnerable(raw)"
+            ]
+          },
+          {
+            "ga": "org.opencastproject:opencast-kernel",
+            "cve": "CVE-2020-26234",
+            "ver": "8.0",
+            "state": "affected",
+            "detail": "exact normalized method match (3 vulnerable, 0 fixed)",
+            "matched": [
+              "org/opencastproject/kernel/http/impl/HttpClientImpl.makeHttpClient:vulnerable(raw)",
+              "org/opencastproject/kernel/http/impl/HttpClientImpl.createTrustManager:vulnerable(raw)"
+            ]
+          }
+        ],
+        "fn_cases": []
+      }
+    }
+  },
+  "axis3_security_probes": {
+    "3A_ser_hooks_collision": {
+      "unrelated_serializable_v3_state": "affected",
+      "unrelated_serializable_v4_state": "in_triage",
+      "v3_had_false_positive": true,
+      "v4_blocked_false_positive": true,
+      "real_proguard_hook_deletion_states": {
+        "cc_fixed_proguard_shrink": "affected",
+        "gson_fixed_proguard_shrink": "affected",
+        "gson_fixed_proguard_opt": "affected"
+      },
+      "all_3_proguard_hook_deletions_caught": true
+    },
+    "3B_cfg_structural": {
+      "if_statement_move_distinguished": true,
+      "try_catch_statement_move_distinguished": true,
+      "loop_backedge_vs_forward_distinguished": true,
+      "cross_jdk8_17_class_invariance": 0.8264,
+      "cross_jdk8_17_method_invariance": 0.9757,
+      "cross_jdk8_17_counts": {
+        "same_m": 17439,
+        "tot_m": 17874,
+        "same_c": 1471,
+        "tot_c": 1780
+      }
+    },
+    "3C_syntax_divergent_backport": {
+      "method": "FilenameUtils#getPrefixLength#(LString;)I",
+      "phase1_exact_broken_on_mutated_vuln": true,
+      "phase1_exact_broken_on_mutated_fixed": true,
+      "phase2_mutated_vuln": {
+        "verdict": "vulnerable",
+        "ctx": 1.0,
+        "nt": 1.0,
+        "pt": 0.0
+      },
+      "phase2_mutated_fixed": {
+        "verdict": "fixed",
+        "ctx": 1.0,
+        "nt": 0.0,
+        "pt": 1.0
+      }
+    },
+    "3D_multi_copy_fat_jar": {
+      "v3_versions": [
+        "4.1.124.Final"
+      ],
+      "v4_ram_versions": [
+        "4.1.100.Final",
+        "4.1.124.Final"
+      ],
+      "v4_disk_versions": [
+        "4.1.100.Final",
+        "4.1.124.Final"
+      ],
+      "v4_relocation_rule": "unrelocated;  -> io/grpc/netty/shaded",
+      "v3_dropped_shaded_vulnerable_copy": true,
+      "v4_preserved_both_copies": true,
+      "ram_disk_parity": true
+    }
+  },
+  "axis4_real_79": {
+    "queries": 79,
+    "diff_form_methods": 100,
+    "modes": {
+      "phase1_exact_only": {
+        "tp": 37,
+        "fp": 0,
+        "fn": 0,
+        "tn": 42,
+        "in_triage": 0,
+        "coverage": 1.0,
+        "debian_correct": 10,
+        "debian_total": 10
+      },
+      "phase1_plus_phase2_diff": {
+        "tp": 37,
+        "fp": 0,
+        "fn": 0,
+        "tn": 42,
+        "in_triage": 0,
+        "coverage": 1.0,
+        "debian_correct": 10,
+        "debian_total": 10
+      }
+    }
+  },
+  "axis5_sensitivity_2d": {
+    "grid": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "rows": [
+      {
+        "theta_ct": 0.3,
+        "tau_delta": 0.3,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.3,
+        "tau_delta": 0.4,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.3,
+        "tau_delta": 0.5,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.3,
+        "tau_delta": 0.6,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.3,
+        "tau_delta": 0.7,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 39,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 3,
+          "coverage": 0.9639,
+          "accuracy_decided": 0.95
+        }
+      },
+      {
+        "theta_ct": 0.4,
+        "tau_delta": 0.3,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.4,
+        "tau_delta": 0.4,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.4,
+        "tau_delta": 0.5,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.4,
+        "tau_delta": 0.6,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.4,
+        "tau_delta": 0.7,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 39,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 3,
+          "coverage": 0.9639,
+          "accuracy_decided": 0.95
+        }
+      },
+      {
+        "theta_ct": 0.5,
+        "tau_delta": 0.3,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.5,
+        "tau_delta": 0.4,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.5,
+        "tau_delta": 0.5,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.5,
+        "tau_delta": 0.6,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.5,
+        "tau_delta": 0.7,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 39,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 3,
+          "coverage": 0.9639,
+          "accuracy_decided": 0.95
+        }
+      },
+      {
+        "theta_ct": 0.6,
+        "tau_delta": 0.3,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.6,
+        "tau_delta": 0.4,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.6,
+        "tau_delta": 0.5,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.6,
+        "tau_delta": 0.6,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.6,
+        "tau_delta": 0.7,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 39,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 3,
+          "coverage": 0.9639,
+          "accuracy_decided": 0.95
+        }
+      },
+      {
+        "theta_ct": 0.7,
+        "tau_delta": 0.3,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.7,
+        "tau_delta": 0.4,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 36,
+          "in_triage": 1,
+          "coverage": 0.988,
+          "accuracy_decided": 0.9512
+        }
+      },
+      {
+        "theta_ct": 0.7,
+        "tau_delta": 0.5,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.7,
+        "tau_delta": 0.6,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 42,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 0,
+          "coverage": 1.0,
+          "accuracy_decided": 0.9518
+        }
+      },
+      {
+        "theta_ct": 0.7,
+        "tau_delta": 0.7,
+        "pilot_107": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0,
+          "tn": 26,
+          "in_triage": 9,
+          "coverage": 0.9159,
+          "accuracy_decided": 1.0
+        },
+        "ondemand_79": {
+          "tp": 39,
+          "fp": 4,
+          "fn": 0,
+          "tn": 37,
+          "in_triage": 3,
+          "coverage": 0.9639,
+          "accuracy_decided": 0.95
+        }
+      }
+    ]
+  }
+}

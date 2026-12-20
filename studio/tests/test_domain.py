@@ -1,5 +1,6 @@
 import unittest
 
+from sbom_recovery.emitter import EMISSION_POLICIES
 from studio import assessment, domain, recovery
 
 
@@ -54,6 +55,30 @@ class StudioSemantics(unittest.TestCase):
         result = assessment.make_impact([], [], [proposal], {}, lookup)
         self.assertEqual([r["status"] for r in result["candidates"]], ["All candidates affected", "Uncertain"])
         self.assertEqual(result["totals"], {"before": 0, "after": 0})
+
+    def test_emission_policies_keep_the_reviewed_version(self):
+        doc = domain.new_document("Java app", "1")
+        versions = [recovery.candidate("example", "lib", ver, "medium", []) for ver in ("1.0", "2.0", "3.0")]
+        proposals = recovery.suggest([], versions[:2], {}, artifact_only=True)
+        assessment.annotate_advisory_equivalence(proposals, {
+            ("example:lib", "1.0"): [{"id": "CVE-2024-0010"}],
+            ("example:lib", "2.0"): [],
+        })
+        proposal_id = proposals[0]["id"]
+        for policy in EMISSION_POLICIES:
+            with self.subTest(policy=policy):
+                preview = domain.build_enriched_bundle(doc, proposals, {}, artifact_name="app.jar", policy=policy, preview=True)
+                expected = ["1.0", "2.0"] if policy == "P2_multi_version" else ["1.0"]
+                self.assertEqual([c["version"] for c in preview["sbom"]["components"]], expected)
+            for action, chosen in zip(("accept", "edit"), versions[1:]):
+                for preview in (False, True):
+                    with self.subTest(policy=policy, action=action, preview=preview):
+                        decisions = {proposal_id: {"action": action, "candidate": chosen}}
+                        bundle = domain.build_enriched_bundle(
+                            doc, proposals, decisions, artifact_name="app.jar", policy=policy, preview=preview,
+                        )
+                        component, = bundle["sbom"]["components"]
+                        self.assertEqual((component["version"], component["purl"]), (chosen["version"], chosen["purl"]))
 
 
 if __name__ == "__main__":

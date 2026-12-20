@@ -1,4 +1,4 @@
-"""FastAPI entry point for the single-user, loopback SBOM Studio (v2: CycloneDX 1.6 + VEX + Multi-Scanner)."""
+"""FastAPI entry point for the single-user, loopback SBOM Studio."""
 
 from __future__ import annotations
 
@@ -36,6 +36,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = Path(os.environ.get("SBOM_STUDIO_DATA", ROOT / ".studio-data")).resolve()
 RUNTIME = DATA / "runtime"
 UI = ROOT / "ui"
+CORE_VERSION = "v5.1.2"
+JAR_MATCHER = "Origin-Aware v5"
 MAX_SBOM = 20 * 1024 * 1024
 MAX_JAR = 100 * 1024 * 1024
 MODES = {"sbom-only", "artifact-assisted", "artifact-only"}
@@ -178,7 +180,7 @@ def prepare(row: dict) -> dict:
     metadata = []
     diagnostics = []
     runtime_used = None
-    outer_dict = None
+    outer = None
     observed_class_hashes: list[int] = []
 
     if "jar" in inputs:
@@ -187,7 +189,6 @@ def prepare(row: dict) -> dict:
             metadata, warnings, outer = recovery.inspect_jar_full(
                 artifact, inputs["jar"]["name"], allow_checksum_lookup=bool(config.get("registry"))
             )
-            outer_dict = outer.to_dict()
             diagnostics.extend(warnings)
         except ValueError as err:
             diagnostics.append(domain.issue("INVALID_JAR", str(err)))
@@ -202,15 +203,18 @@ def prepare(row: dict) -> dict:
                         if profile == "norm":
                             fp_engine = recovery.PurePythonNormFingerprint(RUNTIME)
                             metadata.extend(fp_engine.recover(artifact, path))
-                            observed_class_hashes = sorted(fp_engine.last_observed_hashes)
-                            rinfo = recovery.reference_info(RUNTIME, "norm")
-                            runtime_used = {"engine": "norm", "reference": rinfo["id"], "size": rinfo["count"]}
+                            rinfo = recovery.reference_info(RUNTIME, profile, path=path)
+                            reference, size = rinfo["id"], rinfo["count"]
                         else:
                             manifest = json.loads(path.read_text())
                             fp_engine = recovery.DockerFingerprint(RUNTIME, profile)
                             metadata.extend(fp_engine.recover(artifact, manifest))
-                            observed_class_hashes = sorted(fp_engine.last_observed_hashes)
-                            runtime_used = {"engine": profile, "reference": manifest["id"], "size": len(manifest["references"])}
+                            reference, size = manifest["id"], len(manifest["references"])
+                        observed_class_hashes = sorted(fp_engine.last_observed_hashes)
+                        runtime_used = {
+                            "engine": profile, "matcher": JAR_MATCHER, "reference": reference,
+                            "reference_file": path.name, "size": size,
+                        }
                     except (OSError, ValueError, subprocess.SubprocessError) as err:
                         diagnostics.append(domain.issue("ENGINE_UNAVAILABLE", str(err)))
                 else:
@@ -233,6 +237,7 @@ def prepare(row: dict) -> dict:
     baseline = audit if "sbom" in inputs else None
     supported = not any(issue["code"] == "UNSUPPORTED_FORMAT" for issue in audit["issues"])
     proposals = recovery.suggest(items, metadata, registry, artifact_only=baseline is None) if config["workflow"] == "recover" and supported else []
+    recovery.annotate_version_checks(proposals, outer)
     if baseline is None and config["workflow"] == "audit":
         proposals = []
         diagnostics.append(domain.issue("ARTIFACT_INVENTORY_SCOPE", f"Đã nhận diện {len(observed)} tọa độ Maven từ metadata."))
@@ -243,7 +248,7 @@ def prepare(row: dict) -> dict:
         "baseline": baseline is not None,
         "proposals": proposals,
         "runtime": runtime_used,
-        "outer_identity": outer_dict,
+        "outer_identity": outer.to_dict() if outer else None,
         "vex_evidence": [],
         "observed_hash_count": len(observed_class_hashes),
         "_observed_hashes": observed_class_hashes,
@@ -253,11 +258,16 @@ def prepare(row: dict) -> dict:
 def automatic(payload: dict, decisions: dict, events: list) -> None:
     for proposal in payload["proposals"]:
         choices = proposal["candidates"]
-        if len(choices) == 1 and choices[0]["confidence"] == "high":
-            pid = proposal["id"]
-            decision = {"action": "accept", "candidate": choices[0], "note": "Áp dụng tự động từ bằng chứng mạnh.", "evidence": ""}
-            decisions[pid] = decision
-            events.append({"id": pid, "action": "accept", "before": None, "decision": decision, "at": now(), "actor": "automatic"})
+        pid = proposal["id"]
+        if pid in decisions or len(choices) != 1 or choices[0]["confidence"] != "high":
+            continue
+        choice = choices[0]
+        version_check = choice.get("version_check", {})
+        if version_check.get("status") in {"unconfirmed", "conflict"}:
+            continue
+        decision = {"action": "accept", "candidate": choice, "note": "Áp dụng tự động từ bằng chứng mạnh.", "evidence": version_check.get("detail", "")}
+        decisions[pid] = decision
+        events.append({"id": pid, "action": "accept", "before": None, "decision": decision, "at": now(), "actor": "automatic"})
 
 
 def evaluate(payload: dict, decisions: dict, snapshot: dict | None, config: dict | None = None) -> None:
@@ -495,6 +505,8 @@ def config():
     return {
         "application": "SBOM Studio",
         "schema": 2,
+        "core_version": CORE_VERSION,
+        "jar_matcher": JAR_MATCHER,
         "snapshot": current_snapshot(),
         "engines": {profile: recovery.engine_available(RUNTIME, profile) for profile in sorted(PROFILES)},
         "references": {profile: recovery.reference_info(RUNTIME, profile) for profile in sorted(PROFILES)},
@@ -511,7 +523,8 @@ def workspace():
         return {table: [dict(row) for row in connection.execute(query)] for table, query in {
             "projects": "SELECT * FROM projects ORDER BY created",
             "releases": "SELECT * FROM releases ORDER BY created DESC",
-            "analyses": "SELECT id, release, created, status, revision FROM analyses ORDER BY created DESC",
+            "analyses": """SELECT id, release, created, status, revision, json_extract(config, '$.core_version') AS core_version
+                           FROM analyses ORDER BY created DESC""",
         }.items()}
 
 
@@ -568,6 +581,7 @@ def create_analysis(
         inputs["jar"] = save_upload(jar, ".jar", MAX_JAR)
     manifest = recovery.reference_manifest(RUNTIME, engine)
     configuration = {
+        "core_version": CORE_VERSION,
         "mode": mode, "workflow": workflow, "engine": engine, "policy": policy,
         "emission_policy": emission_policy, "scanners": chosen_scanners, "registry": registry,
         "inputs": inputs, "snapshot": freeze_snapshot(current_snapshot()),

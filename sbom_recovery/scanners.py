@@ -226,8 +226,28 @@ class TrivyAdapter:
 
         with tempfile.TemporaryDirectory(prefix="scan-trivy-") as tmp:
             td = Path(tmp)
+            # Workaround for Trivy v0.76.2 CycloneDX VEX non-determinism defect:
+            # When `metadata.component.purl` duplicates a `components[].purl` entry (e.g., an outer
+            # JAR like `tika-app` also placed in `components[]`), Trivy's Go map iteration over the
+            # VEX dependency graph randomly selects the leaf node (0 deps) ~50% of the time and
+            # drops all findings to 0. Stripping the duplicate `purl` from the temporary root
+            # wrapper passed to Trivy keeps every component (including outer) scanned deterministically.
+            trivy_sbom = sbom
+            if cyclonedx_vex or openvex:
+                comp_purls = {c.get("purl") for c in (sbom.get("components") or []) if c.get("purl")}
+                meta = sbom.get("metadata") or {}
+                root_c = meta.get("component") or {}
+                if root_c.get("purl") and root_c.get("purl") in comp_purls:
+                    trivy_sbom = dict(sbom)
+                    new_meta = dict(meta)
+                    new_root = dict(root_c)
+                    new_root.pop("purl", None)
+                    new_root.pop("group", None)
+                    new_root["type"] = "application"
+                    new_meta["component"] = new_root
+                    trivy_sbom["metadata"] = new_meta
             sbom_path = td / "bom.cdx.json"
-            sbom_path.write_text(json.dumps(sbom), encoding="utf-8")
+            sbom_path.write_text(json.dumps(trivy_sbom), encoding="utf-8")
             cmd = [
                 str(self.binary),
                 "sbom",

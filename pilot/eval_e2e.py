@@ -36,6 +36,7 @@ from sbom_recovery.matcher import (  # noqa: E402
     ReferenceEntry,
     ReferenceIndex,
     classify_advisory_equivalence,
+    extract_jar_provenance_full,
 )
 from sbom_recovery.method_evidence import (  # noqa: E402
     BytecodeMethodEvidenceProvider,
@@ -47,6 +48,7 @@ from sbom_recovery.metrics import (  # noqa: E402
     advisory_equivalence_summary,
     classification_metrics,
     compare_at_matched_coverage,
+    mcnemar_exact_test,
     paired_intersection_comparison,
     risk_coverage_curve,
     strict_e2e_metrics,
@@ -63,7 +65,7 @@ from sbom_recovery.scanners import (  # noqa: E402
 RUNTIME = ROOT / ".studio-data" / "runtime"
 RESULTS = ROOT / "pilot" / "results"
 WORK = ROOT / "pilot" / "work"
-NORM_CACHE_DIR = WORK / "norm_cache"
+NORM_CACHE_DIR = WORK / "norm_v5_cache"
 
 # Genuinely co-embedded libraries verified from upstream POMs (not spurious hallucinations)
 KNOWN_COEMBEDDED_BY_PREFIX: dict[str, set[str]] = {
@@ -98,28 +100,39 @@ def read_tsv(path: Path) -> tuple[set[int], dict[int, str], dict[int, set[str]]]
     return unq, pkgs, names
 
 
-def load_or_compute_norm(jar_path: Path, sha: str = "") -> tuple[set[int], dict[int, str], dict[int, set[str]], bool]:
-    """Pure-Python normalized bytecode fingerprint with disk cache by JAR SHA-256."""
+def load_or_compute_norm(
+    jar_path: Path, sha: str = ""
+) -> tuple[set[int], set[int], dict[int, str], dict[int, set[str]], bool, int, set[str], set[str]]:
+    """Pure-Python PyNorm v5 fingerprint + informative hashes + JAR provenance (cached by SHA-256)."""
     NORM_CACHE_DIR.mkdir(parents=True, exist_ok=True)
     key = sha[:20] if sha else sha256_file(jar_path)[:20]
-    cache = NORM_CACHE_DIR / f"{key}.norm.json"
+    cache = NORM_CACHE_DIR / f"{key}.v5_1.json"
     if cache.is_file():
         d = json.loads(cache.read_text(encoding="utf-8"))
         return (
             {int(x) for x in d["hashes"]},
+            {int(x) for x in d["info"]},
             {int(k): v for k, v in d["pkgs"].items()},
             {int(k): set(v) for k, v in d["names"].items()},
             bool(d.get("obfuscated", False)),
+            int(d.get("ts", 0)),
+            set(d.get("deps", ())),
+            set(d.get("relocs", ())),
         )
     prof = analyze_jar(jar_path, inspect_nested=True)
+    ts, deps, relocs = extract_jar_provenance_full(jar_path)
     payload = {
         "hashes": sorted(prof.norm_hashes),
+        "info": sorted(prof.informative_hashes),
         "pkgs": {str(k): v for k, v in prof.hash_to_pkg.items()},
         "names": {str(k): sorted(v)[:5] for k, v in prof.hash_to_names.items()},
         "obfuscated": prof.obfuscated,
+        "ts": ts,
+        "deps": sorted(deps),
+        "relocs": sorted(relocs),
     }
     cache.write_text(json.dumps(payload), encoding="utf-8")
-    return prof.norm_hashes, prof.hash_to_pkg, prof.hash_to_names, prof.obfuscated
+    return prof.norm_hashes, prof.informative_hashes, prof.hash_to_pkg, prof.hash_to_names, prof.obfuscated, ts, deps, relocs
 
 
 def canonical_jar_name(cohort: str, dist: str, fallback: str) -> str:
@@ -177,9 +190,15 @@ def load_heldout_dataset(*, holdback_exact: bool = False, profile: str = "norm")
             raw_entries.append(ReferenceEntry(group=g, artifact=a, version=v, unqualified_hashes=unq, hash_to_pkg=pkgs, jar_sha256=sha))
         jp = inputs_dir / fname
         if profile == "norm" and jp.is_file():
-            nh, npkgs, _, _ = load_or_compute_norm(jp, sha)
+            nh, ih, npkgs, _, _, ts, deps, relocs = load_or_compute_norm(jp, sha)
             if nh:
-                norm_entries.append(ReferenceEntry(group=g, artifact=a, version=v, unqualified_hashes=nh, hash_to_pkg=npkgs, jar_sha256=sha))
+                norm_entries.append(
+                    ReferenceEntry(
+                        group=g, artifact=a, version=v, unqualified_hashes=nh, hash_to_pkg=npkgs,
+                        jar_sha256=sha, informative_hashes=ih, release_timestamp=ts,
+                        declared_deps=deps, pom_relocations=relocs,
+                    )
+                )
 
     # Build method signature forms (including normalized method hashes & Serializable guards!)
     forms_by_ga: dict[str, list[MethodSignatureForm]] = {}
@@ -322,9 +341,16 @@ def load_real_corpus_dataset(*, profile: str = "norm") -> dict[str, Any]:
             raw_entries.append(ReferenceEntry(group=r["group"], artifact=r["artifact"], version=r["version"], unqualified_hashes=unq, hash_to_pkg=pkgs, jar_sha256=rsha))
         jp = Path(r.get("jar", ""))
         if profile == "norm" and jp.is_file():
-            nh, npkgs, _, _ = load_or_compute_norm(jp, rsha)
+            nh, ih, npkgs, _, _, ts, deps, relocs = load_or_compute_norm(jp, rsha)
             if nh:
-                norm_entries.append(ReferenceEntry(group=r["group"], artifact=r["artifact"], version=r["version"], unqualified_hashes=nh, hash_to_pkg=npkgs, jar_sha256=rsha))
+                norm_entries.append(
+                    ReferenceEntry(
+                        group=r["group"], artifact=r["artifact"], version=r["version"],
+                        unqualified_hashes=nh, hash_to_pkg=npkgs, jar_sha256=rsha,
+                        informative_hashes=ih, release_timestamp=ts,
+                        declared_deps=deps, pom_relocations=relocs,
+                    )
+                )
 
     assert not (q_shas & ref_shas), f"ZERO-LEAKAGE VIOLATION in real corpus: {q_shas & ref_shas}"
 
@@ -361,6 +387,100 @@ def load_real_corpus_dataset(*, profile: str = "norm") -> dict[str, Any]:
         "zero_leakage_verified": True,
         "raw_index": raw_idx,
         "index": primary_idx,
+        "forms_provider": BytecodeMethodEvidenceProvider(forms_by_ga),
+        "adv_by_ga_ver": adv_by_ga_ver,
+        "queries": queries,
+        "families": manifest.get("families", {}),
+        "advisories": manifest.get("advisories", {}),
+    }
+
+
+def load_blind_v5_dataset(*, profile: str = "norm") -> dict[str, Any]:
+    """Load strictly unseen Frozen Blind Test corpus (`pilot/work/blind_v5/manifest.json`)."""
+    manifest_path = WORK / "blind_v5" / "manifest.json"
+    if not manifest_path.is_file():
+        raise FileNotFoundError(f"Missing blind_v5 manifest: {manifest_path}. Run pilot/corpus_blind_v5.py build first.")
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    adv_by_ga_ver = {ga: {v: set(ids) for v, ids in vm.items()} for ga, vm in manifest.get("adv_by_ga_ver", {}).items()}
+    hashes_dir = WORK / "blind_v5" / "hashes"
+
+    queries = []
+    q_shas: set[str] = set()
+    for q in manifest.get("queries", []):
+        jp = Path(q["jar"])
+        qsha = q.get("sha256") or sha256_file(jp)
+        q_shas.add(qsha)
+        tsv_cand = Path(q["tsv"]) if q.get("tsv") else (hashes_dir / (jp.name + ".tsv"))
+        queries.append(
+            {
+                "id": q["id"],
+                "jar": jp,
+                "tsv": tsv_cand if tsv_cand.is_file() else Path(""),
+                "sha256": qsha,
+                "canonical_filename": q.get("canonical_filename") or canonical_jar_name(q["cohort"], q.get("truth_distribution", ""), jp.name),
+                "cohort": q["cohort"],
+                "split": q.get("split", q["cohort"]),
+                "family": q["family"],
+                "target_ga": q["target_ga"],
+                "target_cve": q["target_cve"],
+                "target_osv": q.get("target_osv", q["target_cve"]),
+                "truth_distribution": q.get("truth_distribution", ""),
+                "is_maven": q["cohort"] != "debian",
+                "has_embedded": bool(q.get("has_embedded", False)),
+                "actual_vulnerable": bool(q["actual_vulnerable"]),
+                "state_label": q.get("state_label", "affected" if q["actual_vulnerable"] else "fixed"),
+                "truth_source_version": q.get("truth_source_version", ""),
+                "allowed_coembedded": set(q.get("allowed_coembedded", [])),
+            }
+        )
+
+    raw_entries: list[ReferenceEntry] = []
+    norm_entries: list[ReferenceEntry] = []
+    ref_shas: set[str] = set()
+    for r in manifest.get("references", []):
+        rsha = r.get("sha256", "")
+        if rsha in q_shas:
+            continue
+        ref_shas.add(rsha)
+        jp = Path(r.get("jar", ""))
+        if not jp.is_file():
+            continue
+        r_tsv = Path(r["tsv"]) if r.get("tsv") else (hashes_dir / (jp.name + ".tsv"))
+        if r_tsv.is_file():
+            unq, pkgs, _ = read_tsv(r_tsv)
+            if unq:
+                raw_entries.append(
+                    ReferenceEntry(
+                        group=r["group"], artifact=r["artifact"], version=r["version"],
+                        unqualified_hashes=unq, hash_to_pkg=pkgs, jar_sha256=rsha,
+                    )
+                )
+        nh, ih, npkgs, _, _, ts, deps, relocs = load_or_compute_norm(jp, rsha)
+        if nh:
+            entry = ReferenceEntry(
+                group=r["group"], artifact=r["artifact"], version=r["version"],
+                unqualified_hashes=nh, hash_to_pkg=npkgs, jar_sha256=rsha,
+                informative_hashes=ih, release_timestamp=ts,
+                declared_deps=deps, pom_relocations=relocs,
+            )
+            norm_entries.append(entry)
+            if not r_tsv.is_file():
+                raw_entries.append(entry)
+
+    assert not (q_shas & ref_shas), f"ZERO-LEAKAGE VIOLATION in blind_v5: {q_shas & ref_shas}"
+    forms_by_ga: dict[str, list[MethodSignatureForm]] = {}
+    for item in manifest.get("method_forms", []):
+        f = MethodSignatureForm.from_dict(item)
+        forms_by_ga.setdefault(f.ga, []).append(f)
+
+    raw_idx = ReferenceIndex(raw_entries)
+    idx = ReferenceIndex(norm_entries) if (profile == "norm" and norm_entries) else raw_idx
+    return {
+        "name": "blind_v5",
+        "profile": profile,
+        "zero_leakage_verified": True,
+        "raw_index": raw_idx,
+        "index": idx,
         "forms_provider": BytecodeMethodEvidenceProvider(forms_by_ga),
         "adv_by_ga_ver": adv_by_ga_ver,
         "queries": queries,
@@ -424,13 +544,13 @@ def count_spurious_bytecode_components(
     """Identify bytecode-added GAs that are NOT legitimate targets, outer distribution, or known co-embedded deps."""
     dist = q.get("truth_distribution", "")
     dist_ga = ":".join(dist.split(":")[:2]) if dist.count(":") == 2 else ""
-    allowed = {q["target_ga"], dist_ga} | meta_gas
+    allowed = {q["target_ga"], dist_ga} | meta_gas | set(q.get("allowed_coembedded") or ())
     for prefix, extras in KNOWN_COEMBEDDED_BY_PREFIX.items():
         if dist_ga.startswith(prefix):
             allowed |= extras
     return sorted(
         c.ga for c in comps
-        if c.ga not in allowed and any(s.startswith(("bytecode", "unshade")) for s in c.sources)
+        if c.ga not in allowed and any(s.startswith(("bytecode", "unshade", "centris")) for s in c.sources)
     )
 
 
@@ -512,6 +632,8 @@ def evaluate_dataset(
         *(["B1_syft"] if include_syft else []),
         "B2_unshade",
         "B3_greedy_origin5",
+        "B4_centris_birthtime",
+        "B5_v3_legacy",
         *EMISSION_POLICIES,
     ]
 
@@ -521,7 +643,7 @@ def evaluate_dataset(
 
     outer_intrinsic_ok = outer_maven_total = 0
     edge_scoped_ok = edge_greedy_ok = embedded_total = 0
-    upstream_scoped_ok = upstream_greedy_ok = upstream_syft_ok = upstream_unshade_ok = upstream_meta_ok = 0
+    upstream_scoped_ok = upstream_greedy_ok = upstream_syft_ok = upstream_unshade_ok = upstream_meta_ok = upstream_centris_ok = upstream_v3_ok = 0
     all_eq_components: list[dict[str, Any]] = []
     version_singleton_ok = version_in_set_ok = version_equiv_ok = 0
 
@@ -549,13 +671,15 @@ def evaluate_dataset(
         outer = inspect_outer_identity(jar_path, allow_checksum_lookup=False)
         t_outer = (time.perf_counter() - t0) * 1000.0
 
-        raw_unq, _, raw_names = read_tsv(tsv_path)
+        raw_unq, _, raw_names = read_tsv(tsv_path) if (tsv_path and tsv_path.is_file()) else (set(), {}, {})
         if profile == "norm":
             t0 = time.perf_counter()
-            prim_unq, _, prim_names, jar_obf = load_or_compute_norm(jar_path, q["sha256"])
+            prim_unq, prim_info, _, prim_names, jar_obf, _, _, _ = load_or_compute_norm(jar_path, q["sha256"])
             t_norm = (time.perf_counter() - t0) * 1000.0
+            if not raw_unq:
+                raw_unq = prim_unq
         else:
-            prim_unq, prim_names, jar_obf, t_norm = raw_unq, raw_names, False, 0.0
+            prim_unq, prim_info, prim_names, jar_obf, t_norm = raw_unq, raw_unq, raw_names, False, 0.0
 
         meta_comps = metadata_only_components(outer)
         meta_gas = {c.ga for c in meta_comps}
@@ -567,21 +691,33 @@ def evaluate_dataset(
         else:
             outer_hit = False
 
-        # B2_unshade always runs Unshade's true exact-100% raw-hash matcher
+        # B2_unshade: Unshade exact-100% matching
         t0 = time.perf_counter()
         unshade_comps = merge_metadata_and_bytecode(meta_comps, raw_index.match_exact_unshade(raw_unq), adv_by_ga_ver)
         t_unshade = (time.perf_counter() - t0) * 1000.0 + t_outer
 
-        # B3_greedy_origin5 runs on the same fingerprint index as Ours for fair algorithmic comparison
+        # B3_greedy_origin5: legacy greedy baseline
         t0 = time.perf_counter()
         greedy_comps = merge_metadata_and_bytecode(meta_comps, index.match_greedy_origin5(prim_unq), adv_by_ga_ver)
         t_greedy = (time.perf_counter() - t0) * 1000.0 + t_outer + t_norm
 
-        # Ours: Per-GA scoped + Relocation-Prefix Coherence + Container Suppression + origin5
+        # B4_centris_birthtime: faithful CENTRIS (ICSE 2021) pure birth-time baseline
+        t0 = time.perf_counter()
+        centris_comps = merge_metadata_and_bytecode(meta_comps, index.match_centris_birthtime(prim_info), adv_by_ga_ver)
+        t_centris = (time.perf_counter() - t0) * 1000.0 + t_outer + t_norm
+
+        # B5_v3_legacy: legacy v3 4-layer heuristic baseline
+        t0 = time.perf_counter()
+        v3_comps = merge_metadata_and_bytecode(
+            meta_comps, index.match_scoped_origin5(prim_unq, query_hash_to_names=prim_names), adv_by_ga_ver
+        )
+        t_v3 = (time.perf_counter() - t0) * 1000.0 + t_outer + t_norm
+
+        # Ours v5: Axiomatic Origin-Aware + IDF + Multi-Copy Strict Relocation Coherence
         t0 = time.perf_counter()
         scoped_comps = merge_metadata_and_bytecode(
             meta_comps,
-            index.match_scoped_origin5(prim_unq, query_hash_to_names=prim_names),
+            index.match_origin_aware(prim_info, query_hash_to_names=prim_names),
             adv_by_ga_ver,
         )
         t_scoped = (time.perf_counter() - t0) * 1000.0 + t_outer + t_norm
@@ -639,6 +775,8 @@ def evaluate_dataset(
             sc_comp = next((c for c in scoped_comps if c.ga == target_ga), None)
             sc_hit = sc_comp is not None
             upstream_greedy_ok += int(gr_hit)
+            upstream_centris_ok += int(any(c.ga == target_ga for c in centris_comps))
+            upstream_v3_ok += int(any(c.ga == target_ga for c in v3_comps))
             upstream_scoped_ok += int(sc_hit)
             edge_greedy_ok += int(outer_hit and gr_hit)
             edge_scoped_ok += int(outer_hit and sc_hit)
@@ -717,6 +855,22 @@ def evaluate_dataset(
         }
         spurious_by_m["B3_greedy_origin5"] = count_spurious_bytecode_components(q, greedy_comps, meta_gas)
         latency_ms["B3_greedy_origin5"].append(t_greedy)
+
+        bundles["B4_centris_birthtime"] = {
+            **emit_bundle(artifact_name=q["id"], outer=outer, components=centris_comps, vex_items=[], policy="P1_conservative"),
+            "retrieved_gas": {c.ga for c in centris_comps} | ({f"{outer.group}:{outer.artifact}"} if outer.gav else set()),
+            "comp_conf": _conf_map(centris_comps),
+        }
+        spurious_by_m["B4_centris_birthtime"] = count_spurious_bytecode_components(q, centris_comps, meta_gas)
+        latency_ms["B4_centris_birthtime"].append(t_centris)
+
+        bundles["B5_v3_legacy"] = {
+            **emit_bundle(artifact_name=q["id"], outer=outer, components=v3_comps, vex_items=[], policy="P1_conservative"),
+            "retrieved_gas": {c.ga for c in v3_comps} | ({f"{outer.group}:{outer.artifact}"} if outer.gav else set()),
+            "comp_conf": _conf_map(v3_comps),
+        }
+        spurious_by_m["B5_v3_legacy"] = count_spurious_bytecode_components(q, v3_comps, meta_gas)
+        latency_ms["B5_v3_legacy"].append(t_v3)
 
         scoped_spurious = count_spurious_bytecode_components(q, scoped_comps, meta_gas)
         for pol in EMISSION_POLICIES:
@@ -808,6 +962,7 @@ def evaluate_dataset(
     rc_curves: dict[str, dict[str, Any]] = {}
     matched_cov: dict[str, dict[str, Any]] = {}
     paired_vs_p4: dict[str, dict[str, Any]] = {}
+    mcnemar_vs_p4: dict[str, dict[str, Any]] = {}
     consumption_gap: dict[str, Any] = {}
 
     splits = sorted({q["split"] for q in queries})
@@ -819,6 +974,7 @@ def evaluate_dataset(
         rc_curves[sname] = {}
         matched_cov[sname] = {}
         paired_vs_p4[sname] = {}
+        mcnemar_vs_p4[sname] = {}
         for m in methods:
             rows = preds[m][sname]
             scanner_summary[sname][m] = classification_metrics(rows)
@@ -833,6 +989,7 @@ def evaluate_dataset(
         for base in [x for x in methods if x.startswith("B") or x == "P3_representative_pedigree"]:
             matched_cov[sname][base] = compare_at_matched_coverage(preds[base][sname], preds["P4_representative_vex"][sname])
             paired_vs_p4[sname][base] = paired_intersection_comparison(preds[base][sname], preds["P4_representative_vex"][sname])
+            mcnemar_vs_p4[sname][base] = mcnemar_exact_test(preds[base][sname], preds["P4_representative_vex"][sname])
 
         p3 = strict_summary[sname]["P3_representative_pedigree"]
         p4 = strict_summary[sname]["P4_representative_vex"]
@@ -864,12 +1021,14 @@ def evaluate_dataset(
             "B1_syft": upstream_syft_ok if include_syft else None,
             "B2_unshade": upstream_unshade_ok,
             "B3_greedy_origin5": upstream_greedy_ok,
-            "Ours_scoped_origin5": upstream_scoped_ok,
+            "B4_centris_birthtime": upstream_centris_ok,
+            "B5_v3_legacy": upstream_v3_ok,
+            "Ours_v5_origin_aware": upstream_scoped_ok,
         },
         "wrapper_shadowing_recovered": upstream_scoped_ok - upstream_greedy_ok,
         "full_edge_correct": {
             "B3_greedy_origin5": edge_greedy_ok,
-            "Ours_scoped_origin5": edge_scoped_ok,
+            "Ours_v5_origin_aware": edge_scoped_ok,
         },
         "version_singleton_correct": version_singleton_ok,
         "version_in_set_correct": version_in_set_ok,
@@ -891,6 +1050,7 @@ def evaluate_dataset(
         "risk_coverage": rc_curves,
         "matched_coverage_vs_P4": matched_cov,
         "paired_vs_P4": paired_vs_p4,
+        "mcnemar_vs_P4": mcnemar_vs_p4,
         "split_metrics": split_metrics,
         "scanner_consumption_gap": consumption_gap,
         "latency_ms": avg_lat,
@@ -902,19 +1062,20 @@ def render_markdown(report: dict[str, Any], heldback_report: dict[str, Any] | No
     sq = report["sbom_quality"]
     fmt = lambda v: f"{v:.3f}" if isinstance(v, (int, float)) else "—"
     splits_str = ", ".join(f"`{k}`={v}" for k, v in report.get("split_counts", {}).items())
+    ds_role = "FROZEN BLIND TEST" if report["dataset"] == "blind_v5" else "DEV / LEGACY BENCHMARK"
     lines = [
-        f"# Đánh giá End-to-End Chuẩn (Zero-Oracle, Zero-Leakage) — Tập `{report['dataset']}` ({report['query_count']} JAR)",
+        f"# Đánh giá End-to-End Chuẩn v5 (`{ds_role}`, Zero-Oracle, Zero-Leakage) — Tập `{report['dataset']}` ({report['query_count']} JAR)",
         "",
-        f"- **Profile bytecode:** `{report['profile']}` (pure-Python normalized bytecode, không dùng Docker cho lõi `Ours`; `B2_unshade` giữ nguyên hash byte thô của Unshade; `B1_syft` dùng tên file Maven chuẩn).",
+        f"- **Profile bytecode:** `{report['profile']}` (`PyNorm v5` + `Origin-Aware v5` + `PatchEvidence v5`, thuần Python 0 Docker; đối chứng trực tiếp với `Syft`, `Unshade`, `CENTRIS-Java`, `v3 Legacy`).",
         f"- **Kiểm định Zero-Leakage SHA-256:** `{'PASS (0 trùng khớp giữa query và reference DB)' if report.get('zero_leakage_verified') else 'UNVERIFIED'}` · **Phân tách tập:** {splits_str}",
         "",
         "## 1. Chất lượng khôi phục SBOM & Chống ảo giác (Full-SBOM)",
         "",
-        f"- **Nhận dạng gói phân phối ngoài (thuần nội tại, đã tắt heuristic đoán bừa A3/A4):** `{sq['outer_gav_intrinsic_correct']}/{sq['maven_queries']}` (`{sq['outer_gav_intrinsic_rate']*100:.1f}%`)",
+        f"- **Nhận dạng gói phân phối ngoài (thuần nội tại, phân cấp 3 mức):** `{sq['outer_gav_intrinsic_correct']}/{sq['maven_queries']}` (`{sq['outer_gav_intrinsic_rate']*100:.1f}%`)",
         f"- **Thu hồi thành phần upstream bị nhúng (`/{sq['embedded_queries']}`):** "
         + ", ".join(f"`{k}` = **{v}**" for k, v in sq["upstream_recovered"].items() if v is not None),
-        f"- **Hiệu ứng Wrapper Shadowing cứu được (Per-GA scoped vs Greedy):** `+{sq['wrapper_shadowing_recovered']}` upstream",
-        f"- **Quan hệ đủ `GAV gói ngoài → GA upstream`:** `Ours` = **{sq['full_edge_correct']['Ours_scoped_origin5']}/{sq['embedded_queries']}** (so với `Greedy` = {sq['full_edge_correct']['B3_greedy_origin5']}/{sq['embedded_queries']})",
+        f"- **Hiệu ứng Wrapper Shadowing cứu được (`Ours v5` vs `Greedy`):** `+{sq['wrapper_shadowing_recovered']}` upstream",
+        f"- **Quan hệ đủ `GAV gói ngoài → GA upstream`:** `Ours v5` = **{sq['full_edge_correct']['Ours_v5_origin_aware']}/{sq['embedded_queries']}** (so với `Greedy` = {sq['full_edge_correct']['B3_greedy_origin5']}/{sq['embedded_queries']})",
         f"- **Phiên bản & Lớp tương đương Advisory:** Chốt 1 bản đúng = `{sq['version_singleton_correct']}/{sq['embedded_queries']}`, "
         f"Có trong tập ứng viên = `{sq['version_in_set_correct']}/{sq['embedded_queries']}`, "
         f"**Tương đương theo advisory = `{sq['version_advisory_equivalent_correct']}/{sq['embedded_queries']}`**, "
@@ -940,14 +1101,16 @@ def render_markdown(report: dict[str, Any], heldback_report: dict[str, Any] | No
             )
         lines.append("")
 
-        lines.append(f"**So sánh ghép đôi (Paired Intersection) trên đúng các ca cả hai cùng kết luận (`P4` vs Baseline trên `{sname.upper()}`):**")
+        lines.append(f"**So sánh ghép đôi (Paired Intersection + McNemar Exact Test: `P4 v5` vs Baseline trên `{sname.upper()}`):**")
         lines.append("")
-        lines.append("| Baseline | Số ca chung | Lỗi Baseline (FP/FN) | Lỗi P4 (FP/FN) | Giảm Risk |")
-        lines.append("|---|---:|---:|---:|---:|")
+        lines.append("| Baseline | Ca chung | Lỗi Baseline (FP/FN) | Lỗi P4 (FP/FN) | Giảm Risk | McNemar (b/c, p-value) |")
+        lines.append("|---|---:|---:|---:|---:|---:|")
         for base, pv in report["paired_vs_P4"][sname].items():
+            mc = report.get("mcnemar_vs_P4", {}).get(sname, {}).get(base, {})
+            mc_s = f"{mc.get('candidate_wins_b', 0)}/{mc.get('baseline_wins_c', 0)} (p={mc.get('p_value_exact', '—')})"
             lines.append(
                 f"| `{base}` | {pv['shared_decisions']} | {pv['baseline_errors']} ({pv['baseline_fp']}/{pv['baseline_fn']}) "
-                f"| {pv['candidate_errors']} ({pv['candidate_fp']}/{pv['candidate_fn']}) | {pv['risk_reduction']:+.3f} |"
+                f"| {pv['candidate_errors']} ({pv['candidate_fp']}/{pv['candidate_fn']}) | {pv['risk_reduction']:+.3f} | {mc_s} |"
             )
         lines.append("")
 
@@ -959,16 +1122,14 @@ def render_markdown(report: dict[str, Any], heldback_report: dict[str, Any] | No
             "Tách riêng **JAR phát hành thật mới (`real_new`)**, **JAR tự build Maven Shade (`synthetic_shade`)**, và **phần trùng tập held-out (`heldout_overlap`)**:",
             "",
         ])
-        for sp in ("real_new", "synthetic_shade", "heldout_overlap"):
-            if sp not in report["split_metrics"]:
-                continue
+        for sp in sorted(report["split_metrics"].keys()):
             cnt = report["split_counts"][sp]
             lines.append(f"### Split `{sp}` ({cnt} JAR)")
             lines.append("")
             lines.append("| Scanner / Phương pháp | TP | FP | FN (Silent) | Precision | Recall | F1 | Spurious Comps |")
             lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
             for sname in [s for s in ("osv", "grype", "trivy") if s in report["scanners"]]:
-                for m in ("B0_metadata", "B1_syft", "B3_greedy_origin5", "P3_representative_pedigree", "P4_representative_vex"):
+                for m in ("B0_metadata", "B1_syft", "B3_greedy_origin5", "B4_centris_birthtime", "B5_v3_legacy", "P3_representative_pedigree", "P4_representative_vex"):
                     if m not in report["split_metrics"][sp].get(sname, {}):
                         continue
                     st = report["split_metrics"][sp][sname][m]["strict"]
@@ -1028,7 +1189,7 @@ def render_markdown(report: dict[str, Any], heldback_report: dict[str, Any] | No
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--dataset", choices=("heldout", "real"), default="heldout")
+    parser.add_argument("--dataset", choices=("heldout", "real", "blind_v5"), default="heldout")
     parser.add_argument("--profile", choices=("norm", "raw"), default="norm")
     parser.add_argument("--scanners", default="osv,trivy,grype")
     parser.add_argument("--no-syft", action="store_true")
@@ -1041,11 +1202,12 @@ def main() -> None:
         raise SystemExit(f"No requested scanners available in {RUNTIME}: {wanted}")
     print(f"[e2e] dataset={args.dataset} profile={args.profile} scanners={list(adapters.keys())}", flush=True)
 
-    dataset = (
-        load_heldout_dataset(holdback_exact=False, profile=args.profile)
-        if args.dataset == "heldout"
-        else load_real_corpus_dataset(profile=args.profile)
-    )
+    if args.dataset == "heldout":
+        dataset = load_heldout_dataset(holdback_exact=False, profile=args.profile)
+    elif args.dataset == "real":
+        dataset = load_real_corpus_dataset(profile=args.profile)
+    else:
+        dataset = load_blind_v5_dataset(profile=args.profile)
     syft_cache = WORK / f"syft_cache_{args.dataset}_v3"
     report = evaluate_dataset(dataset, adapters, include_syft=not args.no_syft, syft_cache_dir=syft_cache)
 

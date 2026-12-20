@@ -7,3 +7,8 @@ __pycache__/
 .studio-data/
 .studio-venv/
 .claude/
+
+# Large local course archives and presentation binaries
+/*.zip
+hust_powerpoint_template_part01.pptx
+

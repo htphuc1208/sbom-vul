@@ -1,0 +1,3184 @@
+{
+  "v51_freeze_bundle": "e7886678ceeb7fd184e420b2f85554043c98c4b1f06fa210bb2a019128fb4bab",
+  "v51_frozen_utc": "2026-12-10T13:20:13Z",
+  "db_path": ".studio-data/runtime/references/norm_watchlist_prod.db",
+  "db_size_mb": 199.76,
+  "ref_jar_count": 4985,
+  "distinct_ga_count": 2212,
+  "origin_hash_rows": 1554958,
+  "unique_origin_hashes": 908339,
+  "index_build_sec": 22.28,
+  "total_wall_sec": 2474.41,
+  "isolated_runtime_benchmark": {
+    "cold_open_ms": 15.2,
+    "rss_after_open_mb": 25.63,
+    "small_jar_bench": {
+      "count": 8,
+      "match_median_ms": 5.62,
+      "match_p95_ms": 7.26,
+      "parse_median_ms": 59.16
+    },
+    "fat_jar_bench": {
+      "count": 6,
+      "match_median_ms": 46.72,
+      "match_p95_ms": 50.53,
+      "parse_median_ms": 1278.78
+    },
+    "peak_vm_hwm_mb": 64.66,
+    "refs": 4985,
+    "gas": 2212
+  },
+  "clean_500_fp_stress_test": {
+    "tested_clean_jars": 427,
+    "distinct_gas": 427,
+    "raw_hit_jar_count": 51,
+    "raw_hit_rate": 0.119438,
+    "raw_hit_rate_wilson_95": [
+      0.092,
+      0.1536
+    ],
+    "relocated_shaded_discovered_count": 17,
+    "unrelocated_hit_jar_count": 37,
+    "median_query_ms": 0.85,
+    "hit_details": [
+      {
+        "gav": "org.docx4j.org.apache:xalan-interpretive:11.0.2",
+        "ga": "org.docx4j.org.apache:xalan-interpretive",
+        "size_bytes": 1869891,
+        "class_count": 728,
+        "informative_hashes": 610,
+        "query_ms": 11.26,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "xalan:xalan",
+            "versions": [
+              "2.7.3"
+            ],
+            "matched_classes": 485,
+            "reference_classes": 1021,
+            "containment": 0.475041,
+            "relocation_rule": " -> org/docx4j",
+            "sample_classes": [
+              "org/docx4j/org/apache/xalan/client/XSLTProcessorApplet",
+              "org/docx4j/org/apache/xalan/extensions/ExpressionVisitor",
+              "org/docx4j/org/apache/xalan/extensions/ExtensionHandlerExsltFunction",
+              "org/docx4j/org/apache/xalan/extensions/ExtensionHandlerJava",
+              "org/docx4j/org/apache/xalan/extensions/ExtensionHandlerJavaClass"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.verapdf:verapdf-xmp-core:1.30.4",
+        "ga": "org.verapdf:verapdf-xmp-core",
+        "size_bytes": 144033,
+        "class_count": 62,
+        "informative_hashes": 52,
+        "query_ms": 0.8,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "com.adobe.xmp:xmpcore",
+            "versions": [
+              "5.1.1",
+              "6.1.11"
+            ],
+            "matched_classes": 36,
+            "reference_classes": 45,
+            "containment": 0.798585,
+            "relocation_rule": "com/adobe -> org/verapdf; com/adobe/internal -> org/verapdf",
+            "sample_classes": [
+              "org/verapdf/xmp/XMPDateTimeFactory",
+              "org/verapdf/xmp/XMPException",
+              "org/verapdf/xmp/XMPMetaFactory",
+              "org/verapdf/xmp/XMPMetaFactory$1",
+              "org/verapdf/xmp/XMPPathFactory"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "javax.mail:javax.mail-api:1.6.2",
+        "ga": "javax.mail:javax.mail-api",
+        "size_bytes": 219146,
+        "class_count": 140,
+        "informative_hashes": 115,
+        "query_ms": 5.06,
+        "hit_count": 2,
+        "hits": [
+          {
+            "ga": "com.sun.mail:javax.mail",
+            "versions": [
+              "1.6.2"
+            ],
+            "matched_classes": 45,
+            "reference_classes": 229,
+            "containment": 0.197333,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/mail/Authenticator",
+              "javax/mail/EventQueue",
+              "javax/mail/EventQueue$QueueElement",
+              "javax/mail/Flags",
+              "javax/mail/Folder"
+            ]
+          },
+          {
+            "ga": "javax.mail:mail",
+            "versions": [
+              "1.5.0-b01"
+            ],
+            "matched_classes": 68,
+            "reference_classes": 179,
+            "containment": 0.351705,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/mail/Address",
+              "javax/mail/AuthenticationFailedException",
+              "javax/mail/BodyPart",
+              "javax/mail/EventQueue$TerminatorEvent",
+              "javax/mail/FetchProfile"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.glassfish.main.common:container-common:8.0.5",
+        "ga": "org.glassfish.main.common:container-common",
+        "size_bytes": 194415,
+        "class_count": 155,
+        "informative_hashes": 131,
+        "query_ms": 0.7,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.glassfish.main.common:common-util",
+            "versions": [
+              "8.0.5"
+            ],
+            "matched_classes": 35,
+            "reference_classes": 238,
+            "containment": 0.147059,
+            "relocation_rule": "com/sun/enterprise/admin/monitor/callflow -> com/sun/enterprise/container/common/spi/util",
+            "sample_classes": [
+              "com/sun/enterprise/container/common/spi/util/EntityManagerMethod$1",
+              "com/sun/enterprise/container/common/spi/util/EntityManagerMethod$10",
+              "com/sun/enterprise/container/common/spi/util/EntityManagerMethod$11",
+              "com/sun/enterprise/container/common/spi/util/EntityManagerMethod$12",
+              "com/sun/enterprise/container/common/spi/util/EntityManagerMethod$14"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.geronimo.specs:geronimo-jcdi_1.1_spec:1.1",
+        "ga": "org.apache.geronimo.specs:geronimo-jcdi_1.1_spec",
+        "size_bytes": 66642,
+        "class_count": 100,
+        "informative_hashes": 15,
+        "query_ms": 0.91,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "javax.enterprise:cdi-api",
+            "versions": [
+              "2.0.SP1"
+            ],
+            "matched_classes": 7,
+            "reference_classes": 53,
+            "containment": 0.128708,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/enterprise/context/BusyConversationException",
+              "javax/enterprise/context/ContextNotActiveException",
+              "javax/enterprise/context/NonexistentConversationException",
+              "javax/enterprise/event/Reception",
+              "javax/enterprise/event/TransactionPhase"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "commons-beanutils:commons-beanutils-core:1.8.3",
+        "ga": "commons-beanutils:commons-beanutils-core",
+        "size_bytes": 206711,
+        "class_count": 118,
+        "informative_hashes": 107,
+        "query_ms": 1.19,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "commons-beanutils:commons-beanutils",
+            "versions": [
+              "1.10.1",
+              "1.11.0"
+            ],
+            "matched_classes": 31,
+            "reference_classes": 107,
+            "containment": 0.283835,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/commons/beanutils/BeanUtilsBean2",
+              "org/apache/commons/beanutils/ConvertUtilsBean2",
+              "org/apache/commons/beanutils/MethodUtils$MethodDescriptor",
+              "org/apache/commons/beanutils/converters/BigDecimalConverter",
+              "org/apache/commons/beanutils/converters/BigIntegerConverter"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.wildfly:wildfly-controller:8.2.1.Final",
+        "ga": "org.wildfly:wildfly-controller",
+        "size_bytes": 1486289,
+        "class_count": 956,
+        "informative_hashes": 796,
+        "query_ms": 8.61,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.wildfly.core:wildfly-controller",
+            "versions": [
+              "22.0.0.Beta3"
+            ],
+            "matched_classes": 218,
+            "reference_classes": 1087,
+            "containment": 0.200476,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/jboss/as/controller/AbstractControllerService$1$1",
+              "org/jboss/as/controller/AbstractOperationContext$1",
+              "org/jboss/as/controller/AbstractOperationContext$ContextFlag",
+              "org/jboss/as/controller/AbstractOperationContext$OperationId",
+              "org/jboss/as/controller/AbstractOperationContext$RollbackDelegatingResultHandler"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.osgi:org.osgi.service.servlet:2.0.0",
+        "ga": "org.osgi:org.osgi.service.servlet",
+        "size_bytes": 99883,
+        "class_count": 46,
+        "informative_hashes": 11,
+        "query_ms": 3.59,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.osgi:org.osgi.service.http.whiteboard",
+            "versions": [
+              "1.1.1"
+            ],
+            "matched_classes": 8,
+            "reference_classes": 8,
+            "containment": 1.0,
+            "relocation_rule": "org/osgi/service/http -> org/osgi/service/servlet",
+            "sample_classes": [
+              "org/osgi/service/servlet/context/ServletContextHelper",
+              "org/osgi/service/servlet/runtime/dto/ErrorPageDTO",
+              "org/osgi/service/servlet/runtime/dto/FailedErrorPageDTO",
+              "org/osgi/service/servlet/runtime/dto/FailedFilterDTO",
+              "org/osgi/service/servlet/runtime/dto/FailedListenerDTO"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "tools.jackson.dataformat:jackson-dataformat-smile:3.3.0",
+        "ga": "tools.jackson.dataformat:jackson-dataformat-smile",
+        "size_bytes": 105769,
+        "class_count": 24,
+        "informative_hashes": 20,
+        "query_ms": 0.22,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "com.fasterxml.jackson.dataformat:jackson-dataformat-smile",
+            "versions": [
+              "2.23.0"
+            ],
+            "matched_classes": 3,
+            "reference_classes": 17,
+            "containment": 0.174532,
+            "relocation_rule": "com/fasterxml -> tools",
+            "sample_classes": [
+              "tools/jackson/dataformat/smile/SmileConstants",
+              "tools/jackson/dataformat/smile/SmileGenerator$SharedStringNode",
+              "tools/jackson/dataformat/smile/SmileUtil"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.opencastproject:opencast-dublincore:18.5",
+        "ga": "org.opencastproject:opencast-dublincore",
+        "size_bytes": 130859,
+        "class_count": 93,
+        "informative_hashes": 57,
+        "query_ms": 0.43,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "com.google.code.findbugs:jsr305",
+            "versions": [
+              "3.0.2"
+            ],
+            "matched_classes": 5,
+            "reference_classes": 5,
+            "containment": 1.0,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/annotation/MatchesPattern$Checker",
+              "javax/annotation/Nonnegative$Checker",
+              "javax/annotation/Nonnull$Checker",
+              "javax/annotation/RegEx$Checker",
+              "javax/annotation/meta/When"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.skife.config:config-magic:0.22",
+        "ga": "org.skife.config:config-magic",
+        "size_bytes": 434983,
+        "class_count": 305,
+        "informative_hashes": 240,
+        "query_ms": 4.78,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "cglib:cglib",
+            "versions": [
+              "3.3.0"
+            ],
+            "matched_classes": 53,
+            "reference_classes": 197,
+            "containment": 0.261054,
+            "relocation_rule": "net/sf -> org/skife/config",
+            "sample_classes": [
+              "org/skife/config/cglib/beans/BulkBeanException",
+              "org/skife/config/cglib/beans/FixedKeySet",
+              "org/skife/config/cglib/beans/ImmutableBean",
+              "org/skife/config/cglib/core/Block",
+              "org/skife/config/cglib/core/ClassEmitter$FieldInfo"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "com.fasterxml.jackson.module:jackson-module-afterburner:2.23.0",
+        "ga": "com.fasterxml.jackson.module:jackson-module-afterburner",
+        "size_bytes": 217006,
+        "class_count": 78,
+        "informative_hashes": 77,
+        "query_ms": 4.59,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.ow2.asm:asm",
+            "versions": [
+              "9.11.1"
+            ],
+            "matched_classes": 13,
+            "reference_classes": 40,
+            "containment": 0.284485,
+            "relocation_rule": "org/objectweb -> com/fasterxml/jackson/module/afterburner",
+            "sample_classes": [
+              "com/fasterxml/jackson/module/afterburner/asm/AnnotationWriter",
+              "com/fasterxml/jackson/module/afterburner/asm/Attribute$Set",
+              "com/fasterxml/jackson/module/afterburner/asm/ByteVector",
+              "com/fasterxml/jackson/module/afterburner/asm/Context",
+              "com/fasterxml/jackson/module/afterburner/asm/FieldWriter"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.quartz-scheduler:quartz-jobs:2.5.2",
+        "ga": "org.quartz-scheduler:quartz-jobs",
+        "size_bytes": 654374,
+        "class_count": 312,
+        "informative_hashes": 250,
+        "query_ms": 6.99,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.quartz-scheduler:quartz",
+            "versions": [
+              "2.5.2"
+            ],
+            "matched_classes": 225,
+            "reference_classes": 225,
+            "containment": 1.0,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/quartz/CalendarIntervalScheduleBuilder",
+              "org/quartz/CronExpression",
+              "org/quartz/CronScheduleBuilder",
+              "org/quartz/DailyTimeIntervalScheduleBuilder",
+              "org/quartz/DateBuilder"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.wso2.orbit.com.nimbusds:nimbus-jose-jwt:10.7.0.wso2v1",
+        "ga": "org.wso2.orbit.com.nimbusds:nimbus-jose-jwt",
+        "size_bytes": 802570,
+        "class_count": 561,
+        "informative_hashes": 429,
+        "query_ms": 11.75,
+        "hit_count": 2,
+        "hits": [
+          {
+            "ga": "com.google.code.gson:gson",
+            "versions": [
+              "2.15.0"
+            ],
+            "matched_classes": 111,
+            "reference_classes": 183,
+            "containment": 0.587698,
+            "relocation_rule": "com/google -> com/nimbusds/jose/shaded",
+            "sample_classes": [
+              "com/nimbusds/jose/shaded/gson/FieldAttributes",
+              "com/nimbusds/jose/shaded/gson/FieldNamingPolicy$1",
+              "com/nimbusds/jose/shaded/gson/FieldNamingPolicy$2",
+              "com/nimbusds/jose/shaded/gson/FieldNamingPolicy$3",
+              "com/nimbusds/jose/shaded/gson/FieldNamingPolicy$4"
+            ]
+          },
+          {
+            "ga": "com.nimbusds:nimbus-jose-jwt",
+            "versions": [
+              "10.0.1",
+              "10.0.2"
+            ],
+            "matched_classes": 236,
+            "reference_classes": 249,
+            "containment": 0.947791,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "com/nimbusds/jose/ActionRequiredForJWSCompletionException",
+              "com/nimbusds/jose/Algorithm",
+              "com/nimbusds/jose/AlgorithmFamily",
+              "com/nimbusds/jose/CommonSEHeader",
+              "com/nimbusds/jose/CompressionAlgorithm"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.freemarker:freemarker-gae:2.3.35",
+        "ga": "org.freemarker:freemarker-gae",
+        "size_bytes": 1861189,
+        "class_count": 1288,
+        "informative_hashes": 1074,
+        "query_ms": 16.1,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.freemarker:freemarker",
+            "versions": [
+              "2.3.35"
+            ],
+            "matched_classes": 1050,
+            "reference_classes": 1053,
+            "containment": 0.997072,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "freemarker/cache/AndMatcher",
+              "freemarker/cache/ByteArrayTemplateLoader",
+              "freemarker/cache/ByteArrayTemplateLoader$ByteArrayTemplateSource",
+              "freemarker/cache/ClassTemplateLoader",
+              "freemarker/cache/ConditionalTemplateConfigurationFactory"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.tomcat:tomcat-jsp-api:11.0.30",
+        "ga": "org.apache.tomcat:tomcat-jsp-api",
+        "size_bytes": 73156,
+        "class_count": 68,
+        "informative_hashes": 55,
+        "query_ms": 1.14,
+        "hit_count": 2,
+        "hits": [
+          {
+            "ga": "javax.servlet.jsp:jsp-api",
+            "versions": [
+              "2.2.1-b03"
+            ],
+            "matched_classes": 14,
+            "reference_classes": 43,
+            "containment": 0.306902,
+            "relocation_rule": "javax -> jakarta",
+            "sample_classes": [
+              "jakarta/servlet/jsp/JspEngineInfo",
+              "jakarta/servlet/jsp/JspTagException",
+              "jakarta/servlet/jsp/JspWriter",
+              "jakarta/servlet/jsp/SkipPageException",
+              "jakarta/servlet/jsp/tagext/BodyContent"
+            ]
+          },
+          {
+            "ga": "org.apache.tomcat.embed:tomcat-embed-jasper",
+            "versions": [
+              "11.0.30"
+            ],
+            "matched_classes": 36,
+            "reference_classes": 38,
+            "containment": 0.947368,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "jakarta/servlet/jsp/PageContext",
+              "jakarta/servlet/jsp/el/ImplicitObjectELResolver",
+              "jakarta/servlet/jsp/el/ImplicitObjectELResolver$Scope",
+              "jakarta/servlet/jsp/el/ImplicitObjectELResolver$Scope$1",
+              "jakarta/servlet/jsp/el/ImplicitObjectELResolver$Scope$10"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "com.github.therapi:therapi-runtime-javadoc:0.16.0",
+        "ga": "com.github.therapi:therapi-runtime-javadoc",
+        "size_bytes": 88685,
+        "class_count": 60,
+        "informative_hashes": 57,
+        "query_ms": 0.42,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.hjson:hjson",
+            "versions": [
+              "3.0.0",
+              "3.0.1",
+              "3.1.0"
+            ],
+            "matched_classes": 4,
+            "reference_classes": 24,
+            "containment": 0.153035,
+            "relocation_rule": "org/hjson -> com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json",
+            "sample_classes": [
+              "com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json/JsonArray$1",
+              "com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json/JsonObject$1",
+              "com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json/JsonObject$Member",
+              "com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json/WritingBuffer"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "javax.faces:javax.faces-api:2.3-pfd",
+        "ga": "javax.faces:javax.faces-api",
+        "size_bytes": 774772,
+        "class_count": 527,
+        "informative_hashes": 400,
+        "query_ms": 4.12,
+        "hit_count": 2,
+        "hits": [
+          {
+            "ga": "com.sun.faces:jsf-api",
+            "versions": [
+              "1.2",
+              "2.2.20"
+            ],
+            "matched_classes": 63,
+            "reference_classes": 167,
+            "containment": 0.925901,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/faces/FacesException",
+              "javax/faces/TypedCollections",
+              "javax/faces/application/FacesMessage$Severity",
+              "javax/faces/application/ProtectedViewException",
+              "javax/faces/application/StateManager$SerializedView"
+            ]
+          },
+          {
+            "ga": "org.glassfish:javax.faces",
+            "versions": [
+              "2.4.0"
+            ],
+            "matched_classes": 306,
+            "reference_classes": 1388,
+            "containment": 0.215607,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/faces/annotation/FacesConfig$Version",
+              "javax/faces/application/Application",
+              "javax/faces/application/ApplicationConfigurationPopulator",
+              "javax/faces/application/ApplicationFactory",
+              "javax/faces/application/ApplicationWrapper"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.weakref:jmxutils:1.29",
+        "ga": "org.weakref:jmxutils",
+        "size_bytes": 1718560,
+        "class_count": 1105,
+        "informative_hashes": 973,
+        "query_ms": 24.06,
+        "hit_count": 2,
+        "hits": [
+          {
+            "ga": "com.google.guava:guava",
+            "versions": [
+              "33.7.1-jre"
+            ],
+            "matched_classes": 628,
+            "reference_classes": 1444,
+            "containment": 0.417805,
+            "relocation_rule": "com/google/common -> org/weakref/jmx/$internal/guava",
+            "sample_classes": [
+              "org/weakref/jmx/$internal/guava/base/Absent",
+              "org/weakref/jmx/$internal/guava/base/AbstractIterator",
+              "org/weakref/jmx/$internal/guava/base/AbstractIterator$State",
+              "org/weakref/jmx/$internal/guava/base/Ascii",
+              "org/weakref/jmx/$internal/guava/base/CaseFormat"
+            ]
+          },
+          {
+            "ga": "org.apache.spark:spark-network-common_2.13",
+            "versions": [
+              "4.3.0"
+            ],
+            "matched_classes": 50,
+            "reference_classes": 228,
+            "containment": 0.21145,
+            "relocation_rule": "org/sparkproject -> org/weakref/jmx/$internal",
+            "sample_classes": [
+              "org/weakref/jmx/$internal/guava/base/Converter",
+              "org/weakref/jmx/$internal/guava/base/FunctionalEquivalence",
+              "org/weakref/jmx/$internal/guava/base/Predicates",
+              "org/weakref/jmx/$internal/guava/cache/CacheBuilderSpec$DurationParser",
+              "org/weakref/jmx/$internal/guava/cache/CacheBuilderSpec$IntegerParser"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.geronimo.specs:geronimo-jcdi_1.0_spec:1.1",
+        "ga": "org.apache.geronimo.specs:geronimo-jcdi_1.0_spec",
+        "size_bytes": 54376,
+        "class_count": 79,
+        "informative_hashes": 14,
+        "query_ms": 0.85,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "javax.enterprise:cdi-api",
+            "versions": [
+              "2.0.SP1"
+            ],
+            "matched_classes": 6,
+            "reference_classes": 53,
+            "containment": 0.110322,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/enterprise/context/BusyConversationException",
+              "javax/enterprise/context/ContextNotActiveException",
+              "javax/enterprise/context/NonexistentConversationException",
+              "javax/enterprise/event/Reception",
+              "javax/enterprise/event/TransactionPhase"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "xmlrpc:xmlrpc:3.0a1",
+        "ga": "xmlrpc:xmlrpc",
+        "size_bytes": 177880,
+        "class_count": 152,
+        "informative_hashes": 126,
+        "query_ms": 1.06,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.apache.xmlrpc:xmlrpc-common",
+            "versions": [
+              "3.1.1",
+              "3.1.3"
+            ],
+            "matched_classes": 15,
+            "reference_classes": 87,
+            "containment": 0.172414,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/xmlrpc/common/XmlRpcController",
+              "org/apache/xmlrpc/common/XmlRpcExtensionException",
+              "org/apache/xmlrpc/common/XmlRpcNotAuthorizedException",
+              "org/apache/xmlrpc/jaxb/JaxbTypeFactory",
+              "org/apache/xmlrpc/serializer/BooleanSerializer"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "io.quarkus:quarkus-rest-common-deployment:4.0.2",
+        "ga": "io.quarkus:quarkus-rest-common-deployment",
+        "size_bytes": 43596,
+        "class_count": 22,
+        "informative_hashes": 21,
+        "query_ms": 0.24,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "io.quarkus:quarkus-resteasy-reactive-common-deployment",
+            "versions": [
+              "3.2.10.Final",
+              "3.2.9.Final"
+            ],
+            "matched_classes": 11,
+            "reference_classes": 18,
+            "containment": 0.611111,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "io/quarkus/resteasy/reactive/common/deployment/ApplicationResultBuildItem",
+              "io/quarkus/resteasy/reactive/common/deployment/JaxRsResourceIndexBuildItem",
+              "io/quarkus/resteasy/reactive/common/deployment/JsonDefaultProducersHandler",
+              "io/quarkus/resteasy/reactive/common/deployment/ParameterContainersBuildItem",
+              "io/quarkus/resteasy/reactive/common/deployment/QuarkusFactoryCreator"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "io.quarkus.http:quarkus-http-servlet:5.5.0",
+        "ga": "io.quarkus.http:quarkus-http-servlet",
+        "size_bytes": 500628,
+        "class_count": 309,
+        "informative_hashes": 275,
+        "query_ms": 1.65,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "io.undertow:undertow-servlet",
+            "versions": [
+              "2.3.27.Final"
+            ],
+            "matched_classes": 145,
+            "reference_classes": 272,
+            "containment": 0.533088,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "io/undertow/servlet/Servlets",
+              "io/undertow/servlet/api/AuthMethodConfig",
+              "io/undertow/servlet/api/CrawlerSessionManagerConfig",
+              "io/undertow/servlet/api/DefaultServletConfig",
+              "io/undertow/servlet/api/ErrorPage"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.wso2.orbit.org.apache.commons:commons-lang3:3.20.0.wso2v1",
+        "ga": "org.wso2.orbit.org.apache.commons:commons-lang3",
+        "size_bytes": 702797,
+        "class_count": 421,
+        "informative_hashes": 332,
+        "query_ms": 6.66,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.apache.commons:commons-lang3",
+            "versions": [
+              "3.18.0"
+            ],
+            "matched_classes": 231,
+            "reference_classes": 266,
+            "containment": 0.863656,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/commons/lang3/AnnotationUtils",
+              "org/apache/commons/lang3/AnnotationUtils$1",
+              "org/apache/commons/lang3/AppendableJoiner",
+              "org/apache/commons/lang3/AppendableJoiner$Builder",
+              "org/apache/commons/lang3/ArchUtils"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.eclipse.jetty.orbit:javax.servlet:3.0.0.v201112011016",
+        "ga": "org.eclipse.jetty.orbit:javax.servlet",
+        "size_bytes": 200387,
+        "class_count": 74,
+        "informative_hashes": 29,
+        "query_ms": 0.49,
+        "hit_count": 2,
+        "hits": [
+          {
+            "ga": "javax.servlet:javax.servlet-api",
+            "versions": [
+              "4.0.1"
+            ],
+            "matched_classes": 9,
+            "reference_classes": 35,
+            "containment": 0.258672,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/servlet/DispatcherType",
+              "javax/servlet/HttpMethodConstraintElement",
+              "javax/servlet/MultipartConfigElement",
+              "javax/servlet/ServletSecurityElement",
+              "javax/servlet/SessionTrackingMode"
+            ]
+          },
+          {
+            "ga": "javax.servlet:servlet-api",
+            "versions": [
+              "2.5"
+            ],
+            "matched_classes": 11,
+            "reference_classes": 20,
+            "containment": 0.51808,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/servlet/GenericServlet",
+              "javax/servlet/ServletContextAttributeEvent",
+              "javax/servlet/ServletContextEvent",
+              "javax/servlet/ServletException",
+              "javax/servlet/ServletInputStream"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "de.schlichtherle:truezip:6.8.4",
+        "ga": "de.schlichtherle:truezip",
+        "size_bytes": 480198,
+        "class_count": 373,
+        "informative_hashes": 310,
+        "query_ms": 3.44,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.opencastproject:opencast-common",
+            "versions": [
+              "16.10",
+              "18.5"
+            ],
+            "matched_classes": 308,
+            "reference_classes": 1355,
+            "containment": 0.219424,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "de/schlichtherle/awt/EventDispatchTimeoutException",
+              "de/schlichtherle/awt/EventQueue",
+              "de/schlichtherle/awt/EventQueue$1MonitoredAction",
+              "de/schlichtherle/awt/Windows",
+              "de/schlichtherle/awt/Windows$1"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "com.guicedee.services:jakarta.activation:62",
+        "ga": "com.guicedee.services:jakarta.activation",
+        "size_bytes": 77124,
+        "class_count": 58,
+        "informative_hashes": 37,
+        "query_ms": 0.9,
+        "hit_count": 3,
+        "hits": [
+          {
+            "ga": "com.sun.activation:jakarta.activation",
+            "versions": [
+              "2.0.1"
+            ],
+            "matched_classes": 3,
+            "reference_classes": 9,
+            "containment": 0.329497,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "com/sun/activation/registries/LineTokenizer",
+              "com/sun/activation/registries/MimeTypeEntry",
+              "com/sun/activation/registries/MimeTypeFile"
+            ]
+          },
+          {
+            "ga": "javax.activation:activation",
+            "versions": [
+              "1.1.1"
+            ],
+            "matched_classes": 12,
+            "reference_classes": 29,
+            "containment": 0.395997,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "com/sun/activation/registries/MailcapTokenizer",
+              "com/sun/activation/viewers/ImageViewerCanvas",
+              "com/sun/activation/viewers/TextViewer",
+              "javax/activation/ActivationDataFlavor",
+              "javax/activation/DataHandlerDataSource"
+            ]
+          },
+          {
+            "ga": "javax.activation:javax.activation-api",
+            "versions": [
+              "1.2.0"
+            ],
+            "matched_classes": 12,
+            "reference_classes": 13,
+            "containment": 0.926212,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/activation/CommandInfo",
+              "javax/activation/CommandInfo$Beans",
+              "javax/activation/CommandMap",
+              "javax/activation/DataHandler",
+              "javax/activation/DataSourceDataContentHandler"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.hamcrest:java-hamcrest:2.0.0.0",
+        "ga": "org.hamcrest:java-hamcrest",
+        "size_bytes": 112929,
+        "class_count": 101,
+        "informative_hashes": 96,
+        "query_ms": 1.19,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.hamcrest:hamcrest",
+            "versions": [
+              "3.0"
+            ],
+            "matched_classes": 69,
+            "reference_classes": 102,
+            "containment": 0.674229,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/hamcrest/Condition",
+              "org/hamcrest/Condition$Matched",
+              "org/hamcrest/Condition$NotMatched",
+              "org/hamcrest/CustomMatcher",
+              "org/hamcrest/CustomTypeSafeMatcher"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "com.atlassian.commonmark:commonmark:0.17.0",
+        "ga": "com.atlassian.commonmark:commonmark",
+        "size_bytes": 170564,
+        "class_count": 149,
+        "informative_hashes": 113,
+        "query_ms": 4.06,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.commonmark:commonmark",
+            "versions": [
+              "0.33.0"
+            ],
+            "matched_classes": 38,
+            "reference_classes": 136,
+            "containment": 0.275148,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/commonmark/internal/BlockContent",
+              "org/commonmark/internal/BlockContinueImpl",
+              "org/commonmark/internal/Delimiter",
+              "org/commonmark/internal/DocumentParser$MatchedBlockParserImpl",
+              "org/commonmark/internal/DocumentParser$OpenBlockParser"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "io.netty:netty-codec-base:4.2.22.Final",
+        "ga": "io.netty:netty-codec-base",
+        "size_bytes": 157178,
+        "class_count": 97,
+        "informative_hashes": 85,
+        "query_ms": 1.59,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "io.netty:netty-codec",
+            "versions": [
+              "4.1.135.Final",
+              "4.1.136.Final"
+            ],
+            "matched_classes": 39,
+            "reference_classes": 96,
+            "containment": 0.400264,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "io/netty/handler/codec/AsciiHeadersEncoder$NewlineType",
+              "io/netty/handler/codec/AsciiHeadersEncoder$SeparatorType",
+              "io/netty/handler/codec/ByteToMessageDecoder",
+              "io/netty/handler/codec/ByteToMessageDecoder$1",
+              "io/netty/handler/codec/ByteToMessageDecoder$2"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.verapdf:verapdf-xmp-core-jakarta:1.30.4",
+        "ga": "org.verapdf:verapdf-xmp-core-jakarta",
+        "size_bytes": 144123,
+        "class_count": 62,
+        "informative_hashes": 52,
+        "query_ms": 0.84,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "com.adobe.xmp:xmpcore",
+            "versions": [
+              "5.1.1",
+              "6.1.11"
+            ],
+            "matched_classes": 36,
+            "reference_classes": 45,
+            "containment": 0.798585,
+            "relocation_rule": "com/adobe -> org/verapdf; com/adobe/internal -> org/verapdf",
+            "sample_classes": [
+              "org/verapdf/xmp/XMPDateTimeFactory",
+              "org/verapdf/xmp/XMPException",
+              "org/verapdf/xmp/XMPMetaFactory",
+              "org/verapdf/xmp/XMPMetaFactory$1",
+              "org/verapdf/xmp/XMPPathFactory"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "javax.xml.ws:jaxws-api:2.3.1",
+        "ga": "javax.xml.ws:jaxws-api",
+        "size_bytes": 56615,
+        "class_count": 67,
+        "informative_hashes": 30,
+        "query_ms": 4.84,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "jakarta.xml.ws:jakarta.xml.ws-api",
+            "versions": [
+              "4.0.3"
+            ],
+            "matched_classes": 6,
+            "reference_classes": 19,
+            "containment": 0.315789,
+            "relocation_rule": "jakarta -> javax",
+            "sample_classes": [
+              "javax/xml/ws/EndpointReference",
+              "javax/xml/ws/WebServiceFeature",
+              "javax/xml/ws/soap/AddressingFeature",
+              "javax/xml/ws/soap/MTOMFeature",
+              "javax/xml/ws/spi/FactoryFinder$1"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "taglibs:standard:1.1.2",
+        "ga": "taglibs:standard",
+        "size_bytes": 393259,
+        "class_count": 254,
+        "informative_hashes": 239,
+        "query_ms": 4.78,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.apache.taglibs:taglibs-standard-impl",
+            "versions": [
+              "1.2.1"
+            ],
+            "matched_classes": 50,
+            "reference_classes": 115,
+            "containment": 0.434783,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/taglibs/standard/tag/common/core/CatchTag",
+              "org/apache/taglibs/standard/tag/common/core/ChooseTag",
+              "org/apache/taglibs/standard/tag/common/core/DeclareTag",
+              "org/apache/taglibs/standard/tag/common/core/OtherwiseTag",
+              "org/apache/taglibs/standard/tag/common/core/RedirectSupport"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "com.alibaba.fastjson2:fastjson2-extension:2.0.66",
+        "ga": "com.alibaba.fastjson2:fastjson2-extension",
+        "size_bytes": 56172,
+        "class_count": 37,
+        "informative_hashes": 36,
+        "query_ms": 0.36,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "com.alibaba:fastjson",
+            "versions": [
+              "2.0.66"
+            ],
+            "matched_classes": 10,
+            "reference_classes": 88,
+            "containment": 0.113636,
+            "relocation_rule": "com/alibaba/fastjson -> com/alibaba/fastjson2",
+            "sample_classes": [
+              "com/alibaba/fastjson2/support/geo/Feature",
+              "com/alibaba/fastjson2/support/geo/FeatureCollection",
+              "com/alibaba/fastjson2/support/geo/Geometry",
+              "com/alibaba/fastjson2/support/geo/GeometryCollection",
+              "com/alibaba/fastjson2/support/geo/LineString"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.glassfish:jakarta.json:2.0.1",
+        "ga": "org.glassfish:jakarta.json",
+        "size_bytes": 143846,
+        "class_count": 96,
+        "informative_hashes": 74,
+        "query_ms": 1.31,
+        "hit_count": 2,
+        "hits": [
+          {
+            "ga": "jakarta.json:jakarta.json-api",
+            "versions": [
+              "2.1.3"
+            ],
+            "matched_classes": 8,
+            "reference_classes": 12,
+            "containment": 0.655023,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "jakarta/json/EmptyArray",
+              "jakarta/json/EmptyObject",
+              "jakarta/json/JsonArrayBuilder",
+              "jakarta/json/JsonPatch$Operation",
+              "jakarta/json/JsonStructure"
+            ]
+          },
+          {
+            "ga": "org.eclipse.parsson:parsson",
+            "versions": [
+              "1.1.2"
+            ],
+            "matched_classes": 16,
+            "reference_classes": 57,
+            "containment": 0.280702,
+            "relocation_rule": "org/eclipse/parsson -> org/glassfish/json",
+            "sample_classes": [
+              "org/glassfish/json/BufferPoolImpl",
+              "org/glassfish/json/JsonGeneratorImpl$Context",
+              "org/glassfish/json/JsonGeneratorImpl$Scope",
+              "org/glassfish/json/JsonLocationImpl",
+              "org/glassfish/json/JsonParserImpl$1"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.sonatype.sisu:sisu-guice:4.2.0",
+        "ga": "org.sonatype.sisu:sisu-guice",
+        "size_bytes": 825056,
+        "class_count": 574,
+        "informative_hashes": 452,
+        "query_ms": 7.18,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "com.google.inject:guice",
+            "versions": [
+              "7.0.0"
+            ],
+            "matched_classes": 136,
+            "reference_classes": 387,
+            "containment": 0.346295,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "com/google/inject/CreationException",
+              "com/google/inject/Guice",
+              "com/google/inject/Key$AnnotationInstanceStrategy",
+              "com/google/inject/PrivateModule",
+              "com/google/inject/ProvisionException"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.geronimo.specs:geronimo-jaxb_2.2_spec:1.0.1",
+        "ga": "org.apache.geronimo.specs:geronimo-jaxb_2.2_spec",
+        "size_bytes": 87686,
+        "class_count": 95,
+        "informative_hashes": 40,
+        "query_ms": 4.21,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "javax.xml.bind:jaxb-api",
+            "versions": [
+              "2.4.0-b180830.0359"
+            ],
+            "matched_classes": 15,
+            "reference_classes": 50,
+            "containment": 0.297299,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/xml/bind/Binder",
+              "javax/xml/bind/JAXBElement",
+              "javax/xml/bind/JAXBIntrospector",
+              "javax/xml/bind/JAXBPermission",
+              "javax/xml/bind/Marshaller$Listener"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.parquet:parquet-format-structures:1.18.2",
+        "ga": "org.apache.parquet:parquet-format-structures",
+        "size_bytes": 868158,
+        "class_count": 504,
+        "informative_hashes": 422,
+        "query_ms": 6.21,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.apache.thrift:libthrift",
+            "versions": [
+              "0.25.0"
+            ],
+            "matched_classes": 53,
+            "reference_classes": 220,
+            "containment": 0.240909,
+            "relocation_rule": " -> shaded/parquet",
+            "sample_classes": [
+              "shaded/parquet/org/apache/thrift/EncodingUtils",
+              "shaded/parquet/org/apache/thrift/TBaseHelper",
+              "shaded/parquet/org/apache/thrift/TBaseHelper$NestedStructureComparator",
+              "shaded/parquet/org/apache/thrift/TByteArrayOutputStream",
+              "shaded/parquet/org/apache/thrift/TConfiguration"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.geronimo.specs:geronimo-jcache_1.0_spec:1.0-alpha-1",
+        "ga": "org.apache.geronimo.specs:geronimo-jcache_1.0_spec",
+        "size_bytes": 55236,
+        "class_count": 62,
+        "informative_hashes": 20,
+        "query_ms": 0.92,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "javax.cache:cache-api",
+            "versions": [
+              "1.1.1"
+            ],
+            "matched_classes": 12,
+            "reference_classes": 18,
+            "containment": 0.655023,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/cache/Caching",
+              "javax/cache/configuration/FactoryBuilder",
+              "javax/cache/configuration/MutableCacheEntryListenerConfiguration",
+              "javax/cache/configuration/MutableConfiguration",
+              "javax/cache/configuration/OptionalFeature"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.karaf.jaas:org.apache.karaf.jaas.modules:4.5.0",
+        "ga": "org.apache.karaf.jaas:org.apache.karaf.jaas.modules",
+        "size_bytes": 1553917,
+        "class_count": 910,
+        "informative_hashes": 715,
+        "query_ms": 16.22,
+        "hit_count": 4,
+        "hits": [
+          {
+            "ga": "com.liferay:com.liferay.portal.tools.bundle.support",
+            "versions": [
+              "3.7.4",
+              "3.7.7"
+            ],
+            "matched_classes": 357,
+            "reference_classes": 524,
+            "containment": 0.742686,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/commons/codec/StringEncoderComparator",
+              "org/apache/commons/codec/binary/BaseNCodec$Context",
+              "org/apache/commons/codec/binary/BinaryCodec",
+              "org/apache/commons/codec/cli/Digest",
+              "org/apache/commons/codec/digest/HmacAlgorithms"
+            ]
+          },
+          {
+            "ga": "org.apache.httpcomponents:httpclient",
+            "versions": [
+              "4.5.14"
+            ],
+            "matched_classes": 49,
+            "reference_classes": 49,
+            "containment": 1.0,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/http/auth/params/AuthParamBean",
+              "org/apache/http/client/ClientProtocolException",
+              "org/apache/http/client/methods/HttpDelete",
+              "org/apache/http/client/methods/HttpGet",
+              "org/apache/http/client/methods/HttpHead"
+            ]
+          },
+          {
+            "ga": "org.apache.httpcomponents:httpcore",
+            "versions": [
+              "4.4.16"
+            ],
+            "matched_classes": 170,
+            "reference_classes": 170,
+            "containment": 1.0,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/http/ConnectionClosedException",
+              "org/apache/http/Consts",
+              "org/apache/http/ContentTooLongException",
+              "org/apache/http/ExceptionLogger",
+              "org/apache/http/ExceptionLogger$1"
+            ]
+          },
+          {
+            "ga": "org.apache.karaf.config:org.apache.karaf.config.core",
+            "versions": [
+              "4.5.0"
+            ],
+            "matched_classes": 32,
+            "reference_classes": 54,
+            "containment": 0.587457,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/felix/utils/properties/ConfigurationHandler",
+              "org/apache/felix/utils/properties/InterpolationHelper",
+              "org/apache/felix/utils/properties/InterpolationHelper$BundleContextSubstitutionCallback",
+              "org/apache/felix/utils/properties/Properties",
+              "org/apache/felix/utils/properties/Properties$1"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "com.yahoo.platform.yui:yuicompressor:2.4.8",
+        "ga": "com.yahoo.platform.yui:yuicompressor",
+        "size_bytes": 787509,
+        "class_count": 310,
+        "informative_hashes": 263,
+        "query_ms": 7.65,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.mozilla:rhino",
+            "versions": [
+              "1.7.14-RC1",
+              "1.7.14.1"
+            ],
+            "matched_classes": 88,
+            "reference_classes": 477,
+            "containment": 0.180923,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/mozilla/classfile/ClassFileField",
+              "org/mozilla/classfile/ExceptionTableEntry",
+              "org/mozilla/javascript/BeanProperty",
+              "org/mozilla/javascript/DefaultErrorReporter",
+              "org/mozilla/javascript/DefiningClassLoader"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.glassfish.web:javax.el:2.2.6",
+        "ga": "org.glassfish.web:javax.el",
+        "size_bytes": 117461,
+        "class_count": 74,
+        "informative_hashes": 70,
+        "query_ms": 4.7,
+        "hit_count": 2,
+        "hits": [
+          {
+            "ga": "com.sun.el:el-ri",
+            "versions": [
+              "3.0.4"
+            ],
+            "matched_classes": 37,
+            "reference_classes": 62,
+            "containment": 0.587617,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "com/sun/el/lang/ELArithmetic$BigDecimalDelegate",
+              "com/sun/el/lang/ELArithmetic$BigIntegerDelegate",
+              "com/sun/el/lang/FunctionMapperFactory",
+              "com/sun/el/lang/FunctionMapperImpl",
+              "com/sun/el/lang/FunctionMapperImpl$Function"
+            ]
+          },
+          {
+            "ga": "org.glassfish:javax.el",
+            "versions": [
+              "3.0.1-b12"
+            ],
+            "matched_classes": 8,
+            "reference_classes": 43,
+            "containment": 0.182452,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "com/sun/el/lang/ELArithmetic$DoubleDelegate",
+              "com/sun/el/lang/ELArithmetic$LongDelegate",
+              "com/sun/el/lang/ExpressionBuilder$NodeSoftReference",
+              "com/sun/el/lang/ExpressionBuilder$SoftConcurrentHashMap",
+              "com/sun/el/parser/AstFloatingPoint"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "batik:batik-css:1.6",
+        "ga": "batik:batik-css",
+        "size_bytes": 238043,
+        "class_count": 228,
+        "informative_hashes": 203,
+        "query_ms": 3.95,
+        "hit_count": 3,
+        "hits": [
+          {
+            "ga": "org.apache.sling:org.apache.sling.xss",
+            "versions": [
+              "1.0.12",
+              "1.0.8"
+            ],
+            "matched_classes": 175,
+            "reference_classes": 1130,
+            "containment": 0.156775,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/batik/css/dom/CSSOMComputedStyle",
+              "org/apache/batik/css/dom/CSSOMComputedStyle$ComputedCSSValue",
+              "org/apache/batik/css/dom/CSSOMSVGColor",
+              "org/apache/batik/css/dom/CSSOMSVGColor$AbstractComponent",
+              "org/apache/batik/css/dom/CSSOMSVGColor$AbstractModificationHandler"
+            ]
+          },
+          {
+            "ga": "org.apache.sling:org.apache.sling.xss.compat",
+            "versions": [
+              "1.0.0",
+              "1.1.0"
+            ],
+            "matched_classes": 175,
+            "reference_classes": 1128,
+            "containment": 0.157011,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/batik/css/dom/CSSOMComputedStyle",
+              "org/apache/batik/css/dom/CSSOMComputedStyle$ComputedCSSValue",
+              "org/apache/batik/css/dom/CSSOMSVGColor",
+              "org/apache/batik/css/dom/CSSOMSVGColor$AbstractComponent",
+              "org/apache/batik/css/dom/CSSOMSVGColor$AbstractModificationHandler"
+            ]
+          },
+          {
+            "ga": "org.apache.xmlgraphics:batik-css",
+            "versions": [
+              "1.20"
+            ],
+            "matched_classes": 28,
+            "reference_classes": 210,
+            "containment": 0.123216,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/apache/batik/css/dom/CSSOMSVGStyleDeclaration",
+              "org/apache/batik/css/dom/CSSOMStyleDeclaration",
+              "org/apache/batik/css/dom/CSSOMViewCSS",
+              "org/apache/batik/css/engine/CSSEngineEvent",
+              "org/apache/batik/css/engine/FontFaceRule"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.dubbo:dubbo-rpc-triple:3.3.7",
+        "ga": "org.apache.dubbo:dubbo-rpc-triple",
+        "size_bytes": 913213,
+        "class_count": 431,
+        "informative_hashes": 360,
+        "query_ms": 3.1,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.apache.dubbo:dubbo",
+            "versions": [
+              "3.3.7"
+            ],
+            "matched_classes": 360,
+            "reference_classes": 1962,
+            "containment": 0.183711,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "com/google/rpc/BadRequest",
+              "com/google/rpc/BadRequest$1",
+              "com/google/rpc/BadRequest$Builder",
+              "com/google/rpc/BadRequest$FieldViolation",
+              "com/google/rpc/BadRequest$FieldViolation$1"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "c3p0:c3p0:0.9.0.2",
+        "ga": "c3p0:c3p0",
+        "size_bytes": 488367,
+        "class_count": 310,
+        "informative_hashes": 235,
+        "query_ms": 4.98,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "com.mchange:mchange-commons-java",
+            "versions": [
+              "0.5.0"
+            ],
+            "matched_classes": 47,
+            "reference_classes": 470,
+            "containment": 0.100069,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "com/mchange/lang/PotentiallySecondaryError",
+              "com/mchange/lang/PotentiallySecondaryRuntimeException",
+              "com/mchange/lang/ThrowableUtils",
+              "com/mchange/v1/db/sql/ConnectionUtils",
+              "com/mchange/v1/db/sql/ResultSetUtils"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.geronimo.specs:geronimo-validation_2.0_spec:1.1",
+        "ga": "org.apache.geronimo.specs:geronimo-validation_2.0_spec",
+        "size_bytes": 93347,
+        "class_count": 142,
+        "informative_hashes": 18,
+        "query_ms": 0.96,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "javax.validation:validation-api",
+            "versions": [
+              "2.0.1.Final"
+            ],
+            "matched_classes": 11,
+            "reference_classes": 18,
+            "containment": 0.595811,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "javax/validation/ConstraintDeclarationException",
+              "javax/validation/ConstraintDefinitionException",
+              "javax/validation/ConstraintTarget",
+              "javax/validation/ConstraintValidator",
+              "javax/validation/ElementKind"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "org.apache.parquet:parquet-hadoop:1.18.2",
+        "ga": "org.apache.parquet:parquet-hadoop",
+        "size_bytes": 1655471,
+        "class_count": 675,
+        "informative_hashes": 617,
+        "query_ms": 5.76,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.apache.parquet:parquet-column",
+            "versions": [
+              "1.18.2"
+            ],
+            "matched_classes": 301,
+            "reference_classes": 1570,
+            "containment": 0.185622,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "shaded/parquet/it/unimi/dsi/fastutil/Arrays",
+              "shaded/parquet/it/unimi/dsi/fastutil/Arrays$ForkJoinGenericQuickSort",
+              "shaded/parquet/it/unimi/dsi/fastutil/BigArrays",
+              "shaded/parquet/it/unimi/dsi/fastutil/BigListIterator",
+              "shaded/parquet/it/unimi/dsi/fastutil/Function"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "net.sf.kxml:kxml2:2.2.2",
+        "ga": "net.sf.kxml:kxml2",
+        "size_bytes": 43305,
+        "class_count": 15,
+        "informative_hashes": 13,
+        "query_ms": 0.26,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "org.apache.sling:org.apache.sling.jcr.contentloader",
+            "versions": [
+              "2.1.4",
+              "2.1.6"
+            ],
+            "matched_classes": 5,
+            "reference_classes": 28,
+            "containment": 0.174527,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "org/kxml2/io/KXmlParser",
+              "org/kxml2/io/KXmlSerializer",
+              "org/xmlpull/v1/XmlPullParser",
+              "org/xmlpull/v1/XmlPullParserException",
+              "org/xmlpull/v1/XmlPullParserFactory"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "io.airlift:guice:10",
+        "ga": "io.airlift:guice",
+        "size_bytes": 716388,
+        "class_count": 468,
+        "informative_hashes": 372,
+        "query_ms": 3.61,
+        "hit_count": 1,
+        "hits": [
+          {
+            "ga": "com.google.inject:guice",
+            "versions": [
+              "7.0.0"
+            ],
+            "matched_classes": 94,
+            "reference_classes": 387,
+            "containment": 0.239482,
+            "relocation_rule": "unrelocated",
+            "sample_classes": [
+              "com/google/inject/CreationException",
+              "com/google/inject/Guice",
+              "com/google/inject/Key$NullAnnotationStrategy",
+              "com/google/inject/PrivateModule",
+              "com/google/inject/ProvisionException"
+            ]
+          }
+        ]
+      },
+      {
+        "gav": "io.prometheus:prometheus-metrics-exposition-formats:1.10.0",
+        "ga": "io.prometheus:prometheus-metrics-exposition-formats",
+        "size_bytes": 2029569,
+        "class_count": 787,
+        "informative_hashes": 612,
+        "query_ms": 16.58,
+        "hit_count": 2,
+        "hits": [
+          {
+            "ga": "com.google.protobuf:protobuf-java",
+            "versions": [
+              "4.37.0"
+            ],
+            "matched_classes": 128,
+            "reference_classes": 392,
+            "containment": 0.307389,
+            "relocation_rule": "com/google/protobuf -> io/prometheus/metrics/shaded/com_google_protobuf_4_36_2",
+            "sample_classes": [
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AbstractMessage$Builder",
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/DebugFormat",
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/DebugFormat$LazyDebugOutput",
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/Descriptors",
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/Descriptors$DescriptorValidationException"
+            ]
+          },
+          {
+            "ga": "com.google.protobuf:protobuf-javalite",
+            "versions": [
+              "4.37.0"
+            ],
+            "matched_classes": 137,
+            "reference_classes": 363,
+            "containment": 0.343724,
+            "relocation_rule": "com/google/protobuf -> io/prometheus/metrics/shaded/com_google_protobuf_4_36_2",
+            "sample_classes": [
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AbstractMessageLite$Builder",
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AbstractMessageLite$Builder$LimitedInputStream",
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AbstractProtobufList",
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AllocatedBuffer",
+              "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AllocatedBuffer$1"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "clean_hubs_added": 400,
+  "watchlist_ablation_v1_osv_only": {
+    "distinct_ga_count": 1800,
+    "ref_jar_count": 4547,
+    "db_size_mb": 187.89,
+    "clean_500_fp_stress_test": {
+      "tested_clean_jars": 500,
+      "distinct_gas": 500,
+      "raw_hit_jar_count": 43,
+      "raw_hit_rate": 0.086,
+      "raw_hit_rate_wilson_95": [
+        0.0645,
+        0.1138
+      ],
+      "relocated_shaded_discovered_count": 16,
+      "unrelocated_hit_jar_count": 29,
+      "median_query_ms": 4.84,
+      "hit_details": [
+        {
+          "gav": "org.docx4j.org.apache:xalan-interpretive:11.0.2",
+          "ga": "org.docx4j.org.apache:xalan-interpretive",
+          "size_bytes": 1869891,
+          "class_count": 728,
+          "informative_hashes": 610,
+          "query_ms": 786.52,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "xalan:xalan",
+              "versions": [
+                "2.7.3"
+              ],
+              "matched_classes": 485,
+              "reference_classes": 1021,
+              "containment": 0.475018,
+              "relocation_rule": " -> org/docx4j",
+              "sample_classes": [
+                "org/docx4j/org/apache/xalan/client/XSLTProcessorApplet",
+                "org/docx4j/org/apache/xalan/extensions/ExpressionVisitor",
+                "org/docx4j/org/apache/xalan/extensions/ExtensionHandlerExsltFunction",
+                "org/docx4j/org/apache/xalan/extensions/ExtensionHandlerJava",
+                "org/docx4j/org/apache/xalan/extensions/ExtensionHandlerJavaClass"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.verapdf:verapdf-xmp-core:1.30.4",
+          "ga": "org.verapdf:verapdf-xmp-core",
+          "size_bytes": 144033,
+          "class_count": 62,
+          "informative_hashes": 52,
+          "query_ms": 28.7,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.adobe.xmp:xmpcore",
+              "versions": [
+                "5.1.1",
+                "6.1.11"
+              ],
+              "matched_classes": 36,
+              "reference_classes": 45,
+              "containment": 0.798545,
+              "relocation_rule": "com/adobe -> org/verapdf; com/adobe/internal -> org/verapdf",
+              "sample_classes": [
+                "org/verapdf/xmp/XMPDateTimeFactory",
+                "org/verapdf/xmp/XMPException",
+                "org/verapdf/xmp/XMPMetaFactory",
+                "org/verapdf/xmp/XMPMetaFactory$1",
+                "org/verapdf/xmp/XMPPathFactory"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "javax.mail:javax.mail-api:1.6.2",
+          "ga": "javax.mail:javax.mail-api",
+          "size_bytes": 219146,
+          "class_count": 140,
+          "informative_hashes": 115,
+          "query_ms": 289.44,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.sun.mail:jakarta.mail",
+              "versions": [
+                "1.6.7",
+                "1.6.8",
+                "2.0.2"
+              ],
+              "matched_classes": 106,
+              "reference_classes": 302,
+              "containment": 0.352023,
+              "relocation_rule": "unrelocated; jakarta -> javax",
+              "sample_classes": [
+                "javax/mail/Address",
+                "javax/mail/AuthenticationFailedException",
+                "javax/mail/Authenticator",
+                "javax/mail/BodyPart",
+                "javax/mail/EventQueue$QueueElement"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "javax.xml.bind:jaxb-api:2.4.0-b180830.0359",
+          "ga": "javax.xml.bind:jaxb-api",
+          "size_bytes": 128032,
+          "class_count": 112,
+          "informative_hashes": 55,
+          "query_ms": 21.82,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.apache.heron:heron-api",
+              "versions": [
+                "0.20.4-incubating"
+              ],
+              "matched_classes": 52,
+              "reference_classes": 505,
+              "containment": 0.106695,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "javax/xml/bind/Binder",
+                "javax/xml/bind/ContextFinder$1",
+                "javax/xml/bind/ContextFinder$2",
+                "javax/xml/bind/ContextFinder$3",
+                "javax/xml/bind/ContextFinder$4"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "commons-beanutils:commons-beanutils-core:1.8.3",
+          "ga": "commons-beanutils:commons-beanutils-core",
+          "size_bytes": 206711,
+          "class_count": 118,
+          "informative_hashes": 107,
+          "query_ms": 17.99,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "commons-beanutils:commons-beanutils",
+              "versions": [
+                "1.10.1",
+                "1.11.0"
+              ],
+              "matched_classes": 31,
+              "reference_classes": 107,
+              "containment": 0.283677,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/commons/beanutils/BeanUtilsBean2",
+                "org/apache/commons/beanutils/ConvertUtilsBean2",
+                "org/apache/commons/beanutils/MethodUtils$MethodDescriptor",
+                "org/apache/commons/beanutils/converters/BigDecimalConverter",
+                "org/apache/commons/beanutils/converters/BigIntegerConverter"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.wildfly:wildfly-controller:8.2.1.Final",
+          "ga": "org.wildfly:wildfly-controller",
+          "size_bytes": 1486289,
+          "class_count": 956,
+          "informative_hashes": 796,
+          "query_ms": 75.37,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.wildfly.core:wildfly-controller",
+              "versions": [
+                "22.0.0.Beta3"
+              ],
+              "matched_classes": 218,
+              "reference_classes": 1091,
+              "containment": 0.199759,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/jboss/as/controller/AbstractControllerService$1$1",
+                "org/jboss/as/controller/AbstractOperationContext$1",
+                "org/jboss/as/controller/AbstractOperationContext$ContextFlag",
+                "org/jboss/as/controller/AbstractOperationContext$OperationId",
+                "org/jboss/as/controller/AbstractOperationContext$RollbackDelegatingResultHandler"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.codehaus.janino:janino:3.1.12",
+          "ga": "org.codehaus.janino:janino",
+          "size_bytes": 956369,
+          "class_count": 519,
+          "informative_hashes": 438,
+          "query_ms": 149.7,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.apache.flink:flink-table-runtime",
+              "versions": [
+                "1.20.3",
+                "1.20.4",
+                "2.3.1"
+              ],
+              "matched_classes": 401,
+              "reference_classes": 1408,
+              "containment": 0.276453,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/codehaus/janino/Access",
+                "org/codehaus/janino/AntCompilerAdapter",
+                "org/codehaus/janino/CachingJavaSourceClassLoader",
+                "org/codehaus/janino/ClassBodyEvaluator",
+                "org/codehaus/janino/ClassFileIClass"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.skife.config:config-magic:0.22",
+          "ga": "org.skife.config:config-magic",
+          "size_bytes": 434983,
+          "class_count": 305,
+          "informative_hashes": 240,
+          "query_ms": 33.78,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "cglib:cglib-nodep",
+              "versions": [
+                "3.3.0"
+              ],
+              "matched_classes": 38,
+              "reference_classes": 227,
+              "containment": 0.159128,
+              "relocation_rule": "net/sf -> org/skife/config",
+              "sample_classes": [
+                "org/skife/config/cglib/beans/BulkBeanException",
+                "org/skife/config/cglib/beans/FixedKeySet",
+                "org/skife/config/cglib/core/CollectionUtils",
+                "org/skife/config/cglib/core/EmitUtils$1",
+                "org/skife/config/cglib/core/EmitUtils$11"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "javax.servlet:servlet-api:2.5",
+          "ga": "javax.servlet:servlet-api",
+          "size_bytes": 105112,
+          "class_count": 42,
+          "informative_hashes": 20,
+          "query_ms": 8.72,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "geronimo-spec:geronimo-spec-servlet",
+              "versions": [
+                "1.0-M1"
+              ],
+              "matched_classes": 17,
+              "reference_classes": 20,
+              "containment": 0.837083,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "javax/servlet/ServletContextAttributeEvent",
+                "javax/servlet/ServletContextEvent",
+                "javax/servlet/ServletInputStream",
+                "javax/servlet/ServletOutputStream",
+                "javax/servlet/ServletRequestAttributeEvent"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "com.fasterxml.jackson.module:jackson-module-afterburner:2.23.0",
+          "ga": "com.fasterxml.jackson.module:jackson-module-afterburner",
+          "size_bytes": 217006,
+          "class_count": 78,
+          "informative_hashes": 77,
+          "query_ms": 32.67,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.github.tomakehurst:wiremock-jre8-standalone",
+              "versions": [
+                "2.35.0",
+                "2.35.1"
+              ],
+              "matched_classes": 29,
+              "reference_classes": 255,
+              "containment": 0.100449,
+              "relocation_rule": "wiremock/org/objectweb -> com/fasterxml/jackson/module/afterburner",
+              "sample_classes": [
+                "com/fasterxml/jackson/module/afterburner/asm/AnnotationVisitor",
+                "com/fasterxml/jackson/module/afterburner/asm/AnnotationWriter",
+                "com/fasterxml/jackson/module/afterburner/asm/Attribute",
+                "com/fasterxml/jackson/module/afterburner/asm/Attribute$Set",
+                "com/fasterxml/jackson/module/afterburner/asm/ByteVector"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.wso2.orbit.com.nimbusds:nimbus-jose-jwt:10.7.0.wso2v1",
+          "ga": "org.wso2.orbit.com.nimbusds:nimbus-jose-jwt",
+          "size_bytes": 802570,
+          "class_count": 561,
+          "informative_hashes": 429,
+          "query_ms": 117.98,
+          "hit_count": 2,
+          "hits": [
+            {
+              "ga": "com.google.code.gson:gson",
+              "versions": [
+                "2.15.0"
+              ],
+              "matched_classes": 111,
+              "reference_classes": 183,
+              "containment": 0.587155,
+              "relocation_rule": "com/google -> com/nimbusds/jose/shaded",
+              "sample_classes": [
+                "com/nimbusds/jose/shaded/gson/FieldAttributes",
+                "com/nimbusds/jose/shaded/gson/FieldNamingPolicy$1",
+                "com/nimbusds/jose/shaded/gson/FieldNamingPolicy$2",
+                "com/nimbusds/jose/shaded/gson/FieldNamingPolicy$3",
+                "com/nimbusds/jose/shaded/gson/FieldNamingPolicy$4"
+              ]
+            },
+            {
+              "ga": "com.nimbusds:nimbus-jose-jwt",
+              "versions": [
+                "10.0.1",
+                "10.0.2"
+              ],
+              "matched_classes": 236,
+              "reference_classes": 249,
+              "containment": 0.947791,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "com/nimbusds/jose/ActionRequiredForJWSCompletionException",
+                "com/nimbusds/jose/Algorithm",
+                "com/nimbusds/jose/AlgorithmFamily",
+                "com/nimbusds/jose/CommonSEHeader",
+                "com/nimbusds/jose/CompressionAlgorithm"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.freemarker:freemarker-gae:2.3.35",
+          "ga": "org.freemarker:freemarker-gae",
+          "size_bytes": 1861189,
+          "class_count": 1288,
+          "informative_hashes": 1074,
+          "query_ms": 318.13,
+          "hit_count": 2,
+          "hits": [
+            {
+              "ga": "com.liferay:com.liferay.portal.template.freemarker",
+              "versions": [
+                "7.0.59",
+                "7.0.60"
+              ],
+              "matched_classes": 34,
+              "reference_classes": 85,
+              "containment": 0.4,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "freemarker/core/AddConcatExpression$ConcatenatedSequence",
+                "freemarker/core/AddConcatExpression$ConcatenatedSequenceIterator",
+                "freemarker/core/DefaultTruncateBuiltinAlgorithm",
+                "freemarker/core/Dot",
+                "freemarker/core/DotBeforeMethodCall"
+              ]
+            },
+            {
+              "ga": "org.opencastproject:opencast-common",
+              "versions": [
+                "16.10",
+                "18.5"
+              ],
+              "matched_classes": 957,
+              "reference_classes": 2298,
+              "containment": 0.407532,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "freemarker/cache/AndMatcher",
+                "freemarker/cache/ByteArrayTemplateLoader",
+                "freemarker/cache/ByteArrayTemplateLoader$ByteArrayTemplateSource",
+                "freemarker/cache/ConditionalTemplateConfigurationFactory",
+                "freemarker/cache/FileExtensionMatcher"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.apache.tomcat:tomcat-jsp-api:11.0.30",
+          "ga": "org.apache.tomcat:tomcat-jsp-api",
+          "size_bytes": 73156,
+          "class_count": 68,
+          "informative_hashes": 55,
+          "query_ms": 17.74,
+          "hit_count": 2,
+          "hits": [
+            {
+              "ga": "org.apache.tomcat.embed:tomcat-embed-jasper",
+              "versions": [
+                "11.0.30"
+              ],
+              "matched_classes": 38,
+              "reference_classes": 40,
+              "containment": 0.95,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "jakarta/servlet/jsp/ErrorData",
+                "jakarta/servlet/jsp/JspContext",
+                "jakarta/servlet/jsp/PageContext",
+                "jakarta/servlet/jsp/el/ImplicitObjectELResolver",
+                "jakarta/servlet/jsp/el/ImplicitObjectELResolver$Scope"
+              ]
+            },
+            {
+              "ga": "org.apache.tomcat:jsp-api",
+              "versions": [
+                "6.0.35",
+                "6.0.53"
+              ],
+              "matched_classes": 16,
+              "reference_classes": 45,
+              "containment": 0.348226,
+              "relocation_rule": "javax -> jakarta",
+              "sample_classes": [
+                "jakarta/servlet/jsp/JspEngineInfo",
+                "jakarta/servlet/jsp/JspFactory",
+                "jakarta/servlet/jsp/JspTagException",
+                "jakarta/servlet/jsp/JspWriter",
+                "jakarta/servlet/jsp/SkipPageException"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "com.github.therapi:therapi-runtime-javadoc:0.16.0",
+          "ga": "com.github.therapi:therapi-runtime-javadoc",
+          "size_bytes": 88685,
+          "class_count": 60,
+          "informative_hashes": 57,
+          "query_ms": 13.16,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.hjson:hjson",
+              "versions": [
+                "3.0.0",
+                "3.0.1",
+                "3.1.0"
+              ],
+              "matched_classes": 4,
+              "reference_classes": 24,
+              "containment": 0.152667,
+              "relocation_rule": "org/hjson -> com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json",
+              "sample_classes": [
+                "com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json/JsonArray$1",
+                "com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json/JsonObject$1",
+                "com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json/JsonObject$Member",
+                "com/github/therapi/runtimejavadoc/repack/com/eclipsesource/json/WritingBuffer"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "javax.faces:javax.faces-api:2.3-pfd",
+          "ga": "javax.faces:javax.faces-api",
+          "size_bytes": 774772,
+          "class_count": 527,
+          "informative_hashes": 400,
+          "query_ms": 53.83,
+          "hit_count": 2,
+          "hits": [
+            {
+              "ga": "com.sun.faces:jsf-api",
+              "versions": [
+                "1.2",
+                "2.2.20"
+              ],
+              "matched_classes": 63,
+              "reference_classes": 167,
+              "containment": 0.925935,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "javax/faces/FacesException",
+                "javax/faces/TypedCollections",
+                "javax/faces/application/FacesMessage$Severity",
+                "javax/faces/application/ProtectedViewException",
+                "javax/faces/application/StateManager$SerializedView"
+              ]
+            },
+            {
+              "ga": "org.glassfish:javax.faces",
+              "versions": [
+                "2.4.0"
+              ],
+              "matched_classes": 306,
+              "reference_classes": 1388,
+              "containment": 0.215478,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "javax/faces/annotation/FacesConfig$Version",
+                "javax/faces/application/Application",
+                "javax/faces/application/ApplicationConfigurationPopulator",
+                "javax/faces/application/ApplicationFactory",
+                "javax/faces/application/ApplicationWrapper"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.weakref:jmxutils:1.29",
+          "ga": "org.weakref:jmxutils",
+          "size_bytes": 1718560,
+          "class_count": 1105,
+          "informative_hashes": 973,
+          "query_ms": 236.04,
+          "hit_count": 2,
+          "hits": [
+            {
+              "ga": "com.google.guava:guava",
+              "versions": [
+                "33.7.1-jre"
+              ],
+              "matched_classes": 628,
+              "reference_classes": 1444,
+              "containment": 0.417463,
+              "relocation_rule": "com/google/common -> org/weakref/jmx/$internal/guava",
+              "sample_classes": [
+                "org/weakref/jmx/$internal/guava/base/Absent",
+                "org/weakref/jmx/$internal/guava/base/AbstractIterator",
+                "org/weakref/jmx/$internal/guava/base/AbstractIterator$State",
+                "org/weakref/jmx/$internal/guava/base/Ascii",
+                "org/weakref/jmx/$internal/guava/base/CaseFormat"
+              ]
+            },
+            {
+              "ga": "org.apache.spark:spark-network-common_2.13",
+              "versions": [
+                "4.3.0"
+              ],
+              "matched_classes": 50,
+              "reference_classes": 229,
+              "containment": 0.210493,
+              "relocation_rule": "org/sparkproject -> org/weakref/jmx/$internal",
+              "sample_classes": [
+                "org/weakref/jmx/$internal/guava/base/Converter",
+                "org/weakref/jmx/$internal/guava/base/FunctionalEquivalence",
+                "org/weakref/jmx/$internal/guava/base/Predicates",
+                "org/weakref/jmx/$internal/guava/cache/CacheBuilderSpec$DurationParser",
+                "org/weakref/jmx/$internal/guava/cache/CacheBuilderSpec$IntegerParser"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.apache.xmlgraphics:xmlgraphics-commons:2.12",
+          "ga": "org.apache.xmlgraphics:xmlgraphics-commons",
+          "size_bytes": 692214,
+          "class_count": 379,
+          "informative_hashes": 319,
+          "query_ms": 11.69,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.github.liuyueyi.media:batik-codec-fix",
+              "versions": [
+                "2.6.1"
+              ],
+              "matched_classes": 6,
+              "reference_classes": 41,
+              "containment": 0.146341,
+              "relocation_rule": "org/apache/batik/ext/awt -> org/apache/xmlgraphics",
+              "sample_classes": [
+                "org/apache/xmlgraphics/image/codec/png/CRC",
+                "org/apache/xmlgraphics/image/codec/png/ChunkStream",
+                "org/apache/xmlgraphics/image/codec/util/ImageDecoderImpl",
+                "org/apache/xmlgraphics/image/codec/util/ImageEncoderImpl",
+                "org/apache/xmlgraphics/image/codec/util/SeekableOutputStream"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "xmlrpc:xmlrpc:3.0a1",
+          "ga": "xmlrpc:xmlrpc",
+          "size_bytes": 177880,
+          "class_count": 152,
+          "informative_hashes": 126,
+          "query_ms": 17.92,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.apache.xmlrpc:xmlrpc-common",
+              "versions": [
+                "3.1.3"
+              ],
+              "matched_classes": 15,
+              "reference_classes": 87,
+              "containment": 0.172414,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/xmlrpc/common/XmlRpcController",
+                "org/apache/xmlrpc/common/XmlRpcExtensionException",
+                "org/apache/xmlrpc/common/XmlRpcNotAuthorizedException",
+                "org/apache/xmlrpc/jaxb/JaxbTypeFactory",
+                "org/apache/xmlrpc/serializer/BooleanSerializer"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "io.quarkus:quarkus-rest-common-deployment:4.0.2",
+          "ga": "io.quarkus:quarkus-rest-common-deployment",
+          "size_bytes": 43596,
+          "class_count": 22,
+          "informative_hashes": 21,
+          "query_ms": 2.74,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "io.quarkus:quarkus-resteasy-reactive-common-deployment",
+              "versions": [
+                "3.2.10.Final",
+                "3.2.9.Final"
+              ],
+              "matched_classes": 11,
+              "reference_classes": 18,
+              "containment": 0.611111,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "io/quarkus/resteasy/reactive/common/deployment/ApplicationResultBuildItem",
+                "io/quarkus/resteasy/reactive/common/deployment/JaxRsResourceIndexBuildItem",
+                "io/quarkus/resteasy/reactive/common/deployment/JsonDefaultProducersHandler",
+                "io/quarkus/resteasy/reactive/common/deployment/ParameterContainersBuildItem",
+                "io/quarkus/resteasy/reactive/common/deployment/QuarkusFactoryCreator"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "io.quarkus.http:quarkus-http-servlet:5.5.0",
+          "ga": "io.quarkus.http:quarkus-http-servlet",
+          "size_bytes": 500628,
+          "class_count": 309,
+          "informative_hashes": 275,
+          "query_ms": 13.37,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "io.undertow:undertow-servlet",
+              "versions": [
+                "2.3.27.Final"
+              ],
+              "matched_classes": 145,
+              "reference_classes": 272,
+              "containment": 0.533088,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "io/undertow/servlet/Servlets",
+                "io/undertow/servlet/api/AuthMethodConfig",
+                "io/undertow/servlet/api/CrawlerSessionManagerConfig",
+                "io/undertow/servlet/api/DefaultServletConfig",
+                "io/undertow/servlet/api/ErrorPage"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.wso2.orbit.org.apache.commons:commons-lang3:3.20.0.wso2v1",
+          "ga": "org.wso2.orbit.org.apache.commons:commons-lang3",
+          "size_bytes": 702797,
+          "class_count": 421,
+          "informative_hashes": 332,
+          "query_ms": 40.78,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.apache.commons:commons-lang3",
+              "versions": [
+                "3.18.0"
+              ],
+              "matched_classes": 231,
+              "reference_classes": 266,
+              "containment": 0.862511,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/commons/lang3/AnnotationUtils",
+                "org/apache/commons/lang3/AnnotationUtils$1",
+                "org/apache/commons/lang3/AppendableJoiner",
+                "org/apache/commons/lang3/AppendableJoiner$Builder",
+                "org/apache/commons/lang3/ArchUtils"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.eclipse.jetty.orbit:javax.servlet:3.0.0.v201112011016",
+          "ga": "org.eclipse.jetty.orbit:javax.servlet",
+          "size_bytes": 200387,
+          "class_count": 74,
+          "informative_hashes": 29,
+          "query_ms": 3.35,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "geronimo-spec:geronimo-spec-servlet",
+              "versions": [
+                "1.0-M1"
+              ],
+              "matched_classes": 9,
+              "reference_classes": 20,
+              "containment": 0.419568,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "javax/servlet/ServletContextAttributeEvent",
+                "javax/servlet/ServletContextEvent",
+                "javax/servlet/ServletInputStream",
+                "javax/servlet/ServletOutputStream",
+                "javax/servlet/ServletRequestAttributeEvent"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "de.schlichtherle:truezip:6.8.4",
+          "ga": "de.schlichtherle:truezip",
+          "size_bytes": 480198,
+          "class_count": 373,
+          "informative_hashes": 310,
+          "query_ms": 22.74,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.opencastproject:opencast-common",
+              "versions": [
+                "16.10",
+                "18.5"
+              ],
+              "matched_classes": 308,
+              "reference_classes": 2298,
+              "containment": 0.13112,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "de/schlichtherle/awt/EventDispatchTimeoutException",
+                "de/schlichtherle/awt/EventQueue",
+                "de/schlichtherle/awt/EventQueue$1MonitoredAction",
+                "de/schlichtherle/awt/Windows",
+                "de/schlichtherle/awt/Windows$1"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "io.netty:netty-codec-base:4.2.22.Final",
+          "ga": "io.netty:netty-codec-base",
+          "size_bytes": 157178,
+          "class_count": 97,
+          "informative_hashes": 85,
+          "query_ms": 8.68,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "io.netty:netty-codec",
+              "versions": [
+                "4.1.135.Final",
+                "4.1.136.Final"
+              ],
+              "matched_classes": 39,
+              "reference_classes": 96,
+              "containment": 0.400089,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "io/netty/handler/codec/AsciiHeadersEncoder$NewlineType",
+                "io/netty/handler/codec/AsciiHeadersEncoder$SeparatorType",
+                "io/netty/handler/codec/ByteToMessageDecoder",
+                "io/netty/handler/codec/ByteToMessageDecoder$1",
+                "io/netty/handler/codec/ByteToMessageDecoder$2"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.verapdf:verapdf-xmp-core-jakarta:1.30.4",
+          "ga": "org.verapdf:verapdf-xmp-core-jakarta",
+          "size_bytes": 144123,
+          "class_count": 62,
+          "informative_hashes": 52,
+          "query_ms": 5.06,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.adobe.xmp:xmpcore",
+              "versions": [
+                "5.1.1",
+                "6.1.11"
+              ],
+              "matched_classes": 36,
+              "reference_classes": 45,
+              "containment": 0.798545,
+              "relocation_rule": "com/adobe -> org/verapdf; com/adobe/internal -> org/verapdf",
+              "sample_classes": [
+                "org/verapdf/xmp/XMPDateTimeFactory",
+                "org/verapdf/xmp/XMPException",
+                "org/verapdf/xmp/XMPMetaFactory",
+                "org/verapdf/xmp/XMPMetaFactory$1",
+                "org/verapdf/xmp/XMPPathFactory"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.freemarker:freemarker:2.3.35",
+          "ga": "org.freemarker:freemarker",
+          "size_bytes": 1859003,
+          "class_count": 1286,
+          "informative_hashes": 1072,
+          "query_ms": 17.35,
+          "hit_count": 2,
+          "hits": [
+            {
+              "ga": "com.liferay:com.liferay.portal.template.freemarker",
+              "versions": [
+                "7.0.59",
+                "7.0.60"
+              ],
+              "matched_classes": 34,
+              "reference_classes": 85,
+              "containment": 0.4,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "freemarker/core/AddConcatExpression$ConcatenatedSequence",
+                "freemarker/core/AddConcatExpression$ConcatenatedSequenceIterator",
+                "freemarker/core/DefaultTruncateBuiltinAlgorithm",
+                "freemarker/core/Dot",
+                "freemarker/core/DotBeforeMethodCall"
+              ]
+            },
+            {
+              "ga": "org.opencastproject:opencast-common",
+              "versions": [
+                "16.10",
+                "18.5"
+              ],
+              "matched_classes": 959,
+              "reference_classes": 2298,
+              "containment": 0.408383,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "freemarker/cache/AndMatcher",
+                "freemarker/cache/ByteArrayTemplateLoader",
+                "freemarker/cache/ByteArrayTemplateLoader$ByteArrayTemplateSource",
+                "freemarker/cache/ConditionalTemplateConfigurationFactory",
+                "freemarker/cache/FileExtensionMatcher"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "taglibs:standard:1.1.2",
+          "ga": "taglibs:standard",
+          "size_bytes": 393259,
+          "class_count": 254,
+          "informative_hashes": 239,
+          "query_ms": 7.96,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.apache.taglibs:taglibs-standard-impl",
+              "versions": [
+                "1.2.1"
+              ],
+              "matched_classes": 50,
+              "reference_classes": 115,
+              "containment": 0.434783,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/taglibs/standard/tag/common/core/CatchTag",
+                "org/apache/taglibs/standard/tag/common/core/ChooseTag",
+                "org/apache/taglibs/standard/tag/common/core/DeclareTag",
+                "org/apache/taglibs/standard/tag/common/core/OtherwiseTag",
+                "org/apache/taglibs/standard/tag/common/core/RedirectSupport"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "com.alibaba.fastjson2:fastjson2-extension:2.0.66",
+          "ga": "com.alibaba.fastjson2:fastjson2-extension",
+          "size_bytes": 56172,
+          "class_count": 37,
+          "informative_hashes": 36,
+          "query_ms": 1.04,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.alibaba:fastjson",
+              "versions": [
+                "2.0.66"
+              ],
+              "matched_classes": 10,
+              "reference_classes": 88,
+              "containment": 0.113636,
+              "relocation_rule": "com/alibaba/fastjson -> com/alibaba/fastjson2",
+              "sample_classes": [
+                "com/alibaba/fastjson2/support/geo/Feature",
+                "com/alibaba/fastjson2/support/geo/FeatureCollection",
+                "com/alibaba/fastjson2/support/geo/Geometry",
+                "com/alibaba/fastjson2/support/geo/GeometryCollection",
+                "com/alibaba/fastjson2/support/geo/LineString"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.glassfish:jakarta.json:2.0.1",
+          "ga": "org.glassfish:jakarta.json",
+          "size_bytes": 143846,
+          "class_count": 96,
+          "informative_hashes": 74,
+          "query_ms": 4.14,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.eclipse.parsson:parsson",
+              "versions": [
+                "1.1.2"
+              ],
+              "matched_classes": 16,
+              "reference_classes": 57,
+              "containment": 0.280702,
+              "relocation_rule": "org/eclipse/parsson -> org/glassfish/json",
+              "sample_classes": [
+                "org/glassfish/json/BufferPoolImpl",
+                "org/glassfish/json/JsonGeneratorImpl$Context",
+                "org/glassfish/json/JsonGeneratorImpl$Scope",
+                "org/glassfish/json/JsonLocationImpl",
+                "org/glassfish/json/JsonParserImpl$1"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.apache.parquet:parquet-format-structures:1.18.2",
+          "ga": "org.apache.parquet:parquet-format-structures",
+          "size_bytes": 868158,
+          "class_count": 504,
+          "informative_hashes": 422,
+          "query_ms": 9.45,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.apache.thrift:libthrift",
+              "versions": [
+                "0.25.0"
+              ],
+              "matched_classes": 53,
+              "reference_classes": 220,
+              "containment": 0.240909,
+              "relocation_rule": " -> shaded/parquet",
+              "sample_classes": [
+                "shaded/parquet/org/apache/thrift/EncodingUtils",
+                "shaded/parquet/org/apache/thrift/TBaseHelper",
+                "shaded/parquet/org/apache/thrift/TBaseHelper$NestedStructureComparator",
+                "shaded/parquet/org/apache/thrift/TByteArrayOutputStream",
+                "shaded/parquet/org/apache/thrift/TConfiguration"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "io.vavr:vavr:1.1.0",
+          "ga": "io.vavr:vavr",
+          "size_bytes": 1080199,
+          "class_count": 452,
+          "informative_hashes": 399,
+          "query_ms": 26.08,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.github.jlangch:venice",
+              "versions": [
+                "1.13.14"
+              ],
+              "matched_classes": 371,
+              "reference_classes": 3070,
+              "containment": 0.120847,
+              "relocation_rule": "org/repackage -> ",
+              "sample_classes": [
+                "io/vavr/$",
+                "io/vavr/API",
+                "io/vavr/API$1",
+                "io/vavr/API$2",
+                "io/vavr/API$For1"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.apache.karaf.jaas:org.apache.karaf.jaas.modules:4.5.0",
+          "ga": "org.apache.karaf.jaas:org.apache.karaf.jaas.modules",
+          "size_bytes": 1553917,
+          "class_count": 910,
+          "informative_hashes": 715,
+          "query_ms": 50.06,
+          "hit_count": 3,
+          "hits": [
+            {
+              "ga": "com.liferay:com.liferay.portal.tools.bundle.support",
+              "versions": [
+                "3.7.4",
+                "3.7.7"
+              ],
+              "matched_classes": 524,
+              "reference_classes": 724,
+              "containment": 0.7337,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/commons/codec/StringEncoderComparator",
+                "org/apache/commons/codec/binary/BaseNCodec$Context",
+                "org/apache/commons/codec/binary/BinaryCodec",
+                "org/apache/commons/codec/binary/CharSequenceUtils",
+                "org/apache/commons/codec/cli/Digest"
+              ]
+            },
+            {
+              "ga": "org.apache.httpcomponents:httpclient",
+              "versions": [
+                "4.5.14"
+              ],
+              "matched_classes": 49,
+              "reference_classes": 49,
+              "containment": 1.0,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/http/auth/params/AuthParamBean",
+                "org/apache/http/client/ClientProtocolException",
+                "org/apache/http/client/methods/HttpDelete",
+                "org/apache/http/client/methods/HttpGet",
+                "org/apache/http/client/methods/HttpHead"
+              ]
+            },
+            {
+              "ga": "org.apache.karaf.config:org.apache.karaf.config.core",
+              "versions": [
+                "4.5.0"
+              ],
+              "matched_classes": 32,
+              "reference_classes": 54,
+              "containment": 0.587444,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/felix/utils/properties/ConfigurationHandler",
+                "org/apache/felix/utils/properties/InterpolationHelper",
+                "org/apache/felix/utils/properties/InterpolationHelper$BundleContextSubstitutionCallback",
+                "org/apache/felix/utils/properties/Properties",
+                "org/apache/felix/utils/properties/Properties$1"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.ops4j.pax.logging:pax-logging-api:2.3.5",
+          "ga": "org.ops4j.pax.logging:pax-logging-api",
+          "size_bytes": 856233,
+          "class_count": 587,
+          "informative_hashes": 430,
+          "query_ms": 26.69,
+          "hit_count": 3,
+          "hits": [
+            {
+              "ga": "log4j:log4j",
+              "versions": [
+                "1.2.17"
+              ],
+              "matched_classes": 80,
+              "reference_classes": 292,
+              "containment": 0.272669,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/log4j/AsyncAppender$DiscardSummary",
+                "org/apache/log4j/AsyncAppender$Dispatcher",
+                "org/apache/log4j/CategoryKey",
+                "org/apache/log4j/ConsoleAppender$SystemErrStream",
+                "org/apache/log4j/ConsoleAppender$SystemOutStream"
+              ]
+            },
+            {
+              "ga": "org.apache.logging.log4j:log4j-api",
+              "versions": [
+                "2.25.5",
+                "2.26.1"
+              ],
+              "matched_classes": 126,
+              "reference_classes": 140,
+              "containment": 0.898289,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/logging/log4j/CloseableThreadContext",
+                "org/apache/logging/log4j/CloseableThreadContext$Instance",
+                "org/apache/logging/log4j/EventLogger",
+                "org/apache/logging/log4j/Level",
+                "org/apache/logging/log4j/LogBuilder"
+              ]
+            },
+            {
+              "ga": "org.ops4j.pax.logging:pax-logging-log4j2",
+              "versions": [
+                "2.3.5"
+              ],
+              "matched_classes": 19,
+              "reference_classes": 55,
+              "containment": 0.363461,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/ops4j/pax/logging/spi/support/BackendSupport",
+                "org/ops4j/pax/logging/spi/support/BackendSupport$1",
+                "org/ops4j/pax/logging/spi/support/BufferingLog",
+                "org/ops4j/pax/logging/spi/support/BufferingLog$LogPackage",
+                "org/ops4j/pax/logging/spi/support/BufferingLog$LogType"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "com.yahoo.platform.yui:yuicompressor:2.4.8",
+          "ga": "com.yahoo.platform.yui:yuicompressor",
+          "size_bytes": 787509,
+          "class_count": 310,
+          "informative_hashes": 263,
+          "query_ms": 11.32,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.mozilla:rhino",
+              "versions": [
+                "1.7.14-RC1",
+                "1.7.14.1"
+              ],
+              "matched_classes": 88,
+              "reference_classes": 477,
+              "containment": 0.180818,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/mozilla/classfile/ClassFileField",
+                "org/mozilla/classfile/ExceptionTableEntry",
+                "org/mozilla/javascript/BeanProperty",
+                "org/mozilla/javascript/DefaultErrorReporter",
+                "org/mozilla/javascript/DefiningClassLoader"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "cglib:cglib:3.3.0",
+          "ga": "cglib:cglib",
+          "size_bytes": 306864,
+          "class_count": 249,
+          "informative_hashes": 200,
+          "query_ms": 12.97,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "cglib:cglib-nodep",
+              "versions": [
+                "3.3.0"
+              ],
+              "matched_classes": 72,
+              "reference_classes": 227,
+              "containment": 0.304791,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "net/sf/cglib/beans/BeanMap",
+                "net/sf/cglib/beans/BulkBean",
+                "net/sf/cglib/beans/BulkBeanException",
+                "net/sf/cglib/beans/FixedKeySet",
+                "net/sf/cglib/core/AbstractClassGenerator$ClassLoaderData"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.glassfish.web:javax.el:2.2.6",
+          "ga": "org.glassfish.web:javax.el",
+          "size_bytes": 117461,
+          "class_count": 74,
+          "informative_hashes": 70,
+          "query_ms": 5.99,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.sun.el:el-ri",
+              "versions": [
+                "3.0.4"
+              ],
+              "matched_classes": 45,
+              "reference_classes": 100,
+              "containment": 0.45,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "com/sun/el/lang/ELArithmetic$BigDecimalDelegate",
+                "com/sun/el/lang/ELArithmetic$BigIntegerDelegate",
+                "com/sun/el/lang/ELArithmetic$DoubleDelegate",
+                "com/sun/el/lang/ELArithmetic$LongDelegate",
+                "com/sun/el/lang/ExpressionBuilder$NodeSoftReference"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "batik:batik-css:1.6",
+          "ga": "batik:batik-css",
+          "size_bytes": 238043,
+          "class_count": 228,
+          "informative_hashes": 203,
+          "query_ms": 9.05,
+          "hit_count": 2,
+          "hits": [
+            {
+              "ga": "org.apache.sling:org.apache.sling.xss",
+              "versions": [
+                "1.0.12",
+                "1.0.8"
+              ],
+              "matched_classes": 203,
+              "reference_classes": 1162,
+              "containment": 0.176803,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/batik/css/dom/CSSOMComputedStyle",
+                "org/apache/batik/css/dom/CSSOMComputedStyle$ComputedCSSValue",
+                "org/apache/batik/css/dom/CSSOMSVGColor",
+                "org/apache/batik/css/dom/CSSOMSVGColor$AbstractComponent",
+                "org/apache/batik/css/dom/CSSOMSVGColor$AbstractModificationHandler"
+              ]
+            },
+            {
+              "ga": "org.apache.sling:org.apache.sling.xss.compat",
+              "versions": [
+                "1.0.0",
+                "1.1.0"
+              ],
+              "matched_classes": 203,
+              "reference_classes": 1161,
+              "containment": 0.176946,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/apache/batik/css/dom/CSSOMComputedStyle",
+                "org/apache/batik/css/dom/CSSOMComputedStyle$ComputedCSSValue",
+                "org/apache/batik/css/dom/CSSOMSVGColor",
+                "org/apache/batik/css/dom/CSSOMSVGColor$AbstractComponent",
+                "org/apache/batik/css/dom/CSSOMSVGColor$AbstractModificationHandler"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.apache.dubbo:dubbo-rpc-triple:3.3.7",
+          "ga": "org.apache.dubbo:dubbo-rpc-triple",
+          "size_bytes": 913213,
+          "class_count": 431,
+          "informative_hashes": 360,
+          "query_ms": 10.16,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.apache.dubbo:dubbo",
+              "versions": [
+                "3.3.7"
+              ],
+              "matched_classes": 360,
+              "reference_classes": 1962,
+              "containment": 0.183715,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "com/google/rpc/BadRequest",
+                "com/google/rpc/BadRequest$1",
+                "com/google/rpc/BadRequest$Builder",
+                "com/google/rpc/BadRequest$FieldViolation",
+                "com/google/rpc/BadRequest$FieldViolation$1"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "org.apache.parquet:parquet-hadoop:1.18.2",
+          "ga": "org.apache.parquet:parquet-hadoop",
+          "size_bytes": 1655471,
+          "class_count": 675,
+          "informative_hashes": 617,
+          "query_ms": 30.43,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.apache.parquet:parquet-avro",
+              "versions": [
+                "1.18.2"
+              ],
+              "matched_classes": 301,
+              "reference_classes": 890,
+              "containment": 0.338164,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "shaded/parquet/it/unimi/dsi/fastutil/Arrays",
+                "shaded/parquet/it/unimi/dsi/fastutil/Arrays$ForkJoinGenericQuickSort",
+                "shaded/parquet/it/unimi/dsi/fastutil/BigArrays",
+                "shaded/parquet/it/unimi/dsi/fastutil/BigListIterator",
+                "shaded/parquet/it/unimi/dsi/fastutil/Function"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "net.sf.kxml:kxml2:2.2.2",
+          "ga": "net.sf.kxml:kxml2",
+          "size_bytes": 43305,
+          "class_count": 15,
+          "informative_hashes": 13,
+          "query_ms": 1.8,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "org.apache.sling:org.apache.sling.jcr.contentloader",
+              "versions": [
+                "2.1.4",
+                "2.1.6"
+              ],
+              "matched_classes": 5,
+              "reference_classes": 28,
+              "containment": 0.175957,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "org/kxml2/io/KXmlParser",
+                "org/kxml2/io/KXmlSerializer",
+                "org/xmlpull/v1/XmlPullParser",
+                "org/xmlpull/v1/XmlPullParserException",
+                "org/xmlpull/v1/XmlPullParserFactory"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "io.prometheus:prometheus-metrics-exposition-formats:1.10.0",
+          "ga": "io.prometheus:prometheus-metrics-exposition-formats",
+          "size_bytes": 2029569,
+          "class_count": 787,
+          "informative_hashes": 612,
+          "query_ms": 70.39,
+          "hit_count": 2,
+          "hits": [
+            {
+              "ga": "com.google.protobuf:protobuf-java",
+              "versions": [
+                "4.37.0"
+              ],
+              "matched_classes": 128,
+              "reference_classes": 392,
+              "containment": 0.306869,
+              "relocation_rule": "com/google/protobuf -> io/prometheus/metrics/shaded/com_google_protobuf_4_36_2",
+              "sample_classes": [
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AbstractMessage$Builder",
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/DebugFormat",
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/DebugFormat$LazyDebugOutput",
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/Descriptors",
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/Descriptors$DescriptorValidationException"
+              ]
+            },
+            {
+              "ga": "com.google.protobuf:protobuf-javalite",
+              "versions": [
+                "4.37.0"
+              ],
+              "matched_classes": 137,
+              "reference_classes": 363,
+              "containment": 0.34287,
+              "relocation_rule": "com/google/protobuf -> io/prometheus/metrics/shaded/com_google_protobuf_4_36_2",
+              "sample_classes": [
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AbstractMessageLite$Builder",
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AbstractMessageLite$Builder$LimitedInputStream",
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AbstractProtobufList",
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AllocatedBuffer",
+                "io/prometheus/metrics/shaded/com_google_protobuf_4_36_2/AllocatedBuffer$1"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "com.jcabi:jcabi-log:0.24.3",
+          "ga": "com.jcabi:jcabi-log",
+          "size_bytes": 53010,
+          "class_count": 40,
+          "informative_hashes": 37,
+          "query_ms": 2.9,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.guicedee.services:log4j-core",
+              "versions": [
+                "1.0.13.2-jre12"
+              ],
+              "matched_classes": 13,
+              "reference_classes": 36,
+              "containment": 0.361111,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "com/jcabi/log/ColorfullyFormatted",
+                "com/jcabi/log/ControlSequenceIndicatorFormatted",
+                "com/jcabi/log/ConversionPattern",
+                "com/jcabi/log/DullyFormatted",
+                "com/jcabi/log/Logger$1"
+              ]
+            }
+          ]
+        },
+        {
+          "gav": "com.caucho:hessian:4.0.66",
+          "ga": "com.caucho:hessian",
+          "size_bytes": 897363,
+          "class_count": 304,
+          "informative_hashes": 261,
+          "query_ms": 16.16,
+          "hit_count": 1,
+          "hits": [
+            {
+              "ga": "com.alipay.sofa:hessian",
+              "versions": [
+                "4.0.4"
+              ],
+              "matched_classes": 194,
+              "reference_classes": 304,
+              "containment": 0.639376,
+              "relocation_rule": "unrelocated",
+              "sample_classes": [
+                "com/caucho/burlap/client/BurlapProxy",
+                "com/caucho/burlap/client/BurlapProxyFactory",
+                "com/caucho/burlap/client/BurlapRemote",
+                "com/caucho/burlap/client/BurlapRuntimeException",
+                "com/caucho/burlap/client/MicroBurlapInput"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "enrich_wall_sec": 527.31
+}

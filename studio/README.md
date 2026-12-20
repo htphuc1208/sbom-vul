@@ -1,27 +1,47 @@
-# SBOM Studio (v3)
+# SBOM Studio · lõi v5.1.2
 
-App cục bộ cho khôi phục SBOM (+ VEX + Reachability + SARIF 2.1.0) từ Java JAR/WAR/Spring Boot bằng lõi **bytecode chuẩn hóa thuần Python (không cần Docker/JDK)** và đánh giá end-to-end qua nhiều vulnerability scanner thật (**OSV-Scanner**, **Trivy**, **Grype**).
+Ứng dụng web cục bộ để kiểm định và khôi phục SBOM CycloneDX cho Java JAR, gồm Spring Boot JAR. Studio đối chiếu bytecode để kiểm tra lỗ hổng, phân tích đường gọi tĩnh và xuất VEX hoặc SARIF. OSV-Scanner, Trivy và Grype quét SBOM trước và sau khôi phục bằng dữ liệu cục bộ.
 
 ## Chạy app
 
-Từ thư mục gốc của repo, dùng Python 3.12 trên Linux:
+Từ thư mục gốc của repo, dùng Python 3.12 trên Linux. Cài scanner và cơ sở dữ liệu ở lần thiết lập đầu tiên.
 
 ```bash
-python3 -m venv .studio-venv
+python3.12 -m venv .studio-venv
 .studio-venv/bin/python -m pip install -r studio/requirements.txt
-.studio-venv/bin/python -m studio.bootstrap --osv --scanners --java-from-pilot --tier all
-.studio-venv/bin/python -m studio
+.studio-venv/bin/python -m studio.bootstrap --osv --scanners
 ```
 
-Mở [http://127.0.0.1:8765](http://127.0.0.1:8765). Vào **New Analysis**, tạo project và release, chọn engine mặc định **`norm` (Pure-Python Normalized Bytecode — không cần Docker)**, chọn **chính sách xuất SBOM/VEX** (`P1_conservative`..`P4_representative_vex`) và các **scanner đánh giá**, rồi nộp tệp CycloneDX JSON hoặc Java JAR/WAR.
+Nếu đã chuẩn bị các JAR tham chiếu của pilot và chưa có chỉ mục `norm`, dựng chỉ mục từ dữ liệu cục bộ. Studio ưu tiên `norm_watchlist_prod.db` nếu có trong `.studio-data/runtime/references/`.
 
-Nếu cần chạy trong CI/CD không qua giao diện web, xem CLI **`sbom-proof`** ở [README gốc](../README.md).
+```bash
+.studio-venv/bin/python -m sbom_recovery.cli build-watchlist --from-local-refs --offline --out .studio-data/runtime/references/norm_watchlist.db
+```
 
-## Tính năng & Tài nguyên v3
+Khởi động Studio trực tiếp hoặc qua Docker:
 
-- **Động cơ Bytecode Chuẩn hóa thuần Python (`norm`, mặc định — không cần Docker/JDK):** dùng `sbom_recovery.bytecode` đọc trực tiếp `.class` (kể cả `BOOT-INF/lib/*.jar` và `META-INF/versions/*`), so khớp trên chỉ mục SQLite `norm_watchlist.db` (~400 ms nạp, 0 phụ thuộc JVM/Docker). Vẫn hỗ trợ tùy chọn `raw` và `jnorm` khi có Docker.
-- **Nhận dạng gói phân phối ngoài trung thực (`sbom_recovery.outer_identity`):** đọc dấu vết build nội tại (`pom.properties`, `pom.xml`, `MANIFEST.MF`, `META-INF/DEPENDENCIES`, `BOOT-INF/lib/*.jar`, `<relocations>`), không tự bịa GAV khi không có bằng chứng xác thực.
-- **Per-GA Scoped + `origin5` Matcher (`sbom_recovery.matcher`):** chống wrapper che khuất upstream, có **Relocation-Prefix Coherence**, **Core-vs-Relocated Balance Guard**, và **Automatic Container Suppression**; phân loại ứng viên theo **Lớp tương đương Advisory** (`SINGLETON`, `ADVISORY_EQUIVALENT`, `ADVISORY_AMBIGUOUS`).
+```bash
+# Chạy cục bộ (loopback 127.0.0.1:8765)
+.studio-venv/bin/python -m studio
+
+# Hoặc triển khai bằng Docker (tự động mount .studio-data/ gồm DB và scanner cục bộ)
+docker compose up --build
+```
+
+Mở **Projects** để tạo project và release, rồi nộp CycloneDX JSON, `.jar` hoặc cả hai trong **New Analysis**. **Chỉ kiểm định** rà soát schema, định danh và liên kết phụ thuộc trong SBOM. **Kiểm định và khôi phục** còn đưa ra đề xuất thêm hoặc sửa thành phần. Với JAR-only, Studio dựng danh sách thành phần từ JAR. [Mở Studio](http://127.0.0.1:8765)
+
+## Cấu hình phân tích
+
+- **Động cơ phân tích JAR.** `norm` đọc và chuẩn hóa `.class` bằng Python rồi đối chiếu kho tham chiếu SQLite. `raw` lấy fingerprint class bằng Unshade. `jnorm` chuẩn hóa Jimple trước khi tạo fingerprint. Cả ba dùng matcher Origin-Aware v5, xét các phiên bản theo từng `groupId:artifactId`. `raw` và `jnorm` cần Docker và runtime được nhập qua `studio.bootstrap --java-from-pilot`.
+- **Duyệt đề xuất.** Duyệt thủ công trong Recovery cho phép chấp nhận, sửa phiên bản, từ chối hoặc hoãn. Chế độ tự động yêu cầu duy nhất một ứng viên tin cậy cao. Với đề xuất từ bytecode, version phải được xác nhận bằng metadata trong JAR hoặc checksum toàn JAR khớp bản tham chiếu. Version mâu thuẫn với metadata được giữ để người dùng rà soát.
+- **Chính sách xuất.** P1 chọn đại diện nhóm có nhiều cảnh báo nhất. P2 xuất đại diện của từng nhóm version có cùng tập cảnh báo. P3 giữ một đại diện, thêm bằng chứng định danh và thông tin bản vá khi có. P4 thêm VEX dựa trên bằng chứng. Version đã chấp nhận hoặc sửa được dùng nhất quán trong SBOM xuất và kết quả quét lại.
+- **Kiểm tra Maven Central (Tier B).** Mặc định tắt. Khi bật, Studio xác minh tọa độ đã khai báo, có thể tra SHA-1 để định danh JAR ngoài, và cho phép tìm thêm bằng chứng bản vá qua mạng. [Tra cứu Maven Central](https://central.sonatype.org/search/rest-api-guide/)
+
+Settings hiển thị lõi và kho tham chiếu đang dùng. Overview và Recovery hiển thị thông tin của lượt đang xem. History giữ cả lượt mới và lượt lưu trước khi có thông tin phiên bản lõi. Với CI/CD, xem CLI `sbom-proof`. [README gốc](../README.md)
+
+## Đầu ra và công cụ rà soát
+
+- **Nhận dạng gói phân phối ngoài (`sbom_recovery.outer_identity`).** Studio đọc `pom.properties`, `pom.xml`, `MANIFEST.MF`, `META-INF/DEPENDENCIES` và các JAR lồng để tìm bằng chứng về tọa độ và cách đóng gói.
 - **Bằng chứng mức Method + Reachability tĩnh + On-Demand OSV (`sbom_recovery.method_evidence`, `reachability`, `ondemand`):**
   - Đánh giá per-class-copy fail-safe (bản lỗi thắng nếu fat JAR chứa nhiều bản sao), có guard `is_serializable` và obfuscation.
   - Gắn trạng thái Reachability tĩnh (`REACHABLE`, `REACHABLE_REFLECTION`, `LIBRARY_API_EXPOSED`, `UNREACHABLE_STATIC`) cho từng CVE.
@@ -35,11 +55,14 @@ Nếu cần chạy trong CI/CD không qua giao diện web, xem CLI **`sbom-proof
 - **Đối chiếu SBOM & Quét lỗ hổng Trước / Sau (`#before-after`):** Tự động dựng SBOM trước khi khôi phục (giữ nguyên SBOM tải lên hoặc tạo SBOM *metadata-only* cho JAR-only) và chạy đồng thời **OSV-Scanner / Trivy / Grype** trên cả SBOM trước và sau khi khôi phục + VEX; hiển thị 2 cột song song component, danh sách CVE mới phát hiện (cứu FN), CVE đã lọc nhờ VEX (giảm FP), và trình xem JSON Trước / Sau trực tiếp (`/api/v1/analyses/{id}/sbom-diff`, xuất `cyclonedx-before`).
 - **Khám phá cấu trúc thư mục JAR trực tiếp (`#jar-explorer` & xem trước khi tải tệp):** Duyệt cây thư mục JAR không cần giải nén (`POST /api/v1/inspect-jar-tree`, `GET /api/v1/analyses/{id}/jar-tree`, `/jar-entry`), lọc nhanh `META-INF` / `Relocated` / `.class` / `Nested JAR`, đọc trực tiếp `MANIFEST.MF`, `pom.properties` và giải mã bytecode `.class` (phiên bản JDK, package bị relocate, danh sách method & hash chuẩn hóa).
 - **Multi-Scanner Offline:** OSV-Scanner 2.7.1, Trivy 0.76.2 và Grype 0.122.1 chạy offline với DB cục bộ kiểm tra SHA-256.
-- **Research Lab:** hiển thị trực tiếp 4 bộ thí nghiệm v3:
-  - `pilot-ablation`: Ablation công bằng 2×2 với Unshade (`binary` & `source` truth).
-  - `e2e-heldout`: Strict Zero-Oracle E2E trên 30 JAR + held-back 16 phiên bản.
-  - `e2e-real`: Strict Zero-Oracle E2E trên 79 JAR Zero-Leakage kèm phân tách 3 split độc lập (`real_new`, `synthetic_shade`, `heldout_overlap`).
+- **Research Lab** hiển thị đầy đủ 7 bộ thực nghiệm đã đóng băng trong repo:
+  - `census-v51`: Khảo sát thực địa `v5.1` (Watchlist Prod 4.985 JARs + 1.000 unseen OSV CVEs + 34 cặp Debian backport + 246 Maven Uber-JARs + kiểm toán 21 Official Docker Images).
+  - `vul4j-sota`: Đối đầu trực diện SOTA trên Vul4J Full (`42` CVE × `4` điều kiện gồm ProGuard 7.10.0 = `311` nhị phân, so với `Jaralyzer-CPG`, `PPT4J`, `jNorm`).
+  - `blind-v5`: Frozen Blind Test (`17` JAR chưa thấy, `0%` trùng SHA-256) trên OSV / Trivy / Grype.
+  - `real-e2e`: Strict Zero-Oracle E2E trên 79 JAR Zero-Leakage kèm phân tách 3 split độc lập (`real_new`, `synthetic_shade`, `heldout_overlap`).
+  - `heldout-e2e`: Strict Zero-Oracle E2E trên 30 JAR + held-back 16 phiên bản.
   - `ondemand-scale`: Đánh giá tự động hóa 120 CVE Maven thật trên 111 thư viện.
+  - `pilot-ablation`: Ablation công bằng 2×2 với Unshade (`binary` & `source` truth).
 
 ## Kiểm thử
 

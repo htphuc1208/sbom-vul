@@ -1,0 +1,1001 @@
+osv_id,cve,ga,pub_bucket,had_direct_osv_commit,commit_channel,status,touched_methods,branch_count,vuln_versions,fixed_versions,sig_count,boundary_vuln_ok,boundary_fixed_ok,unseen_vuln_ver,unseen_vuln_state,unseen_fixed_ver,unseen_fixed_state,elapsed_ms,detail
+GHSA-vv4q-2w98-4v8g,CVE-2019-10427,org.jenkins-ci.plugins:aqua-microscanner,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1813.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-864v-5q2g-fr64,CVE-2020-2222,org.jenkins-ci.main:jenkins-core,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,755.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-wj5c-j656-h5fw,CVE-2017-2600,org.jenkins-ci.main:jenkins-core,2022,True,osv_direct,jar_download_failed,1,1,2.32.1,2.32.2,0,,,,,,,6776.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-m643-2pfv-xwm8,CVE-2018-19413,org.sonarsource.sonarqube:sonar-plugin-api,2022,True,osv_direct,no_discriminative_signature,1,1,7.4,7.5,0,,,,,,,30434.2,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-x9fv-c87w-55wc,CVE-2013-4330,org.apache.camel:camel-core,2022,True,osv_direct,jar_download_failed,1,1,2.9.6,2.9.7,0,,,,,,,37136.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-3xpj-jgv5-q4vv,CVE-2011-1582,org.apache.tomcat:tomcat,2022,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,2262.7,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-r4rv-cq77-6p24,CVE-2019-10359,org.jenkins-ci.plugins.m2release:m2release,2022,True,osv_direct,jar_download_failed,11,1,0.14.0,0.15.0,0,,,,,,,4943.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-32w9-2qpc-5f9v,CVE-2019-0204,org.apache.mesos:mesos,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1665.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xm94-9jw8-p6hw,CVE-2019-10320,org.jenkins-ci.plugins:credentials,2022,True,osv_direct,jar_download_failed,10,1,2.1.18,2.1.19,0,,,,,,,3427.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-rc2r-w8jv-vggp,CVE-2016-5016,org.cloudfoundry.identity:cloudfoundry-identity-server,2022,True,osv_direct,resolved,12,1,3.3.0.2,3.3.0.3,15,True,True,3.3.0.1,affected,3.3.0.4,resolved_with_pedigree,11750.3,synthesized 15 method signatures across 1 branch(es)
+GHSA-c9gx-27hq-wcvj,CVE-2013-1880,org.apache.activemq:activemq-core,2022,True,osv_direct,jar_download_failed,1,1,5.7.0,5.9.0,0,,,,,,,16988.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-xj57-8qj4-c4m6,CVE-2022-33980,org.apache.commons:commons-configuration2,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2754.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9hg5-7hwc-v434,CVE-2019-6035,com.yahoo.athenz:athenz,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,3279.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-h24p-qwf4-84q8,CVE-2017-7669,org.apache.hadoop:hadoop-common,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1728.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-v878-67xw-grw2,CVE-2022-36883,org.jenkins-ci.plugins:git,2022,True,osv_direct,jar_download_failed,19,1,4.11.3,4.11.4,0,,,,,,,16252.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-w7qm-fprw-cqgq,CVE-2015-7538,org.jenkins-ci.main:jenkins-core,2022,True,osv_direct,jar_download_failed,1,1,1.639,1.640,0,,,,,,,6295.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-vpqm-88c4-x4cv,CVE-2018-17244,org.elasticsearch:elasticsearch,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2193.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4hc2-jh7r-wrc3,CVE-2016-2402,com.squareup.okhttp3:okhttp,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2615.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-83x4-9cwr-5487,CVE-2021-4133,org.keycloak:keycloak-services,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3446.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-755v-r4x4-qf7m,CVE-2022-0225,org.keycloak:keycloak-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3815.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2j4q-9fff-236j,CVE-2016-2162,org.apache.struts:struts2-core,2022,True,osv_direct,no_discriminative_signature,1,1,2.3.24.3,2.3.28,0,,,,,,,6507.9,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-q98c-rqx7-7ghf,CVE-2019-10330,org.jenkins-ci.plugins:gitea,2022,True,osv_direct,jar_download_failed,2,1,1.1.1,1.1.2,0,,,,,,,9845.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-pxj9-mw96-q634,CVE-2017-7663,org.apache.openmeetings:openmeetings-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1585.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mmj6-cjj4-hpr5,CVE-2016-3087,org.apache.struts:struts2-core,2022,True,osv_direct,resolved,1,1,2.3.20.1,2.3.20.3,1,True,True,,,2.3.24.1,affected,16094.3,synthesized 1 method signatures across 1 branch(es)
+GHSA-236h-r3w7-c85c,CVE-2017-3151,org.apache.atlas:atlas-common,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2824.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p9qj-4rjp-j3w9,CVE-2015-5349,org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core,2022,True,osv_direct,jar_download_failed,5,1,2.0.0.v20150606-M9,2.0.0.v20151221-M10,0,,,,,,,156427.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-8m5h-hrqm-pxm2,CVE-2022-23457,org.owasp.esapi:esapi,2022,True,osv_direct,resolved,1,1,2.2.3.1,2.3.0.0,1,True,True,2.2.3.0,affected,2.4.0.0,resolved_with_pedigree,8665.5,synthesized 1 method signatures across 1 branch(es)
+GHSA-m36j-f2hf-qgj2,CVE-2019-10472,org.jenkins-ci.plugins:libvirt-slave,2022,True,osv_direct,jar_download_failed,3,1,1.8.5,1.8.6,0,,,,,,,15371.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-7fhr-2694-rg79,CVE-2020-10714,org.wildfly.security:wildfly-elytron,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2398.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w94p-6mhw-4qxw,CVE-2015-1427,org.elasticsearch:elasticsearch,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3839.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cphv-7cxw-5hcc,CVE-2021-21657,org.jenkins-ci.plugins:fstrigger,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3828.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-pv39-qp28-4mgh,CVE-2021-43090,com.predic8:soa-model-parent,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1916.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-r8rw-xx57-m64q,CVE-2019-1003010,org.jenkins-ci.plugins:git,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2318.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-mx2h-hf7j-2x3p,CVE-2015-8795,org.apache.solr:solr-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2369.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qjpq-5pq3-43rr,CVE-2014-3490,org.jboss.resteasy:resteasy-client,2022,True,osv_direct,no_version_pair,5,0,,,0,,,,,,,7777.7,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-hh26-6xwr-ggv7,CVE-2022-22970,org.springframework:spring-beans,2022,True,osv_direct,resolved,3,1,5.2.21.RELEASE,5.2.22.RELEASE,3,True,True,5.2.20.RELEASE,affected,5.2.23.RELEASE,resolved_with_pedigree,14083.9,synthesized 3 method signatures across 1 branch(es)
+GHSA-9rvw-7mx7-h53x,CVE-2020-2241,org.jenkins-ci.plugins:database,2022,True,osv_direct,jar_download_failed,3,1,1.6,1.7,0,,,,,,,10779.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-2587-w93g-63m2,CVE-2022-25197,com.datapipe.jenkins.plugins:hashicorp-vault-plugin,2022,True,osv_direct,jar_download_failed,1,1,336.v182c0fbaaeb7,351.vdb_f83a_1c6a_9d,0,,,,,,,7092.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-47vx-fqr5-j2gw,CVE-2022-4565,cn.hutool:hutool-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2938.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mjmj-j48q-9wg2,CVE-2022-1471,org.yaml:snakeyaml,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2530.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-682j-2p53-xp5f,CVE-2022-43423,com.compuware.jenkins:compuware-scm-downloader,2022,True,osv_direct,jar_download_failed,1,1,2.0.12,2.0.13,0,,,,,,,10323.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-r3qr-vwvg-43f7,CVE-2022-41965,org.opencastproject:opencast-common,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,754.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-hj2v-85ph-8g48,CVE-2016-0712,org.apache.portals.jetspeed-2:jetspeed,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1742.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3c5c-xrq4-qhr8,CVE-2014-0113,org.apache.struts:struts2-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3619.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7382-fv7p-v9v3,CVE-2011-0533,org.apache.archiva:archiva,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3666.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-fqg2-c97r-rqcj,CVE-2018-1999040,org.csanchez.jenkins.plugins:kubernetes,2022,True,osv_direct,jar_download_failed,2,1,1.10.1,1.10.2,0,,,,,,,10588.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-mqr8-3v8j-46wv,CVE-2019-10344,io.jenkins:configuration-as-code,2022,True,osv_direct,jar_download_failed,2,1,1.24,1.25,0,,,,,,,7086.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-cg5h-q983-4rww,CVE-2015-3188,org.apache.storm:storm,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3941.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mgjw-2wrp-r535,CVE-2022-23616,org.xwiki.platform:xwiki-platform-administration-ui,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1059.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-9995-qvcg-x7g6,CVE-2021-33332,com.liferay.portal:release.dxp.bom,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3222.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9785-w233-x6hv,CVE-2017-5650,org.apache.tomcat:tomcat,2022,True,osv_direct,jar_download_failed,1,1,9.0.0.M18,9.0.0.M19,0,,,,,,,7169.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6954-h5c8-m29f,CVE-2022-36922,org.jenkins-ci.plugins:lucene-search,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1202.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-g66m-fqxf-3w35,CVE-2022-43407,org.jenkins-ci.plugins:pipeline-input-step,2022,True,osv_direct,jar_download_failed,7,1,451.vf1a_a_4f405289,456.vd8a_957db_5b_e9,0,,,,,,,11855.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-2qp9-wg27-9pcv,CVE-2017-12972,com.nimbusds:nimbus-jose-jwt,2022,True,osv_direct,resolved,1,1,4.38,4.39,1,False,True,4.37.1,in_triage,4.39.1,resolved_with_pedigree,9409.6,synthesized 1 method signatures across 1 branch(es)
+GHSA-c3cg-mv5w-cvw8,CVE-2020-2120,org.jenkins-ci.plugins:fitnesse,2022,True,osv_direct,jar_download_failed,2,1,1.30,1.31,0,,,,,,,11407.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-7q8g-gpfp-v8gx,CVE-2020-1942,org.apache.nifi:nifi-framework-core,2022,True,osv_direct,jar_download_failed,16,1,1.11.4,1.12.0-RC1,0,,,,,,,23353.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-5v2j-w677-j4mp,CVE-2019-1003027,hudson.plugins.octopusdeploy:octopusdeploy,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1940.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qf8g-vpwp-6579,CVE-2022-37022,org.apache.geode:geode-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,7245.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4m5p-5w5w-3jcf,CVE-2024-23679,com.enonic.xp:lib-auth,2022,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,4914.5,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-c5vw-342h-x5rx,CVE-2006-3936,org.opencms:opencms-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1673.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5hw2-327v-vvr6,CVE-2020-2282,org.jenkins-ci.plugins:implied-labels,2022,True,osv_direct,jar_download_failed,1,1,0.6,0.7,0,,,,,,,6815.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6cpg-3w7f-j67q,CVE-2016-8736,org.apache.openmeetings:openmeetings-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,7545.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7wfc-x4f7-gg2x,CVE-2021-30180,org.apache.dubbo:dubbo,2022,False,,no_fix_commit,0,0,,,0,,,,,,,6224.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-grmg-5q49-mqmf,CVE-2018-1000422,org.jenkins-ci.plugins:crowd2,2022,True,osv_direct,jar_download_failed,1,1,2.0.0-beta4,2.0.1,0,,,,,,,7950.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-55j7-f5wf-43m4,CVE-2012-3451,org.apache.cxf:cxf,2022,True,osv_direct,jar_download_failed,7,1,2.4.8,2.4.9,0,,,,,,,7710.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-f268-65qc-98vg,CVE-2020-13943,org.apache.tomcat:tomcat-coyote,2022,True,osv_direct,resolved,2,1,10.0.0-M7,10.0.0-M8,2,True,True,10.0.0-M6,affected,10.0.0-M9,resolved_with_pedigree,17664.0,synthesized 2 method signatures across 1 branch(es)
+GHSA-p836-389h-j692,CVE-2016-4437,org.apache.shiro:shiro-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2521.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-r798-qx7r-v3gw,CVE-2019-1003071,hudson.plugins.octopusdeploy:octopusdeploy,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2357.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-23cr-5hr4-rgwv,CVE-2015-6524,org.apache.activemq:activemq-broker,2022,True,osv_direct,no_discriminative_signature,7,1,5.10.1,5.10.2,0,,,,,,,27700.4,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-h2mq-p9r5-wh94,CVE-2019-20525,org.igniterealtime.openfire:parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1989.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-63cq-ppq8-cw6g,CVE-2020-1695,org.jboss.resteasy:resteasy-client,2022,True,osv_direct,jar_download_failed,2,1,4.5.12.Final,4.6.0,0,,,,,,,8735.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-884c-9wwh-9p6v,CVE-2022-23111,org.jenkins-ci.plugins:publish-over-ssh,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,16754.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-r6fx-55x3-f9x6,CVE-2021-23267,org.craftercms:crafter-studio,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2587.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vc39-x7w6-6vj7,CVE-2022-46366,org.apache.tapestry:tapestry-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2758.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w3r4-vx9w-f7p7,CVE-2018-1000416,org.jenkins-ci.plugins:jobConfigHistory,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,5701.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-79r5-rhrw-7pvh,CVE-2021-21634,org.jvnet.hudson.plugins:jabber,2022,True,osv_direct,jar_download_failed,10,1,1.41,1.42,0,,,,,,,20363.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-fjpm-hf7c-xgc2,CVE-2022-23110,org.jenkins-ci.plugins:publish-over-ssh,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2464.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-hxvf-35w8-f5mw,CVE-2021-46366,info.magnolia:magnolia-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2805.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-278v-j3cr-jv2x,CVE-2019-1003020,org.jenkins-ci.plugins:kanboard,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2108.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cv9j-7q4x-v2g2,CVE-2018-1286,org.apache.openmeetings:openmeetings-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2353.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hmjv-px3j-933c,CVE-2019-16530,org.sonatype.nexus:nexus-repository,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1574.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-crvq-mw2w-4cfx,CVE-2018-1000197,com.blackducksoftware.integration:blackduck-hub,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2213.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-g5fx-ccwv-5c4f,CVE-2012-2966,com.caucho:resin,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2130.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mxmw-6qgj-h67x,CVE-2019-1003048,com.programmingresearch:prqa-plugin,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2431.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qm24-4869-99pj,CVE-2015-1778,org.opendaylight.odlparent:opendaylight-karaf-resources,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2357.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w88m-2936-rmxr,CVE-2021-3644,org.wildfly.core:wildfly-server,2022,True,osv_direct,no_discriminative_signature,2,1,16.0.0.Final,16.0.1.Final,0,,,,,,,22752.5,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-cjcf-wm2p-59h5,CVE-2017-3589,mysql:mysql-connector-java,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1726.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-84p4-7mxc-7phj,CVE-2019-1003063,org.jenkins-ci.plugins:snsnotify,2022,True,osv_direct,jar_download_failed,4,1,2.1,2.37,0,,,,,,,12292.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-f2x4-547g-rp95,CVE-2015-1612,org.opendaylight.openflowplugin:openflowplugin,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2044.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jrg3-qq99-35g7,CVE-2018-21234,org.jodd:jodd-json,2022,True,osv_direct,resolved,4,1,5.0.3,5.0.4,4,True,True,5.0.2,affected,5.0.5,resolved_with_pedigree,15157.2,synthesized 4 method signatures across 1 branch(es)
+GHSA-239w-4f3w-cfcv,CVE-2021-29039,com.liferay.portal:release.portal.bom,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2134.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qwh6-xwj4-9cjg,CVE-2021-46384,net.mingsoft:ms-mcms,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2116.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-784j-h234-m56x,CVE-2019-1003000,org.jenkins-ci.plugins:script-security,2022,True,osv_direct,jar_download_failed,8,1,1.49,1.50,0,,,,,,,8179.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-p9xf-3rm3-qh2h,CVE-2021-3717,org.wildfly.core:wildfly-core-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1800.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2m9w-9xh2-wxc3,CVE-2022-25179,org.jenkins-ci.plugins.workflow:workflow-multibranch,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1981.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p5rr-q5g6-gm42,CVE-2004-2381,org.mortbay.jetty:jetty,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2355.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xjgh-84hx-56c5,CVE-2017-12617,org.apache.tomcat:tomcat-catalina,2022,True,osv_direct,resolved,3,1,9.0.0.M27,9.0.1,2,True,True,9.0.0.M26,affected,9.0.2,resolved_with_pedigree,19644.1,synthesized 2 method signatures across 1 branch(es)
+GHSA-3vwm-fc87-mq6h,CVE-2022-45391,io.jenkins.plugins:cavisson-ns-nd-integration,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2301.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mqc2-w9r8-mmxm,CVE-2022-43402,org.jenkins-ci.plugins.workflow:workflow-cps,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1577.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cx84-43xc-3gm2,CVE-2022-42131,com.liferay.portal:release.portal.bom,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1930.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-m6mm-q862-j366,CVE-2020-1714,org.keycloak:keycloak-core,2022,True,osv_direct,resolved,33,1,10.0.2,11.0.0,2,True,True,10.0.1,affected,11.0.1,resolved_with_pedigree,25653.2,synthesized 2 method signatures across 1 branch(es)
+GHSA-f4qr-f4xx-hjxw,CVE-2022-35980,org.opensearch.plugin:opensearch-security,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,3402.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-2w2m-ccf8-57cq,CVE-2022-43415,org.jenkins-ci.plugins:repo,2022,True,osv_direct,jar_download_failed,1,1,1.15.0,1.16.0,0,,,,,,,9932.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6473-gqrj-4p65,CVE-2022-25176,org.jenkins-ci.plugins.workflow:workflow-cps,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3096.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-q87g-7mp5-765q,CVE-2020-2190,org.jenkins-ci.plugins:script-security,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,679.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-w97x-xfxf-f9xj,CVE-2003-0045,org.apache.tomcat:tomcat,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1594.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-fpj7-9xm6-8hgr,CVE-2022-23106,io.jenkins:configuration-as-code,2022,True,osv_direct,jar_download_failed,1,1,1.55,1.55.1,0,,,,,,,7682.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-72j4-94rx-cr6w,CVE-2020-1694,org.keycloak:keycloak-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1915.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-r5fj-j449-vqw2,CVE-2022-42120,com.liferay:com.liferay.fragment.service,2022,True,osv_direct,resolved,1,1,4.0.32,4.0.33,1,True,True,4.0.31,affected,4.0.34,resolved_with_pedigree,15356.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-2gw6-73wc-x88f,CVE-2017-5649,org.apache.geode:geode-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,4691.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4c87-9xq5-5c35,CVE-2020-2214,com.vrondakis.zap:zap-pipeline,2022,True,osv_direct,jar_download_failed,5,1,1.9,1.10,0,,,,,,,8225.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-pjch-4g28-fxx7,CVE-2021-23792,com.twelvemonkeys.imageio:imageio-metadata,2022,True,osv_direct,resolved,2,1,3.7.0,3.7.1,2,True,True,3.6.4,affected,3.8.0,resolved_with_pedigree,6560.1,synthesized 2 method signatures across 1 branch(es)
+GHSA-5qwq-g2hx-r6f7,CVE-2022-39198,com.alibaba:hessian-lite,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2065.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qcf3-9vmh-xw4r,CVE-2018-1002201,org.zeroturnaround:zt-zip,2022,True,osv_direct,resolved,3,1,1.12,1.13,3,True,True,1.11,affected,1.14,in_triage,8514.3,synthesized 3 method signatures across 1 branch(es)
+GHSA-w7pm-cc4v-f3g8,CVE-2020-7961,com.liferay.portal:com.liferay.portal.kernel,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16195.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hv53-qjg6-5pm9,CVE-2020-2173,org.jenkins-ci.plugins:gatling,2022,True,osv_direct,jar_download_failed,6,1,1.2.7,1.3.0,0,,,,,,,13333.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-4qrj-99r6-jfrh,CVE-2020-2253,org.jenkins-ci.plugins:email-ext,2022,True,osv_direct,jar_download_failed,1,1,2.75,2.76,0,,,,,,,5350.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-9hvf-pfq3-7pp6,CVE-2020-2090,org.jenkins-ci.plugins:ec2,2022,True,osv_direct,jar_download_failed,2,1,1.47,1.48,0,,,,,,,5735.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-q2fj-6h62-59m2,GHSA-q2fj-6h62-59m2,io.apiman:apiman-gateway-platforms-vertx,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2545.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mcqx-wc2j-qx9v,CVE-2019-1003019,org.jenkins-ci.plugins:github-oauth,2022,True,osv_direct,jar_download_failed,1,1,0.29,0.31,0,,,,,,,3920.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-v84g-cf5j-xjqx,CVE-2022-22931,org.apache.james:james-server,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1417.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-jh7q-5mwf-qvhw,CVE-2020-10770,org.keycloak:keycloak-core,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2141.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-qwfv-5jwj-582h,CVE-2017-1000217,org.opencastproject:base,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1348.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-7ph6-5cmq-xgjq,CVE-2022-23620,org.xwiki.platform:xwiki-platform-skin-skinx,2022,True,osv_direct,no_version_pair,3,0,,,0,,,,,,,5447.7,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-gw8g-hh47-q4gw,CVE-2017-1000389,org.jenkins-ci.plugins:global-build-stats,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1915.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xmw5-45v9-pxqx,CVE-2021-21613,io.jenkins.plugins:tics,2022,True,osv_direct,jar_download_failed,22,1,2020.3.0.6,2020.3.0.7,0,,,,,,,4175.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-9p8j-hrgf-jc2g,CVE-2022-46870,org.apache.zeppelin:zeppelin,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16634.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-23vv-v25h-qwqw,CVE-2010-1632,org.apache.axis2.wso2:axis2,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16267.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jhfv-8936-g652,CVE-2022-34188,org.jenkins-ci.plugins:hidden-parameter,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,8309.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-qj2w-mw2r-pv39,CVE-2018-1000074,org.jruby:jruby-stdlib,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2764.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-cg6q-gp23-vwx8,CVE-2018-1000423,org.jenkins-ci.plugins:crowd2,2022,True,osv_direct,jar_download_failed,3,1,2.0.0-beta4,2.0.1,0,,,,,,,8848.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-f9wj-c5pc-g9rh,CVE-2021-29053,com.liferay.portal:release.portal.bom,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1629.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mc6j-h948-v2p6,CVE-2018-1000076,org.jruby:jruby-stdlib,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1155.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-rpj9-pc39-h8j8,CVE-2011-1571,com.liferay.portal:portal-service,2022,True,osv_direct,jar_download_failed,2,1,6.0.5,6.0.6-ga,0,,,,,,,8145.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-7j3x-xm4j-jfj7,CVE-2021-21626,io.jenkins.plugins:warnings-ng,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1576.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-fph2-fwjq-prjf,CVE-2020-2202,org.jenkins-ci.plugins:fortify-on-demand-uploader,2022,True,osv_direct,jar_download_failed,26,1,6.0.0,6.0.1,0,,,,,,,14700.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-8v72-qr3h-c6rv,CVE-2021-21614,org.jenkins-ci.plugins:bumblebee,2022,True,osv_direct,jar_download_failed,12,1,4.1.5,4.1.6,0,,,,,,,11703.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-4x5r-6v26-7j4v,CVE-2022-41932,org.xwiki.platform:xwiki-platform-oldcore,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16093.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-pgq6-ccqj-hpqr,CVE-2022-23708,org.elasticsearch:elasticsearch,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1103.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-384c-gg34-g96h,CVE-2007-0184,org.directwebremoting:dwr,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1867.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mr4j-7jjv-24m7,CVE-2016-3101,org.jenkins-ci.plugins:extra-columns,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2432.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-7577-f8fp-5977,CVE-2018-1999029,org.jenkins-ci.plugins:shelve-project-plugin,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1748.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-393r-r9mq-g9jv,CVE-2018-1000609,io.jenkins:configuration-as-code,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1838.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h2rr-m97p-6jq9,CVE-2022-28108,org.seleniumhq.selenium:selenium-grid,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1419.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-gxq5-79m2-gvvq,CVE-2022-32531,org.apache.bookkeeper:bookkeeper-common,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1345.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-q388-j7cw-ff7w,CVE-2013-3827,org.glassfish:javax.faces,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1717.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vmhh-xh3g-j992,CVE-2022-29251,org.xwiki.platform:xwiki-platform-flamingo-theme-ui,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,670.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-pc9c-547w-hhmc,CVE-2022-34196,io.jenkins.plugins:rest-list-parameter,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1802.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-97jg-43c9-q6pf,CVE-2022-24819,org.xwiki.platform:xwiki-platform-web-templates,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1913.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-v3h8-rw48-h4gr,CVE-2011-5034,org.apache.geronimo:geronimo,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1523.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-58pr-hprx-7hg6,CVE-2021-21677,io.jenkins.plugins:code-coverage-api,2022,True,osv_direct,jar_download_failed,1,1,1.4.0,1.4.1,0,,,,,,,4936.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-pwr6-p3fh-grc2,CVE-2021-46364,info.magnolia:magnolia-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1926.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rhgr-952r-6p8q,CVE-2022-29599,org.apache.maven.shared:maven-shared-utils,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1362.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-8489-44mv-ggj8,CVE-2021-44832,org.apache.logging.log4j:log4j-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1358.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jf8x-943c-r4h6,CVE-2019-16564,com.paul8620.jenkins.plugins:pipeline-aggregator-view,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,671.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-xp5j-wj4h-2jq9,CVE-2020-13942,org.apache.unomi:unomi,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1261.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xp3r-9wx8-q2mm,CVE-2022-43428,com.compuware.jenkins:compuware-topaz-for-total-test,2022,True,osv_direct,jar_download_failed,2,1,2.4.8,2.4.9,0,,,,,,,7468.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-jg2x-r643-w2ch,CVE-2006-6969,org.eclipse.jetty:jetty-server,2022,True,osv_direct,no_version_pair,9,0,,,0,,,,,,,11806.2,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-p364-xfp2-f9rr,CVE-2020-2203,org.jenkins-ci.plugins:fortify-on-demand-uploader,2022,True,osv_direct,jar_download_failed,26,1,5.0.1,6.0.0,0,,,,,,,2185.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-3mc7-4q67-w48m,CVE-2022-25857,org.yaml:snakeyaml,2022,True,osv_direct,resolved,7,1,1.30,1.31,7,True,True,1.29,affected,1.32,resolved_with_pedigree,14215.2,synthesized 7 method signatures across 1 branch(es)
+GHSA-c2pj-rr68-pw94,CVE-2022-34112,io.dataease:dataease-plugin-common,2022,True,osv_direct,jar_download_failed,4,1,1.11.1,1.11.2,0,,,,,,,13188.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-pwpc-hqq2-hx2x,CVE-2017-15719,com.googlecode.wicket-jquery-ui:wicket-jquery-ui-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2919.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8hfm-837h-hjg5,CVE-2009-0217,org.apache.santuario:xmlsec,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,6493.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-hc5g-xf64-j49j,CVE-2022-4375,net.mingsoft:ms-mcms,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3173.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qx3p-9mmp-4v8h,CVE-2020-27822,org.wildfly:wildfly-parent,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2283.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-jwvw-v7c5-m82h,CVE-2015-5237,com.google.protobuf:protobuf-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16189.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-87qx-g5wg-mwmj,CVE-2018-1000078,org.jruby:jruby-stdlib,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1160.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-68qq-3phh-53j7,CVE-2016-3110,org.jboss.mod_cluster:mod_cluster-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16494.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c38m-7h53-g9v4,CVE-2021-40525,org.apache.james:james-server,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1686.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jvjm-j945-8qwc,CVE-2020-2315,org.jenkins-ci.plugins:visualworks-store,2022,True,osv_direct,jar_download_failed,1,1,1.1.3,1.1.4,0,,,,,,,7363.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-65hj-9ppw-77xc,CVE-2022-44262,org.ff4j:ff4j-core,2022,True,osv_direct,jar_download_failed,10,1,1.8.13,1.9,0,,,,,,,59097.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-fx2c-96vj-985v,CVE-2022-41881,io.netty:netty-codec-haproxy,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2840.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xw4c-9434-3f7p,CVE-2019-10365,org.jenkins-ci.plugins:google-kubernetes-engine,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2411.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-82v2-f875-73g9,CVE-2019-14838,org.wildfly.core:wildfly-host-controller,2022,True,osv_direct,jar_download_failed,4,1,7.0.0.Final,7.2.5.GA,0,,,,,,,19429.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-x588-g38j-f672,CVE-2021-36737,org.apache.portals.pluto:pluto-portal,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1234.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cqhr-q835-62gm,CVE-2022-34197,org.jenkins-ci.plugins:sauce-ondemand,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,803.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-57ww-2cvr-wv38,CVE-2019-1003016,org.jenkins-ci.plugins:job-import-plugin,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2412.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qc2p-q7x9-v64p,CVE-2017-3156,org.apache.cxf.karaf:apache-cxf,2022,True,osv_direct,jar_download_failed,3,1,3.0.12,3.0.13,0,,,,,,,14088.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-pmfx-p95x-cg4p,CVE-2006-2571,org.opencms:opencms-core,2022,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,3284.1,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-35rx-7pc8-6963,CVE-2022-43419,org.jenkins-ci.plugins:katalon,2022,True,osv_direct,jar_download_failed,10,1,1.0.32,1.0.33,0,,,,,,,10210.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-362p-56c9-q273,CVE-2019-10443,org.jenkins-ci.plugins:icescrum,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1598.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-v88g-7fx4-9q7f,CVE-2021-33337,com.liferay:com.liferay.document.library.web,2022,True,osv_direct,no_discriminative_signature,1,1,5.0.53,5.0.54,0,,,,,,,55751.1,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-wphq-j78p-fhgp,CVE-2020-2239,org.jenkins-ci.plugins:Parameterized-Remote-Trigger,2022,True,osv_direct,jar_download_failed,3,1,3.1.3,3.1.4,0,,,,,,,9936.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-pjm3-f4vh-3h3h,CVE-2022-29043,org.jenkins-ci.plugins:mask-passwords,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,746.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-pqhq-xx62-2v2p,CVE-2020-1933,org.apache.nifi:nifi,2022,True,osv_direct,jar_download_failed,1,1,1.10.0,1.11.0,0,,,,,,,8142.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-m2gx-7pvx-3gvg,CVE-2019-16147,com.liferay:com.liferay.journal.taglib,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,659.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-qpr7-5m63-hq2c,CVE-2013-6235,com.jamonapi:jamon,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1910.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-98p6-6428-77v7,CVE-2019-10440,org.jenkins-ci.plugins:neoload-jenkins-plugin,2022,True,osv_direct,jar_download_failed,10,1,2.2.5,2.2.6,0,,,,,,,21046.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-vp26-4hj6-jrvx,CVE-2019-10366,org.jenkins-ci.plugins:skytap,2022,True,osv_direct,jar_download_failed,4,1,2.06,2.07,0,,,,,,,8830.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-7c8f-m389-4xjc,CVE-2022-34779,com.xebialabs.ci:xlrelease-plugin,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3941.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-644j-jcc4-crx7,CVE-2018-1000402,com.amazonaws:codedeploy,2022,True,osv_direct,jar_download_failed,5,1,1.19,1.20,0,,,,,,,5313.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-fx92-wh72-8g9q,CVE-2017-3154,org.apache.atlas:atlas-common,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2106.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cw54-59pw-4g8c,CVE-2016-8735,org.apache.tomcat:tomcat-catalina-jmx-remote,2022,True,osv_direct,jar_download_failed,2,1,6.0.47,6.0.48,0,,,,,,,19890.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-77hf-23pq-2g7c,CVE-2022-33140,org.apache.nifi.registry:nifi-registry-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1908.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9r9j-57rf-f6vj,CVE-2022-36097,org.xwiki.platform:xwiki-platform-attachment-ui,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1069.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-3mqv-8gxg-pfm4,CVE-2020-35774,com.twitter:twitter-server_2.12,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1332.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5whj-523x-6j68,CVE-2017-12633,org.apache.camel:camel-hessian,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2292.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4262-wr7p-gpcj,CVE-2019-6804,org.rundeck:rundeck,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,593.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-923w-9p3x-hmgw,CVE-2019-10301,org.jenkins-ci.plugins:gitlab-plugin,2022,True,osv_direct,jar_download_failed,1,1,1.5.11,1.5.12,0,,,,,,,4646.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-h3v9-46pp-h33w,CVE-2022-30964,io.jenkins.plugins:multiselect-parameter,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1717.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hrxv-694f-22g3,CVE-2022-0672,org.eclipse.lemminx:lemminx-parent,2022,True,osv_direct,no_version_pair,9,0,,,0,,,,,,,5982.0,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-hgpq-42pf-9vfq,CVE-2022-30953,io.jenkins.blueocean:blueocean-parent,2022,True,osv_direct,jar_download_failed,14,1,1.25.3,1.25.4,0,,,,,,,27798.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-f866-m9mv-2xr3,CVE-2011-2894,org.springframework:spring-core,2022,True,osv_direct,jar_download_failed,7,1,3.0.5.RELEASE,3.0.6,0,,,,,,,11158.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-5qff-7944-vq4f,CVE-2020-2168,org.jenkins-ci.plugins:azure-acs,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2091.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4644-hg35-55m9,CVE-2011-2731,org.springframework.security:spring-security-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,5592.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-g48f-ff5h-5f64,CVE-2015-1776,org.apache.hadoop:hadoop-common,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2999.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-q5j9-f95w-f4pr,CVE-2022-43484,org.terasoluna.gfw:terasoluna-gfw-common,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2183.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3w37-5p3p-jv92,CVE-2022-46363,org.apache.cxf:cxf-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,4265.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jx66-5ww9-m6q4,CVE-2021-28490,org.owasp:csrfguard,2022,False,,no_fix_commit,0,0,,,0,,,,,,,5263.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-29f8-q7mf-7cqj,CVE-2022-23974,org.apache.pinot:pinot,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1220.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-78fq-w796-q537,CVE-2015-1796,org.opensaml:opensaml,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3030.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w7f2-gjxf-2gm9,CVE-2015-0225,org.apache.cassandra:apache-cassandra,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1884.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jmxr-w2jc-qp7w,CVE-2022-29049,org.jenkins-ci.plugins:promoted-builds,2022,True,osv_direct,jar_download_failed,1,1,3.10,3.10.1,0,,,,,,,4618.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-rvg5-f5fj-mxvg,CVE-2022-29036,org.jenkins-ci.plugins:credentials,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3731.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8c9h-4q7g-fp7h,CVE-2022-24198,com.itextpdf:itext7-core,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1682.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-g23v-p5jq-jvh4,CVE-2021-30468,org.apache.cxf:apache-cxf,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2931.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-83w4-x5w9-hf4h,CVE-2022-43183,com.xuxueli:xxl-job-core,2022,True,osv_direct,no_discriminative_signature,2,1,2.3.1,2.4.0,0,,,,,,,5547.2,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-x24m-wr2f-p3vc,CVE-2019-16548,org.jenkins-ci.plugins:google-compute-engine,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,3508.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-3295-h9qx-r82x,CVE-2010-3700,org.springframework.security:spring-security-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2126.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-f6fv-fjg8-4m6w,CVE-2018-19859,org.openrefine:main,2022,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,4856.4,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-455j-8hg5-8576,CVE-2022-29039,com.sonyericsson.hudson.plugins.gerrit:gerrit-trigger,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,741.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-7wq4-89xx-g62j,CVE-2022-23223,org.apache.shenyu:shenyu-common,2022,True,osv_direct,no_discriminative_signature,6,1,2.4.1,2.4.2,0,,,,,,,10387.1,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-m8x2-4gc8-9v3r,CVE-2018-1000605,org.jenkins-ci.plugins:collabnet,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1840.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-x654-4wjh-74q6,CVE-2017-2648,org.jenkins-ci.plugins:ssh-slaves,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1426.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-298r-5c48-7q2r,CVE-2022-45380,org.jenkins-ci.plugins:junit,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,664.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-vc4r-j8j6-3fp6,CVE-2022-23112,org.jenkins-ci.plugins:publish-over-ssh,2022,True,osv_direct,jar_download_failed,4,1,1.23,1.24,0,,,,,,,15703.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-m3wv-fr8v-fmh7,CVE-2017-1000387,org.jenkins-ci.plugins:build-publisher,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2601.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hcxq-x77q-3469,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,2022,True,osv_direct,resolved,1,1,3.5,3.6.0,1,True,True,3.4.1,resolved_with_pedigree,3.7.0,in_triage,12073.4,synthesized 1 method signatures across 1 branch(es)
+GHSA-rvpc-w57p-q95f,CVE-2019-10797,org.wso2.transport.http:org.wso2.transport.http.netty,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3027.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-92j7-34x9-f3jw,CVE-2004-2650,org.apache.james:james-server,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2038.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4hhg-8ghq-vwq6,CVE-2016-0750,org.infinispan:infinispan-core,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1335.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-227w-wv4j-67h4,CVE-2024-23682,de.tum.in.ase:artemis-java-test-sandbox,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1654.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8hwr-589g-xpj2,CVE-2019-10415,org.jenkins-ci.plugins:violation-comments-to-gitlab,2022,True,osv_direct,jar_download_failed,16,1,2.28,2.29,0,,,,,,,12534.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-p72g-cgh9-ghjg,CVE-2022-39368,org.eclipse.californium:scandium,2022,True,osv_direct,resolved,5,1,3.6.0,3.7.0,3,True,True,3.5.0,affected,3.8.0,resolved_with_pedigree,14906.2,synthesized 3 method signatures across 1 branch(es)
+GHSA-xc66-mg8r-q6r5,CVE-2016-6806,org.apache.wicket:wicket-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2842.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9895-g6x5-xwcp,CVE-2022-4147,io.quarkus:quarkus-vertx-http,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2908.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3rj3-qp2j-4fj2,CVE-2021-21655,org.jenkins-ci.plugins:p4,2022,True,osv_direct,jar_download_failed,2,1,1.11.4,1.11.5,0,,,,,,,10683.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-8jx9-7j5m-79x4,CVE-2017-1000089,org.jenkins-ci.plugins:pipeline-build-step,2022,False,,no_fix_commit,0,0,,,0,,,,,,,9169.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-pqqj-299w-wf53,CVE-2020-23814,com.xuxueli:xxl-job,2022,True,osv_direct,jar_download_failed,2,1,2.2.0,2.3.0,0,,,,,,,12481.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-xprw-xvvm-vqmv,CVE-2010-2232,org.apache.derby:derby,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2936.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4cmq-88f8-53r5,CVE-2019-10439,org.jenkins-ci.plugins:crx-content-package-deployer,2022,True,osv_direct,jar_download_failed,5,1,1.8.1,1.9,0,,,,,,,14039.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-rm4m-39fj-288c,CVE-2021-21624,org.jenkins-ci.plugins:role-strategy,2022,True,osv_direct,jar_download_failed,2,1,3.1,3.1.1,0,,,,,,,4752.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-rf7h-9m85-535v,CVE-2018-1999038,org.jenkins-ci.plugins:publish-over-cifs,2022,True,osv_direct,jar_download_failed,1,1,0.10,0.11,0,,,,,,,13638.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-xvhf-q744-5xm8,CVE-2020-2115,org.jenkins-ci.plugins:nunit,2022,True,osv_direct,jar_download_failed,4,1,0.25,0.26,0,,,,,,,4587.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-rfmp-97jj-h8m6,CVE-2021-22096,org.springframework:spring-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1403.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h9ww-wjg4-jvvg,CVE-2022-38512,com.liferay:com.liferay.translation.web,2022,True,osv_direct,resolved,1,1,2.0.57,2.0.58,1,True,True,2.0.56,affected,2.0.59,resolved_with_pedigree,5961.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-m6gf-p26p-mx2w,CVE-2019-10340,io.jenkins.docker:docker-plugin,2022,True,osv_direct,jar_download_failed,15,1,1.1.6,1.1.7,0,,,,,,,18394.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-m5r7-w9v3-ghmx,CVE-2017-7665,org.apache.nifi:nifi,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1760.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rj76-h87p-r3wf,CVE-2017-7559,io.undertow:undertow-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2693.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6xf5-c3cx-67pv,CVE-2022-36894,org.jenkins-ci.plugins:clif-performance-testing,2022,True,osv_direct,jar_download_failed,2,1,70.v7214dfdb_32ec,71.v0741865e206f,0,,,,,,,4937.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-chm8-wp3h-f4m3,CVE-2019-10302,org.jenkins-ci.plugins:jira-ext,2022,True,osv_direct,jar_download_failed,4,1,0.8,0.9,0,,,,,,,10688.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-2c4w-2px5-9x3x,CVE-2007-2353,org.apache.axis:axis,2022,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,5779.8,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-qcgc-6q86-7x2p,CVE-2022-35697,com.adobe.cq:core.wcm.components.core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,4214.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jf9j-hx2j-m9xh,CVE-2020-2240,org.jenkins-ci.plugins:database,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2657.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-9678-5f6f-wp3f,CVE-2019-10398,org.jenkins-ci.plugins:beaker-builder,2022,True,osv_direct,jar_download_failed,5,1,1.9,1.10,0,,,,,,,5423.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-5293-3fgp-cr3x,CVE-2017-1000086,org.jenkins-ci.plugins:periodicbackup,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3224.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-gw85-4gmf-m7rh,CVE-2011-1498,org.apache.httpcomponents:httpclient,2022,True,osv_direct,resolved,1,1,4.1-beta1,4.1.1,1,True,True,4.1-alpha2,affected,4.1.2,resolved_with_pedigree,5556.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-3qpg-33wr-533j,CVE-2021-46365,info.magnolia:magnolia-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2793.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-64x4-9hc6-r2h6,CVE-2022-30187,com.azure:azure-storage-blob,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2786.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3f57-w2rp-72fc,CVE-2016-7046,io.undertow:undertow-core,2022,True,osv_direct,resolved,4,1,1.4.2.Final,1.4.3.Final,3,True,True,1.4.1.Final,affected,1.4.4.Final,resolved_with_pedigree,24653.3,synthesized 3 method signatures across 1 branch(es)
+GHSA-8prc-58j4-m55q,CVE-2019-14832,org.keycloak:keycloak-model-infinispan,2022,True,osv_direct,resolved,2,1,7.0.0,7.0.1,1,True,True,6.0.1,affected,8.0.0,resolved_with_pedigree,11562.3,synthesized 1 method signatures across 1 branch(es)
+GHSA-4m8c-h7fr-gq5c,CVE-2016-6637,org.cloudfoundry.identity:cloudfoundry-identity-server,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,15854.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-xr37-pjfh-qwwc,CVE-2020-2107,org.jenkins-ci.plugins:fortify,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2317.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9hpq-528p-48j3,CVE-2019-16557,com.redgate.plugins.redgatesqlci:redgate-sql-ci,2022,True,osv_direct,jar_download_failed,8,1,2.0.3,2.0.4,0,,,,,,,20496.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-mqj3-fc39-73fj,CVE-2019-10324,org.jenkins-ci.plugins:artifactory,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,16601.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-m8r4-c7jm-w782,CVE-2020-2320,io.jenkins.plugin-management:plugin-management-parent-pom,2022,True,osv_direct,jar_download_failed,14,1,2.1.3,2.2.0,0,,,,,,,15885.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-49mj-77q5-qw5g,CVE-2017-12882,org.springframework.batch:spring-batch-admin-manager,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2738.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-v98j-7crc-wvrj,CVE-2020-17523,org.apache.shiro:shiro-web,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1278.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-xgq8-jq9w-77r5,CVE-2022-40309,org.apache.archiva:archiva-common,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1983.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9jv5-wf44-8vfm,CVE-2020-2289,org.biouno:uno-choice,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,659.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-x626-q4v7-7xc6,CVE-2013-7259,org.neo4j:neo4j,2022,True,osv_direct,no_discriminative_signature,17,1,2.1.8,2.2.0-M01,0,,,,,,,4626.3,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-6r5v-hp32-fjqw,CVE-2015-0227,org.apache.ws.security:wss4j,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3302.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-254q-rp36-v2m8,CVE-2013-2160,org.apache.cxf:cxf-rt-frontend-jaxrs,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2937.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4793-8wwh-jxxr,CVE-2022-1848,com.erudika:para-core,2022,True,osv_direct,resolved,1,1,1.45.10,1.46.0,1,True,True,1.45.9,affected,1.46.1,resolved_with_pedigree,13436.2,synthesized 1 method signatures across 1 branch(es)
+GHSA-92pg-8g57-hqpx,CVE-2021-21621,org.jenkins-ci.plugins:support-core,2022,True,osv_direct,jar_download_failed,1,1,2.72,2.72.1,0,,,,,,,7973.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-7mfw-43c4-45mq,CVE-2017-15717,org.apache.sling:org.apache.sling.xss,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3543.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hw26-fw67-qxm9,CVE-2020-2112,org.jenkins-ci.tools:git-parameter,2022,True,osv_direct,jar_download_failed,1,1,0.9.11,0.9.12,0,,,,,,,5643.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-966r-962g-2jq5,CVE-2007-5615,org.mortbay.jetty:jetty,2022,True,osv_direct,resolved,1,1,6.1.5rc0,6.1.6rc0,1,True,True,,,,,10783.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-g2hf-g7fh-vg92,CVE-2016-8737,org.apache.brooklyn:brooklyn-rest-resources,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2507.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-cx3q-cv6w-mx4h,CVE-2015-3250,org.apache.directory.api:api-ldap-model,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1904.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xc4w-28g8-vqm5,CVE-2019-25075,io.gravitee.apim:gravitee-api-management,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2189.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h533-q6jc-qx28,CVE-2015-5171,org.cloudfoundry.identity:cloudfoundry-identity-server,2022,True,osv_direct,no_version_pair,15,0,,,0,,,,,,,20122.2,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-fp35-xrrr-3gph,CVE-2022-34662,org.apache.dolphinscheduler:dolphinscheduler,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2100.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-g7xc-m762-wg8f,CVE-2021-33333,com.liferay.portal:release.dxp.bom,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2845.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6c8c-f2w2-jvjr,CVE-2015-2351,org.opencms:opencms-core,2022,True,osv_direct,resolved,4,1,9.5.1,9.5.2,4,True,True,9.5.0,affected,9.5.3,resolved_with_pedigree,61274.7,synthesized 4 method signatures across 1 branch(es)
+GHSA-853f-x27w-8r74,CVE-2020-12760,org.opennms.core:org.opennms.core.daemon,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2983.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-xcj6-4355-2823,CVE-2019-10459,org.jenkins-ci.plugins:mattermost,2022,True,osv_direct,jar_download_failed,6,1,2.7.0,2.7.1,0,,,,,,,6739.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6xhf-xx3j-75f5,CVE-2022-34782,org.jenkins-ci.plugins:requests,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2914.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-m3p9-c7p3-xxmp,CVE-2008-5720,com.github.seasarorg.mayaa:mayaa,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1490.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-fjjw-82xw-vfc2,CVE-2022-37435,org.apache.shenyu:shenyu-common,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1131.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-m833-87vf-576c,CVE-2017-15113,org.ovirt.engine.sdk:ovirt-engine-sdk-java,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2256.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qj7f-j6h9-g5rq,CVE-2017-12623,org.apache.nifi:nifi,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1175.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cwcf-5m5w-mq2w,CVE-2018-1000601,org.jenkins-ci.plugins:ssh-credentials,2022,True,osv_direct,jar_download_failed,1,1,1.13,1.14,0,,,,,,,5771.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-7jcx-j6gv-m4hf,CVE-2019-1003046,org.jenkins-ci.plugins:fortify-on-demand-uploader,2022,True,osv_direct,jar_download_failed,6,1,3.0.10,3.0.11,0,,,,,,,15618.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-22xp-7rcx-xp34,CVE-2019-1003043,org.jenkins-ci.plugins:slack,2022,True,osv_direct,jar_download_failed,1,1,2.19,2.20,0,,,,,,,7961.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-m9gv-4523-jffm,CVE-2022-27199,org.jenkins-ci.plugins:aws-credentials,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2027.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mxf2-4r22-5hq9,CVE-2022-36094,org.xwiki.platform:xwiki-platform-web,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,684.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5qpv-27q3-6484,CVE-2012-4440,org.jenkins-ci.plugins:violations,2022,True,osv_direct,jar_download_failed,1,1,0.7.10,0.7.11,0,,,,,,,5311.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-qcfq-35v7-4fw7,CVE-2020-2147,fr.edf.jenkins.plugins:mac,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1336.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-7fmw-85qm-h22p,CVE-2017-12159,org.keycloak:keycloak-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1669.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-544x-2jx9-4pfg,CVE-2022-22932,org.apache.karaf:apache-karaf,2022,True,osv_gitbox,jar_download_failed,2,1,4.3.5,4.3.6,0,,,,,,,17609.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-3mm4-w7v6-4rhv,CVE-2022-23435,pl.droidsonroids.gif:android-gif-drawable,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1863.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-99mf-f3qh-wqrp,CVE-2020-2109,org.jenkins-ci.plugins.workflow:workflow-cps,2022,True,osv_direct,jar_download_failed,4,1,2.78,2.79,0,,,,,,,7333.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-w86j-99wg-r29f,CVE-2018-1999025,de.tracetronic.jenkins.plugins:ecutest,2022,True,osv_direct,jar_download_failed,6,1,2.3,2.4,0,,,,,,,34153.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-9q87-22gr-r8qf,CVE-2016-0793,org.wildfly:wildfly-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1970.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w4q4-jcm7-g4m6,CVE-2020-28865,com.github.kfcfans:powerjob,2022,True,osv_direct,jar_download_failed,1,1,3.0.0,3.3.3,0,,,,,,,7235.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-874r-46c6-7p4r,CVE-2022-27196,org.jvnet.hudson.plugins:favorite,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,900.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-f8vc-wfc8-hxqh,CVE-2020-9492,org.apache.hadoop:hadoop-common,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,4931.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-p56j-x44h-g66j,CVE-2019-10355,org.jenkins-ci.plugins:script-security,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,702.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-gm48-83x4-84jg,CVE-2022-24969,org.apache.dubbo:dubbo,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2052.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p9r2-gghq-hc57,CVE-2017-1000390,org.jenkins-ci.plugins:jenkins-multijob-plugin,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1965.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hhhw-99gj-p3c3,CVE-2022-38750,org.yaml:snakeyaml,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1462.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w97x-j6rg-55v5,CVE-2022-28141,org.jenkins-ci.plugins:proxmox,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1625.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6c7r-6p5m-cp82,CVE-2020-2136,org.jenkins-ci.plugins:git,2022,True,osv_direct,jar_download_failed,1,1,4.2.0,4.2.1,0,,,,,,,12856.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-2fxf-qj94-3f83,CVE-2022-27166,org.apache.jspwiki:jspwiki-main,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2727.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-g74w-93cp-5p3p,CVE-2022-30952,io.jenkins.blueocean:blueocean-pipeline-scm-api,2022,True,osv_direct,jar_download_failed,18,1,1.25.3,1.25.4,0,,,,,,,17707.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-r29w-r9ph-vm76,CVE-2022-41704,org.apache.xmlgraphics:batik,2022,True,osv_direct,jar_download_failed,1,1,1.15,1.16,0,,,,,,,6819.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-5hfv-mg5x-mv32,CVE-2022-25178,org.jenkins-ci.plugins.workflow:workflow-cps-global-lib,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1584.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-wgw2-gw4v-9w4j,CVE-2014-3628,org.apache.solr:solr,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2160.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-pwvj-6phx-qv8c,CVE-2018-1000014,org.jenkins-ci.plugins:translation,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1744.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-66gw-ch5v-74v8,CVE-2020-13947,org.apache.activemq:activemq-parent,2022,True,osv_direct,jar_download_failed,56,1,5.16.0,5.16.1,0,,,,,,,6463.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-rpj6-2q8r-98f8,CVE-2020-2287,org.jenkins-ci.plugins:audit-trail,2022,True,osv_direct,jar_download_failed,3,1,3.6,3.7,0,,,,,,,8433.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-42vg-q6mw-cfh5,CVE-2012-1826,com.dotcms:dotcms,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1526.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-g5mm-vmx4-3rg7,CVE-2022-22968,org.springframework:spring-context,2022,True,osv_direct,resolved,2,1,5.3.18,5.3.19,2,True,True,5.3.17,affected,5.3.20,resolved_with_pedigree,45090.7,synthesized 2 method signatures across 1 branch(es)
+GHSA-7vgj-8mw4-hg8r,CVE-2017-12624,org.apache.cxf:cxf-core,2022,True,osv_direct,resolved,10,1,3.2.0,3.2.1,10,True,True,,,3.2.2,resolved_with_pedigree,42846.2,synthesized 10 method signatures across 1 branch(es)
+GHSA-4cf5-xmhp-3xj7,CVE-2022-32532,org.apache.shiro:shiro-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1868.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-r5w3-pfq8-3r82,CVE-2021-21678,org.jenkins-ci.plugins:saml,2022,True,osv_direct,jar_download_failed,2,1,2.0.7,2.0.8,0,,,,,,,11114.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-mwm4-5qwr-g9pf,GHSA-mwm4-5qwr-g9pf,org.keycloak:keycloak-services,2022,True,osv_direct,resolved,6,1,17.0.1,18.0.0,5,True,True,17.0.0,affected,18.0.1,resolved_with_pedigree,45561.8,synthesized 5 method signatures across 1 branch(es)
+GHSA-xh97-72ww-2w58,GHSA-xh97-72ww-2w58,com.google.oauth-client:google-oauth-client,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1443.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-rvh4-g2rj-hr9c,CVE-2022-23107,io.jenkins.plugins:warnings-ng,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16291.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-r9vv-xj4w-g8m8,CVE-2016-4978,org.apache.activemq:artemis-pom,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1149.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2g5c-228j-p52x,CVE-2022-36100,org.xwiki.platform:xwiki-platform-tag-ui,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,611.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-p68c-xg89-2g5r,CVE-2020-2153,org.jenkins-ci.plugins:backlog,2022,True,osv_direct,jar_download_failed,5,1,2.4,2.5,0,,,,,,,28152.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-32xp-m6vg-gwpj,CVE-2020-2233,org.jenkins-ci.plugins:pipeline-maven,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1945.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-279p-pc38-xx4p,CVE-2019-17352,com.jfinal:jfinal,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16536.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mmmh-wcxm-2wr4,CVE-2022-31692,org.springframework.security:spring-security-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2411.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w6f2-8wx4-47r5,CVE-2021-2471,mysql:mysql-connector-java,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1899.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6q8v-2hvm-fx37,CVE-2022-33879,org.apache.tika:tika,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1331.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vqwg-4v6f-h6x5,CVE-2022-20615,org.jenkins-ci.plugins:matrix-project,2022,True,osv_direct,jar_download_failed,3,1,1.19,1.20,0,,,,,,,5079.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-c4mp-h3m2-h5mc,CVE-2018-1000054,org.jvnet.hudson.plugins:ccm,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16085.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p86x-75j8-w4xh,CVE-2022-46684,com.checkmarx.jenkins:checkmarx,2022,False,,no_fix_commit,0,0,,,0,,,,,,,16073.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qcv4-gv43-498v,CVE-2021-29045,com.liferay.portal:release.dxp.bom,2022,False,,no_fix_commit,0,0,,,0,,,,,,,4006.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cwq3-qp8v-w8q3,CVE-2005-3747,org.mortbay.jetty:jetty,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2103.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-q5v2-2v66-6hwm,CVE-2014-5326,org.directwebremoting:dwr,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1583.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8rmv-98m4-g5c6,CVE-2021-44791,org.apache.druid:druid,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1420.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-pj84-qjm3-77mg,CVE-2022-25175,org.jenkins-ci.plugins.workflow:workflow-multibranch,2022,True,osv_direct,jar_download_failed,4,1,706.vd43c65dec013,707.v71c3f0a_6ccdb,0,,,,,,,3156.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-w3pj-v9jr-v2wc,CVE-2019-10336,org.jenkins-ci.plugins:electricflow,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,658.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-gchv-364h-r896,CVE-2022-28890,org.apache.jena:jena,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1774.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p6j8-hgv5-m35g,CVE-2020-35510,org.jboss.remoting:jboss-remoting,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2393.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9v72-p5p3-9w65,CVE-2017-2651,org.jenkins-ci.plugins:mailer,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2141.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-grc3-8q8m-4j7c,CVE-2020-17533,org.apache.accumulo:accumulo-master,2022,True,osv_direct,resolved,7,1,1.10.0,1.10.1,7,True,True,1.9.3,affected,1.10.2,resolved_with_pedigree,6401.6,synthesized 7 method signatures across 1 branch(es)
+GHSA-p88w-fhxw-xvcc,CVE-2022-41936,org.xwiki.platform:xwiki-platform-rest-server,2022,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,7165.9,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-xj7q-q94c-6wr3,CVE-2017-12628,org.apache.james:james-project,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1429.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-g9fx-6j5c-grmw,CVE-2022-25174,org.jenkins-ci.plugins.workflow:workflow-cps-global-lib,2022,True,osv_direct,jar_download_failed,16,1,552.vd9cc05b8a2e1,561.va,0,,,,,,,22519.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-f38p-mq64-h784,CVE-2016-4974,org.apache.qpid:qpid-jms-client,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2095.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-wxj2-qc9p-65r3,CVE-2019-1003026,org.jenkins-ci.plugins:mattermost,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3182.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hrp3-8p5w-27gv,CVE-2016-2173,org.springframework.amqp:spring-amqp,2022,False,,no_fix_commit,0,0,,,0,,,,,,,2058.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-44hv-jjx7-qfjg,CVE-2016-6795,org.apache.struts:struts2-convention-plugin,2022,True,osv_direct,resolved,1,1,2.3.30,2.3.31,1,True,True,2.3.29,affected,2.3.32,resolved_with_pedigree,3939.3,synthesized 1 method signatures across 1 branch(es)
+GHSA-7r3w-wggm-pjwf,CVE-2022-28979,com.liferay:com.liferay.portal.search.web,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1051.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-88qj-3q6h-8m5q,CVE-2019-10395,org.jenkins-ci.plugins:build-environment,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,613.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-w559-623p-vfg8,CVE-2022-28111,com.github.pagehelper:pagehelper,2022,True,osv_direct,resolved,4,1,5.3.0,5.3.1,4,True,True,5.2.1,affected,5.3.2,resolved_with_pedigree,13160.0,synthesized 4 method signatures across 1 branch(es)
+GHSA-j365-62px-vjjv,CVE-2019-10300,org.jenkins-ci.plugins:gitlab-plugin,2022,True,osv_direct,jar_download_failed,1,1,1.5.11,1.5.12,0,,,,,,,2654.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-pjw3-c74j-m9fj,CVE-2016-7043,org.kie.server:kie-server-common,2022,True,osv_direct,no_discriminative_signature,8,1,7.20.0.Final,7.21.0.Final,0,,,,,,,4184.9,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-p5v9-g8w8-5q4v,CVE-2022-41930,org.xwiki.platform:xwiki-platform-user-profile-ui,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,626.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-jgc8-gvcx-9vfx,CVE-2022-36090,org.xwiki.platform:xwiki-platform-oldcore,2022,True,osv_direct,no_version_pair,9,0,,,0,,,,,,,15685.5,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-rjhx-c9qh-qh8f,CVE-2019-17091,org.glassfish:javax.faces,2022,True,osv_direct,resolved,1,1,2.2.19,2.2.20,1,True,True,2.2.18,affected,2.3.0-m01,affected,15398.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-pr38-qpxm-g88x,CVE-2022-23913,org.apache.activemq:artemis-core-client,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,3849.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-hg5p-233h-c7fh,CVE-2007-0185,org.directwebremoting:dwr,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1297.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-43q7-q5vp-3g68,CVE-2018-14371,org.glassfish:mojarra-parent,2022,True,osv_direct,no_version_pair,2,0,,,0,,,,,,,4380.4,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-52vv-3vf7-f7wh,CVE-2022-0671,org.eclipse.lemminx:lemminx-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1157.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cmrw-cgfc-v6x2,CVE-2022-42114,com.liferay:com.liferay.roles.admin.web,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,602.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-372f-jc47-7gr5,CVE-2022-25190,org.conjur.jenkins:conjur-credentials,2022,True,osv_direct,jar_download_failed,3,1,1.0.11,1.0.12,0,,,,,,,12250.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-xh22-fw58-56pp,CVE-2007-6382,net.sf.robocode:robocode.core,2022,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,3015.1,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-65cq-whr4-7c2v,CVE-2017-1000109,org.jenkins-ci.plugins:dependency-check-jenkins-plugin,2022,False,,no_fix_commit,0,0,,,0,,,,,,,3763.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8wcw-cw2f-h4g2,CVE-2020-2300,org.jenkins-ci.plugins:active-directory,2022,True,osv_direct,jar_download_failed,21,1,2.19,2.20,0,,,,,,,15277.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-8353-fgcr-xfhx,CVE-2013-1624,org.bouncycastle:bcprov-jdk15on,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1706.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7w85-pp86-p4pq,CVE-2022-31190,org.dspace:dspace-xmlui,2022,True,osv_direct,jar_download_failed,8,1,6.3,6.4,0,,,,,,,9848.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-j7f2-cqvq-5jcf,CVE-2013-4390,org.apache.sling:org.apache.sling.auth.core,2022,True,osv_direct,resolved,4,1,1.1.2,1.1.4,3,True,True,1.1.0,affected,1.1.6,resolved_with_pedigree,3425.9,synthesized 3 method signatures across 1 branch(es)
+GHSA-hph8-29xw-qfxx,CVE-2022-28732,org.apache.jspwiki:jspwiki-main,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1187.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xmqv-pfw7-qmj7,CVE-2019-10334,org.jenkins-ci.plugins:electricflow,2022,True,osv_direct,jar_download_failed,3,1,1.1.6,1.1.7,0,,,,,,,6735.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-5hqc-x78w-3cmw,CVE-2022-29405,org.apache.archiva:archiva,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1085.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p9p4-97g9-wcrh,CVE-2022-31023,com.typesafe.play:play_2.12,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1161.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-gg53-wf5x-r3r6,CVE-2022-31167,org.xwiki.platform:xwiki-platform-security,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1197.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cr98-64h9-g8cg,CVE-2019-10282,hudson.plugins.klaros:klaros-testmanagement,2022,True,osv_direct,jar_download_failed,6,1,2.0.0,2.1.0,0,,,,,,,4021.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-9qhq-j4xm-cw48,CVE-2015-3158,org.picketlink:picketlink-tomcat-common,2022,True,osv_direct,resolved,1,1,2.7.1.Beta2,2.7.1.Final,1,True,True,2.7.1.Beta1,affected,,,7877.3,synthesized 1 method signatures across 1 branch(es)
+GHSA-ffmm-5ww2-g3q4,CVE-2021-38263,com.liferay:com.liferay.server.admin.web,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1148.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-v9mf-jgq3-c28h,CVE-2020-28923,com.typesafe.play:play,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1375.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3c7p-vv5r-cmr5,CVE-2020-13957,org.apache.solr:solr-parent,2022,True,osv_direct,jar_download_failed,12,1,8.6.2,8.6.3,0,,,,,,,7246.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-jvfv-hrrc-6q72,CVE-2022-0839,org.liquibase:liquibase-core,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,595.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-pw4g-jcp5-63m9,CVE-2022-36893,org.jenkins-ci.plugins:rpmsign-plugin,2022,True,osv_direct,jar_download_failed,1,1,0.5.0,0.5.1,0,,,,,,,6022.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-g6vm-3ch8-c6jq,CVE-2022-38369,org.apache.iotdb:iotdb-server,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1126.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p2j7-6g9h-32xh,CVE-2022-23059,com.shopizer:shopizer,2022,True,osv_direct,jar_download_failed,82,1,2.16.0,3.0.0,0,,,,,,,5221.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-774g-r3fm-4v85,CVE-2017-1000090,org.jenkins-ci.plugins:role-strategy,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1093.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5h29-qq92-wj7f,CVE-2019-0231,org.apache.mina:mina-core,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1092.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9jwc-q6j3-8g9g,CVE-2019-12415,org.apache.poi:poi,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1223.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qhh5-9738-g9mx,CVE-2020-13922,org.apache.dolphinscheduler:dolphinscheduler-api,2022,True,osv_direct,resolved,3,1,1.3.1,1.3.2,5,True,True,1.3.0,affected,1.3.3,resolved_with_pedigree,8021.5,synthesized 5 method signatures across 1 branch(es)
+GHSA-p6qc-37hq-wqr6,CVE-2021-21646,org.jenkins-ci.plugins:templating-engine,2022,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,853.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-x546-xrx3-hjx4,CVE-2019-10462,org.jenkins-ci.plugins:dynatrace-dashboard,2022,True,osv_direct,jar_download_failed,12,1,2.1.3,2.1.4,0,,,,,,,14968.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-fg9w-cffm-pmh2,CVE-2017-4971,org.springframework.webflow:spring-webflow,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1094.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4mpj-488r-vh6m,CVE-2021-42767,org.neo4j.procedure:apoc,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1121.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jcp9-796g-pv9p,CVE-2013-5679,org.owasp.esapi:esapi,2022,True,osv_direct,resolved,7,1,2.0.1,2.1.0,5,True,True,2.0_rc11,affected,2.2.0.0,resolved_with_pedigree,8927.4,synthesized 5 method signatures across 1 branch(es)
+GHSA-v8v2-fhgv-3vq2,CVE-2020-2213,org.jenkins-ci.plugins:whitesource,2022,True,osv_direct,jar_download_failed,14,1,20.1.2,20.8.1,0,,,,,,,10310.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6fr3-286q-q3cr,CVE-2020-2252,org.jenkins-ci.plugins:mailer,2022,True,osv_direct,jar_download_failed,1,1,1.32,1.32.1,0,,,,,,,5538.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-c597-f74m-jgc2,CVE-2020-1758,org.keycloak:keycloak-parent,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1437.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2rmm-87v7-34rj,CVE-2022-25312,org.apache.any23:apache-any23,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1096.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xqqw-cqjp-52xm,CVE-2019-10410,org.jenkins-ci.plugins:log-parser,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1192.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6hvf-xvwm-vrw4,CVE-2019-9628,org.opensaml:xmltooling,2022,False,,no_fix_commit,0,0,,,0,,,,,,,1087.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hmr7-m48g-48f6,CVE-2023-40167,org.eclipse.jetty:jetty-http,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1093.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-79jr-8fhm-8wv3,CVE-2023-0846,org.opennms:opennms,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1079.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-pcc2-w6m8-x5w4,CVE-2023-24429,org.jenkins-ci.plugins:semantic-versioning-plugin,2023,True,osv_direct,jar_download_failed,1,1,1.14,1.15,0,,,,,,,4680.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-4xm7-5q79-3fch,CVE-2023-35161,org.xwiki.platform:xwiki-platform-appwithinminutes-ui,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,546.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-rr93-7c6x-8v4v,CVE-2023-25767,org.jenkins-ci.plugins:azure-credentials,2023,True,osv_direct,jar_download_failed,10,1,253.v887e0f9e898b,254.v64da_8176c83a,0,,,,,,,10050.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6g2w-257v-3c9f,CVE-2023-34442,org.apache.camel:camel-jira,2023,True,osv_direct,resolved,1,1,3.14.8,3.14.9,1,True,True,3.14.7,affected,3.14.10,resolved_with_pedigree,8214.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-c7r5-cww9-64q6,CVE-2023-41930,org.jenkins-ci.plugins:jobConfigHistory,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1049.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-phjq-7xqp-2526,CVE-2023-50768,org.sonatype.nexus.ci:nexus-jenkins-plugin,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2547.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-crqf-q9fp-hwjw,CVE-2023-34040,org.springframework.kafka:spring-kafka,2023,True,osv_direct,resolved,5,1,2.9.10,2.9.11,5,True,True,2.9.9,affected,2.9.12,resolved_with_pedigree,10023.4,synthesized 5 method signatures across 1 branch(es)
+GHSA-6hc9-cf8x-hf83,CVE-2023-1584,io.quarkus:quarkus-oidc,2023,True,osv_direct,resolved,12,1,2.13.0.CR1,2.13.0.Final,1,True,True,2.12.3.Final,affected,2.13.1.Final,resolved_with_pedigree,11605.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-cmvg-w72j-7phx,CVE-2023-29206,org.xwiki.platform:xwiki-platform-skin-skinx,2023,True,osv_direct,no_version_pair,12,0,,,0,,,,,,,3771.7,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-gpc2-f62m-c6h6,CVE-2023-2632,org.jenkins-ci.plugins:codedx,2023,True,osv_direct,jar_download_failed,11,1,3.1.0,4.0.0,0,,,,,,,3268.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-h4vp-69r8-gvjg,CVE-2023-37462,org.xwiki.platform:xwiki-platform-skin-ui,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,554.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-6x49-w35h-wqrj,CVE-2023-29234,org.apache.dubbo:dubbo,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1164.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mpwq-j3xf-7m5w,CVE-2023-6291,org.keycloak:keycloak-services,2023,True,osv_direct,resolved,2,1,23.0.2,23.0.3,2,True,True,23.0.1,affected,23.0.4,resolved_with_pedigree,18961.6,synthesized 2 method signatures across 1 branch(es)
+GHSA-59x6-g4jr-4hxc,CVE-2023-35042,org.geoserver:gs-wms,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1033.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-pfcc-3g6r-8rg8,CVE-2022-4492,io.undertow:undertow-core,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2460.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-j9h5-vcgv-2jfm,CVE-2023-32071,org.xwiki.platform:xwiki-platform-distribution-war,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1096.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-rxvj-5mv6-j5mc,CVE-2023-3990,net.mingsoft:ms-mcms,2023,False,,no_fix_commit,0,0,,,0,,,,,,,7476.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-g57g-rvpg-2f2c,CVE-2023-0868,org.opennms:opennms-webapp,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1748.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-xvmv-4rx6-x6jx,CVE-2023-47112,org.rundeck:rundeckapp,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,656.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-jgg7-w2rj-58cj,CVE-2023-29525,org.xwiki.platform:xwiki-platform-distribution-war,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1086.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-4g3j-c4wg-6j7x,CVE-2023-30535,net.snowflake:snowflake-jdbc,2023,False,,no_fix_commit,0,0,,,0,,,,,,,2326.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-82q9-88m2-4v68,CVE-2023-49656,org.jenkins-ci.plugins:matlab,2023,False,,no_fix_commit,0,0,,,0,,,,,,,2250.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rg2c-cfxv-qp6f,CVE-2023-3894,com.fasterxml.jackson.dataformat:jackson-dataformat-toml,2023,True,osv_direct,no_discriminative_signature,2,1,2.15.0-rc3,2.15.0,0,,,,,,,24314.1,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-cc4w-3cff-j8fw,GHSA-cc4w-3cff-j8fw,org.eclipse.platform:eclipse.platform,2023,True,osv_direct,no_version_pair,87,0,,,0,,,,,,,3120.5,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-8cw6-4r32-6r3h,CVE-2023-26055,org.xwiki.commons:xwiki-commons-xml,2023,False,,no_fix_commit,0,0,,,0,,,,,,,12945.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9wrr-4r9v-26xc,CVE-2023-24457,org.jenkins-ci.plugins:keycloak,2023,True,osv_direct,jar_download_failed,3,1,2.3.0,2.3.1,0,,,,,,,6020.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-j663-6jpj-xx8c,CVE-2023-44309,com.liferay:com.liferay.fragment.entry.processor.impl,2023,True,osv_direct,no_discriminative_signature,1,1,3.0.24,3.0.25,0,,,,,,,8778.1,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-rc44-5cmh-879m,CVE-2023-2798,org.htmlunit:htmlunit,2023,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,3517.7,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-p9mj-v5mf-m82x,CVE-2023-29210,org.xwiki.platform:xwiki-platform-notifications-ui,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,653.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-qcwq-55hx-v3vh,CVE-2023-34455,org.xerial.snappy:snappy-java,2023,True,osv_direct,resolved,1,1,1.1.10.0,1.1.10.1,1,True,True,1.1.9.1,affected,1.1.10.2,resolved_with_pedigree,27261.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-rhrv-645h-fjfh,CVE-2023-39410,org.apache.avro:avro,2023,True,osv_direct,resolved,25,1,1.11.2,1.11.3,27,True,True,1.11.1,affected,1.11.4,resolved_with_pedigree,34500.2,synthesized 27 method signatures across 1 branch(es)
+GHSA-px2r-cmr2-phw7,CVE-2023-25768,org.jenkins-ci.plugins:azure-credentials,2023,True,osv_direct,jar_download_failed,10,1,253.v887e0f9e898b,254.v64da_8176c83a,0,,,,,,,3722.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-864v-6qj7-62qj,CVE-2023-23612,org.opensearch.plugin:opensearch-security,2023,False,,no_fix_commit,0,0,,,0,,,,,,,6513.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w3wr-gmwf-r333,CVE-2023-31098,org.apache.inlong:manager-pojo,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1158.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-p6cp-6r35-32mh,CVE-2023-50719,org.xwiki.platform:xwiki-platform-search-solr-api,2023,True,osv_direct,no_version_pair,25,0,,,0,,,,,,,34543.8,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-7cxr-h8wm-fg4c,CVE-2023-22602,org.apache.shiro:shiro-root,2023,False,,no_fix_commit,0,0,,,0,,,,,,,7154.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rwrx-x2hw-9h5w,CVE-2023-26513,org.apache.sling:org.apache.sling.resourcemerger,2023,False,,no_fix_commit,0,0,,,0,,,,,,,7218.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5r33-mgjf-6656,CVE-2023-40343,io.jenkins.plugins:tuleap-oauth,2023,False,,no_fix_commit,0,0,,,0,,,,,,,6353.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-m3c3-9qj7-7xmx,CVE-2023-29517,org.xwiki.platform:xwiki-platform-office-viewer,2023,False,,no_fix_commit,0,0,,,0,,,,,,,6910.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2mw4-wj8c-7f93,CVE-2023-5763,org.glassfish.main.orb:orb-connector,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1220.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p67q-h88v-5jgr,CVE-2023-29521,org.xwiki.platform:xwiki-platform-vfs-ui,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,506.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-rc47-6667-2j5j,CVE-2022-25881,org.webjars.npm:http-cache-semantics,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,641.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5cf8-vrr8-8hjm,CVE-2023-26476,org.xwiki.platform:xwiki-platform-livetable-ui,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,540.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-mhgm-52vg-pvvc,GHSA-mhgm-52vg-pvvc,com.schibsted.security:strongbox-sdk,2023,True,osv_direct,resolved,2,1,0.4.0,0.5.0,2,True,True,,,0.6.0,resolved_with_pedigree,8794.0,synthesized 2 method signatures across 1 branch(es)
+GHSA-2f89-66v2-9p53,CVE-2023-32980,org.jenkins-ci.plugins:email-ext,2023,False,,no_fix_commit,0,0,,,0,,,,,,,5328.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-99p5-qpqx-mhwc,CVE-2023-39010,org.boofcv:boofcv-core,2023,True,osv_direct,no_discriminative_signature,1,1,0.43,0.43.1,0,,,,,,,13225.3,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-jjm5-5v9v-7hx2,CVE-2023-29506,org.xwiki.platform:xwiki-platform-security-authentication-default,2023,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,5531.4,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-g4r8-28fp-f255,CVE-2020-36641,fr.turri:aXMLRPC,2023,True,osv_direct,no_discriminative_signature,1,1,1.12.0,1.12.1,0,,,,,,,10614.0,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-pmxq-pj47-j8j4,CVE-2023-41329,org.wiremock:wiremock-standalone,2023,False,,no_fix_commit,0,0,,,0,,,,,,,5549.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qvq8-cw7f-m7m4,CVE-2022-46907,org.apache.jspwiki:jspwiki-main,2023,True,osv_direct,resolved,1,1,2.11.3,2.12.0,1,True,True,2.11.2,affected,2.12.1,resolved_with_pedigree,21549.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-rp6x-ggw6-8g56,CVE-2023-43668,org.apache.inlong:manager-pojo,2023,True,osv_direct,resolved,1,1,1.8.0,1.9.0,1,True,True,1.7.0,in_triage,1.10.0,in_triage,30858.5,synthesized 1 method signatures across 1 branch(es)
+GHSA-77jg-cpw9-73vg,CVE-2023-49733,org.apache.cocoon:cocoon,2023,False,,no_fix_commit,0,0,,,0,,,,,,,2097.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-m5m2-h6h9-p2c8,CVE-2023-41046,org.xwiki.platform:xwiki-platform-oldcore,2023,True,osv_direct,no_version_pair,6,0,,,0,,,,,,,13158.6,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-v9hx-v6vf-g36j,CVE-2023-45669,com.webauthn4j:webauthn4j-spring-security-core,2023,True,osv_direct,resolved,1,1,0.9.0.RELEASE,0.9.1.RELEASE,1,True,True,0.8.0.RELEASE,affected,0.10.0.RELEASE,in_triage,14163.4,synthesized 1 method signatures across 1 branch(es)
+GHSA-9pc2-x9qf-7j2q,CVE-2023-29209,org.xwiki.platform:xwiki-platform-legacy-notification-activitymacro,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,698.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-qfw7-pfxx-h9q2,CVE-2023-40311,org.opennms:opennms-webapp,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,4376.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-ppxx-m926-g569,CVE-2022-24697,org.apache.kylin:kylin-core-common,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1086.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-fwwj-wg89-7h4c,CVE-2023-35155,org.xwiki.platform:xwiki-platform-sharepage-api,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,623.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-97wp-63wq-hfwh,CVE-2023-32983,org.jenkins-ci.plugins:ansible,2023,True,osv_direct,jar_download_failed,9,1,204.v8191fd551eb_f,205.v4cb,0,,,,,,,17656.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-9654-pr4f-gh6m,CVE-2023-28465,ca.uhn.hapi.fhir:org.hl7.fhir.core,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1894.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-cqpc-x2c6-2gmf,CVE-2023-41339,org.geoserver:gs-wms,2023,False,,no_fix_commit,0,0,,,0,,,,,,,6512.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-257q-pv89-v3xv,CVE-2020-23064,org.webjars.npm:jquery,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1263.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-fjrv-vx9m-4jpj,CVE-2023-25722,com.veracode.jenkins:veracode-scan,2023,False,,no_fix_commit,0,0,,,0,,,,,,,4863.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9f5g-rgcr-8grw,CVE-2023-49655,org.jenkins-ci.plugins:matlab,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1639.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p2fr-mq9m-6w6p,CVE-2023-25764,org.jenkins-ci.plugins:email-ext,2023,True,osv_direct,jar_download_failed,1,1,2.93.1,2.94,0,,,,,,,14820.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-fccv-jmmp-qg76,CVE-2023-46589,org.apache.tomcat:tomcat-catalina,2023,True,osv_direct,resolved,17,1,11.0.0-M10,11.0.0-M11,14,True,True,11.0.0-M9,affected,11.0.0-M12,resolved_with_pedigree,45055.3,synthesized 14 method signatures across 1 branch(es)
+GHSA-wwww-xvm2-62w7,CVE-2023-40345,org.jenkins-ci.plugins:delphix,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1925.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4jx2-hvqw-93j9,CVE-2016-15026,com.googlecode.plist:dd-plist,2023,True,osv_direct,no_discriminative_signature,8,1,1.17,1.18,0,,,,,,,8541.9,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-wx79-r3q8-fq9h,CVE-2023-31066,org.apache.inlong:manager-service,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1169.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5r8j-qmcm-7g7q,CVE-2023-39913,org.apache.uima:uimaj,2023,False,,no_fix_commit,0,0,,,0,,,,,,,4224.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h3hg-r97v-5r9w,CVE-2023-32984,org.jenkins-ci.plugins:testng-plugin,2023,True,osv_direct,jar_download_failed,4,1,700.va_ea_5873a_3399,730.732.v959a,0,,,,,,,18840.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-36hq-v2fc-rpqp,CVE-2023-40338,org.jenkins-ci.plugins:cloudbees-folder,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1118.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7654-vfh6-rw6x,CVE-2023-50721,org.xwiki.platform:xwiki-platform-search-ui,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,691.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-262f-77q5-rqv6,CVE-2023-43499,com.sonyericsson.jenkins.plugins.bfa:build-failure-analyzer,2023,False,,no_fix_commit,0,0,,,0,,,,,,,3639.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-wxqc-pxw9-g2p8,CVE-2023-20863,org.springframework:spring-expression,2023,True,osv_direct,jar_download_failed,3,1,6.0.7,6.0.8,0,,,,,,,47282.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-wgrw-fj3v-fhc5,CVE-2023-47324,org.silverpeas.core:silverpeas-core-web,2023,True,osv_direct,no_version_pair,15,0,,,0,,,,,,,35257.5,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-6628-q6j9-w8vg,CVE-2023-1428,io.grpc:grpc-protobuf,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,674.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-qcj9-gcpg-4w2w,CVE-2023-45136,org.xwiki.platform:xwiki-platform-web-templates,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,624.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-m5hf-m3r2-xq53,CVE-2023-51080,cn.hutool:hutool-core,2023,True,osv_direct,resolved,1,1,5.8.24,5.8.25,2,True,True,5.8.23,affected,5.8.26,resolved_with_pedigree,30860.2,synthesized 2 method signatures across 1 branch(es)
+GHSA-wp6c-29r3-jqw9,CVE-2023-38992,org.jeecgframework.boot:jeecg-boot-common,2023,True,osv_direct,no_discriminative_signature,1,1,3.5.2,3.5.3,0,,,,,,,15258.6,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-jrmh-v64j-mjm9,GHSA-jrmh-v64j-mjm9,org.jboss.resteasy:resteasy-core,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1120.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-368x-wmmg-hq5c,CVE-2023-25570,com.ctrip.framework.apollo:apollo,2023,True,osv_direct,jar_download_failed,3,1,2.0.1,2.1.0,0,,,,,,,9584.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-493p-pfq6-5258,CVE-2023-1370,net.minidev:json-smart,2023,True,osv_direct,resolved,10,1,2.4.8,2.4.9,3,True,True,2.4.7,affected,2.4.10,resolved_with_pedigree,5471.1,synthesized 3 method signatures across 1 branch(es)
+GHSA-35gf-xjgf-96c5,CVE-2023-37947,org.openshift.jenkins:openshift-login,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1759.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5mf8-v43w-mfxp,CVE-2023-40177,org.xwiki.platform:xwiki-platform-appwithinminutes-ui,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,867.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-6c25-cxcc-pmc4,CVE-2023-24163,cn.hutool:hutool-all,2023,False,,no_fix_commit,0,0,,,0,,,,,,,14312.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-pjfj-qvqw-3f6v,CVE-2022-45801,org.apache.streampark:streampark,2023,False,,no_fix_commit,0,0,,,0,,,,,,,3815.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c4jr-vjm4-27hq,CVE-2023-25721,com.veracode.jenkins:veracode-scan,2023,False,,no_fix_commit,0,0,,,0,,,,,,,11963.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mjmq-gwgm-5qhm,CVE-2023-35887,org.apache.sshd:sshd-common,2023,True,osv_direct,resolved,37,1,2.9.2,2.9.3,0,True,True,2.9.1,resolved_with_pedigree,2.10.0,affected,13672.6,synthesized 0 method signatures across 1 branch(es)
+GHSA-g8p6-p27c-52fx,CVE-2023-4043,org.eclipse.parsson:project,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1310.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-chgr-j2p9-jjh8,CVE-2023-40312,org.opennms:opennms-webapp,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2316.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-2r9r-8fcg-m38g,CVE-2023-29016,io.goobi.viewer:viewer-core,2023,True,osv_direct,no_version_pair,2,0,,,0,,,,,,,3596.7,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-rwwx-6572-mp29,CVE-2023-37910,org.xwiki.platform:xwiki-platform-attachment-api,2023,True,osv_direct,no_version_pair,2,0,,,0,,,,,,,8491.9,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-g4pq-p927-7pgg,CVE-2023-40341,io.jenkins.blueocean:blueocean,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1876.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-gcgw-q47m-prvj,GHSA-gcgw-q47m-prvj,com.sap.cloud.security:java-security,2023,False,,no_fix_commit,0,0,,,0,,,,,,,210.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xr8x-pxm6-prjg,CVE-2023-24057,org.hl7.fhir.publisher:org.hl7.fhir.publisher,2023,False,,no_fix_commit,0,0,,,0,,,,,,,2812.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4x5h-xmv4-99wx,CVE-2023-27987,org.apache.linkis:linkis,2023,False,,no_fix_commit,0,0,,,0,,,,,,,2772.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c3v2-5388-v8pw,CVE-2023-23848,org.jenkins-ci.plugins:synopsys-coverity,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1439.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cgh7-rgqg-hrcx,CVE-2023-41932,org.jenkins-ci.plugins:jobConfigHistory,2023,False,,no_fix_commit,0,0,,,0,,,,,,,12763.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-j75r-vf64-6rrh,CVE-2023-0481,io.quarkus.resteasy.reactive:resteasy-reactive-common,2023,True,osv_direct,resolved,1,1,3.0.0.Alpha3,3.0.0.Alpha4,1,True,True,3.0.0.Alpha2,affected,3.0.0.Alpha5,resolved_with_pedigree,9961.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-rf8j-q39g-7xfm,CVE-2023-35152,org.xwiki.platform:xwiki-platform-like-ui,2023,True,osv_direct,no_version_pair,4,0,,,0,,,,,,,16148.5,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-j9rc-w3wv-fv62,CVE-2023-46732,org.xwiki.platform:xwiki-platform-flamingo-skin-resources,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,675.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-wg99-5vrx-j2gg,CVE-2020-36640,org.bonitasoft.connectors:bonita-connector-webservice,2023,True,osv_direct,no_version_pair,4,0,,,0,,,,,,,4585.0,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-2c9m-w27f-53rm,CVE-2023-28708,org.apache.tomcat:tomcat-catalina,2023,True,osv_direct,resolved,4,1,11.0.0-M1,11.0.0-M3,4,True,True,,,11.0.0-M4,resolved_with_pedigree,42391.1,synthesized 4 method signatures across 1 branch(es)
+GHSA-vw64-g7c6-mm7g,CVE-2023-46652,org.jenkins-ci.plugins:lambdatest-automation,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1704.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9qv8-7jfq-73j2,CVE-2023-50771,org.jenkins-ci.plugins:oic-auth,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,10744.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-8wgf-3mrj-73x7,CVE-2023-39154,com.qualys.plugins:qualys-was,2023,False,,no_fix_commit,0,0,,,0,,,,,,,8002.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jqh6-9574-5x22,CVE-2023-24057,ca.uhn.hapi.fhir:org.hl7.fhir.core,2023,True,osv_direct,jar_download_failed,9,1,5.6.91,5.6.92,0,,,,,,,23420.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-2c5c-fhr8-pwh9,CVE-2023-32999,com.rapid7:jenkinsci-appspider-plugin,2023,False,,no_fix_commit,0,0,,,0,,,,,,,5436.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rf76-whgp-fp56,CVE-2023-31454,org.apache.inlong:manager-service,2023,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1118.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-w9vh-hv5g-7wmr,CVE-2023-43961,cn.dev33:sa-token-core,2023,False,,no_fix_commit,0,0,,,0,,,,,,,1744.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-76h9-2vwh-w278,CVE-2024-52046,org.apache.mina:mina-core,2024,False,,no_fix_commit,0,0,,,0,,,,,,,2116.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c25h-c27q-5qpv,CVE-2024-5967,org.keycloak:keycloak-ldap-federation,2024,True,osv_direct,resolved,2,1,25.0.0,25.0.1,1,True,True,,,25.0.2,in_triage,13187.6,synthesized 1 method signatures across 1 branch(es)
+GHSA-p72w-r6fv-6g5h,CVE-2024-45384,org.apache.druid.extensions:druid-pac4j,2024,True,osv_direct,no_discriminative_signature,3,1,30.0.0,30.0.1,0,,,,,,,6915.7,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-cpfp-m5qw-c4r3,CVE-2024-42681,com.xuxueli:xxl-job-core,2024,True,osv_direct,no_discriminative_signature,16,1,2.4.1,2.4.2,0,,,,,,,30782.0,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-fg9v-56hw-g525,CVE-2024-23642,org.geoserver:gs-wms,2024,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,5291.4,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-q4h9-7rxj-7gx2,GHSA-q4h9-7rxj-7gx2,io.lettuce:lettuce-core,2024,False,,no_fix_commit,0,0,,,0,,,,,,,330.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9w38-p64v-xpmv,CVE-2024-29133,org.apache.commons:commons-configuration2,2024,True,osv_direct,resolved,1,1,2.10.0,2.10.1,1,True,True,2.9.0,affected,2.11.0,resolved_with_pedigree,16147.2,synthesized 1 method signatures across 1 branch(es)
+GHSA-c459-2m73-67hj,CVE-2024-46983,com.alipay.sofa:hessian,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1638.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-vph5-2q33-7r9h,CVE-2024-23899,org.jenkins-ci.plugins:git-server,2024,True,osv_direct,jar_download_failed,1,1,1.11,99.101.v720e86326c09,0,,,,,,,5649.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-4m9p-7xg6-f4mm,CVE-2024-46985,io.dataease:common,2024,False,,no_fix_commit,0,0,,,0,,,,,,,3487.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-23rx-79r7-6cpx,GHSA-23rx-79r7-6cpx,de.tum.in.ase:artemis-java-test-sandbox,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,711.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-4hrp-m3f2-643j,GHSA-4hrp-m3f2-643j,com.enonic.xp:lib-auth,2024,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,61.8,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-m4rm-x2rr-357w,CVE-2024-28152,org.jenkins-ci.plugins:cloudbees-bitbucket-branch-source,2024,True,osv_direct,jar_download_failed,91,1,866.vdea_7dcd3008e,871.v28d74e8b_4226,0,,,,,,,9233.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-5mp4-32rr-v3x5,CVE-2024-25125,io.digdag:digdag-server,2024,True,osv_direct,no_discriminative_signature,1,1,0.10.5,0.10.5.1,0,,,,,,,11036.0,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-jp26-88mw-89qr,CVE-2024-54140,dev.sigstore:sigstore-java,2024,True,osv_direct,resolved,3,1,1.1.0,1.2.0,2,True,True,1.0.0,affected,1.3.0,resolved_with_pedigree,38997.4,synthesized 2 method signatures across 1 branch(es)
+GHSA-8p5r-6mvv-2435,CVE-2024-28847,org.open-metadata:openmetadata-service,2024,False,,no_fix_commit,0,0,,,0,,,,,,,3020.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-869h-qhfx-w939,CVE-2024-25606,com.liferay.portal:com.liferay.util.java,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1912.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2r87-74cx-2p7c,CVE-2024-55877,org.xwiki.platform:xwiki-platform-help-ui,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,5571.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-2x2g-32r7-p4x8,CVE-2024-31141,org.apache.kafka:kafka-clients,2024,False,,no_fix_commit,0,0,,,0,,,,,,,2261.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7gq2-vwq9-w8vw,CVE-2024-8646,org.glassfish.main.web:web-core,2024,True,osv_direct,resolved,1,1,7.0.9,7.0.10,1,True,True,7.0.8,affected,7.0.11,resolved_with_pedigree,28075.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-j2pq-22jj-4pm5,CVE-2024-55662,org.xwiki.platform:xwiki-platform-repository-server-ui,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1635.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-mjq8-gg9x-87gr,CVE-2024-28128,org.fitnesse:fitnesse,2024,False,,no_fix_commit,0,0,,,0,,,,,,,2047.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hv5g-q4h3-64q4,GHSA-hv5g-q4h3-64q4,org.folio:mod-remote-storage,2024,True,osv_direct,no_version_pair,6,0,,,0,,,,,,,12377.3,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-qfwq-6jh6-8xx4,CVE-2024-49760,org.openrefine:openrefine,2024,True,osv_direct,jar_download_failed,1,1,3.8.2,3.8.3,0,,,,,,,8231.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-h7w9-c5vx-x7j3,CVE-2024-45217,org.apache.solr:solr,2024,False,,no_fix_commit,0,0,,,0,,,,,,,15855.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7mqj-xgf8-p59v,CVE-2024-45477,org.apache.nifi:nifi-web-ui,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1796.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-h23j-73ww-7594,CVE-2024-52553,org.jenkins-ci.plugins:oic-auth,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1445.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xgfv-xpx8-qhcr,CVE-2024-8698,org.keycloak:keycloak-saml-core,2024,False,,no_fix_commit,0,0,,,0,,,,,,,4076.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hvp5-5x4f-33fq,GHSA-hvp5-5x4f-33fq,io.github.skylot:jadx-core,2024,True,osv_direct,resolved,8,1,1.4.7,1.5.0,9,True,True,1.4.6,affected,1.5.1,resolved_with_pedigree,55552.4,synthesized 9 method signatures across 1 branch(es)
+GHSA-j2r6-r929-v6gf,CVE-2024-31985,org.xwiki.platform:xwiki-platform-scheduler-ui,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2175.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-jqfv-jrvq-95jm,CVE-2024-28168,org.apache.xmlgraphics:fop-core,2024,True,osv_direct,resolved,1,1,2.9,2.10,1,True,True,2.8,affected,2.11,resolved_with_pedigree,91372.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-5v69-92vw-fmjh,CVE-2024-29737,org.apache.streampark:streampark,2024,False,,no_fix_commit,0,0,,,0,,,,,,,3583.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3xq2-w6j4-c99r,CVE-2024-22399,org.apache.seata:seata-core,2024,False,,no_fix_commit,0,0,,,0,,,,,,,4012.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xjp4-hw94-mvp5,CVE-2024-29131,org.apache.commons:commons-configuration2,2024,True,osv_direct,resolved,1,1,2.10.0,2.10.1,1,True,True,2.9.0,affected,2.11.0,resolved_with_pedigree,3635.1,synthesized 1 method signatures across 1 branch(es)
+GHSA-4hfp-m9gv-m753,CVE-2024-26138,com.xwiki.licensing:application-licensing-licensor-ui,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1910.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-x268-qpg6-w9g2,CVE-2024-37309,io.crate:crate,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1562.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-p6gg-5hf4-4rgj,CVE-2024-24824,org.graylog2:graylog2-server,2024,True,osv_direct,resolved,16,1,5.1.10,5.1.11,21,True,True,5.1.9,affected,5.1.12,resolved_with_pedigree,378408.7,synthesized 21 method signatures across 1 branch(es)
+GHSA-qwxx-xww6-8q8m,CVE-2023-49109,org.apache.dolphinscheduler:dolphinscheduler,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1532.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-8j3x-w35r-rw4r,CVE-2023-6267,io.quarkus.resteasy.reactive:resteasy-reactive,2024,False,,no_fix_commit,0,0,,,0,,,,,,,5240.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-v62g-jwj9-rfvx,CVE-2023-48362,org.apache.drill.exec:drill-java-exec,2024,True,osv_direct,no_discriminative_signature,1,1,1.21.1,1.21.2,0,,,,,,,278304.1,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-xh9c-vcf9-h94m,CVE-2024-34146,org.jenkins-ci.plugins:git-server,2024,False,,no_fix_commit,0,0,,,0,,,,,,,2596.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cwq6-mjmx-47p6,CVE-2024-55876,org.xwiki.platform:xwiki-platform-scheduler-ui,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,832.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5hcj-rwm6-xmw4,CVE-2024-41948,org.biscuitsec:biscuit,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2050.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-w3c8-7r8f-9jp8,CVE-2024-38828,org.springframework:spring-webmvc,2024,False,,no_fix_commit,0,0,,,0,,,,,,,22662.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-m65c-wmw9-vmpp,CVE-2024-31863,org.apache.zeppelin:zeppelin-server,2024,True,osv_direct,resolved,1,1,0.10.1,0.11.0,1,True,True,,,0.11.1,resolved_with_pedigree,13653.6,synthesized 1 method signatures across 1 branch(es)
+GHSA-8qv4-773j-c979,CVE-2024-49580,io.ktor:ktor-client-core-jvm,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,4589.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-cxrx-q234-m22m,CVE-2024-12397,io.quarkus.http:quarkus-http-core,2024,True,osv_direct,resolved,1,1,5.3.3,5.3.4,1,True,True,5.3.2,affected,5.3.5,resolved_with_pedigree,22544.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-r978-9m6m-6gm6,CVE-2024-23944,org.apache.zookeeper:zookeeper,2024,True,osv_direct,resolved,12,1,3.8.3,3.8.4,16,True,True,3.8.2,affected,3.8.5,resolved_with_pedigree,59652.8,synthesized 16 method signatures across 1 branch(es)
+GHSA-m9q4-p56m-mc6q,CVE-2024-29831,org.apache.dolphinscheduler:dolphinscheduler,2024,False,,no_fix_commit,0,0,,,0,,,,,,,2146.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c35h-w8hj-mm55,CVE-2022-34321,org.apache.pulsar:pulsar-proxy,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1555.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h2rq-qhr7-53gm,CVE-2024-23673,org.apache.sling:org.apache.sling.servlets.resolver,2024,True,osv_direct,resolved,3,1,2.10.0,2.11.0,3,True,True,2.9.12,affected,2.11.2,resolved_with_pedigree,11527.8,synthesized 3 method signatures across 1 branch(es)
+GHSA-76mw-6p95-x9x5,CVE-2023-25581,org.pac4j:pac4j-core,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1450.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jgxc-8mwq-9xqw,CVE-2017-20189,org.clojure:clojure,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1787.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-62jv-j4w7-5hh8,CVE-2024-47805,org.jenkins-ci.plugins:credentials,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1216.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-66j8-c83m-gj5f,CVE-2024-31864,org.apache.zeppelin:zeppelin-jdbc,2024,True,osv_direct,resolved,4,1,0.11.0,0.11.1,3,True,True,0.10.1,in_triage,0.11.2,resolved_with_pedigree,13748.9,synthesized 3 method signatures across 1 branch(es)
+GHSA-q4xm-6fjc-5f6w,CVE-2024-53267,dev.sigstore:sigstore-java,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2790.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-v7gv-xpgf-6395,CVE-2024-10451,org.keycloak:keycloak-quarkus-server,2024,True,osv_direct,jar_download_failed,4,1,24.0.5,24.0.9,0,,,,,,,13639.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-752q-72qc-rc66,CVE-2024-23590,org.apache.kylin:kylin,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1215.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jc7h-c423-mpjc,CVE-2023-46749,org.apache.shiro:shiro-core,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1449.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-wp4m-7hpj-8qp8,GHSA-wp4m-7hpj-8qp8,tech.pegasys.discovery:discovery,2024,False,,no_fix_commit,0,0,,,0,,,,,,,314.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6pwg-gg6j-5crm,CVE-2024-25421,org.igniterealtime.openfire:xmppserver,2024,True,osv_direct,jar_download_failed,5,1,4.2.0,4.8.1,0,,,,,,,35189.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-7mg2-6c6v-342r,CVE-2024-29834,org.apache.pulsar:pulsar-broker,2024,True,osv_direct,no_version_pair,22,0,,,0,,,,,,,26011.2,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-mv64-86g8-cqq7,CVE-2024-1726,io.quarkus.resteasy.reactive:resteasy-reactive,2024,True,osv_direct,resolved,7,1,3.8.0.CR1,3.8.0,6,True,True,,,3.8.1,resolved_with_pedigree,29356.1,synthesized 6 method signatures across 1 branch(es)
+GHSA-crwj-2r3c-gx2g,CVE-2023-51785,org.apache.inlong:manager-pojo,2024,True,osv_direct,resolved,6,1,1.9.0,1.10.0,5,True,True,1.8.0,affected,1.11.0,resolved_with_pedigree,9171.5,synthesized 5 method signatures across 1 branch(es)
+GHSA-2gx6-qrpp-c4p3,CVE-2024-35371,io.antmedia:ant-media-server,2024,True,osv_direct,resolved,5,1,2.8.2,2.9.0,2,True,True,2.8.1,affected,2.10.0,resolved_with_pedigree,31871.6,synthesized 2 method signatures across 1 branch(es)
+GHSA-7g94-hfqc-q993,CVE-2023-52291,org.apache.streampark:streampark,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1819.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7845-crfj-phc4,CVE-2024-52554,io.jenkins.plugins:shared-library-version-override,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1648.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9rhq-86fm-qxqc,GHSA-9rhq-86fm-qxqc,org.folio:mod-data-export-spring,2024,True,osv_direct,no_version_pair,5,0,,,0,,,,,,,11574.2,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-7w75-32cg-r6g2,CVE-2024-24549,org.apache.tomcat:tomcat-coyote,2024,True,osv_direct,resolved,3,1,11.0.0-M16,11.0.0-M17,3,True,True,11.0.0-M15,affected,11.0.0-M18,resolved_with_pedigree,18622.4,synthesized 3 method signatures across 1 branch(es)
+GHSA-4h8f-2wvx-gg5w,CVE-2024-34447,org.bouncycastle:bcprov-jdk18on,2024,False,,no_fix_commit,0,0,,,0,,,,,,,2549.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-478x-m3mx-7j3f,CVE-2024-28151,org.jenkins-ci.plugins:htmlpublisher,2024,True,osv_direct,jar_download_failed,3,1,1.32,1.32.1,0,,,,,,,7187.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-68j8-fp38-p48q,CVE-2024-46984,de.gematik.refv.commons:commons,2024,True,osv_direct,resolved,4,1,2.5.0,2.5.1,2,True,True,2.4.0,affected,2.6.0,resolved_with_pedigree,21275.1,synthesized 2 method signatures across 1 branch(es)
+GHSA-j8hp-f2mj-586g,CVE-2024-47882,org.openrefine:openrefine,2024,True,osv_direct,jar_download_failed,1,1,3.8.2,3.8.3,0,,,,,,,11412.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-pcx7-8hxg-j823,GHSA-pcx7-8hxg-j823,org.keycloak:keycloak-quarkus-server,2024,False,,no_fix_commit,0,0,,,0,,,,,,,332.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xxp2-9c9g-7wmj,CVE-2024-31983,org.xwiki.platform:xwiki-platform-localization-source-wiki,2024,True,osv_direct,no_version_pair,7,0,,,0,,,,,,,9014.8,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-vr64-r9qj-h27f,CVE-2024-22871,org.clojure:clojure,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1485.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-frvj-cfq4-3228,CVE-2024-36116,com.reposilite:reposilite-backend,2024,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,704.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-hhwc-gh8h-9rrp,CVE-2024-36522,org.apache.wicket:wicket-util,2024,False,,no_fix_commit,0,0,,,0,,,,,,,1278.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-g5vr-rgqm-vf78,CVE-2024-38819,org.springframework:spring-webflux,2024,True,osv_direct,resolved,12,1,6.1.13,6.1.14,6,True,True,6.1.12,affected,6.1.15,resolved_with_pedigree,20184.7,synthesized 6 method signatures across 1 branch(es)
+GHSA-5gwh-r76w-934h,CVE-2023-6149,com.qualys.plugins:qualys-was,2024,True,osv_direct,jar_download_failed,1,1,2.0.11,2.0.12,0,,,,,,,11436.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-qrp9-23p7-g5mf,CVE-2023-50380,org.apache.ambari.contrib.views:wfmanager,2024,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,4852.9,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-hxf2-gm22-7vcm,CVE-2026-35583,gov.nsa.emissary:emissary,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1630.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-f6r7-6w34-x2gp,CVE-2026-9801,org.keycloak:keycloak-ldap-federation,2025-2026,True,osv_direct,resolved,1,1,26.6.2,26.6.3,1,True,True,26.6.1,affected,26.6.4,resolved_with_pedigree,10280.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-676x-f7gg-47vc,CVE-2026-45674,io.netty:netty-resolver-dns,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,15875.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7whh-79j3-7c55,CVE-2025-62784,de.themoep:inventorygui,2025-2026,True,osv_direct,no_version_pair,8,0,,,0,,,,,,,8349.7,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-v84m-gfw5-hm2w,CVE-2026-23794,org.apache.syncope.client.idrepo:syncope-client-idrepo-common-ui,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2309.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9jg3-g3wh-w9pj,CVE-2026-55552,org.yamcs:yamcs-core,2025-2026,True,osv_direct,no_discriminative_signature,1,1,5.11.13,5.12.0,0,,,,,,,20371.7,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-4jrw-64vr-7g8m,CVE-2025-66169,org.apache.camel:camel-neo4j,2025-2026,True,osv_direct,resolved,4,1,4.10.7,4.10.8,4,True,True,4.10.6,affected,4.10.9,resolved_with_pedigree,7408.7,synthesized 4 method signatures across 1 branch(es)
+GHSA-6j2q-c73v-97c5,CVE-2025-41235,org.springframework.cloud:spring-cloud-gateway-server,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,16178.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vx84-xvr8-w24c,CVE-2025-48392,org.apache.iotdb:iotdb-core,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2139.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-56v8-86gj-66jp,CVE-2026-40972,org.springframework.boot:spring-boot-devtools,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1270.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9wcp-79g5-5c3c,GHSA-9wcp-79g5-5c3c,com.appsmith:server,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,268.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-957g-f97v-vppc,CVE-2026-41846,org.springframework:spring-webmvc,2025-2026,True,osv_direct,resolved,1,1,7.0.7,7.0.8,1,True,True,7.0.6,affected,7.0.9,resolved_with_pedigree,13780.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-h6fc-48rj-7qqh,CVE-2026-43512,org.apache.tomcat.embed:tomcat-embed-core,2025-2026,True,osv_direct,resolved,1,1,9.0.117,9.0.118,1,True,True,9.0.116,affected,9.0.119,resolved_with_pedigree,19650.1,synthesized 1 method signatures across 1 branch(es)
+GHSA-qr3p-2xj2-q7hq,CVE-2026-22022,org.apache.solr:solr-core,2025-2026,True,osv_direct,resolved,16,1,9.10.0,9.10.1,16,True,True,9.9.0,affected,9.11.0,resolved_with_pedigree,58060.5,synthesized 16 method signatures across 1 branch(es)
+GHSA-ccrj-gw8r-854m,CVE-2026-118259,io.opentelemetry:opentelemetry-api,2025-2026,True,osv_direct,resolved,3,1,1.66.0,1.67.0,3,True,True,1.65.0,affected,1.68.0,resolved_with_pedigree,7592.3,synthesized 3 method signatures across 1 branch(es)
+GHSA-42fc-7w97-8vrc,CVE-2026-42140,org.xwiki.contrib.plantuml:macro-plantuml-macro,2025-2026,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,6641.8,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-qmcv-hh7c-3m56,CVE-2026-3960,ai.h2o:h2o-core,2025-2026,True,osv_direct,resolved,1,1,3.46.0.9,3.46.0.10,1,True,True,3.46.0.8,affected,3.46.0.11,resolved_with_pedigree,20913.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-p73j-gpcq-49h8,CVE-2025-3594,com.liferay:com.liferay.server.admin.web,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2351.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5m9f-rphj-c435,CVE-2026-63336,com.rabbitmq:amqp-client,2025-2026,True,osv_direct,resolved,9,1,5.32.0,5.33.0,9,True,True,5.31.0,affected,5.33.1,resolved_with_pedigree,19308.1,synthesized 9 method signatures across 1 branch(es)
+GHSA-8hxp-qmph-w5gq,CVE-2025-9162,org.keycloak:keycloak-model-storage-services,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2363.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-v7r8-8p5c-h4xw,CVE-2025-54990,com.xwiki.admintools:application-admintools,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1377.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qx7g-fx8q-545g,CVE-2025-49009,com.erudika:para-server,2025-2026,True,osv_direct,jar_download_failed,1,1,1.50.7,1.50.8,0,,,,,,,55131.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-r5hp-3cgj-j6xv,CVE-2026-40979,org.springframework.ai:spring-ai-transformers,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1603.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8r2h-xh92-gq57,CVE-2026-41697,org.springframework.data:spring-data-relational,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1716.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5rfx-cp42-p624,CVE-2025-66560,io.quarkus:quarkus-rest,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1379.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-pq65-77rc-7r8c,CVE-2026-9796,org.keycloak:keycloak-server,2025-2026,True,osv_direct,jar_download_failed,12,1,1.2.0.Beta1,26.6.4,0,,,,,,,26153.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-3g76-f9xq-8vp6,CVE-2026-6860,io.vertx:vertx-core,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1126.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-h792-v28v-ppgr,CVE-2026-53404,org.apache.tomcat.embed:tomcat-embed-core,2025-2026,True,osv_direct,jar_download_failed,2,1,11.0.22,11.0.23,0,,,,,,,96729.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-439x-6767-44cv,CVE-2026-41007,org.springframework.hateoas:spring-hateoas,2025-2026,True,osv_direct,jar_download_failed,2,1,3.0.3,3.0.4,0,,,,,,,18990.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-4q93-v92x-p89f,CVE-2026-9791,org.keycloak:keycloak-server-spi-private,2025-2026,True,osv_direct,no_discriminative_signature,17,1,26.6.2,26.6.3,0,,,,,,,22257.6,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-wmcc-9vch-jmx4,CVE-2025-23015,org.apache.cassandra:cassandra-all,2025-2026,True,osv_direct,resolved,1,1,5.0.2,5.0.3,1,True,True,5.0.1,affected,5.0.4,resolved_with_pedigree,83708.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-r9cc-j7wr-p329,CVE-2026-46454,org.apache.camel:camel-cometd,2025-2026,True,osv_direct,resolved,16,1,4.14.7,4.14.8,14,True,True,4.14.6,affected,4.14.9,resolved_with_pedigree,21149.3,synthesized 14 method signatures across 1 branch(es)
+GHSA-825g-mm5v-ggq4,CVE-2025-57738,org.apache.syncope.core:syncope-core-spring,2025-2026,True,osv_direct,resolved,8,1,3.0.13,3.0.14,8,True,True,3.0.12,affected,3.0.15,resolved_with_pedigree,31625.1,synthesized 8 method signatures across 1 branch(es)
+GHSA-8jxr-pr72-r468,CVE-2026-35568,io.modelcontextprotocol.sdk:mcp-core,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1714.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rwqx-fvqh-6wm4,CVE-2026-54704,io.opentelemetry.javaagent:opentelemetry-javaagent,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1862.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-53w6-v7cv-fc9h,CVE-2026-41727,org.springframework.kafka:spring-kafka,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,3018.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-r427-j2h7-wv3m,CVE-2026-55226,io.strimzi:strimzi,2025-2026,False,nvd_api,jar_download_failed,30,1,1.0.0-RC2,1.0.1,0,,,,,,,31785.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-xg9p-p463-3qjp,CVE-2025-50151,org.apache.jena:jena,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,3619.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qjp4-4jvr-xqg3,CVE-2026-45609,org.springaicommunity:mcp-client-security,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1655.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-p53j-g8pw-4w5f,CVE-2020-36843,net.i2p:i2p,2025-2026,True,osv_direct,resolved,1,1,0.9.38,0.9.39,1,True,True,0.9.37,affected,0.9.40,resolved_with_pedigree,25536.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-6mfm-98wv-32wm,CVE-2026-40995,org.springframework.ws:spring-ws-security,2025-2026,True,osv_direct,resolved,5,1,5.0.1,5.0.2,5,True,True,5.0.0,affected,5.0.3,resolved_with_pedigree,7710.4,synthesized 5 method signatures across 1 branch(es)
+GHSA-37w2-q6vh-45v6,CVE-2026-40969,org.springframework.grpc:spring-grpc,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1619.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-g6rx-6wfx-gj74,CVE-2025-9340,org.bouncycastle:bc-fips,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1766.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-965r-9cg9-g42p,CVE-2025-48881,com.ritense.valtimo:object-management,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,977.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-gr67-pwcv-76gf,CVE-2025-30145,org.geoserver.web:gs-web-app,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1181.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-r8fj-rff6-f7h5,CVE-2026-48924,org.jenkins-ci.plugins:bitbucket-oauth,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1901.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-98j2-6v39-78w8,CVE-2026-13505,org.bouncycastle:bc-fips,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2303.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rqpx-f6rc-7hm5,CVE-2025-48058,com.powsybl:powsybl-commons,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1226.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-jmqq-x5g9-9p2w,CVE-2026-107282,org.asynchttpclient:async-http-client,2025-2026,True,osv_direct,resolved,2,1,3.0.12,3.0.13,2,True,True,3.0.11,affected,3.0.14,resolved_with_pedigree,26332.2,synthesized 2 method signatures across 1 branch(es)
+GHSA-3p8m-j85q-pgmj,CVE-2025-58057,io.netty:netty-codec-compression,2025-2026,True,osv_direct,resolved,30,1,4.2.4.Final,4.2.5.Final,14,True,True,4.2.3.Final,affected,4.2.6.Final,resolved_with_pedigree,25600.3,synthesized 14 method signatures across 1 branch(es)
+GHSA-xg2j-3hj6-pc24,CVE-2026-41719,org.springframework.data:spring-data-keyvalue,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2704.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-m6c8-jcw2-5r25,CVE-2026-77615,org.opencastproject:opencast-engage-paella-player-7,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,37704.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-76vf-mpmx-777j,CVE-2025-46827,org.graylog2:graylog2-server,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1923.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8364-hfqj-pwm6,CVE-2026-47323,org.apache.camel:camel-cxf-rest,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2735.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9272-wg2r-7xmx,CVE-2026-55566,org.yamcs:yamcs-core,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2286.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-w22p-4x9f-486v,CVE-2026-42523,com.coravy.hudson.plugins.github:github,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1813.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vqf4-7m7x-wgfc,CVE-2025-12183,at.yawk.lz4:lz4-java,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1727.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5r2g-vphf-m5xc,CVE-2025-47411,org.apache.streampipes:streampipes-parent,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1664.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qjq3-wqj5-g37q,CVE-2026-48921,io.jenkins.plugins:pipeline-groovy-lib,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1243.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-fwxx-wv44-7qfg,CVE-2025-41253,org.springframework.cloud:spring-cloud-gateway-server,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,3029.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7grg-jcf7-rpmx,CVE-2026-85721,org.asynchttpclient:async-http-client,2025-2026,True,osv_direct,resolved,7,1,3.0.11,3.0.12,3,True,True,3.0.10,affected,3.0.13,resolved_with_pedigree,14851.2,synthesized 3 method signatures across 1 branch(es)
+GHSA-crxp-chh4-9ghp,CVE-2025-68701,net.gleske:jervis,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1586.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-c2gf-v879-257j,CVE-2026-48043,io.netty:netty-codec-http2,2025-2026,True,osv_direct,jar_download_failed,1,1,4.1.134.Final,4.1.135.Final,0,,,,,,,29319.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-xq69-5h5v-x9x4,CVE-2026-41731,org.springframework.kafka:spring-kafka,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1080.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8cfx-wx3q-mh5q,CVE-2026-63124,io.netty.incubator:netty-incubator-codec-bhttp,2025-2026,False,nvd_api,resolved,1,1,0.0.22.Final,0.0.23.Final,1,True,True,0.0.21.Final,affected,0.0.24.Final,resolved_with_pedigree,20725.4,synthesized 1 method signatures across 1 branch(es)
+GHSA-4wrg-8wpc-h923,CVE-2026-22753,org.springframework.security:spring-security-config,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1950.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-m69x-pw9p-7j3q,CVE-2026-40988,org.springframework.security:spring-security-saml2-service-provider,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1566.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xmv7-r254-6q78,CVE-2026-45673,io.netty:netty-resolver-dns,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2758.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-695c-x5gc-94gj,CVE-2026-33453,org.apache.camel:camel-coap,2025-2026,True,osv_direct,resolved,25,1,4.14.5,4.14.6,14,True,True,4.14.4,affected,4.14.7,resolved_with_pedigree,45719.7,synthesized 14 method signatures across 1 branch(es)
+GHSA-h94w-8qhg-3xmc,CVE-2025-2905,org.wso2.am:am-distribution-parent,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2408.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-463m-2hr2-q2j7,CVE-2026-49097,org.apache.camel:camel-irc,2025-2026,True,osv_direct,no_discriminative_signature,13,1,4.14.7,4.14.8,0,,,,,,,15295.2,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-6jqx-86gh-f27w,CVE-2026-55831,io.netty:netty-codec-http,2025-2026,True,osv_direct,resolved,47,1,4.2.15.Final,4.2.16.Final,9,True,True,4.2.14.Final,affected,4.2.17.Final,resolved_with_pedigree,13881.8,synthesized 9 method signatures across 1 branch(es)
+GHSA-qqjr-hf5h-jx3q,CVE-2026-33003,org.jenkins-ci.plugins:loadninja,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2319.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8355-xj3p-hv6q,CVE-2024-52577,org.apache.ignite:ignite-core,2025-2026,True,osv_direct,resolved,40,1,2.16.0,2.17.0,29,True,True,2.15.0,affected,2.18.0,resolved_with_pedigree,165315.7,synthesized 29 method signatures across 1 branch(es)
+GHSA-q37j-3367-fwv7,CVE-2025-26866,org.apache.hugegraph:hg-pd-core,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1597.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-j9f9-w8pj-32f8,CVE-2026-47890,org.springframework:spring-webflux,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2254.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cmjc-qp7j-xgwr,CVE-2025-4760,org.wso2.carbon.apimgt:org.wso2.carbon.apimgt.api,2025-2026,True,osv_direct,jar_download_failed,5,1,9.31.94,9.31.117,0,,,,,,,41579.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-fmxf-pm6p-7xgm,CVE-2026-45300,org.asynchttpclient:async-http-client,2025-2026,True,osv_direct,resolved,2,1,3.0.9,3.0.10,2,True,True,3.0.8,affected,3.0.11,resolved_with_pedigree,6689.0,synthesized 2 method signatures across 1 branch(es)
+GHSA-rgrr-p7gp-5xj7,CVE-2026-42586,io.netty:netty-codec-redis,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2650.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-j63h-hmgw-x4j7,CVE-2025-54380,org.opencastproject:opencast-common,2025-2026,True,osv_direct,jar_download_failed,11,1,16.10,17.6,0,,,,,,,46316.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6g32-pxv4-2wfj,CVE-2026-63337,com.rabbitmq:amqp-client,2025-2026,True,osv_direct,resolved,1,1,5.32.0,5.33.0,1,True,True,5.31.0,affected,5.33.1,resolved_with_pedigree,5766.5,synthesized 1 method signatures across 1 branch(es)
+GHSA-2g22-wg49-fgv5,CVE-2025-65091,org.xwiki.contrib:macro-fullcalendar-pom,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,794.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-6hj4-v2qp-cqr2,CVE-2025-43767,com.liferay:com.liferay.info.impl,2025-2026,True,osv_direct,resolved,1,1,5.0.68,5.0.69,1,True,True,5.0.67,affected,5.0.70,resolved_with_pedigree,12905.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-gcfh-36x4-mgj6,CVE-2025-56769,cn.hutool:hutool-extra,2025-2026,True,osv_direct,resolved,2,1,5.8.39,5.8.40,2,True,True,5.8.38,affected,5.8.41,resolved_with_pedigree,9585.7,synthesized 2 method signatures across 1 branch(es)
+GHSA-2466-4485-4pxj,GHSA-2466-4485-4pxj,io.github.robothy:local-s3-rest,2025-2026,True,osv_direct,resolved,2,1,1.20,1.21,2,True,True,1.19,affected,1.22,resolved_with_pedigree,11564.6,synthesized 2 method signatures across 1 branch(es)
+GHSA-fpm2-m4qq-wghr,CVE-2026-66908,org.apache.camel:camel-platform-http-main,2025-2026,True,osv_direct,resolved,22,1,4.21.0,4.22.0,2,True,True,4.20.0,affected,4.22.1,resolved_with_pedigree,26649.6,synthesized 2 method signatures across 1 branch(es)
+GHSA-qhp6-6p8p-2rqh,CVE-2025-23368,org.wildfly.core:wildfly-elytron-integration,2025-2026,True,osv_direct,resolved,30,1,32.0.0.Beta2,32.0.0.Beta3,33,True,True,32.0.0.Beta1,affected,32.0.0.Beta4,resolved_with_pedigree,69139.3,synthesized 33 method signatures across 1 branch(es)
+GHSA-hp88-hfjw-2hg4,GHSA-hp88-hfjw-2hg4,org.jboss.hal:hal-console,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,270.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-x4ff-q6h8-v7gw,CVE-2026-32948,org.scala-sbt:sbt,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1126.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-gq32-758c-3wm3,CVE-2025-29924,org.xwiki.platform:xwiki-platform-security-authorization-api,2025-2026,True,osv_direct,no_version_pair,2,0,,,0,,,,,,,20534.3,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-76qp-h5mr-frr4,CVE-2025-27818,org.apache.kafka:kafka_2.12,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2262.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4352-jxwg-88rm,CVE-2025-0148,io.jenkins.plugins:zoom,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,21125.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c64q-hj4j-375f,CVE-2026-55565,org.yamcs:yamcs-core,2025-2026,True,osv_direct,resolved,1,1,5.13.1,5.13.2,1,True,True,5.13.0,affected,5.13.3,resolved_with_pedigree,68150.3,synthesized 1 method signatures across 1 branch(es)
+GHSA-gccf-r9xp-x8jx,CVE-2025-62255,com.liferay:com.liferay.knowledge.base.web,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,598.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-9pwp-9qqc-pr26,CVE-2026-8763,org.bouncycastle:bc-fips,2025-2026,True,osv_direct,resolved,3,1,1.0.2.6,1.0.2.7,5,True,True,1.0.2.5,affected,2.0.0,in_triage,59765.5,synthesized 5 method signatures across 1 branch(es)
+GHSA-xqrx-qh46-34m7,CVE-2026-116590,org.xerial.snappy:snappy-java,2025-2026,True,osv_direct,resolved,8,1,1.1.10.8,1.1.10.9,18,True,True,1.1.10.7,affected,1.1.10.10,resolved_with_pedigree,42784.8,synthesized 18 method signatures across 1 branch(es)
+GHSA-q233-g92q-qxp6,CVE-2026-108106,org.xerial.snappy:snappy-java,2025-2026,True,osv_direct,resolved,19,1,1.1.10.8,1.1.10.9,22,True,True,1.1.10.7,affected,1.1.10.10,resolved_with_pedigree,6799.2,synthesized 22 method signatures across 1 branch(es)
+GHSA-jg2m-9x48-3gvj,CVE-2026-40453,org.apache.camel:camel-coap,2025-2026,True,osv_direct,resolved,5,1,4.14.5,4.14.6,1,False,True,4.14.4,in_triage,4.14.7,resolved_with_pedigree,9017.1,synthesized 1 method signatures across 1 branch(es)
+GHSA-4v8g-86x5-3vrc,CVE-2026-40682,org.apache.opennlp:opennlp-tools,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2141.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h9h9-2rmf-rvhp,CVE-2026-97370,com.github.junrar:junrar,2025-2026,True,osv_direct,resolved,2,1,7.6.0,7.6.1,2,True,True,7.5.10,affected,8.0.0,in_triage,39980.1,synthesized 2 method signatures across 1 branch(es)
+GHSA-pw9q-pq7c-rfqw,CVE-2026-55994,org.apache.camel:camel-iggy,2025-2026,True,osv_direct,resolved,18,1,4.18.2,4.18.3,6,True,True,4.18.0,affected,4.18.4,resolved_with_pedigree,18055.1,synthesized 6 method signatures across 1 branch(es)
+GHSA-cj8f-2fhf-826r,CVE-2026-46498,org.openidentityplatform.openam:openam-oauth2,2025-2026,True,osv_direct,no_discriminative_signature,9,1,16.1.0,16.1.1,0,,,,,,,44224.6,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-gc95-3vw8-vg43,CVE-2026-53752,org.docx4j:docx4j-core,2025-2026,False,nvd_api,jar_download_failed,19,1,11.5.13,11.5.14,0,,,,,,,56939.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-fjrp-77f3-43xj,CVE-2025-43821,com.liferay.commerce:com.liferay.commerce.product.service,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,563.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-579q-h82j-r5v2,CVE-2026-33728,com.datadoghq:dd-java-agent,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2818.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-96v5-c2h5-56hm,CVE-2025-29891,org.apache.camel:camel-support,2025-2026,True,osv_direct,resolved,3,1,3.22.3,3.22.4,1,True,True,3.22.2,affected,4.0.0-M1,affected,24719.3,synthesized 1 method signatures across 1 branch(es)
+GHSA-68r5-9hpg-7qw9,GHSA-68r5-9hpg-7qw9,org.openidentityplatform.opendj:opendj-dsml-servlet,2025-2026,True,osv_direct,jar_download_failed,12,1,5.1.1,5.1.2,0,,,,,,,19423.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-9998-894r-fwvr,CVE-2026-69205,org.http4s:http4s-ember-core_3,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,978.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-r4w4-wv68-qv85,CVE-2026-44308,io.awspring.cloud:spring-cloud-aws-sns,2025-2026,True,osv_direct,resolved,22,1,4.0.1,4.0.2,25,True,True,4.0.0,affected,4.1.1,resolved_with_pedigree,20775.1,synthesized 25 method signatures across 1 branch(es)
+GHSA-5xwg-cfvj-gff5,CVE-2026-61634,com.rabbitmq:amqp-client,2025-2026,True,osv_direct,resolved,4,1,5.32.0,5.33.0,1,True,True,5.31.0,affected,5.33.1,resolved_with_pedigree,11516.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-g88v-2j67-9rmx,CVE-2025-48382,org.codelibs.fess:fess,2025-2026,True,osv_direct,resolved,1,1,14.19.1,14.19.2,1,True,True,14.19.0,affected,15.0.0,resolved_with_pedigree,47067.2,synthesized 1 method signatures across 1 branch(es)
+GHSA-f755-xp6r-8q84,CVE-2026-43866,org.apache.camel:camel-jms,2025-2026,True,osv_direct,resolved,22,1,4.14.7,4.14.8,11,True,True,4.14.6,affected,4.14.9,resolved_with_pedigree,11721.4,synthesized 11 method signatures across 1 branch(es)
+GHSA-gj8w-ffq9-6828,CVE-2025-51825,org.jeecgframework.boot:jeecg-boot-base-core,2025-2026,True,osv_direct,no_version_pair,7,0,,,0,,,,,,,6000.3,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-7v55-q9x3-83cj,CVE-2026-46457,org.apache.camel:camel-nats,2025-2026,True,osv_direct,resolved,3,1,4.14.7,4.14.8,3,True,True,4.14.5,affected,4.14.9,resolved_with_pedigree,18467.7,synthesized 3 method signatures across 1 branch(es)
+GHSA-mgvc-8q2h-5pgc,CVE-2026-22733,org.springframework.boot:spring-boot-starter-actuator,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1350.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3wfh-36rx-9537,CVE-2025-59432,com.ongres.scram:scram-common,2025-2026,True,osv_direct,resolved,2,1,3.1,3.2,2,True,True,3.0,affected,3.3,resolved_with_pedigree,11357.8,synthesized 2 method signatures across 1 branch(es)
+GHSA-64hm-gfwq-jppw,CVE-2026-33166,io.qameta.allure:allure-generator,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1265.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-56r7-h6mw-rcfv,CVE-2025-37727,org.elasticsearch.plugin:reindex-client,2025-2026,True,osv_direct,jar_download_failed,8,1,7.17.29,8.18.8,0,,,,,,,19349.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-38f8-5428-x5cv,CVE-2026-42585,io.netty:netty-codec-http,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1155.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8hfc-fq58-r658,CVE-2026-22731,org.springframework.boot:spring-boot-starter-actuator,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1623.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-x8mg-6r4p-87pf,CVE-2026-67342,com.arcadedb:arcadedb-server,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1964.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p44q-fmwr-jqr7,CVE-2026-57297,org.jenkins-ci.plugins:contrast-continuous-application-security,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2039.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-x4h3-g2x4-8gqv,CVE-2026-40990,org.springframework.cloud:spring-cloud-function-context,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1315.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c857-9x2m-cvh2,CVE-2026-55860,org.mariadb:r2dbc-mariadb,2025-2026,True,osv_direct,resolved,7,1,1.4.0,1.4.1,6,True,True,1.3.1,resolved_with_pedigree,1.4.2,resolved_with_pedigree,16100.5,synthesized 6 method signatures across 1 branch(es)
+GHSA-6pgj-w687-9c8c,CVE-2025-62250,com.liferay:com.liferay.portal.cluster.multiple,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1154.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xq3r-2qv5-vqqm,CVE-2026-23734,org.xwiki.commons:xwiki-commons-classloader-api,2025-2026,True,osv_direct,jar_download_failed,1,1,16.10.16,16.10.17,0,,,,,,,23006.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-2hfj-jv6q-762v,CVE-2025-62244,com.liferay:com.liferay.change.tracking.web,2025-2026,True,osv_direct,no_discriminative_signature,2,1,2.0.121,2.0.122,0,,,,,,,22525.2,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-mqwm-5m85-gmcv,CVE-2026-22865,org.gradle:gradle-core,2025-2026,True,osv_direct,no_discriminative_signature,2,1,8.14.3,8.14.4,0,,,,,,,17613.7,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-gp98-hfvm-2r4x,CVE-2025-26795,org.apache.iotdb:iotdb-jdbc,2025-2026,True,osv_direct,resolved,3,1,1.3.3,1.3.4,1,True,True,1.3.2,affected,1.3.4-1,resolved_with_pedigree,14111.5,synthesized 1 method signatures across 1 branch(es)
+GHSA-hc43-m36c-8v33,CVE-2026-41696,org.springframework.data:spring-data-mongodb,2025-2026,True,osv_direct,jar_download_failed,4,1,5.0.5,5.0.6,0,,,,,,,48293.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-22q5-9phm-744v,CVE-2025-29925,org.xwiki.platform:xwiki-platform-rest-server,2025-2026,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,5224.8,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-px92-q6rc-6mwv,CVE-2026-41699,org.springframework.graphql:spring-graphql,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,10171.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-4fwr-mh5q-hchh,CVE-2025-1634,io.quarkus:quarkus-resteasy,2025-2026,True,osv_direct,resolved,1,1,3.19.0.CR1,3.19.1,1,True,True,3.18.4,affected,3.19.2,resolved_with_pedigree,6145.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-92cc-952p-v8rh,CVE-2025-27821,org.apache.hadoop:hadoop-hdfs-native-client,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1558.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-8c8v-r5jj-4425,CVE-2025-43803,com.liferay:com.liferay.contacts.web,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1213.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mrrp-9gjm-749v,CVE-2026-46592,org.apache.camel:camel-cxf-soap,2025-2026,True,osv_direct,no_discriminative_signature,7,1,4.14.7,4.14.8,0,,,,,,,21889.9,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-3cjf-fwcq-xh22,CVE-2025-24860,org.apache.cassandra:cassandra-all,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1575.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5gvw-p9qm-jgwh,CVE-2026-59889,com.fasterxml.jackson.core:jackson-databind,2025-2026,True,osv_direct,resolved,1,1,2.21.4,2.21.5,1,True,True,2.21.3,affected,2.21.6,resolved_with_pedigree,31739.3,synthesized 1 method signatures across 1 branch(es)
+GHSA-r367-q549-pgr5,CVE-2025-43753,com.liferay:com.liferay.layout.taglib,2025-2026,True,osv_direct,resolved,1,1,16.1.31,16.1.32,1,True,True,16.1.30,affected,17.0.0,resolved_with_pedigree,12774.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-h5fg-jpgr-rv9c,CVE-2025-11965,io.vertx:vertx-web,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1904.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p279-2cqp-84jg,CVE-2026-73644,org.openidentityplatform.opendj:opendj-server-legacy,2025-2026,True,osv_direct,resolved,4,1,5.1.1,5.1.2,4,True,True,5.0.3,affected,5.2.0,resolved_with_pedigree,47931.0,synthesized 4 method signatures across 1 branch(es)
+GHSA-25xr-qj8w-c4vf,CVE-2025-53506,org.apache.tomcat:tomcat-coyote,2025-2026,True,osv_direct,jar_download_failed,3,1,11.0.8,11.0.9,0,,,,,,,30748.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-m2cm-222f-qw44,CVE-2026-27727,com.mchange:mchange-commons-java,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,2178.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h84g-69h7-mw6v,CVE-2026-55153,com.mchange:mchange-commons-java,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1560.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2fvj-hgj9-j2gr,CVE-2026-10050,org.eclipse.jetty:jetty-security,2025-2026,True,osv_direct,jar_download_failed,49,1,9.4.58.v20250814,9.4.63,0,,,,,,,15019.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-826p-4gcg-35vw,GHSA-826p-4gcg-35vw,org.geotools:gt-xsd-core,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,222.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w7x5-g22v-xqhr,CVE-2026-8384,org.eclipse.jetty:jetty-util,2025-2026,True,osv_direct,resolved,12,1,12.0.34,12.0.35,11,True,True,12.0.33,affected,12.0.36,resolved_with_pedigree,10970.8,synthesized 11 method signatures across 1 branch(es)
+GHSA-rf99-f9j2-gv3f,CVE-2026-40914,org.apache.artemis:artemis-stomp-protocol,2025-2026,True,osv_direct,resolved,10,1,2.53.0,2.54.0,9,True,True,2.52.0,affected,2.55.0,resolved_with_pedigree,19338.2,synthesized 9 method signatures across 1 branch(es)
+GHSA-rcqj-3fmp-5cqx,CVE-2025-30677,org.apache.pulsar:pulsar-io-kafka-connect-adaptor,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1262.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-46jf-c9vx-hh79,CVE-2026-46587,org.apache.camel:camel-couchbase,2025-2026,True,osv_direct,no_discriminative_signature,10,1,4.14.7,4.14.8,0,,,,,,,9715.3,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-xg8j-j6vp-6h5w,CVE-2024-51775,org.apache.zeppelin:zeppelin-shell,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1009.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5wxc-3jfw-w94p,CVE-2025-43790,com.liferay:com.liferay.object.service,2025-2026,True,osv_direct,resolved,1,1,1.0.196,1.0.197,1,True,True,1.0.195,affected,1.0.198,resolved_with_pedigree,18166.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-p9hg-wrmv-v8cp,CVE-2026-33004,org.jenkins-ci.plugins:loadninja,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1932.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5w86-c3rq-vjj7,CVE-2026-50011,io.netty:netty-codec-redis,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1705.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jhvj-f397-8w6q,CVE-2025-23366,org.jboss.hal:hal-console,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1292.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-36mm-w85j-3q2j,CVE-2026-54079,org.verapdf:validation-model,2025-2026,True,osv_direct,resolved,2,1,1.30.1,1.30.2,2,True,True,1.28.2,affected,1.30.3,resolved_with_pedigree,23173.8,synthesized 2 method signatures across 1 branch(es)
+GHSA-qr6x-62gq-4ccp,CVE-2025-23367,org.wildfly.core:wildfly-server,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,3976.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8rr6-2qw5-pc7r,CVE-2026-28338,net.sourceforge.pmd:pmd-core,2025-2026,True,osv_direct,resolved,17,1,7.21.0,7.22.0,17,True,True,7.20.0,affected,7.23.0,resolved_with_pedigree,37854.6,synthesized 17 method signatures across 1 branch(es)
+GHSA-443w-3rq3-5m5h,GHSA-443w-3rq3-5m5h,software.amazon.awssdk:cloudfront,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,219.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xfxp-ppx7-cqrp,CVE-2026-6857,org.apache.camel:camel-infinispan,2025-2026,True,osv_direct,resolved,2,1,4.19.0,4.20.0,2,True,True,4.18.3,resolved_with_pedigree,4.21.0,resolved_with_pedigree,8208.7,synthesized 2 method signatures across 1 branch(es)
+GHSA-2p5w-cvg5-gc5c,CVE-2026-0603,org.hibernate:hibernate-core,2025-2026,True,osv_direct,jar_download_failed,10,1,5.3.37.Final,5.3.38,0,,,,,,,82416.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-x939-7fq5-v9v6,CVE-2026-12986,fish.payara.distributions:payara,2025-2026,True,osv_direct,jar_download_failed,3,1,7.2026.5,7.2026.6,0,,,,,,,25706.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-jqvf-j3ww-r8c7,CVE-2026-55673,com.powsybl:powsybl-computation-local,2025-2026,True,osv_direct,resolved,5,1,7.2.1,7.2.2,5,True,True,7.2.0,affected,7.3.0-RC2,affected,5434.4,synthesized 5 method signatures across 1 branch(es)
+GHSA-8c26-xm99-53w7,CVE-2025-3602,com.liferay:com.liferay.portal.vulcan.impl,2025-2026,True,osv_direct,resolved,4,1,5.0.102,5.0.103,1,True,True,5.0.100,affected,5.0.104,resolved_with_pedigree,44969.1,synthesized 1 method signatures across 1 branch(es)
+GHSA-rpv3-6645-2vqc,CVE-2026-40047,org.apache.camel:camel-docling,2025-2026,True,osv_direct,resolved,6,1,4.18.2,4.18.3,6,True,True,4.18.0,affected,4.18.4,resolved_with_pedigree,6858.5,synthesized 6 method signatures across 1 branch(es)
+GHSA-93vm-mqpw-8wh3,GHSA-93vm-mqpw-8wh3,org.keycloak:keycloak-ldap-federation,2025-2026,True,osv_direct,resolved,10,1,26.4.5,26.4.6,9,True,True,26.4.4,affected,26.4.7,resolved_with_pedigree,32969.0,synthesized 9 method signatures across 1 branch(es)
+GHSA-88g3-pv3w-5wmr,CVE-2025-43775,com.liferay:com.liferay.client.extension.web,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,746.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-7xrh-hqfc-g7qr,CVE-2026-24281,org.apache.zookeeper:zookeeper,2025-2026,True,osv_direct,resolved,10,1,3.8.5,3.8.6,13,True,True,3.8.4,affected,3.8.7,resolved_with_pedigree,30616.5,synthesized 13 method signatures across 1 branch(es)
+GHSA-m5r8-w65q-8wjf,CVE-2026-71300,org.apache.camel:camel-atmosphere-websocket,2025-2026,True,osv_direct,jar_download_failed,9,1,4.14.8,4.14.9,0,,,,,,,58318.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-q672-hfc7-g833,CVE-2026-23906,org.apache.druid.extensions:druid-basic-security,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,4867.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3936-3gx6-49c4,CVE-2025-30474,org.apache.commons:commons-vfs2,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,16957.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cphf-4846-3xx9,CVE-2026-1002,io.vertx:vertx-core,2025-2026,True,osv_direct,jar_download_failed,1,1,4.5.23,4.5.24,0,,,,,,,34601.1,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-q62f-h9x2-gcqc,CVE-2026-41712,org.springframework.ai:spring-ai-client-chat,2025-2026,True,osv_direct,resolved,20,1,1.0.6,1.0.7,16,True,True,1.0.5,affected,1.0.8,resolved_with_pedigree,29883.1,synthesized 16 method signatures across 1 branch(es)
+GHSA-w794-rwp2-jc9m,CVE-2026-57292,org.jenkins-ci.plugins:gitee,2025-2026,True,osv_direct,jar_download_failed,4,1,1288.v18b_deb_c9069b_,1292.v2559f2f3f2c0,0,,,,,,,91372.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-5whc-4q84-fj73,CVE-2026-41717,org.springframework.data:spring-data-mongodb,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,7240.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-f7g3-2cg6-f5hj,CVE-2026-48204,org.apache.camel:camel-mongodb-gridfs,2025-2026,True,osv_direct,jar_download_failed,11,1,4.14.7,4.14.8,0,,,,,,,76865.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6w3v-mcfh-m3q7,CVE-2026-11986,org.keycloak:keycloak-rest-admin-ui-ext,2025-2026,True,osv_direct,resolved,1,1,26.6.4,26.7.0,1,True,True,26.6.3,affected,26.7.1,resolved_with_pedigree,32288.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-m4w9-hjfw-vwj4,GHSA-m4w9-hjfw-vwj4,org.http4k:http4k-core,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,31632.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-gv3v-2cpp-3pmq,CVE-2025-11537,org.keycloak:keycloak-quarkus-server,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,16252.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5pp7-m8x8-rc82,CVE-2025-43805,com.liferay:com.liferay.asset.display.page.service,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,10051.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-6fhj-vr9j-g45r,CVE-2025-64518,org.cyclonedx:cyclonedx-core-java,2025-2026,True,osv_direct,resolved,10,1,11.0.0,11.0.1,1,True,True,10.2.1,affected,12.0.0,resolved_with_pedigree,44674.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-r8w2-w357-9pjv,CVE-2025-64087,fr.opensagres.xdocreport:fr.opensagres.xdocreport.template.freemarker,2025-2026,True,osv_direct,resolved,1,1,2.1.0,2.2.0,1,True,True,,,,,22824.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-42wg-hm62-jcwg,CVE-2025-49124,org.apache.tomcat.embed:tomcat-embed-core,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,16469.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-pwf9-q62p-v7wc,CVE-2024-58103,com.squareup.wire:wire-runtime,2025-2026,True,osv_direct,no_discriminative_signature,22,1,5.1.0,5.2.0,0,,,,,,,17934.8,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-6533-fhr2-f38h,CVE-2025-62276,com.liferay:com.liferay.adaptive.media.web,2025-2026,True,osv_direct,jar_download_failed,1,1,5.0.51,5.0.52,0,,,,,,,78918.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-vrx2-mgr9-v67h,CVE-2024-45478,org.apache.ranger:ranger,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,8197.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-x863-p983-p4f7,CVE-2026-41855,org.springframework:spring-jms,2025-2026,True,osv_direct,no_version_pair,3,0,,,0,,,,,,,3338.3,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-qj64-jj84-w38j,CVE-2026-56091,org.apache.shiro:shiro-guice,2025-2026,True,osv_direct,resolved,2,1,3.0.0-alpha-1,3.0.0,2,True,True,2.2.1,affected,3.0.1,resolved_with_pedigree,8639.0,synthesized 2 method signatures across 1 branch(es)
+GHSA-mg83-c7gq-rv5c,CVE-2025-22228,org.springframework.security:spring-security-crypto,2025-2026,True,osv_direct,resolved,1,1,6.3.7,6.3.8,1,True,True,6.3.6,affected,6.3.9,resolved_with_pedigree,6923.6,synthesized 1 method signatures across 1 branch(es)
+GHSA-h5gm-rvw6-2xpx,CVE-2026-49434,org.apache.activemq:activemq-broker,2025-2026,True,osv_direct,resolved,9,1,5.19.7,5.19.8,10,True,True,5.19.6,affected,5.19.9,resolved_with_pedigree,6051.7,synthesized 10 method signatures across 1 branch(es)
+GHSA-65r4-943x-97jj,CVE-2026-75140,org.jsoup:jsoup,2025-2026,True,osv_direct,jar_download_failed,10,1,1.23.1,1.23.2,0,,,,,,,60635.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-3g6g-gq4r-xjm9,CVE-2026-35580,gov.nsa.emissary:emissary,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,35022.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-hj3h-r49w-34wh,CVE-2026-9674,org.jenkins-ci.plugins:jenkins-multijob-plugin,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,19645.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4q2v-9p7v-3v22,CVE-2025-22227,io.projectreactor.netty:reactor-netty-http,2025-2026,True,osv_direct,resolved,4,1,1.3.0-M4,1.3.0-M5,5,True,True,1.3.0-M3,affected,1.3.0-M6,resolved_with_pedigree,22179.1,synthesized 5 method signatures across 1 branch(es)
+GHSA-7jc7-g598-2p64,CVE-2025-65482,fr.opensagres.xdocreport:fr.opensagres.xdocreport.document,2025-2026,True,osv_direct,resolved,1,1,2.0.3,2.0.4,1,True,True,2.0.2,affected,2.0.6,resolved_with_pedigree,22019.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-vwjc-v7x7-cm6g,CVE-2026-67341,com.arcadedb:arcadedb-engine,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,14555.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6w48-2g9j-v9q5,CVE-2026-24713,org.apache.iotdb:iotdb-core,2025-2026,True,osv_direct,jar_download_failed,11,1,1.3.6,1.3.7,0,,,,,,,57790.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-vgwr-23fq-pr7g,CVE-2026-48047,org.xwiki.platform:xwiki-platform-webjars-api,2025-2026,True,osv_direct,no_version_pair,4,0,,,0,,,,,,,2003.7,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-jjwr-5cfh-7xwh,CVE-2025-53621,org.dspace:dspace-api,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,48331.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-pr33-38xx-6r26,CVE-2026-100725,org.http4k:http4k-core,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,20175.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-ccrc-5vp5-vp5j,CVE-2025-43804,com.liferay:com.liferay.portal.search,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,20146.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-v8hg-m323-jvjq,CVE-2025-67640,org.jenkins-ci.plugins:git-client,2025-2026,True,osv_direct,jar_download_failed,5,1,6.4.0,6.4.1,0,,,,,,,17536.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-qmch-v2q9-wg4p,CVE-2026-55773,com.cedarpolicy:cedar-java,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,8231.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-f2hp-qw27-8wfq,CVE-2026-35565,org.apache.storm:storm-webapp,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,19163.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vr35-jm2f-8wg2,CVE-2026-42797,org.apache.syncope.core:syncope-core-provisioning-api,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,16068.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jx4g-3xqm-62vh,CVE-2025-32950,io.jmix.localfs:jmix-localfs,2025-2026,True,osv_direct,no_version_pair,8,0,,,0,,,,,,,17535.9,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-5jh9-2h63-pw4q,CVE-2026-47695,cc.tweaked:cc-tweaked-1.21-core,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,6384.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rrmm-wq7q-h4v5,GHSA-rrmm-wq7q-h4v5,org.opensearch.plugin:opensearch-security,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1196.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-72hv-8253-57qq,CVE-2026-18401,tools.jackson.core:jackson-core,2025-2026,True,osv_direct,resolved,10,1,3.1.0-rc1,3.1.0,11,True,True,3.0.4,affected,3.1.1,resolved_with_pedigree,3049.0,synthesized 11 method signatures across 1 branch(es)
+GHSA-v66x-68f2-pxf5,CVE-2026-49831,org.dspace:dspace-api,2025-2026,False,ghsa_api,non_method_patch,0,0,,,0,,,,,,,10091.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-m5gv-vj3f-6v2p,CVE-2025-3586,com.liferay:com.liferay.object.service,2025-2026,True,osv_direct,resolved,2,1,1.0.95,1.0.96,2,True,True,1.0.93,affected,1.0.97,resolved_with_pedigree,32243.7,synthesized 2 method signatures across 1 branch(es)
+GHSA-f4v5-65jj-pcr2,CVE-2026-10051,org.eclipse.jetty:jetty-server,2025-2026,True,osv_direct,resolved,3,1,12.0.35,12.0.36,3,True,True,12.0.34,affected,12.0.37,resolved_with_pedigree,39420.0,synthesized 3 method signatures across 1 branch(es)
+GHSA-h7qf-qmf3-85qg,CVE-2025-52888,io.qameta.allure.plugins:xunit-xml-plugin,2025-2026,True,osv_direct,no_discriminative_signature,7,1,2.34.0,2.34.1,0,,,,,,,23870.4,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-vc2w-4v3p-2mqw,CVE-2026-22444,org.apache.solr:solr-core,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1397.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vhvx-8xgc-99wf,CVE-2025-53622,org.dspace:dspace-api,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,31000.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-vrpq-qp53-qv56,CVE-2025-4949,org.eclipse.jgit:org.eclipse.jgit,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,26084.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3653-68v6-rq57,CVE-2026-45367,ca.uhn.hapi.fhir:org.hl7.fhir.dstu2,2025-2026,False,nvd_api,jar_download_failed,22,1,6.9.6,6.9.7,0,,,,,,,97530.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-3gmf-p6r4-q8m6,CVE-2026-43975,org.apache.wicket:wicket-core,2025-2026,True,osv_direct,no_version_pair,4,0,,,0,,,,,,,1633.2,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-hrqm-qpw9-w8rv,CVE-2025-43816,com.liferay:com.liferay.portal.vulcan.impl,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1426.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rxjv-24xq-76wc,CVE-2026-102834,org.bytedeco:javacv,2025-2026,True,osv_direct,resolved,3,1,1.5.13,1.5.14,2,True,True,1.5.12,affected,,,5471.8,synthesized 2 method signatures across 1 branch(es)
+GHSA-hcx3-3q5c-r5v6,CVE-2026-24802,com.github.briandilley.jsonrpc4j:jsonrpc4j,2025-2026,True,osv_direct,jar_download_failed,1,1,1.6,1.7.0,0,,,,,,,42010.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-vr79-8m62-wh98,CVE-2026-34361,ca.uhn.hapi.fhir:org.hl7.fhir.validation,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1794.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-ghfh-p92w-j4mg,CVE-2024-52980,org.elasticsearch:elasticsearch-grok,2025-2026,True,osv_direct,jar_download_failed,3,1,8.15.0,8.15.1,0,,,,,,,82811.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-hjcp-jmpx-g3qm,CVE-2026-64607,org.apache.httpcomponents.client5:httpclient5,2025-2026,True,osv_direct,resolved,2,1,5.6.2,5.6.3,2,True,True,,,,,45993.5,synthesized 2 method signatures across 1 branch(es)
+GHSA-rxpj-7qvf-xv32,CVE-2026-34197,org.apache.activemq:activemq-broker,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,28275.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-w9fj-cfpg-grvv,CVE-2026-33871,io.netty:netty-codec-http2,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,20065.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-j548-68g5-9j7x,CVE-2026-52760,org.apache.activemq:apache-activemq,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,28512.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-v74w-7mr3-4qg3,CVE-2026-73507,io.netty:netty-codec-xml,2025-2026,True,osv_direct,no_discriminative_signature,47,1,4.2.15.Final,4.2.16.Final,0,,,,,,,4966.2,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-44f4-gvwj-6qg3,CVE-2026-22744,org.springframework.ai:spring-ai-redis-store,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,10054.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-wc96-39fc-566f,CVE-2026-56822,io.netty:netty-handler-ssl-ocsp,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,20054.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-wp5x-hrrw-6r4g,CVE-2026-57282,org.jenkins-ci.plugins:git-client,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,10080.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-pq2g-wx69-c263,CVE-2024-57699,net.minidev:json-smart,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,16003.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9q4x-fr4m-jp86,CVE-2025-27553,org.apache.commons:commons-vfs2,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,13080.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-v7h8-xhh6-gfj4,CVE-2026-78329,org.apache.camel:camel-undertow,2025-2026,True,osv_direct,resolved,1,1,4.14.8,4.14.9,1,True,True,4.14.7,affected,4.15.0,affected,5644.4,synthesized 1 method signatures across 1 branch(es)
+GHSA-r56g-q4p6-m3p6,CVE-2026-73247,io.kestra:kestra-core,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1456.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6v53-7c9g-w56r,CVE-2026-29062,tools.jackson.core:jackson-core,2025-2026,True,osv_direct,resolved,2,1,3.1.0-rc1,3.1.0,2,True,True,3.0.4,affected,3.1.1,resolved_with_pedigree,5821.2,synthesized 2 method signatures across 1 branch(es)
+GHSA-4vjp-327p-w4qv,CVE-2025-31722,org.jenkins-ci.plugins:templating-engine,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,721.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-9p7x-8c57-4pqv,CVE-2025-43786,com.liferay:com.liferay.portal.vulcan.impl,2025-2026,True,osv_direct,resolved,1,1,5.0.126,5.0.127,1,True,True,5.0.125,affected,5.0.129,resolved_with_pedigree,34488.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-94g8-xv23-7656,GHSA-94g8-xv23-7656,com.vaadin:vaadin-upload-flow,2025-2026,True,osv_direct,resolved,1,1,14.13.0,14.13.1,1,True,True,14.12.8,affected,14.13.2,resolved_with_pedigree,3344.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-93g4-m6xv-cmvr,CVE-2026-55772,com.cedarpolicy:cedar-java,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1349.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-67rj-pjg6-pq59,CVE-2025-68702,net.gleske:jervis,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,40.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-p953-3j66-hg45,CVE-2024-23953,org.apache.hive:hive-llap-common,2025-2026,True,osv_direct,resolved,1,1,4.0.0-beta-1,4.0.0,1,True,True,4.0.0-alpha-2,affected,4.0.1,resolved_with_pedigree,22208.2,synthesized 1 method signatures across 1 branch(es)
+GHSA-4cx2-fc23-5wg6,CVE-2025-8916,org.bouncycastle:bcpkix-jdk15on,2025-2026,True,osv_direct,jar_download_failed,2,1,1.70,1.79,0,,,,,,,21678.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-r7wm-3cxj-wff9,CVE-2026-68494,com.fasterxml.jackson.core:jackson-core,2025-2026,True,osv_direct,resolved,3,1,2.18.7,2.18.8,4,True,True,2.18.6,affected,2.18.9,resolved_with_pedigree,21304.4,synthesized 4 method signatures across 1 branch(es)
+GHSA-fhx5-2xqw-2cgm,CVE-2026-119210,org.mariadb.jdbc:mariadb-java-client,2025-2026,True,osv_direct,resolved,3,1,3.3.6,3.3.7,3,True,True,3.3.5,affected,3.4.0,affected,4210.2,synthesized 3 method signatures across 1 branch(es)
+GHSA-mcr4-qmvw-px4g,CVE-2026-106451,at.yawk.lz4:lz4-java,2025-2026,True,osv_direct,resolved,3,1,1.11.3,1.11.4,3,True,True,1.11.2,affected,1.12.0,resolved_with_pedigree,3517.3,synthesized 3 method signatures across 1 branch(es)
+GHSA-hw43-fcmm-3m5g,CVE-2025-27508,gov.nsa.emissary:emissary,2025-2026,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1838.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-mmxm-8w33-wc4h,CVE-2025-5115,org.eclipse.jetty.http2:http2-common,2025-2026,True,osv_direct,jar_download_failed,8,1,9.4.57.v20241219,9.4.58,0,,,,,,,27588.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-rgvh-4m82-fvjq,CVE-2025-62782,de.themoep:inventorygui,2025-2026,True,osv_direct,no_version_pair,1,0,,,0,,,,,,,3611.6,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-9wm7-8qf3-9v98,CVE-2026-48923,com.rapid7:jenkinsci-appspider-plugin,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1777.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-63c8-m9m2-cvr3,CVE-2026-40978,org.springframework.ai:spring-ai-azure-cosmos-db-store,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,1634.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-582q-v28r-7cxr,CVE-2026-46487,org.geonetwork-opensource:geonetwork,2025-2026,False,,no_fix_commit,0,0,,,0,,,,,,,15731.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-45vg-2v73-vm62,CVE-2015-0201,org.springframework:spring-core,<=2021,True,osv_direct,jar_download_failed,4,1,4.1.4.RELEASE,4.1.5,0,,,,,,,39833.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-gvxv-5fp2-358q,CVE-2019-10753,com.diffplug.spotless:spotless-eclipse-wtp,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,6428.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-77hp-pfxw-4w63,CVE-2018-1000822,org.codelibs.fess:fess,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1461.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-wg5w-vv93-3f7w,CVE-2018-11799,org.apache.oozie:oozie-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1569.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3w6p-8f82-gw8r,GHSA-3w6p-8f82-gw8r,ru.yandex.clickhouse:clickhouse-jdbc-bridge,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,701.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mfwh-gqx8-c787,CVE-2019-10088,org.apache.tika:tika-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1449.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xgc9-9w4v-h33h,CVE-2018-1321,org.apache.syncope:syncope-core,<=2021,True,osv_direct,jar_download_failed,14,1,1.2.10,1.2.11,0,,,,,,,43418.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-hvv8-336g-rx3m,CVE-2021-21342,com.thoughtworks.xstream:xstream,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1691.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6v7p-v754-j89v,CVE-2020-6858,com.hotels.styx:styx-api,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,22137.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qcj6-jqrg-4wp2,CVE-2021-43466,org.thymeleaf:thymeleaf-spring5,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,22724.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-wcm2-9c89-wmfm,CVE-2010-5312,org.webjars.npm:jquery-ui,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,5641.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-wg37-7mrv-cfwm,CVE-2019-0187,org.apache.jmeter:ApacheJMeter,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,2568.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-v585-23hc-c647,CVE-2020-36186,com.fasterxml.jackson.core:jackson-databind,<=2021,True,osv_direct,jar_download_failed,1,1,2.9.10.7,2.9.10.8,0,,,,,,,32918.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-xpmx-h7xq-xffh,CVE-2020-15170,com.ctrip.framework.apollo:apollo-core,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,6693.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-rhq2-2574-78mc,CVE-2018-17297,cn.hutool:hutool-parent,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1427.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-m6x4-97wx-4q27,CVE-2020-36184,com.fasterxml.jackson.core:jackson-databind,<=2021,True,osv_direct,resolved,1,1,2.9.10.7,2.9.10.8,1,True,True,2.9.10.6,affected,2.10.0,in_triage,3114.1,synthesized 1 method signatures across 1 branch(es)
+GHSA-94g7-hpv8-h9qm,GHSA-94g7-hpv8-h9qm,com.splunk.logging:splunk-library-javalogging,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,737.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-945q-ch46-pchg,CVE-2021-22095,org.springframework.amqp:spring-amqp,<=2021,True,osv_direct,jar_download_failed,3,1,2.2.19.RELEASE,2.2.20,0,,,,,,,10901.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-h8q5-g2cj-qr5h,CVE-2018-11796,org.apache.tika:tika-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,8616.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-j8wc-gxx9-82hx,CVE-2021-40690,org.apache.santuario:xmlsec,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,6548.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-j7qv-pgf6-hvh4,CVE-2021-41183,org.webjars.npm:jquery-ui,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,6172.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-6v7w-535j-rq5m,CVE-2015-3192,org.springframework:spring-web,<=2021,True,osv_direct,jar_download_failed,1,1,3.2.13.RELEASE,3.2.14,0,,,,,,,37826.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-9p5g-vg43-mj5r,CVE-2021-36749,org.apache.druid:druid-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,7576.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3rhm-67j6-42jq,CVE-2017-18239,com.jason-goodwin:authentikat-jwt_2.12,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1580.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-fvm3-cfvj-gxqq,CVE-2016-3092,commons-fileupload:commons-fileupload,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1563.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-535v-4x9q-446c,CVE-2019-0212,org.apache.hbase:hbase,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1454.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hw7r-qrhp-5pff,GHSA-hw7r-qrhp-5pff,com.vaadin:vaadin-bom,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,635.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-q7fr-vqhq-v5xr,CVE-2021-26118,org.apache.activemq:artemis-openwire-protocol,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,20650.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-jc7r-v6fg-2gpf,CVE-2018-8039,org.apache.cxf:cxf-rt-transports-http,<=2021,True,osv_direct,resolved,3,1,3.2.4,3.2.5,3,True,True,,,,,110649.7,synthesized 3 method signatures across 1 branch(es)
+GHSA-rhh9-cm65-3w54,CVE-2018-11765,org.apache.hadoop:hadoop-main,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,18567.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vpfp-5gwq-g533,CVE-2021-37580,org.apache.shenyu:shenyu-admin,<=2021,True,osv_direct,resolved,12,1,2.4.0,2.4.1,12,True,True,,,2.4.2,resolved_with_pedigree,71274.0,synthesized 12 method signatures across 1 branch(es)
+GHSA-r34r-f84j-5x4x,CVE-2017-7678,org.apache.spark:spark-core_2.11,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,7670.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xhv5-w9c5-2r2w,CVE-2021-21294,org.http4s:http4s-blaze-server_2.12,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1131.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-ccjp-w723-2jf2,CVE-2015-3271,org.apache.tika:tika-server,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1593.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-j239-4gqg-5j54,CVE-2017-1000486,org.primefaces:primefaces,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1455.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-94jq-q5v2-76wj,CVE-2021-40828,software.amazon.awssdk.iotdevicesdk:aws-iot-device-sdk,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,31218.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-7rpj-hg47-cx62,CVE-2021-23463,com.h2database:h2,<=2021,True,osv_direct,resolved,3,1,1.4.200,2.0.202,3,True,True,,,,,60250.6,synthesized 3 method signatures across 1 branch(es)
+GHSA-rf7q-xqm3-6923,CVE-2016-5395,org.apache.ranger:ranger,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,13298.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vvjc-q5vr-52q6,CVE-2016-8749,org.apache.camel:camel-jackson,<=2021,True,osv_direct,resolved,3,1,2.16.4,2.16.5,1,True,True,2.16.3,affected,2.17.0,affected,35868.4,synthesized 1 method signatures across 1 branch(es)
+GHSA-wc73-w5r9-x9pc,CVE-2020-29204,com.xuxueli:xxl-job-core,<=2021,True,osv_direct,no_discriminative_signature,2,1,2.2.0,2.3.0,0,,,,,,,499.2,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-7c2r-3jqf-c9rw,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,16266.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-8h56-v53h-5hhj,CVE-2020-10204,org.sonatype.nexus:nexus-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,6738.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-33xh-xch9-p6hj,CVE-2021-39233,org.apache.ozone:ozone-main,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,3461.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xw4p-crpj-vjx2,CVE-2021-39152,com.thoughtworks.xstream:xstream,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,3299.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p8jx-x2vw-wm33,CVE-2018-1331,org.apache.storm:storm-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1543.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h6rp-8v4j-hwph,CVE-2014-0003,org.apache.camel:camel-core,<=2021,True,osv_direct,resolved,1,1,2.11.3,2.11.4,1,True,True,2.11.2,affected,2.12.0,affected,24982.9,synthesized 1 method signatures across 1 branch(es)
+GHSA-2363-cqg2-863c,CVE-2021-33813,org.jdom:jdom2,<=2021,True,osv_direct,no_discriminative_signature,1,1,2.0.6,2.0.6.1,0,,,,,,,23007.9,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-54mg-vgrp-mwx9,CVE-2019-11808,io.ratpack:ratpack-session,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,20199.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-4qw8-pgpr-p9mq,CVE-2019-10095,org.apache.zeppelin:zeppelin,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,21425.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cpcr-74q9-74gp,CVE-2021-26074,com.atlassian.connect:atlassian-connect-spring-boot-starter,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1693.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-f263-c949-w85g,CVE-2020-7692,com.google.oauth-client:google-oauth-client,<=2021,True,osv_direct,resolved,17,1,1.30.6,1.31.0,14,True,True,1.30.5,affected,1.31.1,resolved_with_pedigree,8448.4,synthesized 14 method signatures across 1 branch(es)
+GHSA-7mg4-w3w5-x5pc,CVE-2020-7709,org.webjars.npm:json-pointer,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1037.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-99px-7724-484v,CVE-2021-40146,org.apache.any23:apache-any23,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,5676.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h436-432x-8fvx,CVE-2018-1324,org.apache.commons:commons-compress,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2064.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-8rf5-92jh-3vc9,CVE-2021-23900,com.mikesamuel:json-sanitizer,<=2021,True,osv_direct,resolved,10,1,1.2.1,1.2.2,7,True,True,1.2.0,affected,1.2.3,resolved_with_pedigree,6818.0,synthesized 7 method signatures across 1 branch(es)
+GHSA-hwvm-vfw8-93mw,GHSA-hwvm-vfw8-93mw,org.odpi.egeria:egeria-connector-xtdb,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2550.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-8p83-68cw-943f,CVE-2017-7686,org.apache.ignite:ignite-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1611.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-p7jq-v8jp-j424,CVE-2021-31406,com.vaadin:flow-server,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1091.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-c332-w4jm-55wv,CVE-2021-31409,com.vaadin:vaadin-compatibility-server,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,18087.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-7vx9-xjhr-rw6h,CVE-2019-10241,org.eclipse.jetty:jetty-server,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,13876.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-24wf-7vf2-pv59,CVE-2021-29620,com.epam.reportportal:service-api,<=2021,True,osv_direct,jar_download_failed,1,1,5.3.5,5.4.0,0,,,,,,,18743.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6c3j-c64m-qhgq,CVE-2019-11358,org.webjars.npm:jquery,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,8124.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-v3vf-2r98-xw8w,CVE-2018-1322,org.apache.syncope:syncope-core,<=2021,True,osv_direct,jar_download_failed,4,1,1.2.10,1.2.11,0,,,,,,,5174.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-g5m7-57ph-j6p8,CVE-2019-5475,org.sonatype.nexus.plugins:nexus-yum-repository-plugin,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1543.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2q8x-2p7f-574v,CVE-2021-39153,com.thoughtworks.xstream:xstream,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1379.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6vqp-h455-42mr,CVE-2021-27906,org.apache.pdfbox:pdfbox,<=2021,True,osv_direct,resolved,1,1,2.0.22,2.0.23,2,False,True,2.0.21,in_triage,2.0.24,resolved_with_pedigree,3254.5,synthesized 2 method signatures across 1 branch(es)
+GHSA-hp5r-mhgp-56c9,CVE-2019-10078,org.apache.jspwiki:jspwiki-war,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1419.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-q2xp-75m7-gv52,CVE-2019-10648,net.sf.robocode:robocode.host,<=2021,True,osv_direct,no_version_pair,4,0,,,0,,,,,,,3567.1,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-2x6r-7427-95cm,CVE-2020-11972,org.apache.camel:camel-rabbitmq,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1471.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5vcm-3xc3-w7x3,CVE-2021-41084,org.http4s:http4s-client_2.12,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1294.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-63qc-p2x4-9fgf,CVE-2019-11777,org.eclipse.paho:org.eclipse.paho.client.mqttv3,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1730.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-gg9m-fj3v-r58c,CVE-2017-9805,org.apache.struts:struts2-rest-plugin,<=2021,True,osv_direct,resolved,10,1,2.3.33,2.3.34,11,True,True,2.3.32,affected,2.3.35,resolved_with_pedigree,41615.2,synthesized 11 method signatures across 1 branch(es)
+GHSA-5679-7qrc-5m7j,CVE-2020-11009,org.rundeck:rundeck,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,3815.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rrvx-pwf8-p59p,CVE-2016-1000343,org.bouncycastle:bcprov-jdk14,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,20308.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-h4m4-pgp4-whgm,CVE-2021-32731,org.xwiki.platform:xwiki-platform-web,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,8692.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-x64g-4xx9-fh6x,CVE-2020-7226,org.cryptacular:cryptacular,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1698.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-xx65-cc7g-9pfp,CVE-2018-1196,org.springframework.boot:spring-boot,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,16259.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-37pw-qw47-4jxm,CVE-2018-8029,org.apache.hadoop:hadoop-main,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,16122.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rp4x-wxqv-cf9m,CVE-2019-25027,com.vaadin:flow-server,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,6103.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-c538-924g-99q4,CVE-2017-12619,org.apache.zeppelin:zeppelin,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,988.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-3hrc-f439-727g,CVE-2015-0263,org.apache.camel:camel-core,<=2021,True,osv_direct,resolved,1,1,2.13.3,2.13.4,1,True,True,2.13.2,in_triage,2.14.0,in_triage,10966.2,synthesized 1 method signatures across 1 branch(es)
+GHSA-jvpp-hxjj-5ccc,CVE-2015-7559,org.apache.activemq:activemq-client,<=2021,True,osv_direct,resolved,2,1,5.14.4,5.14.5,1,True,True,5.14.3,affected,5.15.0,in_triage,9223.1,synthesized 1 method signatures across 1 branch(es)
+GHSA-7hmh-8gwv-mfvq,CVE-2020-1937,org.apache.kylin:kylin-server-base,<=2021,True,osv_direct,resolved,5,1,2.6.4,2.6.5,5,True,True,2.6.3,affected,2.6.6,resolved_with_pedigree,8509.5,synthesized 5 method signatures across 1 branch(es)
+GHSA-hx83-rpqf-m267,CVE-2018-11768,org.apache.hadoop:hadoop-main,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,965.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h79p-32mx-fjj9,CVE-2020-11973,org.apache.camel:camel-netty,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1231.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-chp4-rv79-68j3,CVE-2018-1295,org.apache.ignite:ignite-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,879.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5v34-g2px-j4fw,CVE-2021-36374,org.apache.ant:ant,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,937.9,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-92wj-x78c-m4fx,CVE-2018-11788,org.apache.karaf.specs:org.apache.karaf.specs.java.xml,<=2021,True,osv_direct,resolved,7,1,4.2.1,4.2.2,4,True,True,4.2.0,affected,4.2.3,resolved_with_pedigree,27724.2,synthesized 4 method signatures across 1 branch(es)
+GHSA-rrvg-2c69-p9rf,CVE-2021-21652,org.jenkins-ci.plugins:xray-connector,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,943.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4mv7-cq75-3qjm,CVE-2015-7940,org.bouncycastle:bcprov-jdk15,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,924.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-h4x4-5qp2-wp46,CVE-2018-1000873,com.fasterxml.jackson.datatype:jackson-datatype-jsr310,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,5421.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-4c32-xmgj-2g98,CVE-2016-2175,org.apache.pdfbox:pdfbox,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,5027.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c738-77x8-wmq5,CVE-2020-14340,org.jboss.xnio:xnio-nio,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,5202.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7v35-qwwj-p98g,CVE-2019-9843,com.diffplug.spotless:spotless-plugin-gradle,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,4944.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-338v-3958-8v8r,CVE-2014-8122,org.jboss.weld:weld-core-bom,<=2021,True,osv_direct,jar_download_failed,1,1,2.2.7.Final,2.2.8,0,,,,,,,8142.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-793h-6f7r-6qvm,CVE-2021-26920,org.apache.druid:druid-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,4442.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-hvwm-2624-rp9x,CVE-2018-8006,org.apache.activemq:activemq-web-console,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,2310.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-3h68-wvv6-8r5h,CVE-2020-1940,org.apache.jackrabbit:oak-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1037.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-ffjh-fjgg-mfpq,CVE-2017-7677,org.apache.ranger:ranger,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1045.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-vmqm-g3vh-847m,CVE-2012-0881,xerces:xercesImpl,<=2021,True,osv_direct,resolved,47,1,2.11.0,2.12.0,50,True,True,2.10.0,affected,2.12.1,resolved_with_pedigree,63828.9,synthesized 50 method signatures across 1 branch(es)
+GHSA-hc33-32vw-rpp9,CVE-2021-29485,io.ratpack:ratpack-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1011.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cf8j-64h9-6q58,CVE-2020-12480,com.typesafe.play:play_2.12,<=2021,True,osv_direct,no_discriminative_signature,1,1,2.7.4,2.7.5,0,,,,,,,18107.8,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-3wc8-659g-r88q,CVE-2019-3774,org.springframework.batch:spring-batch-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,911.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-9qcf-c26r-x5rf,CVE-2019-13990,org.quartz-scheduler:quartz,<=2021,True,osv_direct,resolved,1,1,2.3.1,2.3.2,1,True,True,,,,,60437.5,synthesized 1 method signatures across 1 branch(es)
+GHSA-jpcm-4485-69p7,CVE-2021-21361,com.bmuschko:gradle-vagrant-plugin,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1412.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-6x3v-rw2q-9gx7,CVE-2019-10158,org.infinispan:infinispan-core,<=2021,True,osv_direct,no_discriminative_signature,5,1,9.4.14.Final,9.4.15.Final,0,,,,,,,48970.7,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-jxm5-5xcw-h57q,CVE-2018-1000823,org.exist-db:exist-core,<=2021,True,osv_direct,no_discriminative_signature,11,1,5.0.0,5.1.0,0,,,,,,,14219.0,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-2g9q-chq2-w8qw,CVE-2017-12625,org.apache.hive:hive,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1914.5,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-36hp-jr8h-556f,CVE-2021-29441,com.alibaba.nacos:nacos-common,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,9226.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-vgvf-9jh3-fg75,CVE-2017-1000207,io.swagger:swagger-parser,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,20136.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-cfw5-v7cw-69cw,CVE-2018-1337,org.apache.directory.api:apache-ldap-api,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1576.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-7rp6-w7mg-h8rw,CVE-2021-39239,org.apache.jena:jena-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,9782.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-q39c-5vh5-vw2p,CVE-2020-27178,org.apereo.cas:cas-server-webapp,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,9251.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2mxr-89gf-rc4v,CVE-2020-5289,com.yahoo.elide:elide-core,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1316.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-4mq5-mj59-qq9c,CVE-2019-10093,org.apache.tika:tika-parsers,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,8571.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-gv3v-92v6-m48j,CVE-2020-7622,io.jooby:jooby-netty,<=2021,True,osv_direct,resolved,1,1,2.2.0,2.2.1,1,True,True,,,,,27333.6,synthesized 1 method signatures across 1 branch(es)
+GHSA-mvr2-9pj6-7w5j,CVE-2018-10237,com.google.guava:guava,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1693.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c99r-67x4-whj6,CVE-2021-33604,com.vaadin:vaadin-bom,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1074.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-wmfg-55f9-j8hq,CVE-2020-26282,com.browserup:browserup-proxy,<=2021,True,osv_direct,jar_download_failed,7,1,2.1.1,2.1.2,0,,,,,,,26099.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-j8g6-2wh7-6439,CVE-2016-6809,org.apache.tika:tika-core,<=2021,True,osv_direct,no_discriminative_signature,1,1,1.13,1.14,0,,,,,,,19189.0,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-743r-5g92-5vgf,CVE-2021-40829,software.amazon.awssdk.iotdevicesdk:aws-iot-device-sdk,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,16225.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-cc94-3v9c-7rm8,CVE-2020-1941,org.apache.activemq:activemq-web-console,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,26159.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-6mcm-j9cj-3vc3,CVE-2021-41973,org.apache.mina:mina-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,5204.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-c4rh-4376-gff4,CVE-2021-40830,software.amazon.awssdk.iotdevicesdk:aws-iot-device-sdk,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,23229.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-c43q-5hpj-4crv,CVE-2021-28168,org.glassfish.jersey.core:jersey-common,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1219.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-gx3f-hq7p-8fxv,CVE-2021-22053,org.springframework.cloud:spring-cloud-netflix-hystrix-dashboard,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1108.1,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-523c-xh4g-mh5m,CVE-2017-12626,org.apache.poi:poi,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,983.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-2pqj-h3vj-pqgw,CVE-2012-6708,org.webjars.npm:jquery,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,803.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-2wr2-8qjq-gh55,CVE-2021-23264,org.craftercms:crafter-search,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,1285.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-fh63-4r66-jc7v,CVE-2020-13959,org.apache.velocity.tools:velocity-tools-parent,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1024.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-gq28-h5vg-8prx,CVE-2021-22112,org.springframework.security:spring-security-bom,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1044.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-jmf4-pq78-f8vj,CVE-2018-1314,org.apache.hive:hive-jdbc,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,938.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-4x25-f45x-grv5,CVE-2021-33900,org.apache.directory.studio:org.apache.directory.studio.parent,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1005.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-42f2-f9vc-6365,CVE-2019-12423,org.apache.cxf:apache-cxf,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1209.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-mj8x-cpr8-x39h,CVE-2021-27850,org.apache.tapestry:tapestry-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1142.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-q7pf-qr96-2vq5,CVE-2017-1000208,io.swagger:swagger-codegen,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1677.7,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-qwfw-gxx2-mmv2,CVE-2020-13925,org.apache.kylin:kylin-server-base,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,13276.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-6fvx-r7hx-3vh6,CVE-2018-15531,net.bull.javamelody:javamelody-core,<=2021,True,osv_direct,resolved,1,1,1.73.1,1.74.0,1,True,True,1.73.0,affected,1.75.0,resolved_with_pedigree,12862.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-ff84-84q5-fq4f,CVE-2021-39232,org.apache.ozone:ozone-main,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,4899.2,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xwgq-pcqx-hpmv,CVE-2019-19703,io.ktor:ktor-client-core,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,621.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5phw-3jrp-3vj8,CVE-2021-27905,org.apache.solr:solr-parent,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,3683.3,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-5mh9-r3rr-9597,CVE-2020-5529,net.sourceforge.htmlunit:htmlunit,<=2021,True,osv_direct,non_method_patch,0,0,,,0,,,,,,,567.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-gf2v-9hp6-44qg,CVE-2016-3083,org.apache.hive:hive,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,2728.4,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-xxfh-x98p-j8fr,GHSA-xxfh-x98p-j8fr,org.ops4j.pax.logging:pax-logging-log4j2,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,951.0,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-v4qh-6367-4cx2,CVE-2020-1925,org.apache.olingo:odata-client-core,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,976.8,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-chj8-5xgw-wcvj,CVE-2016-8750,org.apache.karaf:apache-karaf,<=2021,False,,no_fix_commit,0,0,,,0,,,,,,,1120.6,"no commit/PR reference in OSV, GHSA, or NVD"
+GHSA-rmm5-g63h-m6g9,CVE-2018-20059,ro.pippo:pippo-core,<=2021,True,osv_direct,no_discriminative_signature,1,1,1.11.0,1.12.0,0,,,,,,,2984.6,touched methods had identical bytecode across downloaded boundary JARs

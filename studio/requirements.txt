@@ -3,3 +3,5 @@ uvicorn==0.55.0
 python-multipart==0.0.34
 jsonschema==4.26.0
 packageurl-python==0.17.6
+tree-sitter>=0.23.0
+tree-sitter-java>=0.23.0

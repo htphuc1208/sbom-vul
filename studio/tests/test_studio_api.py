@@ -1,4 +1,4 @@
-"""End-to-end integration tests for SBOM Studio v2 (upload -> recover -> VEX -> multi-scanner -> export)."""
+"""Integration tests for the Studio recovery, review, scanner, and export flows."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from sbom_recovery.outer_identity import OuterIdentity
 from studio import domain, recovery, server
 
 
@@ -17,18 +18,50 @@ class StudioApiIntegrationTests(unittest.TestCase):
         body = server.config()
         self.assertEqual(body["application"], "SBOM Studio")
         self.assertEqual(body["schema"], 2)
+        self.assertEqual(body["core_version"], "v5.1.2")
+        self.assertEqual(body["jar_matcher"], "Origin-Aware v5")
         self.assertIn("P4_representative_vex", body["emission_policies"])
         self.assertIn("trivy", body["scanners"])
         self.assertIn("grype", body["scanners"])
 
         suites = server.list_research_suites()
         ids = {s["id"] for s in suites["suites"]}
+        self.assertIn("census-v51", ids)
+        self.assertIn("vul4j-sota", ids)
+        self.assertIn("blind-v5", ids)
         self.assertIn("pilot-ablation", ids)
         self.assertIn("heldout-e2e", ids)
         self.assertIn("real-e2e", ids)
 
         ab = server.get_research_suite("pilot-ablation")
         self.assertIn("unshade_osv_only", ab["data"])
+        c51 = server.get_research_suite("census-v51")
+        self.assertIn("study4", c51["data"])
+        v4j = server.get_research_suite("vul4j-sota")
+        self.assertIn("summary_by_condition", v4j["data"])
+
+    def test_automatic_review_requires_corroboration_for_bytecode_versions(self):
+        fingerprint = recovery.evidence("Bytecode (Pure-Python Norm + Origin-Aware)", "Class fingerprints match")
+        checksum = recovery.evidence("SHA-256 tham chiếu", "Exact JAR match")
+        sbom = recovery.evidence("SBOM", "Version from PURL")
+        cases = [
+            ("fingerprint only", [fingerprint], OuterIdentity(), "unconfirmed", False),
+            ("metadata match", [fingerprint], OuterIdentity(dependencies_coords=["example:lib:2.0"]), "confirmed", True),
+            ("metadata conflict", [fingerprint], OuterIdentity(dependencies_coords=["example:lib:1.0"]), "conflict", False),
+            ("multiple declarations", [fingerprint], OuterIdentity(pom_properties=["example:lib:1.0", "example:lib:2.0"]), "conflict", False),
+            ("whole JAR match", [fingerprint, checksum], OuterIdentity(), "confirmed", True),
+            ("SBOM-only correction", [sbom], None, None, True),
+        ]
+        for name, sources, outer, version_check, auto in cases:
+            with self.subTest(name=name):
+                candidate = recovery.candidate("example", "lib", "2.0", "high", sources)
+                proposal = {"id": "candidate", "candidates": [candidate]}
+                recovery.annotate_version_checks([proposal], outer)
+                self.assertEqual(candidate.get("version_check", {}).get("status"), version_check)
+                decisions, events = {}, []
+                server.automatic({"proposals": [proposal]}, decisions, events)
+                self.assertEqual(bool(decisions), auto)
+                self.assertEqual(len(events), int(auto))
 
     def test_artifact_only_debian_backport_end_to_end_exports_valid_cdx_and_vex(self):
         # Real Debian backport JAR from held-out (q28.jar = jackson-databind 2.12.1-1+deb11u1)
@@ -198,6 +231,9 @@ class StudioApiIntegrationTests(unittest.TestCase):
                 p1 = server.prepare(row1)
                 d1, e1 = {}, []
                 server.automatic(p1, d1, e1)
+                accepted = {d["candidate"]["key"]: d["candidate"]["version"] for d in d1.values()}
+                self.assertEqual(accepted["io.netty:netty-codec-http2"], "4.1.100.Final")
+                self.assertNotEqual(accepted.get("io.netty:netty-codec-xml"), "4.2.15.Final")
                 server.evaluate(p1, d1, snapshot, config=cfg_jar)
                 with server.db(write=True) as conn:
                     conn.execute(

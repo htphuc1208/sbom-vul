@@ -18,16 +18,25 @@ from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import sys
+import tempfile
 import time
 from pathlib import Path
 from typing import Any
 
 from .bytecode import analyze_jar
+from .container import extract_java_archives
 from .emitter import emit_bundle, emit_sarif
-from .matcher import RecoveredComponent, ReferenceEntry, ReferenceIndex
+from .matcher import RecoveredComponent, ReferenceEntry, ReferenceIndex, SQLiteReferenceIndex, extract_jar_provenance_full
 from .method_evidence import BytecodeMethodEvidenceProvider, VexEvidence
-from .ondemand import OSVCatalog, OnDemandMethodVerifier, _download_maven_jar, select_boundary_version_pair
+from .ondemand import (
+    OSVCatalog,
+    OnDemandMethodVerifier,
+    _download_maven_jar,
+    advisory_affects_version,
+    select_boundary_version_pair,
+)
 from .outer_identity import inspect_outer_identity
 from .reachability import analyze_reachability
 from .scanners import GrypeAdapter, OSVScannerAdapter, TrivyAdapter, _purl_ga_ver
@@ -35,6 +44,13 @@ from .scanners import GrypeAdapter, OSVScannerAdapter, TrivyAdapter, _purl_ga_ve
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RUNTIME = DEFAULT_ROOT / ".studio-data" / "runtime"
 DEFAULT_CACHE = Path.home() / ".cache" / "sbom-proof"
+
+
+def _default_watchlist() -> Path:
+    prod = DEFAULT_RUNTIME / "references" / "norm_watchlist_prod.db"
+    if prod.is_file():
+        return prod
+    return DEFAULT_RUNTIME / "references" / "norm_watchlist.db"
 
 
 def _default_osv_zip() -> Path | None:
@@ -333,10 +349,28 @@ def cmd_hunt(args: argparse.Namespace) -> int:
             f"Watchlist DB not found: {db_path}. Build one first with `sbom-proof build-watchlist --out {db_path}`."
         )
 
+    matcher_mode = getattr(args, "matcher", "origin")
     t_load = time.perf_counter()
-    index = ReferenceIndex.load_sqlite(db_path)
+    disk_index: SQLiteReferenceIndex | None = None
+    ram_index: ReferenceIndex | None = None
+    if matcher_mode == "origin":
+        try:
+            disk_index = ReferenceIndex.open_sqlite(db_path)
+            n_refs = len(disk_index.refs)
+            n_gas = len(disk_index.ga_tokens)
+            backend_lbl = "disk-btree-v2"
+        except ValueError:
+            ram_index = ReferenceIndex.load_sqlite(db_path)
+            n_refs = len(ram_index.entries)
+            n_gas = len(ram_index.by_ga)
+            backend_lbl = "ram-v1-compat"
+    else:
+        ram_index = ReferenceIndex.load_sqlite(db_path)
+        n_refs = len(ram_index.entries)
+        n_gas = len(ram_index.by_ga)
+        backend_lbl = "ram-heuristic-v3"
     load_ms = (time.perf_counter() - t_load) * 1000.0
-    print(f"[hunt] loaded watchlist {db_path.name} ({len(index.entries)} refs, {len(index.by_ga)} GAs) in {load_ms:.0f}ms")
+    print(f"[hunt] loaded watchlist {db_path.name} ({n_refs} refs, {n_gas} GAs, {matcher_mode}/{backend_lbl}) in {load_ms:.1f}ms")
 
     seed_forms = Path(args.seed_forms) if args.seed_forms else _default_seed_forms()
     provider = BytecodeMethodEvidenceProvider.from_json(seed_forms) if (seed_forms and seed_forms.is_file()) else BytecodeMethodEvidenceProvider({})
@@ -346,44 +380,54 @@ def cmd_hunt(args: argparse.Namespace) -> int:
     hunt_rows: list[dict[str, Any]] = []
     first_outer = None
 
-    for jp in jars:
-        t0 = time.perf_counter()
-        outer = inspect_outer_identity(jp, allow_checksum_lookup=False, inspect_nested=True)
-        if first_outer is None:
-            first_outer = outer
-        prof = analyze_jar(jp, inspect_nested=True, collect_calls=not args.no_reachability, keep_classes=not args.no_reachability)
-        recovered = index.match_scoped_origin5(prof.norm_hashes, query_hash_to_names=prof.hash_to_names)
-        meta_gas = {":".join(g.split(":")[:2]) for g in outer.pom_properties}
+    try:
+        for jp in jars:
+            t0 = time.perf_counter()
+            outer = inspect_outer_identity(jp, allow_checksum_lookup=False, inspect_nested=True)
+            if first_outer is None:
+                first_outer = outer
+            prof = analyze_jar(jp, inspect_nested=True, collect_calls=not args.no_reachability, keep_classes=not args.no_reachability)
+            if disk_index is not None:
+                recovered = disk_index.match_origin_aware(prof.informative_hashes, query_hash_to_names=prof.hash_to_names)
+            elif matcher_mode == "origin" and ram_index is not None:
+                recovered = ram_index.match_origin_aware(prof.informative_hashes, query_hash_to_names=prof.hash_to_names)
+            else:
+                assert ram_index is not None
+                recovered = ram_index.match_scoped_origin5(prof.norm_hashes, query_hash_to_names=prof.hash_to_names)
+            meta_gas = {":".join(g.split(":")[:2]) for g in outer.pom_properties}
 
-        for comp in recovered:
-            is_hidden = comp.ga not in meta_gas
-            evs = provider.evaluate(
-                jp, comp.ga,
-                declared_affected=None,
-                norm_class_hashes=prof.norm_hashes,
-                allow_class_absence_clear=True,
-                jar_obfuscated=prof.obfuscated,
-            )
-            for ev in evs:
-                if not args.no_reachability:
-                    form = next((f for f in provider.forms_by_ga.get(comp.ga, []) if f.cve == ev.cve), None)
-                    if form:
-                        rr = analyze_reachability(jp, form.touched_methods, outer=outer, profile=prof)
-                        ev.reachability = rr.status
-                        ev.call_chain = rr.call_chain
-                all_vex.append(ev)
-            all_comps.append(comp)
-            hunt_rows.append({
-                "jar": jp.name,
-                "ga": comp.ga,
-                "candidate_versions": comp.candidate_versions,
-                "matched": f"{comp.matched_classes}/{comp.reference_classes}",
-                "containment": comp.containment,
-                "relocation": comp.relocation_rule,
-                "hidden_from_pom": is_hidden,
-                "vex": [e.to_dict() for e in evs],
-                "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
-            })
+            for comp in recovered:
+                is_hidden = comp.ga not in meta_gas
+                evs = provider.evaluate(
+                    jp, comp.ga,
+                    declared_affected=None,
+                    norm_class_hashes=prof.norm_hashes,
+                    allow_class_absence_clear=True,
+                    jar_obfuscated=prof.obfuscated,
+                )
+                for ev in evs:
+                    if not args.no_reachability:
+                        form = next((f for f in provider.forms_by_ga.get(comp.ga, []) if f.cve == ev.cve), None)
+                        if form:
+                            rr = analyze_reachability(jp, form.touched_methods, outer=outer, profile=prof)
+                            ev.reachability = rr.status
+                            ev.call_chain = rr.call_chain
+                    all_vex.append(ev)
+                all_comps.append(comp)
+                hunt_rows.append({
+                    "jar": jp.name,
+                    "ga": comp.ga,
+                    "candidate_versions": comp.candidate_versions,
+                    "matched": f"{comp.matched_classes}/{comp.reference_classes}",
+                    "containment": comp.containment,
+                    "relocation": comp.relocation_rule,
+                    "hidden_from_pom": is_hidden,
+                    "vex": [e.to_dict() for e in evs],
+                    "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
+                })
+    finally:
+        if disk_index is not None:
+            disk_index.close()
 
     table_rows = []
     for r in hunt_rows:
@@ -446,7 +490,15 @@ def cmd_build_watchlist(args: argparse.Namespace) -> int:
                 except Exception:
                     continue
                 if prof.norm_hashes:
-                    entries.append(ReferenceEntry(group=g, artifact=a, version=v, unqualified_hashes=prof.norm_hashes, hash_to_pkg=prof.hash_to_pkg))
+                    ts, deps, relocs = extract_jar_provenance_full(jp)
+                    entries.append(
+                        ReferenceEntry(
+                            group=g, artifact=a, version=v,
+                            unqualified_hashes=prof.norm_hashes, hash_to_pkg=prof.hash_to_pkg,
+                            informative_hashes=prof.informative_hashes,
+                            release_timestamp=ts, declared_deps=deps, pom_relocations=relocs,
+                        )
+                    )
         print(f"[watchlist] indexed {len(entries)} local reference JARs (pure-Python norm)")
 
     # 2. Optionally expand with top N OSV Maven advisories (boundary vuln + fixed JARs from Maven Central)
@@ -480,7 +532,15 @@ def cmd_build_watchlist(args: argparse.Namespace) -> int:
                     continue
                 if prof.norm_hashes:
                     g, a = ga.split(":", 1)
-                    entries.append(ReferenceEntry(group=g, artifact=a, version=v, unqualified_hashes=prof.norm_hashes, hash_to_pkg=prof.hash_to_pkg))
+                    ts, deps, relocs = extract_jar_provenance_full(jp)
+                    entries.append(
+                        ReferenceEntry(
+                            group=g, artifact=a, version=v,
+                            unqualified_hashes=prof.norm_hashes, hash_to_pkg=prof.hash_to_pkg,
+                            informative_hashes=prof.informative_hashes,
+                            release_timestamp=ts, declared_deps=deps, pom_relocations=relocs,
+                        )
+                    )
                     seen_gav.add(gav)
                     got_any = True
             if got_any:
@@ -490,6 +550,272 @@ def cmd_build_watchlist(args: argparse.Namespace) -> int:
     idx.save_sqlite(out_db, profile="norm", metadata={"ref_count": len(entries), "ga_count": len(idx.by_ga)})
     print(f"[ok] Saved SQLite watchlist DB -> {out_db} ({len(entries)} refs, {len(idx.by_ga)} GAs)")
     return 0
+
+
+# --------------------------------------------------------------------------- Subcommand: scan-image
+
+def cmd_scan_image(args: argparse.Namespace) -> int:
+    """Scan a Docker image ref, OCI/Docker tarball, or unpacked container rootfs for hidden shaded components & CVEs."""
+    t_total = time.perf_counter()
+    db_path = Path(args.watchlist)
+    if not db_path.is_file():
+        raise FileNotFoundError(
+            f"Watchlist DB not found: {db_path}. Build one first with `sbom-proof build-watchlist --out {db_path}`."
+        )
+
+    t_load = time.perf_counter()
+    disk_index: SQLiteReferenceIndex | None = None
+    ram_index: ReferenceIndex | None = None
+    try:
+        disk_index = ReferenceIndex.open_sqlite(db_path)
+        n_refs, n_gas = len(disk_index.refs), len(disk_index.ga_tokens)
+        backend_lbl = "disk-btree-v2"
+    except ValueError:
+        ram_index = ReferenceIndex.load_sqlite(db_path)
+        n_refs, n_gas = len(ram_index.entries), len(ram_index.by_ga)
+        backend_lbl = "ram-v1-compat"
+    load_ms = round((time.perf_counter() - t_load) * 1000.0, 1)
+
+    osv_zip = Path(args.osv_zip) if args.osv_zip else _default_osv_zip()
+    seed_forms = Path(args.seed_forms) if args.seed_forms else _default_seed_forms()
+    verifier = OnDemandMethodVerifier(
+        cache_dir=Path(args.cache_dir),
+        osv_zip=osv_zip,
+        seed_forms_path=seed_forms,
+        online=not args.offline,
+    )
+
+    tmp_dir = Path(tempfile.mkdtemp(prefix="sbom_proof_img_"))
+    try:
+        t_ext = time.perf_counter()
+        extraction = extract_java_archives(args.target, tmp_dir, save_timeout=args.save_timeout)
+        extract_ms = round((time.perf_counter() - t_ext) * 1000.0, 1)
+        archives = extraction.unique_archives
+        if args.max_jars > 0:
+            archives = archives[: args.max_jars]
+
+        # Pass 1: collect image-wide declared metadata GAs & versions across every archive
+        outer_by_sha: dict[str, Any] = {}
+        image_meta_gas: set[str] = set()
+        image_meta_gavs: set[str] = set()
+        for arc in archives:
+            try:
+                outer = inspect_outer_identity(arc.local_path, allow_checksum_lookup=False, inspect_nested=True)
+            except Exception:
+                continue
+            outer_by_sha[arc.sha256] = outer
+            for gav in outer.pom_properties + [n["gav"] for n in outer.nested_jars]:
+                if gav.count(":") >= 2:
+                    g, a, v = gav.split(":", 2)
+                    image_meta_gas.add(f"{g}:{a}")
+                    image_meta_gavs.add(f"{g}:{a}:{v}")
+
+        # Pass 2: bytecode fingerprint matching + on-demand CVE proof + static CHA reachability
+        all_comps: dict[str, RecoveredComponent] = {}
+        all_vex: list[VexEvidence] = []
+        archive_reports: list[dict[str, Any]] = []
+        hidden_component_findings: list[dict[str, Any]] = []
+        verified_cve_findings: list[dict[str, Any]] = []
+        first_outer = next(iter(outer_by_sha.values()), None)
+
+        for arc in archives:
+            t_arc = time.perf_counter()
+            outer = outer_by_sha.get(arc.sha256)
+            if outer is None:
+                continue
+            try:
+                prof = analyze_jar(
+                    arc.local_path,
+                    inspect_nested=True,
+                    collect_calls=not args.no_reachability,
+                    keep_classes=not args.no_reachability,
+                )
+            except Exception as err:
+                archive_reports.append({
+                    "sha256": arc.sha256,
+                    "container_paths": arc.container_paths,
+                    "error": str(err),
+                })
+                continue
+
+            if not prof.informative_hashes:
+                continue
+
+            if disk_index is not None:
+                recovered = disk_index.match_origin_aware(prof.informative_hashes, query_hash_to_names=prof.hash_to_names)
+            else:
+                assert ram_index is not None
+                recovered = ram_index.match_origin_aware(prof.informative_hashes, query_hash_to_names=prof.hash_to_names)
+
+            jar_meta_gas = {
+                ":".join(gav.split(":")[:2])
+                for gav in outer.pom_properties + [n["gav"] for n in outer.nested_jars]
+                if ":" in gav
+            }
+
+            arc_recovered: list[dict[str, Any]] = []
+            verified_count = 0
+            for comp in recovered:
+                hidden_in_archive = comp.ga not in jar_meta_gas
+                hidden_in_image = comp.ga not in image_meta_gas
+                if comp.ga not in all_comps or comp.matched_classes > all_comps[comp.ga].matched_classes:
+                    all_comps[comp.ga] = comp
+
+                comp_vex: list[dict[str, Any]] = []
+                # Run CVE proof on hidden components (or all matched components when --verify-all-cves is set)
+                if not args.no_verify_cves and (hidden_in_archive or args.verify_all_cves):
+                    advs = verifier.catalog.get_advisories_for_ga(comp.ga)
+                    for adv in advs:
+                        if verified_count >= args.max_verify_per_jar:
+                            break
+                        if not any(advisory_affects_version(adv, comp.ga, v) for v in comp.candidate_versions):
+                            continue
+                        osv_id = adv.get("id", "")
+                        aliases = adv.get("aliases") or []
+                        cve = next((a for a in aliases if a.startswith("CVE-")), osv_id)
+                        if not cve:
+                            continue
+                        verified_count += 1
+                        ev, res = verifier.verify_finding(
+                            arc.local_path,
+                            comp.ga,
+                            cve,
+                            installed_version=comp.candidate_versions[0] if comp.candidate_versions else "",
+                            declared_affected=True,
+                            allow_class_absence_clear=True,
+                            jar_obfuscated=prof.obfuscated,
+                        )
+                        if not args.no_reachability and res.form is not None:
+                            rr = analyze_reachability(arc.local_path, res.form.touched_methods, outer=outer, profile=prof)
+                            ev.reachability = rr.status
+                            ev.call_chain = rr.call_chain
+                        all_vex.append(ev)
+                        v_rec = {
+                            "container_paths": arc.container_paths,
+                            "sha256": arc.sha256,
+                            "ga": comp.ga,
+                            "candidate_versions": comp.candidate_versions[:5],
+                            "relocation_rule": comp.relocation_rule,
+                            "hidden_in_archive": hidden_in_archive,
+                            "hidden_in_image": hidden_in_image,
+                            "cve": ev.cve,
+                            "osv_id": ev.osv_id,
+                            "state": ev.state,
+                            "confidence": ev.confidence,
+                            "evidence_tier": ev.evidence_tier,
+                            "reachability": ev.reachability,
+                            "call_chain": ev.call_chain[:6],
+                            "detail": ev.detail,
+                            "resolution_status": res.status,
+                            "commit_channel": res.commit_channel,
+                        }
+                        comp_vex.append(v_rec)
+                        verified_cve_findings.append(v_rec)
+
+                rec_entry = {
+                    "ga": comp.ga,
+                    "candidate_versions": comp.candidate_versions[:5],
+                    "matched_classes": comp.matched_classes,
+                    "reference_classes": comp.reference_classes,
+                    "containment": comp.containment,
+                    "relocation_rule": comp.relocation_rule,
+                    "hidden_in_archive": hidden_in_archive,
+                    "hidden_in_image": hidden_in_image,
+                    "vex": comp_vex,
+                }
+                arc_recovered.append(rec_entry)
+                if hidden_in_archive:
+                    hidden_component_findings.append({
+                        "container_paths": arc.container_paths,
+                        "sha256": arc.sha256,
+                        **rec_entry,
+                    })
+
+            if arc_recovered:
+                archive_reports.append({
+                    "sha256": arc.sha256,
+                    "container_paths": arc.container_paths,
+                    "layer_indices": arc.layer_indices,
+                    "size_bytes": arc.size_bytes,
+                    "class_count": prof.total_classes,
+                    "recovered": arc_recovered,
+                    "elapsed_ms": round((time.perf_counter() - t_arc) * 1000.0, 1),
+                })
+
+        total_ms = round((time.perf_counter() - t_total) * 1000.0, 1)
+        summary: dict[str, Any] = {
+            "command": "scan-image",
+            "target": str(args.target),
+            "watchlist": {"path": str(db_path), "refs": n_refs, "gas": n_gas, "backend": backend_lbl, "load_ms": load_ms},
+            "extraction": {
+                "kind": extraction.kind,
+                "layer_count": extraction.layer_count,
+                "total_archive_entries": extraction.total_archive_entries,
+                "unique_archives_scanned": len(archives),
+                "whiteout_removed": extraction.whiteout_removed,
+                "extract_ms": extract_ms,
+                "errors": extraction.errors[:20],
+            },
+            "image_declared_ga_count": len(image_meta_gas),
+            "recovered_unique_ga_count": len(all_comps),
+            "hidden_in_archive_count": len(hidden_component_findings),
+            "hidden_in_image_count": sum(1 for h in hidden_component_findings if h["hidden_in_image"]),
+            "cve_proof_counts": {
+                st: sum(1 for v in verified_cve_findings if v["state"] == st)
+                for st in ("affected", "resolved_with_pedigree", "not_affected", "in_triage")
+            },
+            "hidden_findings": hidden_component_findings,
+            "verified_cves": verified_cve_findings,
+            "archives": archive_reports,
+            "total_elapsed_ms": total_ms,
+        }
+
+        if not args.json:
+            print(
+                f"[scan-image] {args.target} | layers={extraction.layer_count} "
+                f"jars={len(archives)} (whiteout={extraction.whiteout_removed}) "
+                f"watchlist={n_gas} GAs ({load_ms}ms) total={total_ms}ms"
+            )
+            print(
+                f"  declared GAs={len(image_meta_gas)} | recovered GAs={len(all_comps)} | "
+                f"hidden_in_archive={summary['hidden_in_archive_count']} | "
+                f"hidden_in_image={summary['hidden_in_image_count']}"
+            )
+            if verified_cve_findings:
+                print(f"\n{'CONTAINER PATH':42s} | {'COMPONENT':30s} | {'CVE':16s} | {'STATE':22s} | {'REACHABILITY':16s}")
+                print("-" * 138)
+                for v in verified_cve_findings:
+                    cp = v["container_paths"][0]
+                    if len(cp) > 42:
+                        cp = "..." + cp[-39:]
+                    print(
+                        f"{cp:42s} | {v['ga'][:30]:30s} | {v['cve'][:16]:16s} | "
+                        f"{v['state']:22s} | {(v.get('reachability') or '—'):16s}"
+                    )
+
+        if args.emit_dir:
+            emit_dir = Path(args.emit_dir)
+            _write_outputs(
+                emit_dir,
+                artifact_name=str(args.target),
+                outer=first_outer,
+                components=list(all_comps.values()),
+                vex_items=all_vex,
+                report_summary=summary,
+            )
+            (emit_dir / "image-audit-report.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+            if not args.json:
+                print(f"\n[ok] Emitted CycloneDX 1.6 + VEX + OpenVEX + OSV-TOML + SARIF 2.1.0 + image-audit-report.json to {emit_dir}")
+        elif args.json:
+            print(json.dumps(summary, indent=2))
+
+        if args.fail_on_affected and summary["cve_proof_counts"]["affected"] > 0:
+            return 1
+        return 0
+    finally:
+        if disk_index is not None:
+            disk_index.close()
+        shutil.rmtree(tmp_dir, ignore_errors=True)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -507,7 +833,7 @@ def build_parser() -> argparse.ArgumentParser:
     pv.add_argument("--from-osv", help="Path to OSV-Scanner JSON report")
     pv.add_argument("--auto-scan", help="Comma-separated local scanners to run first (e.g. osv,grype)")
     pv.add_argument("--cve", action="append", help="Explicit finding to verify: group:artifact[:version]:CVE-ID")
-    pv.add_argument("--emit-dir", help="Write CycloneDX 1.6 + VEX + OpenVEX + OSV-TOML + SARIF 2.1.0 to directory")
+    pv.add_argument("--emit-dir", "--out-dir", dest="emit_dir", help="Write CycloneDX 1.6 + VEX + OpenVEX + OSV-TOML + SARIF 2.1.0 to directory")
     pv.add_argument("--cache-dir", default=str(DEFAULT_CACHE), help="Cache directory for patches, Maven JARs, and SQLite forms")
     pv.add_argument("--osv-zip", help="Path to local Maven OSV all.zip snapshot")
     pv.add_argument("--seed-forms", help="Optional curated method_forms.json seed file")
@@ -521,15 +847,35 @@ def build_parser() -> argparse.ArgumentParser:
     # hunt
     ph = sub.add_parser("hunt", help="Hunt hidden/relocated/shaded dependencies & CVEs in JAR/WAR/Spring Boot archives")
     ph.add_argument("target", help="Path to a .jar, .war, or directory")
-    ph.add_argument("--watchlist", default=str(DEFAULT_RUNTIME / "references" / "norm_watchlist.db"), help="SQLite watchlist DB")
+    ph.add_argument("--watchlist", default=str(_default_watchlist()), help="SQLite watchlist DB")
     ph.add_argument("--seed-forms", help="Optional method_forms.json for CVE verification")
-    ph.add_argument("--emit-dir", help="Write CycloneDX 1.6 + VEX + SARIF 2.1.0 to directory")
+    ph.add_argument("--emit-dir", "--out-dir", dest="emit_dir", help="Write CycloneDX 1.6 + VEX + SARIF 2.1.0 to directory")
+    ph.add_argument("--matcher", choices=["origin", "heuristic"], default="origin", help="Matcher engine: origin (v5 Origin-Aware + IDF) or heuristic (v3 4-layer baseline)")
     ph.add_argument("--no-reachability", action="store_true")
     ph.set_defaults(func=cmd_hunt)
 
+    # scan-image
+    pi = sub.add_parser("scan-image", help="Scan a Docker image, OCI tarball, or container rootfs for hidden shaded JARs & CVEs")
+    pi.add_argument("target", help="Docker image reference (e.g. apache/kafka:3.9.0), OCI/Docker .tar, or rootfs directory")
+    pi.add_argument("--watchlist", default=str(_default_watchlist()), help="SQLite watchlist DB (defaults to prod watchlist if present)")
+    pi.add_argument("--osv-zip", help="Path to local Maven OSV all.zip snapshot")
+    pi.add_argument("--seed-forms", help="Optional curated method_forms.json seed file")
+    pi.add_argument("--cache-dir", default=str(DEFAULT_CACHE), help="Cache directory for patches, Maven JARs, and SQLite forms")
+    pi.add_argument("--offline", action="store_true", help="Do not make network requests; use local cache only")
+    pi.add_argument("--no-verify-cves", action="store_true", help="Skip on-demand CVE bytecode proof synthesis")
+    pi.add_argument("--verify-all-cves", action="store_true", help="Verify CVEs on both hidden and metadata-declared components")
+    pi.add_argument("--max-verify-per-jar", type=int, default=15, help="Cap on-demand CVE verifications per unique archive")
+    pi.add_argument("--max-jars", type=int, default=0, help="Optional cap on unique archives scanned (0 = unlimited)")
+    pi.add_argument("--save-timeout", type=int, default=300, help="Timeout in seconds for docker save")
+    pi.add_argument("--no-reachability", action="store_true", help="Skip static call-graph reachability analysis")
+    pi.add_argument("--emit-dir", "--out-dir", dest="emit_dir", help="Write CycloneDX 1.6 + VEX + OpenVEX + OSV-TOML + SARIF 2.1.0 + image-audit-report.json")
+    pi.add_argument("--fail-on-affected", action="store_true", help="Exit 1 if any finding is confirmed affected")
+    pi.add_argument("--json", action="store_true", help="Print JSON summary to stdout")
+    pi.set_defaults(func=cmd_scan_image)
+
     # build-watchlist
     pb = sub.add_parser("build-watchlist", help="Build a pure-Python normalized bytecode SQLite watchlist DB")
-    pb.add_argument("--out", default=str(DEFAULT_RUNTIME / "references" / "norm_watchlist.db"))
+    pb.add_argument("--out", default=str(_default_watchlist()))
     pb.add_argument("--from-local-refs", action="store_true", help="Index cached local reference JARs")
     pb.add_argument("--top-osv", type=int, default=0, help="Also index top N Maven GAs from OSV all.zip")
     pb.add_argument("--osv-zip", help="Path to local Maven OSV all.zip")

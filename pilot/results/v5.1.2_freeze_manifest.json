@@ -1,0 +1,82 @@
+{
+  "version": "v5.1.2-scientific",
+  "frozen_utc": "2026-12-17T19:47:56Z",
+  "git_head": "b0371e59d09091385dcea52a173fd553d93a51ed",
+  "core_sha256_bundle": "ad13abbebcffffcdfe1e079162b334997cb6c68686924220552eb43bdd1caefd",
+  "core_files_sha256": {
+    "sbom_recovery/__init__.py": "abc63744f4389ce47db393be3c31046e5b78b99a5114f8392aa7e29f22244ce2",
+    "sbom_recovery/baselines.py": "7e812e33381a92344f3fa920b31e9e0e89e2f9c6718c5234756359fbfe3f22f0",
+    "sbom_recovery/bytecode.py": "a124d5004b5d131c524d18368d1965226aa1e86ae09971e7b83877e3884ddb4a",
+    "sbom_recovery/cli.py": "0cc9b1e09702112d53f59b8824eedc8c46ec01add4f1dc078ba01ec191808eca",
+    "sbom_recovery/container.py": "49f2fa9899f794b73d8c6a2ac8111ef769511ca61021ed07962daf0fcb72fa78",
+    "sbom_recovery/emitter.py": "ac080f7f5cca9a1ed9a0c17972d0b18c2e831395d3b773be485722d0d5db58a0",
+    "sbom_recovery/matcher.py": "73206cc2497fc22dd23194127c37b8e2873ed228ad4373cef6498ad436b00f8c",
+    "sbom_recovery/method_evidence.py": "da1f3a5659196a301d63998cfc5fe4efe8dbe845ffb4c122b4b17b7996fa58b9",
+    "sbom_recovery/metrics.py": "ea8a5d88596a8580e5565c5e9ffdd238caf787fb635c932f7c87a1f81326d216",
+    "sbom_recovery/ondemand.py": "de289bce565fdcb4c0f8ffbec7f370b554f250cec4391a8878b60970b9c1bb5c",
+    "sbom_recovery/outer_identity.py": "5ee808eaaf3b24c7a067bfcf7e6655306b6b0840f16fcb89098f596447a8fcd0",
+    "sbom_recovery/reachability.py": "42399dcf3a24e0f5f81d1ddcb97f5221469def614b0a8d0d3c5db6068c66dfc8",
+    "sbom_recovery/scanners.py": "77c29139ef51f017ef65792d1f8c9e21a60b773b9a6e27355e41441c4b5037bc"
+  },
+  "runtime_parameters": {
+    "bytecode": {
+      "OBF_NULL_P0_CLASS": 0.02,
+      "OBF_NULL_P0_MEMBER": 0.03,
+      "OBF_NULL_P0_TEMPLATE": 0.1,
+      "OBF_ALPHA": 0.0001,
+      "MAX_NESTED_JARS": 1024
+    },
+    "matcher": {
+      "MIN_MATCH": 3,
+      "MIN_CONTAIN": 0.1,
+      "BIRTH_TIME_MARGIN_SECONDS": 2592000,
+      "maven_namespace_prior_size": 593,
+      "jls_reverse_dns_axiom_2b": true
+    },
+    "method_evidence": {
+      "THETA_CT": 0.5,
+      "TAU_DELTA": 0.5,
+      "THETA_CC": 0.3,
+      "SER_HOOKS": [
+        "readObject",
+        "readObjectNoData",
+        "readResolve",
+        "writeObject",
+        "writeReplace"
+      ]
+    },
+    "ondemand": {
+      "MAX_BRANCH_PAIRS": 6,
+      "thread_local_tree_sitter": true,
+      "multi_channel_commit_discovery": [
+        "osv_direct",
+        "osv_gitbox",
+        "ghsa_api",
+        "nvd_api"
+      ]
+    },
+    "container": {
+      "JAVA_ARCHIVE_EXTS": [
+        ".ear",
+        ".hpi",
+        ".jar",
+        ".jpi",
+        ".nar",
+        ".war"
+      ],
+      "MAX_ARCHIVE_BYTES": 536870912
+    },
+    "outer_identity": {
+      "rule_hierarchy": [
+        "A1_checksum",
+        "A2_pom_hierarchy_3_rules",
+        "A3_manifest_hint_only"
+      ]
+    },
+    "reachability": {
+      "entry_annotations_count": 11,
+      "reflection_sinks_count": 6,
+      "max_bfs_nodes": 30000
+    }
+  }
+}

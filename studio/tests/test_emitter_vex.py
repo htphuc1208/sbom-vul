@@ -118,6 +118,70 @@ class EmitterVexTests(unittest.TestCase):
         versions = [c["version"] for c in bundle["sbom"]["components"] if c["name"] == "commons-compress"]
         self.assertEqual(versions, ["1.24.0", "1.26.1"])
 
+    def test_trivy_adapter_deterministic_with_duplicate_outer_purl_and_vex(self):
+        """Regression test: Trivy v0.76.2 must not randomly drop alerts when outer PURL is in components[]."""
+        from pathlib import Path
+        from sbom_recovery.scanners import TrivyAdapter
+
+        runtime = Path(__file__).resolve().parents[2] / ".studio-data" / "runtime"
+        trivy = TrivyAdapter(runtime / "trivy", runtime / "trivy-cache")
+        if not trivy.available():
+            self.skipTest("Offline Trivy runtime not installed.")
+
+        comp_vuln = RecoveredComponent(
+            group="org.apache.commons",
+            artifact="commons-compress",
+            ga="org.apache.commons:commons-compress",
+            candidate_versions=["1.23.0"],
+            matched_classes=100,
+            reference_classes=100,
+            containment=1.0,
+            affinity=1.0,
+            certain_in_db=True,
+            sources=["bytecode"],
+            confidence_score=1.0,
+        )
+        comp_other = RecoveredComponent(
+            group="com.fasterxml.jackson.core",
+            artifact="jackson-core",
+            ga="com.fasterxml.jackson.core:jackson-core",
+            candidate_versions=["2.15.0"],
+            matched_classes=100,
+            reference_classes=100,
+            containment=1.0,
+            affinity=1.0,
+            certain_in_db=True,
+            sources=["bytecode"],
+            confidence_score=1.0,
+        )
+        vex_suppress_other = VexEvidence(
+            cve="CVE-2025-52999",
+            osv_id="GHSA-h46c-h94j-95f3",
+            ga="com.fasterxml.jackson.core:jackson-core",
+            state="not_affected",
+            confidence=1.0,
+            fixed_votes=10,
+            detail="exact normalized method match (0 vulnerable, 10 fixed)",
+        )
+        bundle = emit_bundle(
+            artifact_name="tika-app-2.8.0.jar",
+            outer=OuterIdentity(
+                gav="org.apache.tika:tika-app:2.8.0",
+                group="org.apache.tika",
+                artifact="tika-app",
+                version="2.8.0",
+                confidence="high",
+                tier="intrinsic",
+            ),
+            components=[comp_vuln, comp_other],
+            vex_items=[vex_suppress_other],
+            policy="P4_representative_vex",
+        )
+        for _ in range(5):
+            res = trivy.scan_sbom(bundle["sbom"], cyclonedx_vex=bundle["cyclonedx_vex"])
+            cves = {f["cve_id"] for f in res["findings"]}
+            self.assertIn("CVE-2024-25710", cves)
+
 
 if __name__ == "__main__":
     unittest.main()

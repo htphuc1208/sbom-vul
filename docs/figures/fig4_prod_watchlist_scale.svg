@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 896 416" width="896" height="416">
+  <style>
+    .bg { fill: #ffffff; }
+    .title { font: 700 18px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #0f172a; }
+    .sub { font: 400 12px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #475569; }
+    .lbl { font: 600 12px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #1e293b; }
+    .val { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #0f172a; }
+    .small { font: 400 11px system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #64748b; }
+    .axis { stroke: #cbd5e1; stroke-width: 1; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+  </style>
+  <rect class="bg" x="0" y="0" width="896" height="416" rx="10" stroke="#e2e8f0" stroke-width="1"/>
+  <text class="title" x="28" y="34">Production Watchlist DB Scale, Memory Efficiency &amp; 500-JAR Unseen Clean FP Stress Test</text>
+  <text class="sub" x="28" y="54">Built from top Maven OSV ecosystem (2,212 GAs / 4,985 real JARs) on frozen v5.1 (e7886678ceeb)</text>
+  <rect x="28" y="78" width="198" height="92" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="28" y="78" width="198" height="6" rx="3" fill="#2563eb"/>
+  <text class="small" x="42" y="104">Distinct OSV GAs</text>
+  <text style="font: 700 24px system-ui, sans-serif; fill: #0f172a;" x="42" y="136">2,212</text>
+  <text class="small" x="42" y="158">Maven ecosystems</text>
+  <rect x="240" y="78" width="198" height="92" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="240" y="78" width="198" height="6" rx="3" fill="#0ea5e9"/>
+  <text class="small" x="254" y="104">Indexed Ref JARs</text>
+  <text style="font: 700 24px system-ui, sans-serif; fill: #0f172a;" x="254" y="136">4,985</text>
+  <text class="small" x="254" y="158">199.76 MB SQLite v2</text>
+  <rect x="452" y="78" width="198" height="92" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="452" y="78" width="198" height="6" rx="3" fill="#10b981"/>
+  <text class="small" x="466" y="104">Cold Open Latency</text>
+  <text style="font: 700 24px system-ui, sans-serif; fill: #0f172a;" x="466" y="136">15.2 ms</text>
+  <text class="small" x="466" y="158">Peak RSS: 64.66 MB</text>
+  <rect x="664" y="78" width="198" height="92" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="664" y="78" width="198" height="6" rx="3" fill="#8b5cf6"/>
+  <text class="small" x="678" y="104">Clean-500 Raw Hit Rate</text>
+  <text style="font: 700 24px system-ui, sans-serif; fill: #0f172a;" x="678" y="136">11.94%</text>
+  <text class="small" x="678" y="158">51/427 unseen JARs</text>
+  <text class="lbl" x="28" y="204">Isolated Fresh-Process Query Latency &amp; Memory Overhead (Zero Preload)</text>
+  <text class="small" x="278" y="233" text-anchor="end">Cold DB Open (SQLite v2 B-tree)</text>
+  <rect x="290" y="220" width="470" height="18" rx="4" fill="#f1f5f9"/>
+  <rect x="290" y="220" width="141" height="18" rx="4" fill="#10b981"/>
+  <text class="val" x="439" y="233">15.2 ms</text>
+  <text class="small" x="278" y="265" text-anchor="end">Small JAR Query Median (&lt;0.8 MB)</text>
+  <rect x="290" y="252" width="470" height="18" rx="4" fill="#f1f5f9"/>
+  <rect x="290" y="252" width="52" height="18" rx="4" fill="#3b82f6"/>
+  <text class="val" x="350" y="265">5.6 ms</text>
+  <text class="small" x="278" y="297" text-anchor="end">Small JAR Query P95 (&lt;0.8 MB)</text>
+  <rect x="290" y="284" width="470" height="18" rx="4" fill="#f1f5f9"/>
+  <rect x="290" y="284" width="68" height="18" rx="4" fill="#60a5fa"/>
+  <text class="val" x="366" y="297">7.3 ms</text>
+  <text class="small" x="278" y="329" text-anchor="end">Fat/Uber JAR Query Median (&gt;5 MB)</text>
+  <rect x="290" y="316" width="470" height="18" rx="4" fill="#f1f5f9"/>
+  <rect x="290" y="316" width="435" height="18" rx="4" fill="#6366f1"/>
+  <text class="val" x="733" y="329">46.7 ms</text>
+  <text class="small" x="278" y="361" text-anchor="end">Fat/Uber JAR Query P95 (&gt;5 MB)</text>
+  <rect x="290" y="348" width="470" height="18" rx="4" fill="#f1f5f9"/>
+  <rect x="290" y="348" width="470" height="18" rx="4" fill="#818cf8"/>
+  <text class="val" x="768" y="361">50.5 ms</text>
+  <text class="small" x="28" y="394">Unique origin hashes: 908,339 (1,554,958 rows) | Clean-500 Wilson 95% CI: [9.2%, 15.4%] | Relocated shaded discovered inside clean controls: 17</text>
+</svg>

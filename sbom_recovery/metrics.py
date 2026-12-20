@@ -14,6 +14,8 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from .bytecode import binom_sf
+
 
 def wilson_ci(successes: int, total: int, z: float = 1.959964) -> tuple[float, float]:
     """Return 95% Wilson score confidence interval (lower, upper)."""
@@ -249,6 +251,7 @@ def risk_coverage_curve(
         "aurc": round(aurc, 5),
         "normalized_aurc": round(aurc / max_cov, 5) if max_cov > 0 else 0.0,
         "weighted_aurc": round(w_aurc, 5),
+        "confidence_scale": "ordinal_evidence_tier",
     }
 
 
@@ -339,6 +342,73 @@ def paired_intersection_comparison(
         "candidate_risk": round(c_err / n, 4),
         "error_reduction": b_err - c_err,
         "risk_reduction": round((b_err - c_err) / n, 4),
+    }
+
+
+def mcnemar_exact_test(
+    baseline_rows: list[dict[str, Any]],
+    candidate_rows: list[dict[str, Any]],
+    *,
+    treat_silent_miss_as_clear: bool = True,
+) -> dict[str, Any]:
+    """Exact two-sided McNemar binomial test on paired binary correctness across identical query IDs.
+
+    Counts discordant pairs:
+      - `b`: baseline WRONG & candidate RIGHT (candidate wins)
+      - `c`: baseline RIGHT & candidate WRONG (baseline wins)
+    Under H0 (`P(b) = P(c) = 0.5`), exact two-sided p-value is `min(1.0, 2 * P(X >= max(b, c) | b+c, 0.5))`.
+    """
+    b_by_id = {r.get("query_id", idx): r for idx, r in enumerate(baseline_rows)}
+    c_by_id = {r.get("query_id", idx): r for idx, r in enumerate(candidate_rows)}
+
+    def _is_correct(row: dict[str, Any]) -> bool | None:
+        actual = bool(row["actual"])
+        dec = row["decision"]
+        is_silent = bool(row.get("silent_miss")) or (
+            dec == "in_triage" and "absent from SBOM" in str(row.get("detail", ""))
+        )
+        if dec == "in_triage":
+            if treat_silent_miss_as_clear and is_silent:
+                return not actual  # Silent miss = scanner emitted 0 alerts -> clear
+            return None  # Explicit abstention
+        pred = dec == "affected"
+        return pred == actual
+
+    both_right = both_wrong = b_cand_wins = c_base_wins = abstained = 0
+    for qid in b_by_id:
+        if qid not in c_by_id:
+            continue
+        rb = _is_correct(b_by_id[qid])
+        rc = _is_correct(c_by_id[qid])
+        if rb is None or rc is None:
+            abstained += 1
+            continue
+        if rb and rc:
+            both_right += 1
+        elif (not rb) and (not rc):
+            both_wrong += 1
+        elif (not rb) and rc:
+            b_cand_wins += 1
+        else:
+            c_base_wins += 1
+
+    disc = b_cand_wins + c_base_wins
+    if disc == 0:
+        p_val = 1.0
+    else:
+        k = max(b_cand_wins, c_base_wins)
+        p_val = min(1.0, 2.0 * binom_sf(k, disc, 0.5))
+
+    return {
+        "paired_n": both_right + both_wrong + disc,
+        "abstained_excluded": abstained,
+        "both_right": both_right,
+        "both_wrong": both_wrong,
+        "candidate_wins_b": b_cand_wins,
+        "baseline_wins_c": c_base_wins,
+        "discordant": disc,
+        "p_value_exact": round(p_val, 6) if p_val >= 1e-6 else float(f"{p_val:.3e}"),
+        "significant_005": p_val < 0.05,
     }
 
 

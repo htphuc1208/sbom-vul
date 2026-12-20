@@ -10,21 +10,39 @@ from typing import Any
 METHODS = {"raw": "partial", "jnorm": "jnorm_partial", "exact": "unshade"}
 
 SUITES = {
-    "pilot-ablation": {
-        "title": "Ablation công bằng với Unshade (107 biến thể)",
-        "file": "pilot/results/ablation_unshade.json",
+    "census-v51": {
+        "title": "Thực địa v5.1 (1.000 CVE · Debian · 246 Uber-JAR · 21 Docker Images)",
+        "files": {
+            "watchlist": "pilot/results/prod_watchlist_eval.json",
+            "study1": "pilot/results/census_s1_ondemand_1000.json",
+            "study2": "pilot/results/census_s2_debian_auto.json",
+            "study3": "pilot/results/census_s3_maven_uberjars.json",
+            "study4": "pilot/results/census_s4_docker_images.json",
+        },
+    },
+    "vul4j-sota": {
+        "title": "Đối đầu SOTA trên Vul4J Full (42 CVE × 4 điều kiện = 311 nhị phân)",
+        "file": "pilot/results/census_s5_vul4j_full.json",
+    },
+    "blind-v5": {
+        "title": "Frozen Blind Test — blind_v5 (17 JAR chưa thấy, 0% trùng SHA-256)",
+        "file": "pilot/results/e2e_blind_v5_summary.json",
+    },
+    "real-e2e": {
+        "title": "End-to-End Scanner Benchmark — Tập thực tế mở rộng (79 JAR)",
+        "file": "pilot/results/e2e_real_summary.json",
     },
     "heldout-e2e": {
         "title": "End-to-End Scanner Benchmark — Held-out (30 JAR thật)",
         "file": "pilot/results/e2e_heldout_summary.json",
     },
-    "real-e2e": {
-        "title": "End-to-End Scanner Benchmark — Tập thực tế mở rộng (Zero-Oracle, Zero-Leakage)",
-        "file": "pilot/results/e2e_real_summary.json",
-    },
     "ondemand-scale": {
         "title": "On-Demand Automation Benchmark — 120 CVE Maven thật từ OSV",
         "file": "pilot/results/ondemand_scale_summary.json",
+    },
+    "pilot-ablation": {
+        "title": "Ablation công bằng với Unshade (107 biến thể)",
+        "file": "pilot/results/ablation_unshade.json",
     },
 }
 
@@ -32,19 +50,31 @@ SUITES = {
 def list_suites(root: Path) -> list[dict[str, Any]]:
     out = []
     for sid, meta in SUITES.items():
-        path = root / meta["file"]
-        out.append({"id": sid, "title": meta["title"], "available": path.is_file()})
+        if "files" in meta:
+            avail = all((root / rel).is_file() for rel in meta["files"].values())
+        else:
+            avail = (root / meta["file"]).is_file()
+        out.append({"id": sid, "title": meta["title"], "available": avail})
     return out
 
 
 def load_suite(root: Path, suite_id: str) -> dict[str, Any]:
     if suite_id not in SUITES:
         raise KeyError(suite_id)
-    path = root / SUITES[suite_id]["file"]
+    meta = SUITES[suite_id]
+    if "files" in meta:
+        data: dict[str, Any] = {}
+        for key, rel in meta["files"].items():
+            path = root / rel
+            if not path.is_file():
+                raise FileNotFoundError(str(path))
+            data[key] = json.loads(path.read_text(encoding="utf-8"))
+        return {"id": suite_id, "title": meta["title"], "data": data}
+    path = root / meta["file"]
     if not path.is_file():
         raise FileNotFoundError(str(path))
     data = json.loads(path.read_text(encoding="utf-8"))
-    return {"id": suite_id, "title": SUITES[suite_id]["title"], "data": data}
+    return {"id": suite_id, "title": meta["title"], "data": data}
 
 
 def metrics(source, selectors):

@@ -1,4 +1,4 @@
-"""Static Maven/JAR evidence, outer build-trace identity, per-GA scoped origin5 matcher, and method VEX."""
+"""Static Maven/JAR evidence, Origin-Aware matching, and method VEX."""
 
 from __future__ import annotations
 
@@ -152,8 +152,13 @@ class PurePythonNormFingerprint:
         self.last_obfuscated = prof.obfuscated
         self.last_profile = prof
 
-        index = ReferenceIndex.load_sqlite(db_path)
-        recovered = index.match_scoped_origin5(prof.norm_hashes, query_hash_to_names=prof.hash_to_names)
+        q_hashes = prof.informative_hashes or prof.norm_hashes
+        try:
+            with ReferenceIndex.open_sqlite(db_path) as sidx:
+                recovered = sidx.match_origin_aware(q_hashes, query_hash_to_names=prof.hash_to_names)
+        except ValueError:
+            index = ReferenceIndex.load_sqlite(db_path)
+            recovered = index.match_origin_aware(q_hashes, query_hash_to_names=prof.hash_to_names)
         result: list[dict] = []
         for comp in recovered:
             for ver in comp.candidate_versions:
@@ -161,9 +166,9 @@ class PurePythonNormFingerprint:
                 reloc = f" · reloc={comp.relocation_rule}" if comp.relocation_rule else ""
                 ev_list = [
                     evidence(
-                        "Bytecode (Pure-Python Norm + Per-GA)",
-                        f"{comp.matched_classes}/{comp.reference_classes} class khớp "
-                        f"(containment {comp.containment:.2f}, affinity {comp.affinity:.2f}, "
+                        "Bytecode (Pure-Python Norm + Origin-Aware)",
+                        f"{comp.matched_classes}/{comp.reference_classes} class gốc khớp "
+                        f"(C_origin {comp.containment:.2f}, affinity {comp.affinity:.2f}, "
                         f"{len(comp.candidate_versions)} ứng viên{reloc}) · {prof.parse_errors} lỗi đọc.",
                         "Watchlist SQLite " + db_path.name,
                     ),
@@ -182,7 +187,7 @@ class PurePythonNormFingerprint:
 
 
 class DockerFingerprint:
-    """Runs HashDump / JNormDump inside isolated Docker container and matches using Per-GA Scoped + origin5."""
+    """Runs HashDump or JNormDump in Docker and matches with Origin-Aware v5."""
 
     def __init__(self, runtime: Path, profile: str):
         self.runtime = runtime
@@ -237,7 +242,6 @@ class DockerFingerprint:
         hash_to_names = {int(k): v for k, v in observed_str.items()}
         self.last_observed_hashes = observed_int
 
-        # Build ReferenceIndex and run Per-GA Scoped + origin5 matching
         entries = []
         for item in reference["references"]:
             unq = {int(h) for h in item["hashes"]}
@@ -254,14 +258,14 @@ class DockerFingerprint:
                 )
             )
         index = ReferenceIndex(entries)
-        recovered = index.match_scoped_origin5(observed_int, query_hash_to_names=hash_to_names)
+        recovered = index.match_origin_aware(observed_int, query_hash_to_names=hash_to_names)
 
         for comp in recovered:
             for ver in comp.candidate_versions:
                 conf = "high" if comp.certain_in_db else "medium"
                 ev_list = [
                     evidence(
-                        "Bytecode (Per-GA + origin5)",
+                        f"Bytecode ({self.profile} + Origin-Aware)",
                         f"{comp.matched_classes}/{comp.reference_classes} class khớp "
                         f"(containment {comp.containment:.2f}, affinity {comp.affinity:.2f}, "
                         f"{len(comp.candidate_versions)} ứng viên) · {failed} lỗi đọc.",
@@ -363,6 +367,9 @@ def evaluate_method_vex(
 
 def reference_manifest(runtime: Path, profile: str) -> Path:
     if profile == "norm":
+        prod = runtime / "references" / "norm_watchlist_prod.db"
+        if prod.is_file():
+            return prod
         return runtime / "references" / "norm_watchlist.db"
     return runtime / "references" / (profile + ".json")
 
@@ -371,8 +378,8 @@ def method_forms_path(runtime: Path) -> Path:
     return runtime / "references" / "method_forms.json"
 
 
-def reference_info(runtime: Path, profile: str) -> dict[str, Any]:
-    path = reference_manifest(runtime, profile)
+def reference_info(runtime: Path, profile: str, *, path: Path | None = None) -> dict[str, Any]:
+    path = path or reference_manifest(runtime, profile)
     if not path.is_file():
         return {"available": False, "id": None, "count": 0}
     if profile == "norm":
@@ -380,14 +387,14 @@ def reference_info(runtime: Path, profile: str) -> dict[str, Any]:
             conn = sqlite3.connect(path)
             try:
                 cnt = conn.execute("SELECT COUNT(*) FROM refs").fetchone()[0]
-                return {"available": True, "id": "norm-watchlist-sqlite", "count": int(cnt)}
+                return {"available": True, "id": "norm-watchlist-sqlite", "file": path.name, "count": int(cnt)}
             finally:
                 conn.close()
         except sqlite3.Error:
             return {"available": False, "id": None, "count": 0}
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
-        return {"available": True, "id": data.get("id"), "count": len(data.get("references", []))}
+        return {"available": True, "id": data.get("id"), "file": path.name, "count": len(data.get("references", []))}
     except (OSError, ValueError):
         return {"available": False, "id": None, "count": 0}
 
@@ -433,6 +440,37 @@ def probe_registry(items: list) -> dict:
     ))[:64]
     with ThreadPoolExecutor(max_workers=4) as pool:
         return dict(zip(keys, pool.map(registry_check, keys)))
+
+
+def annotate_version_checks(proposals: list[dict], outer: OuterIdentity | None) -> None:
+    """Record whether a candidate version has independent support in the analyzed JAR."""
+    declared = defaultdict(set)
+    if outer:
+        coordinates = [*outer.pom_properties, *outer.dependencies_coords]
+        coordinates.extend(f"{jar['group']}:{jar['artifact']}:{jar['version']}" for jar in outer.nested_jars)
+        if outer.confidence == "high" and outer.tier in {"intrinsic", "checksum"} and outer.gav:
+            coordinates.append(outer.gav)
+        for gav in coordinates:
+            ga, _, version = gav.rpartition(":")
+            declared[ga].add(version)
+
+    for proposal in proposals:
+        for choice in proposal["candidates"]:
+            versions = declared.get(choice["key"], set())
+            version = choice["version"]
+            kinds = {item["kind"] for item in choice["evidence"]}
+            if versions - {version}:
+                detail = "JAR khai báo version cho thành phần này: " + ", ".join(sorted(versions)) + "."
+                choice["version_check"] = {"status": "conflict", "detail": detail}
+            elif "SHA-256 tham chiếu" in kinds or (
+                outer and outer.tier == "checksum" and outer.confidence == "high"
+                and outer.gav == f'{choice["key"]}:{version}'
+            ):
+                choice["version_check"] = {"status": "confirmed", "detail": "Checksum toàn JAR khớp bản tham chiếu."}
+            elif version in versions:
+                choice["version_check"] = {"status": "confirmed", "detail": "Version khớp metadata trong JAR."}
+            elif any(kind.startswith("Bytecode") for kind in kinds):
+                choice["version_check"] = {"status": "unconfirmed", "detail": "Fingerprint khớp, version cần metadata hoặc checksum để xác nhận."}
 
 
 def identifier_for(*values: str) -> str:

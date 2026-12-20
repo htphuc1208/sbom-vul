@@ -1,0 +1,1398 @@
+{
+  "generated_at": "2026-12-10 11:47:34",
+  "elapsed_s": 2359.59,
+  "metric1_ablation": {
+    "heldout_30": {
+      "dataset": "heldout_30",
+      "queries": 30,
+      "refs": 151,
+      "gas": 89,
+      "ram_vs_sqlite_parity_mismatches": 0,
+      "variants": [
+        {
+          "variant": "0_exact_unshade",
+          "num_params": 0,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 4,
+          "embedded_recall_with_pom": 5,
+          "version_singleton_exact": 4,
+          "version_in_set": 4,
+          "avg_candidate_set": 1,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "1_centris_birthtime",
+          "num_params": 2,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 19,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 12,
+          "version_in_set": 19,
+          "avg_candidate_set": 1.421,
+          "spurious_total": 15,
+          "spurious_jars": 11,
+          "top_spurious": {
+            "org.apache.flink:flink-shaded-netty": 4,
+            "org.apache.flink:flink-streaming-java_2.10": 4,
+            "org.mutabilitydetector:MutabilityDetector": 4,
+            "io.grpc:grpc-netty-shaded": 3
+          }
+        },
+        {
+          "variant": "1b_greedy_origin5",
+          "num_params": 3,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 10,
+          "embedded_recall_with_pom": 12,
+          "version_singleton_exact": 9,
+          "version_in_set": 10,
+          "avg_candidate_set": 1.1,
+          "spurious_total": 2,
+          "spurious_jars": 2,
+          "top_spurious": {
+            "org.apache.flink:flink-shaded-jackson": 2
+          }
+        },
+        {
+          "variant": "2_v3_scoped_bare",
+          "num_params": 2,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 16,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.25,
+          "spurious_total": 40,
+          "spurious_jars": 22,
+          "top_spurious": {
+            "org.ow2.spec.ee:ow2-ejb-3.0-spec": 10,
+            "org.apache.flink:flink-shaded-jackson": 8,
+            "org.apache.flink:flink-shaded-netty": 4,
+            "org.apache.flink:flink-streaming-java_2.10": 4,
+            "org.glassfish.jaxb:jaxb-jxc": 4,
+            "org.mutabilitydetector:MutabilityDetector": 4
+          }
+        },
+        {
+          "variant": "3_v3_plus_coherence",
+          "num_params": 2,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 16,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.25,
+          "spurious_total": 30,
+          "spurious_jars": 18,
+          "top_spurious": {
+            "org.apache.flink:flink-shaded-jackson": 8,
+            "org.apache.flink:flink-shaded-netty": 4,
+            "org.apache.flink:flink-streaming-java_2.10": 4,
+            "org.glassfish.jaxb:jaxb-jxc": 4,
+            "org.mutabilitydetector:MutabilityDetector": 4,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 3
+          }
+        },
+        {
+          "variant": "4_v3_plus_core_guard",
+          "num_params": 6,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 16,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.25,
+          "spurious_total": 22,
+          "spurious_jars": 18,
+          "top_spurious": {
+            "org.apache.flink:flink-shaded-jackson": 8,
+            "org.apache.flink:flink-shaded-netty": 4,
+            "org.glassfish.jaxb:jaxb-jxc": 4,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 3,
+            "io.grpc:grpc-netty-shaded": 2,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25": 1
+          }
+        },
+        {
+          "variant": "5_v3_plus_clone_dedup",
+          "num_params": 8,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 16,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.25,
+          "spurious_total": 22,
+          "spurious_jars": 18,
+          "top_spurious": {
+            "org.apache.flink:flink-shaded-jackson": 8,
+            "org.apache.flink:flink-shaded-netty": 4,
+            "org.glassfish.jaxb:jaxb-jxc": 4,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 3,
+            "io.grpc:grpc-netty-shaded": 2,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25": 1
+          }
+        },
+        {
+          "variant": "6_v3_full_4layers",
+          "num_params": 15,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 16,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.25,
+          "spurious_total": 4,
+          "spurious_jars": 4,
+          "top_spurious": {
+            "org.glassfish.jaxb:jaxb-jxc": 4
+          }
+        },
+        {
+          "variant": "7_v5_origin_no_coh",
+          "num_params": 3,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 16,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.25,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8_v5_origin_no_idf",
+          "num_params": 3,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 15,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.35,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8a_v5_no_pom_dag",
+          "num_params": 3,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 12,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.5,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8b_v5_no_suffix_reloc",
+          "num_params": 3,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 15,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.35,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8c_v5_no_birth_time",
+          "num_params": 2,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 15,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.35,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8d_v5_birthtime_0d",
+          "num_params": 3,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 15,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.35,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8e_v5_birthtime_7d",
+          "num_params": 3,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 15,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.35,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8f_v5_no_parsimony",
+          "num_params": 3,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 15,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.35,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "9_v5_origin_idf_full",
+          "num_params": 3,
+          "embedded_total": 20,
+          "embedded_recall_bytecode": 20,
+          "embedded_recall_with_pom": 20,
+          "version_singleton_exact": 15,
+          "version_in_set": 20,
+          "avg_candidate_set": 1.35,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        }
+      ]
+    },
+    "real_79_narrow_db": {
+      "dataset": "real_79_narrow_db",
+      "queries": 79,
+      "refs": 176,
+      "gas": 90,
+      "ram_vs_sqlite_parity_mismatches": 0,
+      "variants": [
+        {
+          "variant": "0_exact_unshade",
+          "num_params": 0,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 15,
+          "embedded_recall_with_pom": 27,
+          "version_singleton_exact": 15,
+          "version_in_set": 15,
+          "avg_candidate_set": 1,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "1_centris_birthtime",
+          "num_params": 2,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.32,
+          "spurious_total": 31,
+          "spurious_jars": 12,
+          "top_spurious": {
+            "org.apache.flink:flink-streaming-java_2.10": 11,
+            "org.mutabilitydetector:MutabilityDetector": 11,
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "1b_greedy_origin5",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 49,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 37,
+          "version_in_set": 49,
+          "avg_candidate_set": 1.327,
+          "spurious_total": 10,
+          "spurious_jars": 10,
+          "top_spurious": {
+            "org.mutabilitydetector:MutabilityDetector": 9,
+            "org.apache.commons:commons-text": 1
+          }
+        },
+        {
+          "variant": "2_v3_scoped_bare",
+          "num_params": 2,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.32,
+          "spurious_total": 76,
+          "spurious_jars": 27,
+          "top_spurious": {
+            "org.ow2.spec.ee:ow2-ejb-3.0-spec": 20,
+            "org.apache.flink:flink-streaming-java_2.10": 11,
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.mutabilitydetector:MutabilityDetector": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 7
+          }
+        },
+        {
+          "variant": "3_v3_plus_coherence",
+          "num_params": 2,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.34,
+          "spurious_total": 56,
+          "spurious_jars": 18,
+          "top_spurious": {
+            "org.apache.flink:flink-streaming-java_2.10": 11,
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.mutabilitydetector:MutabilityDetector": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 7,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25": 5
+          }
+        },
+        {
+          "variant": "4_v3_plus_core_guard",
+          "num_params": 6,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.34,
+          "spurious_total": 34,
+          "spurious_jars": 18,
+          "top_spurious": {
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 7,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25": 5,
+            "org.ow2.spec.ee:ow2-ejb-3.0-spec": 2
+          }
+        },
+        {
+          "variant": "5_v3_plus_clone_dedup",
+          "num_params": 8,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.34,
+          "spurious_total": 34,
+          "spurious_jars": 18,
+          "top_spurious": {
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 7,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25": 5,
+            "org.ow2.spec.ee:ow2-ejb-3.0-spec": 2
+          }
+        },
+        {
+          "variant": "6_v3_full_4layers",
+          "num_params": 15,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.34,
+          "spurious_total": 22,
+          "spurious_jars": 12,
+          "top_spurious": {
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.ow2.spec.ee:ow2-ejb-3.0-spec": 2
+          }
+        },
+        {
+          "variant": "7_v5_origin_no_coh",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.32,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "8_v5_origin_no_idf",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 35,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.5,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "8a_v5_no_pom_dag",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 35,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.5,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "8b_v5_no_suffix_reloc",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 35,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.5,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "8c_v5_no_birth_time",
+          "num_params": 2,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 35,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.5,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "8d_v5_birthtime_0d",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 35,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.5,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "8e_v5_birthtime_7d",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 35,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.5,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "8f_v5_no_parsimony",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 35,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.5,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "9_v5_origin_idf_full",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 35,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.5,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 9
+          }
+        }
+      ]
+    },
+    "real_79_with_lang3_db": {
+      "dataset": "real_79_with_lang3_db",
+      "queries": 79,
+      "refs": 177,
+      "gas": 91,
+      "ram_vs_sqlite_parity_mismatches": 0,
+      "variants": [
+        {
+          "variant": "0_exact_unshade",
+          "num_params": 0,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 15,
+          "embedded_recall_with_pom": 27,
+          "version_singleton_exact": 15,
+          "version_in_set": 15,
+          "avg_candidate_set": 1,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "1_centris_birthtime",
+          "num_params": 2,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.32,
+          "spurious_total": 31,
+          "spurious_jars": 12,
+          "top_spurious": {
+            "org.apache.flink:flink-streaming-java_2.10": 11,
+            "org.mutabilitydetector:MutabilityDetector": 11,
+            "org.apache.commons:commons-text": 9
+          }
+        },
+        {
+          "variant": "1b_greedy_origin5",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 48,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 37,
+          "version_in_set": 48,
+          "avg_candidate_set": 1.292,
+          "spurious_total": 9,
+          "spurious_jars": 9,
+          "top_spurious": {
+            "org.mutabilitydetector:MutabilityDetector": 9
+          }
+        },
+        {
+          "variant": "2_v3_scoped_bare",
+          "num_params": 2,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.32,
+          "spurious_total": 76,
+          "spurious_jars": 27,
+          "top_spurious": {
+            "org.ow2.spec.ee:ow2-ejb-3.0-spec": 20,
+            "org.apache.flink:flink-streaming-java_2.10": 11,
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.mutabilitydetector:MutabilityDetector": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 7
+          }
+        },
+        {
+          "variant": "3_v3_plus_coherence",
+          "num_params": 2,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.34,
+          "spurious_total": 56,
+          "spurious_jars": 18,
+          "top_spurious": {
+            "org.apache.flink:flink-streaming-java_2.10": 11,
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.mutabilitydetector:MutabilityDetector": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 7,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25": 5
+          }
+        },
+        {
+          "variant": "4_v3_plus_core_guard",
+          "num_params": 6,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.34,
+          "spurious_total": 34,
+          "spurious_jars": 18,
+          "top_spurious": {
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 7,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25": 5,
+            "org.ow2.spec.ee:ow2-ejb-3.0-spec": 2
+          }
+        },
+        {
+          "variant": "5_v3_plus_clone_dedup",
+          "num_params": 8,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.34,
+          "spurious_total": 34,
+          "spurious_jars": 18,
+          "top_spurious": {
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7": 7,
+            "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_25": 5,
+            "org.ow2.spec.ee:ow2-ejb-3.0-spec": 2
+          }
+        },
+        {
+          "variant": "6_v3_full_4layers",
+          "num_params": 15,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.34,
+          "spurious_total": 22,
+          "spurious_jars": 12,
+          "top_spurious": {
+            "org.glassfish.jaxb:jaxb-jxc": 11,
+            "org.apache.commons:commons-text": 9,
+            "org.ow2.spec.ee:ow2-ejb-3.0-spec": 2
+          }
+        },
+        {
+          "variant": "7_v5_origin_no_coh",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 49,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 38,
+          "version_in_set": 49,
+          "avg_candidate_set": 1.286,
+          "spurious_total": 2,
+          "spurious_jars": 2,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 2
+          }
+        },
+        {
+          "variant": "8_v5_origin_no_idf",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 49,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 37,
+          "version_in_set": 49,
+          "avg_candidate_set": 1.327,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8a_v5_no_pom_dag",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 50,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 34,
+          "version_in_set": 50,
+          "avg_candidate_set": 1.58,
+          "spurious_total": 6,
+          "spurious_jars": 6,
+          "top_spurious": {
+            "org.apache.commons:commons-text": 6
+          }
+        },
+        {
+          "variant": "8b_v5_no_suffix_reloc",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 49,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 37,
+          "version_in_set": 49,
+          "avg_candidate_set": 1.327,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8c_v5_no_birth_time",
+          "num_params": 2,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 49,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 37,
+          "version_in_set": 49,
+          "avg_candidate_set": 1.327,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8d_v5_birthtime_0d",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 49,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 37,
+          "version_in_set": 49,
+          "avg_candidate_set": 1.327,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8e_v5_birthtime_7d",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 49,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 37,
+          "version_in_set": 49,
+          "avg_candidate_set": 1.327,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "8f_v5_no_parsimony",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 49,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 37,
+          "version_in_set": 49,
+          "avg_candidate_set": 1.327,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        },
+        {
+          "variant": "9_v5_origin_idf_full",
+          "num_params": 3,
+          "embedded_total": 52,
+          "embedded_recall_bytecode": 49,
+          "embedded_recall_with_pom": 52,
+          "version_singleton_exact": 37,
+          "version_in_set": 49,
+          "avg_candidate_set": 1.327,
+          "spurious_total": 0,
+          "spurious_jars": 0,
+          "top_spurious": {}
+        }
+      ]
+    }
+  },
+  "metric2_independent": {
+    "2A_servicemix_unseen": {
+      "db_refs": 218,
+      "db_gas": 218,
+      "bundle_queries": 59,
+      "upstream_queries": 59,
+      "methods": {
+        "centris_birthtime": {
+          "bundle_upstream_recall": 55,
+          "bundle_exact_clean": 25,
+          "bundle_spurious_total": 46,
+          "bundle_self_hits": 34,
+          "bundle_other_spurious": 12,
+          "upstream_recall": 55,
+          "upstream_exact_clean": 34,
+          "upstream_spurious_clones": 27
+        },
+        "greedy_origin5": {
+          "bundle_upstream_recall": 43,
+          "bundle_exact_clean": 42,
+          "bundle_spurious_total": 17,
+          "bundle_self_hits": 17,
+          "bundle_other_spurious": 0,
+          "upstream_recall": 58,
+          "upstream_exact_clean": 57,
+          "upstream_spurious_clones": 2
+        },
+        "v3_scoped_origin5": {
+          "bundle_upstream_recall": 57,
+          "bundle_exact_clean": 40,
+          "bundle_spurious_total": 37,
+          "bundle_self_hits": 17,
+          "bundle_other_spurious": 20,
+          "upstream_recall": 58,
+          "upstream_exact_clean": 53,
+          "upstream_spurious_clones": 11
+        },
+        "v5_origin_aware": {
+          "bundle_upstream_recall": 55,
+          "bundle_exact_clean": 20,
+          "bundle_spurious_total": 49,
+          "bundle_self_hits": 39,
+          "bundle_other_spurious": 10,
+          "upstream_recall": 55,
+          "upstream_exact_clean": 35,
+          "upstream_spurious_clones": 26
+        },
+        "v51_origin_aware_jls": {
+          "bundle_upstream_recall": 57,
+          "bundle_exact_clean": 37,
+          "bundle_spurious_total": 30,
+          "bundle_self_hits": 20,
+          "bundle_other_spurious": 10,
+          "upstream_recall": 57,
+          "upstream_exact_clean": 52,
+          "upstream_spurious_clones": 7
+        }
+      }
+    },
+    "2B_norm_bench_disjoint": {
+      "db_refs": 61,
+      "scenarios": {
+        "javac17": {
+          "v3_scoped_origin5": {
+            "expected": 10,
+            "recovered": 10,
+            "spurious": 1
+          },
+          "v4_origin_aware": {
+            "expected": 10,
+            "recovered": 10,
+            "spurious": 0
+          }
+        },
+        "reloc8": {
+          "v3_scoped_origin5": {
+            "expected": 10,
+            "recovered": 10,
+            "spurious": 2
+          },
+          "v4_origin_aware": {
+            "expected": 10,
+            "recovered": 10,
+            "spurious": 0
+          }
+        },
+        "reloc_no_keyword": {
+          "v3_scoped_origin5": {
+            "expected": 10,
+            "recovered": 10,
+            "spurious": 2
+          },
+          "v4_origin_aware": {
+            "expected": 10,
+            "recovered": 10,
+            "spurious": 0
+          }
+        },
+        "subset_15pct": {
+          "v3_scoped_origin5": {
+            "expected": 27,
+            "recovered": 21,
+            "spurious": 0
+          },
+          "v4_origin_aware": {
+            "expected": 27,
+            "recovered": 27,
+            "spurious": 0
+          }
+        },
+        "subset_25pct": {
+          "v3_scoped_origin5": {
+            "expected": 30,
+            "recovered": 30,
+            "spurious": 0
+          },
+          "v4_origin_aware": {
+            "expected": 30,
+            "recovered": 30,
+            "spurious": 0
+          }
+        },
+        "subset_50pct": {
+          "v3_scoped_origin5": {
+            "expected": 30,
+            "recovered": 30,
+            "spurious": 0
+          },
+          "v4_origin_aware": {
+            "expected": 30,
+            "recovered": 30,
+            "spurious": 0
+          }
+        },
+        "multi_3lib_fat_nonkw": {
+          "v3_scoped_origin5": {
+            "expected": 12,
+            "recovered": 12,
+            "spurious": 6
+          },
+          "v4_origin_aware": {
+            "expected": 12,
+            "recovered": 12,
+            "spurious": 0
+          }
+        },
+        "gson_internal_only_probe": {
+          "v3_scoped_origin5": {
+            "expected": 1,
+            "recovered": 0,
+            "spurious": 0
+          },
+          "v4_origin_aware": {
+            "expected": 1,
+            "recovered": 1,
+            "spurious": 0
+          }
+        }
+      }
+    },
+    "2C_random_negatives": {
+      "negative_jars": 145,
+      "methods": {
+        "v3_scoped_origin5": {
+          "fp_jars": 5,
+          "fp_components": 6,
+          "zero_fp_rate": 0.9655,
+          "examples": [
+            {
+              "query": "org.glassfish.jaxb__jaxb-xjc__4.0.9.jar",
+              "matched": [
+                "org.glassfish.jaxb:jaxb-jxc"
+              ]
+            },
+            {
+              "query": "org.jboss.weld.se__weld-se-shaded__7.0.0.Final.jar",
+              "matched": [
+                "geronimo-spec:geronimo-spec-servlet",
+                "org.ow2.spec.ee:ow2-ejb-3.0-spec"
+              ]
+            },
+            {
+              "query": "org.scala-lang__scala3-library_sjs1_3.0.0-M2__3.0.0-M2-bin-20201122-4265f08-NIGHTLY.jar",
+              "matched": [
+                "ch.epfl.lamp:dotty-library_0.22"
+              ]
+            },
+            {
+              "query": "org.glassfish.jaxb__codemodel__4.0.9.jar",
+              "matched": [
+                "org.glassfish.jaxb:jaxb-jxc"
+              ]
+            },
+            {
+              "query": "javax.servlet__servlet-api__2.5.jar",
+              "matched": [
+                "geronimo-spec:geronimo-spec-servlet"
+              ]
+            }
+          ]
+        },
+        "v4_origin_aware": {
+          "fp_jars": 3,
+          "fp_components": 3,
+          "zero_fp_rate": 0.9793,
+          "examples": [
+            {
+              "query": "org.jboss.weld.se__weld-se-shaded__7.0.0.Final.jar",
+              "matched": [
+                "geronimo-spec:geronimo-spec-servlet"
+              ]
+            },
+            {
+              "query": "org.scala-lang__scala3-library_sjs1_3.0.0-M2__3.0.0-M2-bin-20201122-4265f08-NIGHTLY.jar",
+              "matched": [
+                "ch.epfl.lamp:dotty-library_0.22"
+              ]
+            },
+            {
+              "query": "javax.servlet__servlet-api__2.5.jar",
+              "matched": [
+                "geronimo-spec:geronimo-spec-servlet"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "2D_true_wrapper_presence": [
+      {
+        "wrapper_ga": "org.mutabilitydetector:MutabilityDetector",
+        "upstream_ga": "org.slf4j:slf4j-api",
+        "wrapper_origin_classes": 201,
+        "wrapper_total_info_classes": 1662,
+        "query_wrapper_v3": [
+          "org.mutabilitydetector:MutabilityDetector",
+          "org.slf4j:slf4j-api"
+        ],
+        "query_wrapper_v4": [
+          "org.mutabilitydetector:MutabilityDetector",
+          "org.slf4j:slf4j-api"
+        ],
+        "query_upstream_only_v3": [
+          "org.slf4j:slf4j-api"
+        ],
+        "query_upstream_only_v4": [
+          "org.slf4j:slf4j-api"
+        ]
+      },
+      {
+        "wrapper_ga": "org.apache.flink:flink-streaming-java_2.10",
+        "upstream_ga": "com.fasterxml.jackson.core:jackson-core",
+        "wrapper_origin_classes": 402,
+        "wrapper_total_info_classes": 1925,
+        "query_wrapper_v3": [
+          "org.apache.flink:flink-streaming-java_2.10"
+        ],
+        "query_wrapper_v4": [
+          "org.apache.flink:flink-streaming-java_2.10"
+        ],
+        "query_upstream_only_v3": [
+          "com.fasterxml.jackson.core:jackson-core"
+        ],
+        "query_upstream_only_v4": [
+          "com.fasterxml.jackson.core:jackson-core"
+        ]
+      }
+    ]
+  },
+  "metric3_sensitivity": {
+    "theta_sweep": [
+      {
+        "theta": 0.05,
+        "min_match": 3,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 22,
+          "real_rec": 50,
+          "real_sp": 97,
+          "smx_rec": 57,
+          "smx_sp": 42
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 4,
+          "real_rec": 49,
+          "real_sp": 33,
+          "smx_rec": 55,
+          "smx_sp": 49
+        }
+      },
+      {
+        "theta": 0.08,
+        "min_match": 3,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 9,
+          "real_rec": 50,
+          "real_sp": 32,
+          "smx_rec": 57,
+          "smx_sp": 37
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 4,
+          "real_rec": 49,
+          "real_sp": 11,
+          "smx_rec": 55,
+          "smx_sp": 49
+        }
+      },
+      {
+        "theta": 0.1,
+        "min_match": 3,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 4,
+          "real_rec": 50,
+          "real_sp": 22,
+          "smx_rec": 57,
+          "smx_sp": 37
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 55,
+          "smx_sp": 49
+        }
+      },
+      {
+        "theta": 0.12,
+        "min_match": 3,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 50,
+          "real_sp": 14,
+          "smx_rec": 57,
+          "smx_sp": 33
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 55,
+          "smx_sp": 49
+        }
+      },
+      {
+        "theta": 0.15,
+        "min_match": 3,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 1,
+          "smx_rec": 57,
+          "smx_sp": 33
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 55,
+          "smx_sp": 49
+        }
+      },
+      {
+        "theta": 0.2,
+        "min_match": 3,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 57,
+          "smx_sp": 30
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 55,
+          "smx_sp": 48
+        }
+      },
+      {
+        "theta": 0.25,
+        "min_match": 3,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 57,
+          "smx_sp": 28
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 55,
+          "smx_sp": 48
+        }
+      }
+    ],
+    "min_match_sweep": [
+      {
+        "theta": 0.1,
+        "min_match": 2,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 46,
+          "real_rec": 50,
+          "real_sp": 116,
+          "smx_rec": 57,
+          "smx_sp": 62
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 55,
+          "smx_sp": 49
+        }
+      },
+      {
+        "theta": 0.1,
+        "min_match": 3,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 4,
+          "real_rec": 50,
+          "real_sp": 22,
+          "smx_rec": 57,
+          "smx_sp": 37
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 55,
+          "smx_sp": 49
+        }
+      },
+      {
+        "theta": 0.1,
+        "min_match": 4,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 4,
+          "real_rec": 50,
+          "real_sp": 22,
+          "smx_rec": 56,
+          "smx_sp": 30
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 53,
+          "smx_sp": 48
+        }
+      },
+      {
+        "theta": 0.1,
+        "min_match": 5,
+        "v3": {
+          "heldout_rec": 20,
+          "heldout_sp": 4,
+          "real_rec": 50,
+          "real_sp": 22,
+          "smx_rec": 55,
+          "smx_sp": 30
+        },
+        "v4": {
+          "heldout_rec": 20,
+          "heldout_sp": 0,
+          "real_rec": 49,
+          "real_sp": 0,
+          "smx_rec": 52,
+          "smx_sp": 48
+        }
+      }
+    ]
+  },
+  "metric4_scalability": {
+    "small_query_classes": 2461,
+    "big_query_classes": 26594,
+    "scales": [
+      {
+        "target_refs": 150,
+        "real_unique_refs": 150,
+        "total_class_rows": 80165,
+        "db_size_mb": 7.33,
+        "build_time_s": 2.42,
+        "ram_v3": {
+          "startup_ms_median": 487.56,
+          "query_small_ms_median": 582.55,
+          "query_big_ms_median": 337.64,
+          "peak_rss_mb_median": 85.62,
+          "small_hits": 1,
+          "big_hits": 7
+        },
+        "disk_v4": {
+          "startup_ms_median": 3.1,
+          "query_small_ms_median": 44.6,
+          "query_big_ms_median": 491.46,
+          "peak_rss_mb_median": 63.59,
+          "small_hits": 1,
+          "big_hits": 6
+        }
+      },
+      {
+        "target_refs": 1000,
+        "real_unique_refs": 1000,
+        "total_class_rows": 369826,
+        "db_size_mb": 34.98,
+        "build_time_s": 21.54,
+        "ram_v3": {
+          "startup_ms_median": 1584.92,
+          "query_small_ms_median": 2170.07,
+          "query_big_ms_median": 328.69,
+          "peak_rss_mb_median": 194.78,
+          "small_hits": 8,
+          "big_hits": 27
+        },
+        "disk_v4": {
+          "startup_ms_median": 33.23,
+          "query_small_ms_median": 271.23,
+          "query_big_ms_median": 727.05,
+          "peak_rss_mb_median": 62.72,
+          "small_hits": 4,
+          "big_hits": 18
+        }
+      },
+      {
+        "target_refs": 5000,
+        "real_unique_refs": 1000,
+        "total_class_rows": 1849130,
+        "db_size_mb": 174.56,
+        "build_time_s": 75.92,
+        "ram_v3": {
+          "startup_ms_median": 12434.43,
+          "query_small_ms_median": 8492.54,
+          "query_big_ms_median": 341.82,
+          "peak_rss_mb_median": 725.21,
+          "small_hits": 8,
+          "big_hits": 27
+        },
+        "disk_v4": {
+          "startup_ms_median": 100.49,
+          "query_small_ms_median": 947.34,
+          "query_big_ms_median": 2204.64,
+          "peak_rss_mb_median": 66.82,
+          "small_hits": 4,
+          "big_hits": 18
+        }
+      }
+    ]
+  }
+}

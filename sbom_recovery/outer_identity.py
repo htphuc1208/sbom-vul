@@ -369,7 +369,9 @@ def inspect_outer_identity(
         g, a, v = gav.split(":")
         toks = set(re.split(r"[.\-_]", f"{g}.{a}".lower())) - {"", "org", "com", "net", "io", "java"}
         foreign_fat_jar = False
-        if len(class_pkgs) >= 50 and toks and not result.is_shaded_build:
+        # Pure structural namespace check: if packaged classes exist and ZERO share any identifier
+        # segment with the lone pom.properties (and the POM is not a shade build), refuse promotion.
+        if class_pkgs and toks and not result.is_shaded_build:
             matching_pkgs = sum(1 for p in class_pkgs if any(t in p.split("/") for t in toks))
             if matching_pkgs == 0:
                 foreign_fat_jar = True
@@ -385,50 +387,62 @@ def inspect_outer_identity(
             result.signals.append({"kind": "pom.properties", "detail": props[gav]["path"]})
             return result
 
-    # A2. Multiple pom.properties -> disambiguate using MANIFEST + embedded pom.xml + DEPENDENCIES
+    # A2. Multiple pom.properties -> deterministic conjunctive Evidence Hierarchy (zero arbitrary point weights)
     if len(props) > 1:
         manifest_titles = {t for t in (impl_title, spec_title, bundle_sym, deps_header) if t}
         norm_titles = {_normalize_title(t) for t in manifest_titles if _normalize_title(t)}
-        scored: list[tuple[int, str, list[str]]] = []
-        for gav, meta in props.items():
-            g, a, v = meta["group"], meta["artifact"], meta["version"]
-            ga = f"{g}:{a}"
-            pinfo = poms.get(ga, {})
-            score = 0
-            reasons: list[str] = []
+        ver_claim = impl_ver or bundle_ver
 
-            if impl_ver and impl_ver == v:
-                score += 3
-                reasons.append(f"Implementation-Version={v}")
-            if impl_vendor_id and impl_vendor_id == g:
-                score += 4
-                reasons.append(f"Implementation-Vendor-Id={g}")
+        def _title_matches(g: str, a: str, pinfo: dict[str, Any]) -> list[str]:
+            hits: list[str] = []
             if {a, f"{g}.{a}", f"{g}:{a}"} & manifest_titles:
-                score += 5
-                reasons.append("artifact matches MANIFEST title/bundle")
+                hits.append("artifact matches MANIFEST title/bundle")
             pom_name = pinfo.get("name", "")
             if pom_name and _normalize_title(pom_name) in norm_titles:
-                score += 6
-                reasons.append(f"pom.xml <name> '{pom_name}' matches MANIFEST title")
-            if pinfo.get("is_shaded"):
-                score += 2
-                reasons.append("pom.xml declares maven-shade-plugin")
-            if score > 0:
-                scored.append((score, gav, reasons))
+                hits.append(f"pom.xml <name> '{pom_name}' matches MANIFEST title")
+            return hits
 
-        if scored:
-            scored.sort(key=lambda x: (-x[0], x[1]))
-            top_score = scored[0][0]
-            winners = [item for item in scored if item[0] == top_score]
-            if len(winners) == 1 and top_score >= 5:
-                _, gav, reasons = winners[0]
-                g, a, v = gav.split(":")
-                result.gav, result.group, result.artifact, result.version = gav, g, a, v
-                result.confidence = "high"
-                result.tier = "intrinsic"
-                result.reason = "pom.properties disambiguated by MANIFEST/pom.xml"
-                result.signals.append({"kind": "pom+manifest", "detail": "; ".join(reasons)})
-                return result
+        def _accept_a2(gav: str, detail: str) -> OuterIdentity:
+            g, a, v = gav.split(":")
+            result.gav, result.group, result.artifact, result.version = gav, g, a, v
+            result.confidence = "high"
+            result.tier = "intrinsic"
+            result.reason = "pom.properties disambiguated by deterministic MANIFEST/pom.xml agreement"
+            result.signals.append({"kind": "pom+manifest", "detail": detail})
+            return result
+
+        # Rule A2.1: Unique candidate agreeing on BOTH version AND title/bundle/pom-name (strongest conjunctive proof)
+        if ver_claim and manifest_titles:
+            a21 = []
+            for gav, meta in props.items():
+                g, a, v = meta["group"], meta["artifact"], meta["version"]
+                if v != ver_claim:
+                    continue
+                t_reasons = _title_matches(g, a, poms.get(f"{g}:{a}", {}))
+                if t_reasons:
+                    a21.append((gav, f"version={v}; " + "; ".join(t_reasons)))
+            if len(a21) == 1:
+                return _accept_a2(*a21[0])
+
+        # Rule A2.2: Unique candidate whose embedded pom.xml declares maven-shade-plugin (and matches version if claimed)
+        a22 = []
+        for gav, meta in props.items():
+            g, a, v = meta["group"], meta["artifact"], meta["version"]
+            if poms.get(f"{g}:{a}", {}).get("is_shaded") and (not ver_claim or v == ver_claim):
+                a22.append((gav, f"pom.xml declares maven-shade-plugin (version={v})"))
+        if len(a22) == 1:
+            return _accept_a2(*a22[0])
+
+        # Rule A2.3: Unique candidate agreeing on exact title/pom-name (when version absent from MANIFEST)
+        if manifest_titles:
+            a23 = []
+            for gav, meta in props.items():
+                g, a, _v = meta["group"], meta["artifact"], meta["version"]
+                t_reasons = _title_matches(g, a, poms.get(f"{g}:{a}", {}))
+                if t_reasons and (not impl_vendor_id or impl_vendor_id == g):
+                    a23.append((gav, "; ".join(t_reasons)))
+            if len(a23) == 1:
+                return _accept_a2(*a23[0])
 
     # A3/A4 (Record-only manifest heuristics):
     # Do NOT fabricate unverified Maven PURLs from Implementation-Title slugs or Automatic-Module-Name

@@ -1,0 +1,318 @@
+{
+  "generated_at": "2026-12-10 11:01:03",
+  "elapsed_s": 68.82,
+  "python_peak_rss_mb": 1090.9,
+  "micro_summary": {
+    "total_cases": 8,
+    "ours_v5_correct": 8,
+    "rasheed_cp_poc_correct": 5,
+    "sootup_cha_correct": 7,
+    "sootup_cha_static_7_correct": 7,
+    "ours_v5_static_7_correct": 7
+  },
+  "micro_cases": [
+    {
+      "id": "M1_type1_static_direct",
+      "taxonomy": "TYPE1_STATIC",
+      "truth_reachable": true,
+      "truth_reflection": false,
+      "ours_v5": {
+        "status": "REACHABLE",
+        "reachability_type": "TYPE1_STATIC",
+        "reachable": true,
+        "call_chain": [
+          "app/App.main",
+          "vulnlib/Sink.vuln"
+        ],
+        "elapsed_ms": 2.65,
+        "correct": true
+      },
+      "rasheed_cp_poc": {
+        "reachable": true,
+        "caller": "app/App.main",
+        "elapsed_ms": 1.07,
+        "correct": true
+      },
+      "sootup_cha": {
+        "reachable": true,
+        "path": [
+          "app/App#main(String[])",
+          "vulnlib/Sink#vuln(String)"
+        ],
+        "inproc_ms": 533.06,
+        "vmhwm_mb": 61.77,
+        "correct": true
+      }
+    },
+    {
+      "id": "M2_type1_unreachable_dead",
+      "taxonomy": "UNREACHABLE",
+      "truth_reachable": false,
+      "truth_reflection": false,
+      "ours_v5": {
+        "status": "UNREACHABLE_STATIC",
+        "reachability_type": "",
+        "reachable": false,
+        "call_chain": [],
+        "elapsed_ms": 1.69,
+        "correct": true
+      },
+      "rasheed_cp_poc": {
+        "reachable": true,
+        "caller": "app/App.deadHelper",
+        "elapsed_ms": 1.27,
+        "correct": false
+      },
+      "sootup_cha": {
+        "reachable": false,
+        "path": [],
+        "inproc_ms": 741.89,
+        "vmhwm_mb": 62.19,
+        "correct": true
+      }
+    },
+    {
+      "id": "M3_type1_overload_trap",
+      "taxonomy": "UNREACHABLE",
+      "truth_reachable": false,
+      "truth_reflection": false,
+      "ours_v5": {
+        "status": "UNREACHABLE_STATIC",
+        "reachability_type": "",
+        "reachable": false,
+        "call_chain": [],
+        "elapsed_ms": 1.63,
+        "correct": true
+      },
+      "rasheed_cp_poc": {
+        "reachable": true,
+        "caller": "app/App.main",
+        "elapsed_ms": 1.17,
+        "correct": false
+      },
+      "sootup_cha": {
+        "reachable": false,
+        "path": [],
+        "inproc_ms": 562.25,
+        "vmhwm_mb": 61.75,
+        "correct": true
+      }
+    },
+    {
+      "id": "M4_type2_cha_3level_transitive",
+      "taxonomy": "TYPE2_DYNAMIC_CHA",
+      "truth_reachable": true,
+      "truth_reflection": false,
+      "ours_v5": {
+        "status": "REACHABLE",
+        "reachability_type": "TYPE2_DYNAMIC_CHA",
+        "reachable": true,
+        "call_chain": [
+          "app/App.main",
+          "app/App.invoke",
+          "app/Leaf.run",
+          "vulnlib/Sink.vuln"
+        ],
+        "elapsed_ms": 4.76,
+        "correct": true
+      },
+      "rasheed_cp_poc": {
+        "reachable": true,
+        "caller": "app/Leaf.run",
+        "elapsed_ms": 1.89,
+        "correct": true
+      },
+      "sootup_cha": {
+        "reachable": true,
+        "path": [
+          "app/App#main(String[])",
+          "app/App#invoke(Base,String)",
+          "app/Leaf#run(String)",
+          "vulnlib/Sink#vuln(String)"
+        ],
+        "inproc_ms": 595.21,
+        "vmhwm_mb": 62.48,
+        "correct": true
+      }
+    },
+    {
+      "id": "M5_type2_interface_dispatch",
+      "taxonomy": "TYPE2_DYNAMIC_CHA",
+      "truth_reachable": true,
+      "truth_reflection": false,
+      "ours_v5": {
+        "status": "REACHABLE",
+        "reachability_type": "TYPE2_DYNAMIC_CHA",
+        "reachable": true,
+        "call_chain": [
+          "app/App.main",
+          "app/App.dispatch",
+          "app/VulnHandler.handle",
+          "vulnlib/Sink.vuln"
+        ],
+        "elapsed_ms": 2.11,
+        "correct": true
+      },
+      "rasheed_cp_poc": {
+        "reachable": true,
+        "caller": "app/VulnHandler.handle",
+        "elapsed_ms": 1.6,
+        "correct": true
+      },
+      "sootup_cha": {
+        "reachable": true,
+        "path": [
+          "app/App#main(String[])",
+          "app/App#dispatch(Handler,String)",
+          "app/VulnHandler#handle(String)",
+          "vulnlib/Sink#vuln(String)"
+        ],
+        "inproc_ms": 492.61,
+        "vmhwm_mb": 62.66,
+        "correct": true
+      }
+    },
+    {
+      "id": "M6_type2_lambda_metafactory",
+      "taxonomy": "TYPE2_DYNAMIC_CHA",
+      "truth_reachable": true,
+      "truth_reflection": false,
+      "ours_v5": {
+        "status": "REACHABLE",
+        "reachability_type": "TYPE2_DYNAMIC_CHA",
+        "reachable": true,
+        "call_chain": [
+          "app/App.main",
+          "app/App.lambda$main$0",
+          "vulnlib/Sink.vuln"
+        ],
+        "elapsed_ms": 1.64,
+        "correct": true
+      },
+      "rasheed_cp_poc": {
+        "reachable": true,
+        "caller": "app/App.lambda$main$0",
+        "elapsed_ms": 0.95,
+        "correct": true
+      },
+      "sootup_cha": {
+        "reachable": true,
+        "path": [
+          "app/App#main(String[])",
+          "app/App#lambda$main$0()",
+          "vulnlib/Sink#vuln(String)"
+        ],
+        "inproc_ms": 520.33,
+        "vmhwm_mb": 61.86,
+        "correct": true
+      }
+    },
+    {
+      "id": "M7_type3_reflection",
+      "taxonomy": "TYPE3_REFLECTION",
+      "truth_reachable": false,
+      "truth_reflection": true,
+      "ours_v5": {
+        "status": "REACHABLE_REFLECTION",
+        "reachability_type": "TYPE3_REFLECTION",
+        "reachable": false,
+        "call_chain": [
+          "app/App.main",
+          "java/lang/Class.forName"
+        ],
+        "elapsed_ms": 1.31,
+        "correct": true
+      },
+      "rasheed_cp_poc": {
+        "reachable": false,
+        "caller": "",
+        "elapsed_ms": 0.9,
+        "correct": false
+      },
+      "sootup_cha": {
+        "reachable": false,
+        "path": [],
+        "inproc_ms": 525.29,
+        "vmhwm_mb": 62.23,
+        "correct": false
+      }
+    },
+    {
+      "id": "M8_framework_annotation_entry",
+      "taxonomy": "TYPE1_STATIC",
+      "truth_reachable": true,
+      "truth_reflection": false,
+      "ours_v5": {
+        "status": "REACHABLE",
+        "reachability_type": "TYPE1_STATIC",
+        "reachable": true,
+        "call_chain": [
+          "app/ApiController.handle",
+          "vulnlib/Sink.vuln"
+        ],
+        "elapsed_ms": 2.12,
+        "correct": true
+      },
+      "rasheed_cp_poc": {
+        "reachable": true,
+        "caller": "app/ApiController.handle",
+        "elapsed_ms": 1.89,
+        "correct": true
+      },
+      "sootup_cha": {
+        "reachable": true,
+        "path": [
+          "app/ApiController#handle(String)",
+          "vulnlib/Sink#vuln(String)"
+        ],
+        "inproc_ms": 508.34,
+        "vmhwm_mb": 62.09,
+        "correct": true
+      }
+    }
+  ],
+  "real_jars": [
+    {
+      "name": "commons-io-2.6.jar",
+      "classes": 127,
+      "ours_v5": {
+        "status": "REACHABLE",
+        "reachability_type": "TYPE1_STATIC",
+        "entry_count": 2,
+        "nodes": 1325,
+        "edges": 4276,
+        "elapsed_ms": 190.15,
+        "call_chain_len": 3
+      },
+      "sootup_cha": {
+        "reachable": true,
+        "entry_count": 2,
+        "nodes": 1292,
+        "edges": 4497,
+        "inproc_ms": 3923.77,
+        "vmhwm_mb": 184.16
+      }
+    },
+    {
+      "name": "flink-shaded-netty-q07.jar",
+      "classes": 2988,
+      "ours_v5": {
+        "status": "REACHABLE",
+        "reachability_type": "TYPE2_DYNAMIC_CHA",
+        "entry_count": 1,
+        "nodes": 29911,
+        "edges": 171562,
+        "elapsed_ms": 4200.04,
+        "call_chain_len": 18
+      },
+      "sootup_cha": {
+        "reachable": true,
+        "entry_count": 1,
+        "nodes": 23961,
+        "edges": 186349,
+        "inproc_ms": 37887.44,
+        "vmhwm_mb": 816.25
+      }
+    }
+  ]
+}

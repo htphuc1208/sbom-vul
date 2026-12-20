@@ -7,8 +7,20 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from sbom_recovery.matcher import ReferenceEntry, ReferenceIndex, classify_advisory_equivalence
-from sbom_recovery.method_evidence import BytecodeMethodEvidenceProvider, MethodSignatureForm
+from sbom_recovery.matcher import (
+    ReferenceEntry,
+    ReferenceIndex,
+    SQLiteReferenceIndex,
+    classify_advisory_equivalence,
+    extract_jar_provenance,
+)
+from sbom_recovery.method_evidence import (
+    BytecodeMethodEvidenceProvider,
+    MethodSignatureForm,
+    build_signature_form,
+    extract_semantic_feature_counts,
+    score_diff_signature,
+)
 from sbom_recovery.outer_identity import inspect_outer_identity
 
 
@@ -229,6 +241,412 @@ class ScopedMatcherAndEquivalenceTests(unittest.TestCase):
             self.assertEqual(len(loaded.entries), 1)
             self.assertEqual(loaded.entries[0].unqualified_hashes, {101, -202, 303})
             self.assertEqual(loaded.entries[0].hash_to_pkg[101], "org/apache/commons/io")
+
+
+class OriginAwareMatcherAndSQLiteV2Tests(unittest.TestCase):
+    def test_origin_aware_recovers_upstream_and_suppresses_pure_wrapper_with_2_params(self):
+        atomic = ReferenceEntry(
+            group="io.netty", artifact="netty-codec-http2", version="4.1.124.Final",
+            unqualified_hashes=set(range(1, 21)),
+            hash_to_pkg={h: "io/netty/handler/codec/http2" for h in range(1, 21)},
+        )
+        pure_wrapper = ReferenceEntry(
+            group="org.apache.flink", artifact="flink-shaded-netty", version="4.1.100.Final-18.0",
+            unqualified_hashes=set(range(1, 41)),
+            hash_to_pkg={h: "org/apache/flink/shaded/netty4/io/netty/handler/codec/http2" for h in range(1, 41)},
+        )
+        idx = ReferenceIndex([atomic, pure_wrapper])
+        # Pure wrapper has $O_w = \emptyset$ automatically — zero 80%/85%/1.15x magic constants!
+        self.assertEqual(len(idx.origin_hashes_for(0)), 20)
+        self.assertEqual(len(idx.origin_hashes_for(1)), 0)
+        res = idx.match_origin_aware(set(range(1, 31)))
+        self.assertEqual([c.ga for c in res], ["io.netty:netty-codec-http2"])
+
+    def test_origin_aware_preserves_native_gson_internal_while_filtering_embedded_tld_bundles(self):
+        # Gson keeps native `com/google/gson/internal/*` (where CVE-2022-25647 LinkedTreeMap lives)
+        gson = ReferenceEntry(
+            group="com.google.code.gson", artifact="gson", version="2.8.8",
+            unqualified_hashes=set(range(1, 31)),
+            hash_to_pkg={
+                **{h: "com/google/gson" for h in range(1, 11)},
+                **{h: "com/google/gson/internal" for h in range(11, 31)},
+            },
+        )
+        # MutabilityDetector hosts embedded reverse-DNS subtrees `internal/com/*` + `internal/org/*`
+        # so parent-prefix propagation also marks `internal/javassist/*` as borrowed $B_r^{intra}$
+        mut = ReferenceEntry(
+            group="org.mutabilitydetector", artifact="MutabilityDetector", version="0.10.6",
+            unqualified_hashes=set(range(100, 140)),
+            hash_to_pkg={
+                **{h: "org/mutabilitydetector/checkers" for h in range(100, 110)},
+                **{h: "org/mutabilitydetector/internal/com/google/common" for h in range(110, 125)},
+                **{h: "org/mutabilitydetector/internal/org/objectweb/asm" for h in range(125, 135)},
+                **{h: "org/mutabilitydetector/internal/javassist" for h in range(135, 140)},
+            },
+        )
+        idx = ReferenceIndex([gson, mut])
+        # All 30 Gson classes remain in $O_{gson}$
+        self.assertEqual(len(idx.origin_hashes_for(0)), 30)
+        # Only 10 core MutabilityDetector classes remain in $O_{mut}$
+        self.assertEqual(len(idx.origin_hashes_for(1)), 10)
+
+        # Query with ONLY `com/google/gson/internal/*` -> v3 falsely kills Gson, v4 recovers Gson!
+        q_gson_int = set(range(11, 31))
+        self.assertEqual(idx.match_scoped_origin5(q_gson_int), [])
+        self.assertEqual([c.ga for c in idx.match_origin_aware(q_gson_int)], ["com.google.code.gson:gson"])
+
+        # Query matching ONLY MutabilityDetector's embedded bundles -> v4 cleanly rejects!
+        self.assertEqual(idx.match_origin_aware(set(range(110, 140))), [])
+
+    def test_origin_aware_pom_and_birthtime_resolves_sibling_fork(self):
+        # commons-lang3 (earlier + depended upon by commons-text) shares hashes 1..15 with commons-text
+        lang3 = ReferenceEntry(
+            group="org.apache.commons", artifact="commons-lang3", version="3.12.0",
+            unqualified_hashes=set(range(1, 51)),
+            hash_to_pkg={h: "org/apache/commons/lang3/text" for h in range(1, 51)},
+            release_timestamp=1400000000,
+        )
+        text = ReferenceEntry(
+            group="org.apache.commons", artifact="commons-text", version="1.9",
+            unqualified_hashes=set(range(1, 16)) | set(range(201, 286)),
+            hash_to_pkg={h: "org/apache/commons/text" for h in (set(range(1, 16)) | set(range(201, 286)))},
+            release_timestamp=1600000000,
+            declared_deps={"org.apache.commons:commons-lang3"},
+        )
+        idx = ReferenceIndex([lang3, text])
+        # Shared hashes 1..15 belong to $O_{lang3}$ and $B_{text}$
+        self.assertTrue(set(range(1, 16)).issubset(idx.origin_hashes_for(0)))
+        self.assertTrue(set(range(1, 16)).isdisjoint(idx.origin_hashes_for(1)))
+        # Fat JAR containing ONLY commons-lang3 (relocated or not) must NOT hallucinate commons-text!
+        q_names = {h: {f"org/example/shaded/commons/lang3/text/C{h}"} for h in range(1, 51)}
+        res = idx.match_origin_aware(set(range(1, 51)), query_hash_to_names=q_names)
+        self.assertEqual([c.ga for c in res], ["org.apache.commons:commons-lang3"])
+
+    def test_origin_aware_strict_relocation_drops_unscoped_module_info_and_lossy_merge(self):
+        # 20-class library; query only hits `module-info` (unscoped) + 2 unrelated subpackages
+        # whose trailing segments do not match -> legacy `_coherent_subset` falsely merged them!
+        ref = ReferenceEntry(
+            group="org.glassfish.jaxb", artifact="jaxb-jxc", version="4.0.9",
+            unqualified_hashes=set(range(1, 21)),
+            hash_to_pkg={
+                1: "",  # module-info (unscoped)
+                2: "com/sun/tools/jxc",
+                3: "com/sun/tools/jxc/ap",
+                **{h: "com/sun/tools/jxc/model" for h in range(4, 21)},
+            },
+            informative_hashes=set(range(2, 21)),
+        )
+        idx = ReferenceIndex([ref])
+        q_names = {
+            1: {"module-info"},
+            2: {"com/sun/xml/bind/util/SecureLoader"},
+            3: {"com/sun/xml/bind/v2/model/nav/SecureLoader$1"},
+        }
+        self.assertEqual(idx.match_origin_aware({1, 2, 3}, query_hash_to_names=q_names), [])
+
+    def test_origin_aware_preserves_true_wrapper_when_own_code_present(self):
+        # Wrapper genuinely has its own code (101..120) AND embeds upstream (1..20)
+        upstream = ReferenceEntry(
+            group="commons-io", artifact="commons-io", version="2.6",
+            unqualified_hashes=set(range(1, 21)),
+            hash_to_pkg={h: "org/apache/commons/io" for h in range(1, 21)},
+        )
+        wrapper = ReferenceEntry(
+            group="org.casbin", artifact="jcasbin", version="1.4.0",
+            unqualified_hashes=set(range(1, 21)) | set(range(101, 121)),
+            hash_to_pkg={
+                **{h: "org/apache/commons/io" for h in range(1, 21)},
+                **{h: "org/casbin/jcasbin" for h in range(101, 121)},
+            },
+        )
+        idx = ReferenceIndex([upstream, wrapper])
+        # Query ONLY upstream -> only upstream recovered (wrapper NOT hallucinated)
+        self.assertEqual([c.ga for c in idx.match_origin_aware(set(range(1, 21)))], ["commons-io:commons-io"])
+        # Query actual wrapper JAR -> BOTH wrapper AND embedded upstream recovered!
+        res_both = sorted(c.ga for c in idx.match_origin_aware(set(range(1, 21)) | set(range(101, 121))))
+        self.assertEqual(res_both, ["commons-io:commons-io", "org.casbin:jcasbin"])
+
+    def test_sqlite_v2_disk_index_exact_parity_with_ram(self):
+        e1 = ReferenceEntry(
+            group="commons-io", artifact="commons-io", version="2.6",
+            unqualified_hashes=set(range(1, 21)) | {999},
+            hash_to_pkg={**{h: "org/apache/commons/io" for h in range(1, 21)}, 999: ""},
+            informative_hashes=set(range(1, 21)),
+            release_timestamp=1510000000,
+        )
+        e2 = ReferenceEntry(
+            group="org.apache.servicemix.bundles", artifact="org.apache.servicemix.bundles.commons-io", version="2.6_1",
+            unqualified_hashes=set(range(1, 21)),
+            hash_to_pkg={h: "org/apache/commons/io" for h in range(1, 21)},
+            release_timestamp=1520000000,
+        )
+        idx = ReferenceIndex([e1, e2])
+        q = set(range(1, 15))
+        q_names = {h: {f"com/acme/custom/io/Cls{h}"} for h in q}
+        ram_res = idx.match_origin_aware(q, query_hash_to_names=q_names)
+
+        with tempfile.TemporaryDirectory(prefix="test-sqlite-v2-") as tmp:
+            dbp = Path(tmp) / "refs_v2.db"
+            idx.save_sqlite(dbp, profile="norm")
+            with ReferenceIndex.open_sqlite(dbp) as sidx:
+                self.assertIsInstance(sidx, SQLiteReferenceIndex)
+                disk_res = sidx.match_origin_aware(q, query_hash_to_names=q_names)
+                self.assertEqual([c.to_dict() for c in ram_res], [c.to_dict() for c in disk_res])
+                self.assertEqual([c.ga for c in disk_res], ["commons-io:commons-io"])
+
+            # Reloading into RAM via load_sqlite must also preserve informative_hashes & parity
+            reloaded = ReferenceIndex.load_sqlite(dbp)
+            reloaded_res = reloaded.match_origin_aware(q, query_hash_to_names=q_names)
+            self.assertEqual([c.to_dict() for c in ram_res], [c.to_dict() for c in reloaded_res])
+
+    def test_extract_jar_provenance_reads_compile_deps_and_excludes_test_scope(self):
+        td = tempfile.mkdtemp(prefix="test-prov-")
+        jar = Path(td) / "commons-text.jar"
+        pom_xml = (
+            "<project xmlns='http://maven.apache.org/POM/4.0.0'>"
+            "<dependencies>"
+            "<dependency><groupId>org.apache.commons</groupId><artifactId>commons-lang3</artifactId></dependency>"
+            "<dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>"
+            "</dependencies></project>"
+        )
+        with zipfile.ZipFile(jar, "w") as zf:
+            zi = zipfile.ZipInfo("org/apache/commons/text/A.class", date_time=(2020, 7, 15, 12, 0, 0))
+            zf.writestr(zi, b"\xCA\xFE\xBA\xBE")
+            zf.writestr("META-INF/maven/org.apache.commons/commons-text/pom.xml", pom_xml)
+        ts, deps = extract_jar_provenance(jar)
+        self.assertGreater(ts, 1590000000)
+        self.assertEqual(deps, {"org.apache.commons:commons-lang3"})
+
+    def test_origin_aware_multi_copy_preserves_both_unrelocated_and_shaded_versions(self):
+        # Fat JAR embeds BOTH unrelocated fixed 4.1.124 (52 classes) AND shaded vulnerable 4.1.100 (50 classes)
+        e_vuln = ReferenceEntry(
+            group="io.netty", artifact="netty-codec-http2", version="4.1.100.Final",
+            unqualified_hashes=set(range(1, 51)),
+            hash_to_pkg={h: "io/netty/handler/codec/http2" for h in range(1, 51)},
+        )
+        e_fixed = ReferenceEntry(
+            group="io.netty", artifact="netty-codec-http2", version="4.1.124.Final",
+            unqualified_hashes=set(range(1, 41)) | set(range(101, 113)),
+            hash_to_pkg={h: "io/netty/handler/codec/http2" for h in (set(range(1, 41)) | set(range(101, 113)))},
+        )
+        idx = ReferenceIndex([e_vuln, e_fixed])
+        q_h = e_vuln.unqualified_hashes | e_fixed.unqualified_hashes
+        q_names: dict[int, set[str]] = {}
+        for h in e_fixed.unqualified_hashes:
+            q_names.setdefault(h, set()).add(f"io/netty/handler/codec/http2/Cls{h}")
+        for h in e_vuln.unqualified_hashes:
+            q_names.setdefault(h, set()).add(f"io/grpc/netty/shaded/io/netty/handler/codec/http2/Cls{h}")
+
+        ram_res = idx.match_origin_aware(q_h, query_hash_to_names=q_names)
+        self.assertEqual(len(ram_res), 1)
+        self.assertEqual(ram_res[0].candidate_versions, ["4.1.100.Final", "4.1.124.Final"])
+        self.assertIn("unrelocated", ram_res[0].relocation_rule)
+        self.assertIn("io/grpc/netty/shaded", ram_res[0].relocation_rule)
+
+        with tempfile.TemporaryDirectory(prefix="test-mc-sqlite-") as tmp:
+            dbp = Path(tmp) / "mc.db"
+            idx.save_sqlite(dbp)
+            with ReferenceIndex.open_sqlite(dbp) as sidx:
+                dsk_res = sidx.match_origin_aware(q_h, query_hash_to_names=q_names)
+                self.assertEqual([c.to_dict() for c in ram_res], [c.to_dict() for c in dsk_res])
+
+    def test_ser_hooks_identity_guard_blocks_unrelated_serializable_name_collision(self):
+        import struct
+
+        # Construct a valid unrelated Serializable class named `InvokerTransformer` with different methods
+        cp: list[bytes] = []
+        utfs: dict[str, int] = {}
+        clss: dict[str, int] = {}
+
+        def add_utf(s: str) -> int:
+            if s not in utfs:
+                b = s.encode("utf-8")
+                cp.append(b"\x01" + struct.pack(">H", len(b)) + b)
+                utfs[s] = len(cp)
+            return utfs[s]
+
+        def add_cls(s: str) -> int:
+            if s not in clss:
+                u = add_utf(s)
+                cp.append(b"\x07" + struct.pack(">H", u))
+                clss[s] = len(cp)
+            return clss[s]
+
+        this_i = add_cls("com/unrelated/app/InvokerTransformer")
+        sup_i = add_cls("java/lang/Object")
+        ser_i = add_cls("java/io/Serializable")
+        code_u = add_utf("Code")
+        m_blobs = []
+        for mn, md, bc in [("otherMethodA", "()I", b"\x04\xac"), ("otherMethodB", "()I", b"\x05\xac")]:
+            mi, di = add_utf(mn), add_utf(md)
+            cb = struct.pack(">HHI", 2, 2, len(bc)) + bc + struct.pack(">HH", 0, 0)
+            m_blobs.append(struct.pack(">HHHH", 1, mi, di, 1) + struct.pack(">HI", code_u, len(cb)) + cb)
+        cls_bytes = bytearray(b"\xCA\xFE\xBA\xBE" + struct.pack(">HHH", 0, 52, len(cp) + 1))
+        for e in cp:
+            cls_bytes += e
+        cls_bytes += struct.pack(">HHHHHH", 0x0021, this_i, sup_i, 1, ser_i, 0)
+        cls_bytes += struct.pack(">H", len(m_blobs))
+        for mb in m_blobs:
+            cls_bytes += mb
+        cls_bytes += struct.pack(">H", 0)
+
+        form = MethodSignatureForm(
+            cve="CVE-2015-7501", osv_id="CVE-2015-7501", ga="commons-collections:commons-collections",
+            touched_methods=[{"class": "org/apache/commons/collections/functors/InvokerTransformer", "method": "readObject", "kind": "added"}],
+            forms={"InvokerTransformer#readObject#(LObjectInputStream;)V": {"vuln": [], "fixed": ["deadbeef"]}},
+            fix_classes=["InvokerTransformer"],
+            known_class_methods={"InvokerTransformer": ["aaaa1111", "bbbb2222"]},
+            known_class_sigs={"InvokerTransformer": ["transform#(LObject;)LObject;", "getInstance#(LString;)LTransformer;"]},
+            expected_method_counts={"InvokerTransformer": 5},
+        )
+        with tempfile.TemporaryDirectory(prefix="test-ser-guard-") as tmp:
+            jar = Path(tmp) / "unrelated.jar"
+            with zipfile.ZipFile(jar, "w") as zf:
+                zf.writestr("com/unrelated/app/InvokerTransformer.class", bytes(cls_bytes))
+            prov = BytecodeMethodEvidenceProvider({form.ga: [form]})
+            ev = prov.evaluate_form(jar, form, declared_affected=False, inspect_nested=False)
+            # Must NOT false-positive on unrelated Serializable class sharing simple_name!
+            self.assertEqual(ev.state, "in_triage")
+
+    def test_phase2_token_diff_rescues_syntax_divergent_backport_with_zero_fp(self):
+        # Context-subtracted CT/NT/PT signature distinguishes vulnerable vs patched even when
+        # local-variable slots shift (`aload_1` -> `aload_3`) and an extra log statement is injected
+        ctx_toks = (
+            b"\x2b", b"\xb6String.length:()I", b"\x99F",
+            b"\xb6String.charAt:(I)C", b"\x10\x2f", b"\x9fF",
+            b"\xb6String.indexOf:(I)I", b"\x9fF",
+            b"\xb6String.substring:(II)LString;",
+        )
+        vuln_toks = ctx_toks + (b"\x03", b"\xac")  # iconst_0; ireturn
+        fixed_toks = ctx_toks + (b"\x02", b"\xb8FilenameUtils.isValid:(LString;)Z", b"\x99F", b"\x02", b"\xac")
+
+        tv = extract_semantic_feature_counts(vuln_toks)
+        tf = extract_semantic_feature_counts(fixed_toks)
+        ct = {k: min(tv[k], tf[k]) for k in tv.keys() & tf.keys()}
+        nt = {k: tv[k] - tf.get(k, 0) for k in tv if tv[k] > tf.get(k, 0)}
+        pt = {k: tf[k] - tv.get(k, 0) for k in tf if tf[k] > tv.get(k, 0)}
+        diff_sig = {"ct": ct, "nt": nt, "pt": pt}
+
+        # Mutated distro backport: shift local slot `0x2b -> 0x2d` + prepend extra log literal/call
+        mut_vuln = (b"LDC:S:distro-trace", b"\xb6Logger.debug:(LString;)V") + tuple(b"\x2d" if t == b"\x2b" else t for t in vuln_toks)
+        mut_fixed = (b"LDC:S:distro-trace", b"\xb6Logger.debug:(LString;)V") + tuple(b"\x2d" if t == b"\x2b" else t for t in fixed_toks)
+        unrelated = (b"LDC:S:completely-other", b"\xb6Other.run:()V", b"\xb1")
+
+        v_verdict, v_ctx, v_nt, v_pt = score_diff_signature(extract_semantic_feature_counts(mut_vuln), diff_sig)
+        f_verdict, f_ctx, f_nt, f_pt = score_diff_signature(extract_semantic_feature_counts(mut_fixed), diff_sig)
+        u_verdict, u_ctx, _, _ = score_diff_signature(extract_semantic_feature_counts(unrelated), diff_sig)
+
+        self.assertEqual(v_verdict, "vulnerable")
+        self.assertGreaterEqual(v_ctx, 0.90)
+        self.assertEqual(v_pt, 0.0)
+        self.assertEqual(f_verdict, "fixed")
+        self.assertGreaterEqual(f_ctx, 0.90)
+        self.assertEqual(f_nt, 0.0)
+        self.assertEqual(u_verdict, "abstain")
+        self.assertLess(u_ctx, 0.10)
+
+    def test_phase2_fuzzy_diff_cannot_override_missing_serializable_hook(self):
+        import struct
+        from sbom_recovery.bytecode import parse_classfile
+
+        def build_cls(internal_name: str, serializable: bool, methods: list[tuple[str, str, bytes]]) -> bytes:
+            cp: list[bytes] = []
+            utfs: dict[str, int] = {}
+            clss: dict[str, int] = {}
+
+            def add_utf(s: str) -> int:
+                if s not in utfs:
+                    b = s.encode("utf-8")
+                    cp.append(b"\x01" + struct.pack(">H", len(b)) + b)
+                    utfs[s] = len(cp)
+                return utfs[s]
+
+            def add_cls(s: str) -> int:
+                if s not in clss:
+                    u = add_utf(s)
+                    cp.append(b"\x07" + struct.pack(">H", u))
+                    clss[s] = len(cp)
+                return clss[s]
+
+            this_i = add_cls(internal_name)
+            sup_i = add_cls("java/lang/Object")
+            ifaces = [add_cls("java/io/Serializable")] if serializable else []
+            code_u = add_utf("Code")
+            m_blobs = []
+            for mn, md, bc in methods:
+                mi, di = add_utf(mn), add_utf(md)
+                cb = struct.pack(">HHI", 4, 4, len(bc)) + bc + struct.pack(">HH", 0, 0)
+                m_blobs.append(struct.pack(">HHHH", 1, mi, di, 1) + struct.pack(">HI", code_u, len(cb)) + cb)
+            out = bytearray(b"\xCA\xFE\xBA\xBE" + struct.pack(">HHH", 0, 52, len(cp) + 1))
+            for e in cp:
+                out += e
+            out += struct.pack(">HHHH", 0x0021, this_i, sup_i, len(ifaces))
+            for ifi in ifaces:
+                out += struct.pack(">H", ifi)
+            out += struct.pack(">HH", 0, len(m_blobs))
+            for mb in m_blobs:
+                out += mb
+            out += struct.pack(">H", 0)
+            return bytes(out)
+
+        # Vulnerable class copy: verified Serializable identity, missing `readObject` (`weak_v=1`),
+        # while a compiler-shifted helper `create()I` fuzzy-matches Phase-2 `fixed` (`diff_f=1`).
+        # `create` bytecode: shared context (bipush 10, 11, 12, 13, iadd, iadd, iadd) + fixed tail (iconst_5, iadd, ireturn)
+        ctx_bc = b"\x10\x0a\x10\x0b\x60\x10\x0c\x60\x10\x0d\x60"
+        vuln_bc = ctx_bc + b"\x04\x60\xac"  # + iconst_1; iadd; ireturn
+        fix_bc = ctx_bc + b"\x08\x60\xac"   # + iconst_5; iadd; ireturn
+        # Recompiled with an extra nop-like redundant swap/pop or iconst_2+pop so raw/norm hash differs from fix_bc
+        shifted_fix_bc = b"\x10\x2a\x57" + fix_bc  # bipush 42; pop; + fix_bc
+
+        cls_v_ref = parse_classfile(build_cls("org/example/FooFactory", True, [("create", "()I", vuln_bc)]), keep_tokens=True)
+        cls_f_ref = parse_classfile(build_cls("org/example/FooFactory", True, [("create", "()I", fix_bc)]), keep_tokens=True)
+        obs_bytes = build_cls("org/example/FooFactory", True, [("create", "()I", shifted_fix_bc), ("identity", "()I", b"\x05\xac")])
+        obs_ci = parse_classfile(obs_bytes, keep_tokens=True)
+        self.assertIsNotNone(cls_v_ref)
+        self.assertIsNotNone(cls_f_ref)
+        self.assertIsNotNone(obs_ci)
+
+        tv = extract_semantic_feature_counts(cls_v_ref.methods[("create", "()I")].norm_tokens)
+        tf = extract_semantic_feature_counts(cls_f_ref.methods[("create", "()I")].norm_tokens)
+        diff_sig = {
+            "ct": {k: min(tv[k], tf[k]) for k in tv.keys() & tf.keys()},
+            "nt": {k: tv[k] - tf.get(k, 0) for k in tv if tv[k] > tf.get(k, 0)},
+            "pt": {k: tf[k] - tv.get(k, 0) for k in tf if tf[k] > tv.get(k, 0)},
+        }
+        # Confirm shifted_fix_bc really matches Phase-2 as `fixed` (not Phase-1 exact)
+        verdict, _, _, _ = score_diff_signature(
+            extract_semantic_feature_counts(obs_ci.methods[("create", "()I")].norm_tokens), diff_sig
+        )
+        self.assertEqual(verdict, "fixed")
+
+        form = MethodSignatureForm(
+            cve="CVE-2015-7501", osv_id="CVE-2015-7501", ga="commons-collections:commons-collections",
+            touched_methods=[
+                {"class": "org/example/FooFactory", "method": "readObject", "kind": "added"},
+                {"class": "org/example/FooFactory", "method": "create", "kind": "changed"},
+            ],
+            forms={"FooFactory#readObject#(LObjectInputStream;)V": {"vuln": [], "fixed": ["deadbeef"]}},
+            norm_forms={
+                "FooFactory#create#()I": {
+                    "vuln": [cls_v_ref.methods[("create", "()I")].norm_hash],
+                    "fixed": [cls_f_ref.methods[("create", "()I")].norm_hash],
+                }
+            },
+            diff_forms={"FooFactory#create#()I": diff_sig},
+            fix_classes=["FooFactory"],
+            known_class_methods={"FooFactory": [obs_ci.methods[("identity", "()I")].norm_hash]},
+            known_class_sigs={"FooFactory": ["identity#()I", "create#()I"]},
+            expected_method_counts={"FooFactory": 2},
+        )
+        with tempfile.TemporaryDirectory(prefix="test-p2-failsafe-") as tmp:
+            jar = Path(tmp) / "rebuilt_vuln.jar"
+            with zipfile.ZipFile(jar, "w") as zf:
+                zf.writestr("org/example/FooFactory.class", obs_bytes)
+            prov = BytecodeMethodEvidenceProvider({form.ga: [form]})
+            ev = prov.evaluate_form(jar, form, declared_affected=False, inspect_nested=False, use_phase2_diff=True)
+            # Fail-safe: verified missing `readObject` (`weak_v=1`) MUST NOT be overridden by fuzzy `diff_f`!
+            self.assertEqual(ev.state, "affected")
+            self.assertGreaterEqual(ev.weak_vuln_votes, 1)
 
 
 if __name__ == "__main__":

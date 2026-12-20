@@ -1,0 +1,1601 @@
+{
+  "v51_freeze_bundle": "e7886678ceeb7fd184e420b2f85554043c98c4b1f06fa210bb2a019128fb4bab",
+  "v51_frozen_utc": "2026-12-10T13:20:13Z",
+  "jars_scanned": 246,
+  "jars_with_hidden_components": 82,
+  "hidden_component_prevalence": 0.3333,
+  "hidden_prevalence_wilson_95": [
+    0.2774,
+    0.3944
+  ],
+  "total_hidden_components_recovered": 461,
+  "distinct_hidden_gas": 209,
+  "relocated_hidden_components": 371,
+  "hidden_cve_verification": {
+    "total_hidden_cve_candidates_verified": 159,
+    "confirmed_affected": 24,
+    "silent_confirmed_missed_by_all_3_scanners": 22,
+    "silent_distinct_jars": 10,
+    "silent_distinct_cves": 15,
+    "cleared_not_affected_or_patched": 11,
+    "in_triage_abstain": 124,
+    "reachability_of_silent_confirmed": {
+      "REACHABLE": 13,
+      "LIBRARY_API_EXPOSED": 7,
+      "REACHABLE_REFLECTION": 2
+    }
+  },
+  "top_hidden_gas": [
+    [
+      "com.google.protobuf:protobuf-javalite",
+      16
+    ],
+    [
+      "com.google.protobuf:protobuf-java",
+      13
+    ],
+    [
+      "com.google.guava:guava-jdk5",
+      13
+    ],
+    [
+      "ch.randelshofer:fastdoubleparser",
+      8
+    ],
+    [
+      "io.netty:netty-buffer",
+      7
+    ],
+    [
+      "io.netty:netty-codec",
+      7
+    ],
+    [
+      "io.netty:netty-common",
+      7
+    ],
+    [
+      "io.netty:netty-handler",
+      7
+    ],
+    [
+      "io.netty:netty-resolver",
+      7
+    ],
+    [
+      "io.netty:netty-transport",
+      7
+    ],
+    [
+      "io.netty:netty-transport-native-unix-common",
+      7
+    ],
+    [
+      "org.ow2.asm:asm",
+      7
+    ],
+    [
+      "io.netty:netty-codec-compression",
+      7
+    ],
+    [
+      "com.google.guava:guava",
+      7
+    ],
+    [
+      "com.liferay:com.liferay.portal.tools.bundle.support",
+      7
+    ],
+    [
+      "io.netty:netty-codec-http",
+      6
+    ],
+    [
+      "io.netty:netty-codec-http2",
+      6
+    ],
+    [
+      "io.netty:netty-handler-proxy",
+      6
+    ],
+    [
+      "io.netty:netty-transport-classes-epoll",
+      6
+    ],
+    [
+      "org.jctools:jctools-core",
+      6
+    ]
+  ],
+  "top_silent_cves": [
+    [
+      "CVE-2024-7254",
+      4
+    ],
+    [
+      "CVE-2026-89425",
+      2
+    ],
+    [
+      "CVE-2026-89407",
+      2
+    ],
+    [
+      "CVE-2026-91777",
+      2
+    ],
+    [
+      "CVE-2026-91776",
+      2
+    ],
+    [
+      "CVE-2025-67721",
+      1
+    ],
+    [
+      "CVE-2019-16869",
+      1
+    ],
+    [
+      "CVE-2026-56130",
+      1
+    ],
+    [
+      "CVE-2026-56091",
+      1
+    ],
+    [
+      "CVE-2026-55760",
+      1
+    ],
+    [
+      "CVE-2026-64607",
+      1
+    ],
+    [
+      "CVE-2026-54428",
+      1
+    ],
+    [
+      "CVE-2026-10050",
+      1
+    ],
+    [
+      "CVE-2013-4002",
+      1
+    ],
+    [
+      "CVE-2012-0881",
+      1
+    ]
+  ],
+  "stratified_50_precision_audit": {
+    "audited_count": 50,
+    "confirmed_count": 50,
+    "precision": 1.0,
+    "wilson_95": [
+      0.9287,
+      1.0
+    ],
+    "samples": [
+      {
+        "uber_gav": "org.apache.spark:spark-core_2.13:4.3.0",
+        "recovered_ga": "com.google.protobuf:protobuf-java",
+        "matched_classes": 122,
+        "reference_classes": 373,
+        "containment": 0.32234,
+        "relocation_rule": "com/google -> org/sparkproject/spark_core",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 0,
+        "sample_classes": [
+          "org/sparkproject/spark_core/protobuf/Any$1",
+          "org/sparkproject/spark_core/protobuf/Api$1",
+          "org/sparkproject/spark_core/protobuf/BoolValue$1"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client:5.0.1",
+        "recovered_ga": "jakarta.ws.rs:jakarta.ws.rs-api",
+        "matched_classes": 49,
+        "reference_classes": 68,
+        "containment": 0.701024,
+        "relocation_rule": " -> org/apache/pulsar/shade",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 149,
+        "sample_classes": [
+          "org/apache/pulsar/shade/com/fasterxml/jackson/databind/annotation/NoClass",
+          "org/apache/pulsar/shade/com/fasterxml/jackson/databind/jsonFormatVisitors/JsonAnyFormatVisitor$Base",
+          "org/apache/pulsar/shade/com/fasterxml/jackson/databind/jsonFormatVisitors/JsonNullFormatVisitor$Base"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client:5.0.1",
+        "recovered_ga": "org.jctools:jctools-core",
+        "matched_classes": 19,
+        "reference_classes": 82,
+        "containment": 0.216145,
+        "relocation_rule": " -> org/apache/pulsar/shade/io/netty/util/internal/shaded",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 181,
+        "sample_classes": [
+          "org/apache/pulsar/shade/io/netty/util/internal/shaded/org/jctools/queues/BaseMpscLinkedArrayQueueConsumerFields",
+          "org/apache/pulsar/shade/io/netty/util/internal/shaded/org/jctools/queues/MpscArrayQueueConsumerIndexField",
+          "org/apache/pulsar/shade/io/netty/util/internal/shaded/org/jctools/queues/atomic/ConcurrentCircularAtomicArrayQueue"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.flink:flink-shaded-netty:4.2.21.Final-21.1",
+        "recovered_ga": "io.netty:netty-common",
+        "matched_classes": 360,
+        "reference_classes": 382,
+        "containment": 0.937345,
+        "relocation_rule": " -> org/apache/flink/shaded/netty4",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 3342,
+        "sample_classes": [
+          "org/apache/flink/shaded/netty4/io/netty/util/AbstractConstant",
+          "org/apache/flink/shaded/netty4/io/netty/util/AbstractReferenceCounted",
+          "org/apache/flink/shaded/netty4/io/netty/util/AsciiString"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client:5.0.1",
+        "recovered_ga": "com.google.guava:guava-jdk5",
+        "matched_classes": 92,
+        "reference_classes": 667,
+        "containment": 0.119036,
+        "relocation_rule": " -> org/apache/pulsar/shade",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 2292,
+        "sample_classes": [
+          "org/apache/pulsar/shade/com/google/common/base/Converter$ConverterComposition",
+          "org/apache/pulsar/shade/com/google/common/base/Converter$ReverseConverter",
+          "org/apache/pulsar/shade/com/google/common/base/Enums$StringConverter"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+        "recovered_ga": "org.yaml:snakeyaml",
+        "matched_classes": 147,
+        "reference_classes": 158,
+        "containment": 0.925253,
+        "relocation_rule": " -> wiremock",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 236,
+        "sample_classes": [
+          "wiremock/org/yaml/snakeyaml/DumperOptions",
+          "wiremock/org/yaml/snakeyaml/DumperOptions$FlowStyle",
+          "wiremock/org/yaml/snakeyaml/DumperOptions$NonPrintableStyle"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+        "recovered_ga": "org.eclipse.jetty.ee9:jetty-ee9-servlets",
+        "matched_classes": 11,
+        "reference_classes": 17,
+        "containment": 0.630138,
+        "relocation_rule": "org/eclipse/jetty/ee9 -> wiremock/org/eclipse/jetty",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 1653,
+        "sample_classes": [
+          "wiremock/org/eclipse/jetty/servlets/DoSFilter$Action",
+          "wiremock/org/eclipse/jetty/servlets/DoSFilter$DoSAsyncListener",
+          "wiremock/org/eclipse/jetty/servlets/DoSFilter$FixedRateTracker"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.curator:curator-client:5.9.0",
+        "recovered_ga": "org.apache.spark:spark-network-common_2.12",
+        "matched_classes": 124,
+        "reference_classes": 992,
+        "containment": 0.106729,
+        "relocation_rule": "org/sparkproject/guava -> org/apache/curator/shaded/com/google/common",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 2078,
+        "sample_classes": [
+          "org/apache/curator/shaded/com/google/common/base/CaseFormat$1",
+          "org/apache/curator/shaded/com/google/common/base/CaseFormat$2",
+          "org/apache/curator/shaded/com/google/common/base/CaseFormat$4"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client:5.0.1",
+        "recovered_ga": "io.netty:netty-codec",
+        "matched_classes": 42,
+        "reference_classes": 96,
+        "containment": 0.431241,
+        "relocation_rule": " -> org/apache/pulsar/shade",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 2989,
+        "sample_classes": [
+          "org/apache/pulsar/shade/io/netty/handler/codec/AsciiHeadersEncoder$NewlineType",
+          "org/apache/pulsar/shade/io/netty/handler/codec/AsciiHeadersEncoder$SeparatorType",
+          "org/apache/pulsar/shade/io/netty/handler/codec/ByteToMessageDecoder"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.hbase:hbase-shaded-client-byo-hadoop:3.0.0",
+        "recovered_ga": "org.apache.spark:spark-network-common_2.13",
+        "matched_classes": 69,
+        "reference_classes": 228,
+        "containment": 0.282681,
+        "relocation_rule": "org/sparkproject/guava -> org/apache/hbase/thirdparty/com/google/common",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 16340,
+        "sample_classes": [
+          "org/apache/hbase/thirdparty/com/google/common/base/Converter",
+          "org/apache/hbase/thirdparty/com/google/common/base/Predicates",
+          "org/apache/hbase/thirdparty/com/google/common/collect/AbstractMapBasedMultimap"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.hadoop:hadoop-client-runtime:3.5.0",
+        "recovered_ga": "javax.xml.bind:jaxb-api",
+        "matched_classes": 45,
+        "reference_classes": 50,
+        "containment": 0.894392,
+        "relocation_rule": " -> org/apache/hadoop/shaded",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 110,
+        "sample_classes": [
+          "org/apache/hadoop/shaded/javax/xml/bind/Binder",
+          "org/apache/hadoop/shaded/javax/xml/bind/ContextFinder$1",
+          "org/apache/hadoop/shaded/javax/xml/bind/ContextFinder$2"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+        "recovered_ga": "org.eclipse.jetty:jetty-util",
+        "matched_classes": 121,
+        "reference_classes": 349,
+        "containment": 0.327607,
+        "relocation_rule": " -> wiremock",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 1653,
+        "sample_classes": [
+          "wiremock/org/eclipse/jetty/util/ArrayTernaryTrie$Growing",
+          "wiremock/org/eclipse/jetty/util/ArrayTrie",
+          "wiremock/org/eclipse/jetty/util/ArrayTrie$Node"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "com.alibaba.nacos:nacos-client:3.3.1",
+        "recovered_ga": "io.netty:netty-handler-proxy",
+        "matched_classes": 9,
+        "reference_classes": 11,
+        "containment": 0.816372,
+        "relocation_rule": " -> com/alibaba/nacos/shaded/io/grpc/netty/shaded",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 1510,
+        "sample_classes": [
+          "com/alibaba/nacos/shaded/io/grpc/netty/shaded/io/netty/handler/proxy/HttpProxyHandler",
+          "com/alibaba/nacos/shaded/io/grpc/netty/shaded/io/netty/handler/proxy/HttpProxyHandler$HttpClientCodecWrapper",
+          "com/alibaba/nacos/shaded/io/grpc/netty/shaded/io/netty/handler/proxy/HttpProxyHandler$HttpProxyConnectException"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "com.google.appengine:appengine-api-1.0-sdk:5.2.1",
+        "recovered_ga": "com.google.auth:google-auth-library-oauth2-http",
+        "matched_classes": 131,
+        "reference_classes": 159,
+        "containment": 0.823899,
+        "relocation_rule": " -> com/google/appengine/repackaged",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 16080,
+        "sample_classes": [
+          "com/google/appengine/repackaged/com/google/api/gax/logging/LoggerProvider",
+          "com/google/appengine/repackaged/com/google/api/gax/logging/Slf4jUtils$DefaultLoggerFactoryProvider",
+          "com/google/appengine/repackaged/com/google/api/gax/rpc/mtls/ContextAwareMetadataJson"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client-admin:5.0.1",
+        "recovered_ga": "com.google.guava:guava-jdk5",
+        "matched_classes": 92,
+        "reference_classes": 667,
+        "containment": 0.119036,
+        "relocation_rule": " -> org/apache/pulsar/shade",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 2292,
+        "sample_classes": [
+          "org/apache/pulsar/shade/com/google/common/base/Converter$ConverterComposition",
+          "org/apache/pulsar/shade/com/google/common/base/Converter$ReverseConverter",
+          "org/apache/pulsar/shade/com/google/common/base/Enums$StringConverter"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "com.google.appengine:appengine-api-1.0-sdk:5.2.1",
+        "recovered_ga": "io.netty:netty-codec-compression",
+        "matched_classes": 85,
+        "reference_classes": 103,
+        "containment": 0.81217,
+        "relocation_rule": " -> com/google/appengine/repackaged/io/grpc/netty/shaded",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 2670,
+        "sample_classes": [
+          "com/google/appengine/repackaged/io/grpc/netty/shaded/io/netty/handler/codec/compression/Brotli",
+          "com/google/appengine/repackaged/io/grpc/netty/shaded/io/netty/handler/codec/compression/BrotliDecoder$State",
+          "com/google/appengine/repackaged/io/grpc/netty/shaded/io/netty/handler/codec/compression/BrotliDecompressor$Builder"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+        "recovered_ga": "com.google.guava:guava-jdk5",
+        "matched_classes": 95,
+        "reference_classes": 667,
+        "containment": 0.123045,
+        "relocation_rule": " -> wiremock",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 2021,
+        "sample_classes": [
+          "wiremock/com/google/common/base/Converter$ConverterComposition",
+          "wiremock/com/google/common/base/Converter$ReverseConverter",
+          "wiremock/com/google/common/base/Enums$StringConverter"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client:5.0.1",
+        "recovered_ga": "org.apache.commons:commons-compress",
+        "matched_classes": 485,
+        "reference_classes": 487,
+        "containment": 0.99584,
+        "relocation_rule": " -> org/apache/pulsar/shade",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 12495,
+        "sample_classes": [
+          "org/apache/pulsar/shade/org/apache/commons/compress/CompressException",
+          "org/apache/pulsar/shade/org/apache/commons/compress/CompressFilterOutputStream",
+          "org/apache/pulsar/shade/org/apache/commons/compress/MemoryLimitException"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client-admin:5.0.1",
+        "recovered_ga": "io.netty:netty-resolver-dns",
+        "matched_classes": 85,
+        "reference_classes": 92,
+        "containment": 0.921805,
+        "relocation_rule": " -> org/apache/pulsar/shade",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 2989,
+        "sample_classes": [
+          "org/apache/pulsar/shade/io/netty/resolver/dns/AuthoritativeDnsServerCacheAdapter",
+          "org/apache/pulsar/shade/io/netty/resolver/dns/BiDnsQueryLifecycleObserver",
+          "org/apache/pulsar/shade/io/netty/resolver/dns/BiDnsQueryLifecycleObserverFactory"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.flink:flink-shaded-jackson:2.22.2-22.0",
+        "recovered_ga": "com.fasterxml.jackson.core:jackson-annotations",
+        "matched_classes": 29,
+        "reference_classes": 29,
+        "containment": 1.0,
+        "relocation_rule": " -> org/apache/flink/shaded/jackson2",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 1277,
+        "sample_classes": [
+          "org/apache/flink/shaded/jackson2/com/fasterxml/jackson/annotation/JacksonInject$Value",
+          "org/apache/flink/shaded/jackson2/com/fasterxml/jackson/annotation/JsonAutoDetect$Value",
+          "org/apache/flink/shaded/jackson2/com/fasterxml/jackson/annotation/JsonAutoDetect$Visibility"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+        "recovered_ga": "io.netty:netty",
+        "matched_classes": 476,
+        "reference_classes": 480,
+        "containment": 0.990829,
+        "relocation_rule": " -> org/apache/flink/shaded/akka",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 0,
+        "sample_classes": [
+          "org/apache/flink/shaded/akka/org/jboss/netty/bootstrap/Bootstrap",
+          "org/apache/flink/shaded/akka/org/jboss/netty/bootstrap/ClientBootstrap",
+          "org/apache/flink/shaded/akka/org/jboss/netty/bootstrap/ConnectionlessBootstrap"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client-admin:5.0.1",
+        "recovered_ga": "org.glassfish.jersey.media:jersey-media-json-jackson",
+        "matched_classes": 30,
+        "reference_classes": 40,
+        "containment": 0.749366,
+        "relocation_rule": " -> org/apache/pulsar/shade; org/glassfish/jersey/jackson/internal/jackson/jaxrs -> org/apache/pulsar/shade/com/fasterxml/jackson/jakarta/rs",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 1597,
+        "sample_classes": [
+          "org/apache/pulsar/shade/com/fasterxml/jackson/jakarta/rs/base/JsonMappingExceptionMapper",
+          "org/apache/pulsar/shade/com/fasterxml/jackson/jakarta/rs/base/JsonParseExceptionMapper",
+          "org/apache/pulsar/shade/com/fasterxml/jackson/jakarta/rs/cfg/AnnotationBundleKey"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client:5.0.1",
+        "recovered_ga": "org.apache.parquet:parquet-column",
+        "matched_classes": 401,
+        "reference_classes": 1570,
+        "containment": 0.250378,
+        "relocation_rule": "shaded/parquet -> org/apache/pulsar/shade",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 12495,
+        "sample_classes": [
+          "org/apache/pulsar/shade/it/unimi/dsi/fastutil/Arrays",
+          "org/apache/pulsar/shade/it/unimi/dsi/fastutil/Arrays$ForkJoinGenericQuickSort",
+          "org/apache/pulsar/shade/it/unimi/dsi/fastutil/BigArrays"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client-admin:5.0.1",
+        "recovered_ga": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+        "matched_classes": 48,
+        "reference_classes": 58,
+        "containment": 0.819053,
+        "relocation_rule": " -> org/apache/pulsar/shade",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 1252,
+        "sample_classes": [
+          "org/apache/pulsar/shade/com/fasterxml/jackson/datatype/jsr310/DecimalUtils",
+          "org/apache/pulsar/shade/com/fasterxml/jackson/datatype/jsr310/JSR310Module",
+          "org/apache/pulsar/shade/com/fasterxml/jackson/datatype/jsr310/JSR310Module$1"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.pulsar:pulsar-client:5.0.1",
+        "recovered_ga": "io.netty:netty-transport",
+        "matched_classes": 259,
+        "reference_classes": 280,
+        "containment": 0.918938,
+        "relocation_rule": " -> org/apache/pulsar/shade",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 2989,
+        "sample_classes": [
+          "org/apache/pulsar/shade/io/netty/bootstrap/AbstractBootstrap$1",
+          "org/apache/pulsar/shade/io/netty/bootstrap/AbstractBootstrap$PendingRegistrationPromise",
+          "org/apache/pulsar/shade/io/netty/bootstrap/AbstractBootstrapConfig"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.flink:flink-runtime:2.3.1",
+        "recovered_ga": "org.apache.flink:flink-streaming-java_2.10",
+        "matched_classes": 68,
+        "reference_classes": 397,
+        "containment": 0.16408,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 4670,
+        "sample_classes": [
+          "org/apache/flink/runtime/asyncprocessing/operators/windowing/triggers/AsyncCountTrigger$Sum",
+          "org/apache/flink/streaming/api/TimeDomain",
+          "org/apache/flink/streaming/api/datastream/JoinedStreams$FlatJoinCoGroupFunction"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.http4s:http4s-core_2.13:1.0-234-d1a2b53",
+        "recovered_ga": "org.http4s:http4s-core_2.12",
+        "matched_classes": 107,
+        "reference_classes": 690,
+        "containment": 0.155998,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 866,
+        "sample_classes": [
+          "io/chrisdavenport/unique/Unique",
+          "io/chrisdavenport/vault/Key",
+          "io/chrisdavenport/vault/Locker"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+        "recovered_ga": "commons-httpclient:commons-httpclient",
+        "matched_classes": 43,
+        "reference_classes": 141,
+        "containment": 0.288212,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 0,
+        "sample_classes": [
+          "org/apache/commons/httpclient/ChunkedOutputStream",
+          "org/apache/commons/httpclient/CircularRedirectException",
+          "org/apache/commons/httpclient/ConnectTimeoutException"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.flink:flink-runtime:2.3.1",
+        "recovered_ga": "org.apache.flink:flink-runtime_2.12",
+        "matched_classes": 907,
+        "reference_classes": 3233,
+        "containment": 0.272192,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 4670,
+        "sample_classes": [
+          "org/apache/flink/runtime/JobException",
+          "org/apache/flink/runtime/accumulators/AccumulatorRegistry",
+          "org/apache/flink/runtime/accumulators/AccumulatorSnapshot"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.eclipse.platform:org.eclipse.osgi:3.25.0",
+        "recovered_ga": "org.osgi:org.osgi.util.tracker",
+        "matched_classes": 3,
+        "reference_classes": 6,
+        "containment": 0.491268,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 188,
+        "sample_classes": [
+          "org/osgi/util/tracker/BundleTracker$Tracked",
+          "org/osgi/util/tracker/ServiceTracker$AllTracked",
+          "org/osgi/util/tracker/ServiceTracker$Tracked"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.activemq:activemq-all:6.4.0",
+        "recovered_ga": "org.springframework:spring-core",
+        "matched_classes": 1009,
+        "reference_classes": 1023,
+        "containment": 0.9855,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 3445,
+        "sample_classes": [
+          "org/apache/activemq/protobuf/compiler/parser/ProtoParser$JJCalls",
+          "org/apache/activemq/store/kahadb/MessageDatabase$TranInfo$OpCount",
+          "org/apache/activemq/store/kahadb/TempMessageDatabase$StoredDestination"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.wso2.orbit.org.apache.httpcomponents:httpclient:4.5.13.wso2v1",
+        "recovered_ga": "com.liferay:com.liferay.portal.tools.bundle.support",
+        "matched_classes": 318,
+        "reference_classes": 524,
+        "containment": 0.658143,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 0,
+        "sample_classes": [
+          "org/apache/http/auth/AuthOption",
+          "org/apache/http/auth/AuthProtocolState",
+          "org/apache/http/auth/AuthSchemeRegistry"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.activemq:activemq-all:6.4.0",
+        "recovered_ga": "org.springframework:spring-context",
+        "matched_classes": 635,
+        "reference_classes": 678,
+        "containment": 0.93341,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 3445,
+        "sample_classes": [
+          "org/springframework/cache/Cache",
+          "org/springframework/cache/Cache$ValueRetrievalException",
+          "org/springframework/cache/CacheExtensionsKt"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.eclipse.osgi:org.eclipse.osgi:3.7.1",
+        "recovered_ga": "org.osgi:org.osgi.core",
+        "matched_classes": 12,
+        "reference_classes": 52,
+        "containment": 0.228254,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 109,
+        "sample_classes": [
+          "org/osgi/framework/BundleEvent",
+          "org/osgi/framework/BundleException",
+          "org/osgi/framework/CapabilityPermission$Properties"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.eclipse.osgi:org.eclipse.osgi:3.7.1",
+        "recovered_ga": "org.osgi:org.osgi.util.tracker",
+        "matched_classes": 3,
+        "reference_classes": 6,
+        "containment": 0.491268,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 109,
+        "sample_classes": [
+          "org/osgi/util/tracker/BundleTracker$Tracked",
+          "org/osgi/util/tracker/ServiceTracker$AllTracked",
+          "org/osgi/util/tracker/ServiceTracker$Tracked"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.opennlp:opennlp-runtime:3.0.0",
+        "recovered_ga": "org.apache.opennlp:opennlp-tools",
+        "matched_classes": 198,
+        "reference_classes": 708,
+        "containment": 0.27947,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 0,
+        "sample_classes": [
+          "opennlp/tools/chunker/ChunkerCrossValidator",
+          "opennlp/tools/chunker/ChunkerEvaluator",
+          "opennlp/tools/chunker/ChunkerEventStream"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.syncope.client.idrepo:syncope-client-idrepo-console:4.1.4",
+        "recovered_ga": "org.apache.syncope.client:syncope-client-console",
+        "matched_classes": 176,
+        "reference_classes": 1491,
+        "containment": 0.113357,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 1137,
+        "sample_classes": [
+          "org/apache/syncope/client/console/audit/AuditHistoryDetails$SortingNodeFactory",
+          "org/apache/syncope/client/console/batch/BatchContent$2",
+          "org/apache/syncope/client/console/commons/ActionTableCheckGroup"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.eclipse.platform:org.eclipse.osgi:3.25.0",
+        "recovered_ga": "org.osgi:org.osgi.framework",
+        "matched_classes": 8,
+        "reference_classes": 46,
+        "containment": 0.173913,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 188,
+        "sample_classes": [
+          "org/osgi/framework/AdaptPermission$1",
+          "org/osgi/framework/AdminPermission$1",
+          "org/osgi/framework/CapabilityPermission$1"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.flink:flink-shaded-zookeeper-3:3.8.8-21.1",
+        "recovered_ga": "commons-io:commons-io",
+        "matched_classes": 226,
+        "reference_classes": 290,
+        "containment": 0.775759,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 0,
+        "sample_classes": [
+          "org/apache/commons/io/ByteOrderMark",
+          "org/apache/commons/io/ByteOrderParser",
+          "org/apache/commons/io/Charsets"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.servicemix.bundles:org.apache.servicemix.bundles.collections-generic:4.01_1",
+        "recovered_ga": "net.sourceforge.collections:collections-generic",
+        "matched_classes": 236,
+        "reference_classes": 236,
+        "containment": 1.0,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 0,
+        "sample_classes": [
+          "org/apache/commons/collections15/ArrayStack",
+          "org/apache/commons/collections15/BeanMap",
+          "org/apache/commons/collections15/BeanMap$10"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.activemq:activemq-client:6.4.0",
+        "recovered_ga": "org.apache.activemq:activemq-core",
+        "matched_classes": 243,
+        "reference_classes": 1432,
+        "containment": 0.15856,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 910,
+        "sample_classes": [
+          "org/apache/activemq/ActiveMQMessageConsumer$3",
+          "org/apache/activemq/ActiveMQMessageConsumer$PreviouslyDeliveredMap",
+          "org/apache/activemq/ActiveMQQueueReceiver"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.activemq:activemq-all:6.4.0",
+        "recovered_ga": "org.apache.logging.log4j:log4j-slf4j-impl",
+        "matched_classes": 3,
+        "reference_classes": 9,
+        "containment": 0.313529,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 2927,
+        "sample_classes": [
+          "org/apache/logging/slf4j/Log4jMarker",
+          "org/apache/logging/slf4j/Log4jMarkerFactory",
+          "org/apache/logging/slf4j/message/ThrowableConsumingMessageFactory"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "com.diamondq.common:common-thirdparty.jcasbin:1.4.0",
+        "recovered_ga": "com.github.seancfoley:ipaddress",
+        "matched_classes": 44,
+        "reference_classes": 228,
+        "containment": 0.185186,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 0,
+        "sample_classes": [
+          "inet/ipaddr/AddressPositionException",
+          "inet/ipaddr/AddressStringParameters$AddressStringFormatParameters$BuilderBase",
+          "inet/ipaddr/AddressStringParameters$BuilderBase"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.flink:flink-table-runtime:2.3.1",
+        "recovered_ga": "org.codehaus.janino:janino",
+        "matched_classes": 401,
+        "reference_classes": 434,
+        "containment": 0.921161,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 662,
+        "sample_classes": [
+          "org/codehaus/janino/Access",
+          "org/codehaus/janino/AntCompilerAdapter",
+          "org/codehaus/janino/CachingJavaSourceClassLoader"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+        "recovered_ga": "javax.servlet:servlet-api",
+        "matched_classes": 18,
+        "reference_classes": 20,
+        "containment": 0.889954,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 122,
+        "sample_classes": [
+          "javax/servlet/ServletContextAttributeEvent",
+          "javax/servlet/ServletContextEvent",
+          "javax/servlet/ServletException"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "com.liferay:com.liferay.portal.tools.bundle.support:3.7.7",
+        "recovered_ga": "com.beust:jcommander",
+        "matched_classes": 49,
+        "reference_classes": 49,
+        "containment": 1.0,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 73,
+        "sample_classes": [
+          "com/beust/ah/A",
+          "com/beust/ah/Pair",
+          "com/beust/jcommander/DefaultUsageFormatter"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "com.diamondq.common:common-thirdparty.jcasbin:1.4.0",
+        "recovered_ga": "org.apache.commons:commons-io",
+        "matched_classes": 10,
+        "reference_classes": 57,
+        "containment": 0.156459,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 127,
+        "sample_classes": [
+          "org/apache/commons/io/FileCleaner",
+          "org/apache/commons/io/FileDeleteStrategy$ForceFileDeleteStrategy",
+          "org/apache/commons/io/filefilter/CanReadFileFilter"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.wso2.orbit.org.apache.httpcomponents:httpclient5:5.6.5.wso2v1",
+        "recovered_ga": "org.apache.httpcomponents.client5:httpclient5",
+        "matched_classes": 468,
+        "reference_classes": 468,
+        "containment": 1.0,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 596,
+        "sample_classes": [
+          "org/apache/hc/client5/http/AbstractClientContextBuilder",
+          "org/apache/hc/client5/http/ConnectExceptionSupport",
+          "org/apache/hc/client5/http/ConnectTimeoutException"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.eclipse.platform:org.eclipse.osgi:3.25.0",
+        "recovered_ga": "org.osgi:org.osgi.core",
+        "matched_classes": 15,
+        "reference_classes": 52,
+        "containment": 0.278926,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": false,
+        "class_path_evidence_count": 188,
+        "sample_classes": [
+          "org/osgi/framework/BundleEvent",
+          "org/osgi/framework/BundleException",
+          "org/osgi/framework/CapabilityPermission$Properties"
+        ],
+        "audit_confirmed": true
+      },
+      {
+        "uber_gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+        "recovered_ga": "org.apache.taglibs:taglibs-standard-impl",
+        "matched_classes": 56,
+        "reference_classes": 115,
+        "containment": 0.486957,
+        "relocation_rule": "unrelocated",
+        "pom_mentions_ga": true,
+        "class_path_evidence_count": 8426,
+        "sample_classes": [
+          "org/apache/taglibs/standard/Version",
+          "org/apache/taglibs/standard/tag/common/core/CatchTag",
+          "org/apache/taglibs/standard/tag/common/core/ChooseTag"
+        ],
+        "audit_confirmed": true
+      }
+    ]
+  },
+  "by_domain": {
+    "BigData_Streaming": {
+      "jars_scanned": 35,
+      "jars_with_hidden": 23,
+      "hidden_prevalence": 0.6571,
+      "total_hidden_components": 220,
+      "silent_confirmed_cves": 6
+    },
+    "Cloud_RPC_DB": {
+      "jars_scanned": 12,
+      "jars_with_hidden": 3,
+      "hidden_prevalence": 0.25,
+      "total_hidden_components": 16,
+      "silent_confirmed_cves": 0
+    },
+    "DevTools_CLI_Agents": {
+      "jars_scanned": 86,
+      "jars_with_hidden": 24,
+      "hidden_prevalence": 0.2791,
+      "total_hidden_components": 51,
+      "silent_confirmed_cves": 1
+    },
+    "Enterprise_Web_Sec": {
+      "jars_scanned": 80,
+      "jars_with_hidden": 24,
+      "hidden_prevalence": 0.3,
+      "total_hidden_components": 155,
+      "silent_confirmed_cves": 15
+    },
+    "OSGi_Bundles": {
+      "jars_scanned": 33,
+      "jars_with_hidden": 8,
+      "hidden_prevalence": 0.2424,
+      "total_hidden_components": 19,
+      "silent_confirmed_cves": 0
+    }
+  },
+  "silent_confirmed_findings": [
+    {
+      "uber_gav": "io.prometheus.jmx:jmx_prometheus_javaagent:1.0.1",
+      "domain": "DevTools_CLI_Agents",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus.jmx__jmx_prometheus_javaagent__1.0.1.jar",
+      "ga": "com.google.protobuf:protobuf-javalite",
+      "candidate_versions": [
+        "3.25.4"
+      ],
+      "relocation_rule": "com/google/protobuf -> io/prometheus/metrics/shaded/com_google_protobuf_3_25_3",
+      "cve": "CVE-2024-7254",
+      "osv_id": "GHSA-735f-pc8j-v9w8",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "io/prometheus/jmx/JmxScraper.main",
+        "io/prometheus/jmx/ObjectNameAttributeFilter.create",
+        "io/prometheus/jmx/ObjectNameAttributeFilter.initialize",
+        "io/prometheus/metrics/shaded/com_google_protobuf_3_25_3/LazyField$LazyEntry.getValue",
+        "io/prometheus/metrics/shaded/com_google_protobuf_3_25_3/LazyField.getValue",
+        "io/prometheus/metrics/shaded/com_google_protobuf_3_25_3/LazyFieldLite.getValue"
+      ],
+      "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "io.prometheus:prometheus-metrics-shaded-protobuf:1.3.1",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus__prometheus-metrics-shaded-protobuf__1.3.1.jar",
+      "ga": "com.google.protobuf:protobuf-javalite",
+      "candidate_versions": [
+        "3.25.4"
+      ],
+      "relocation_rule": "com/google/protobuf -> io/prometheus/metrics/shaded/com_google_protobuf_3_25_3",
+      "cve": "CVE-2024-7254",
+      "osv_id": "GHSA-735f-pc8j-v9w8",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "LIBRARY_API_EXPOSED",
+      "call_chain": [],
+      "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.flink:flink-shaded-jackson:2.22.2-22.0",
+      "domain": "BigData_Streaming",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-jackson__2.22.2-22.0.jar",
+      "ga": "com.fasterxml.jackson.core:jackson-core",
+      "candidate_versions": [
+        "2.21.6"
+      ],
+      "relocation_rule": " -> org/apache/flink/shaded/jackson2",
+      "cve": "CVE-2026-89425",
+      "osv_id": "GHSA-7hhh-6rmp-j9qf",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "LIBRARY_API_EXPOSED",
+      "call_chain": [],
+      "detail": "exact normalized method match (5 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.flink:flink-shaded-jackson:2.22.2-22.0",
+      "domain": "BigData_Streaming",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-jackson__2.22.2-22.0.jar",
+      "ga": "com.fasterxml.jackson.core:jackson-core",
+      "candidate_versions": [
+        "2.21.6"
+      ],
+      "relocation_rule": " -> org/apache/flink/shaded/jackson2",
+      "cve": "CVE-2026-89407",
+      "osv_id": "GHSA-p6pp-m3f8-5c89",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "LIBRARY_API_EXPOSED",
+      "call_chain": [],
+      "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.flink:flink-shaded-jackson:2.22.2-22.0",
+      "domain": "BigData_Streaming",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-jackson__2.22.2-22.0.jar",
+      "ga": "com.fasterxml.jackson.core:jackson-databind",
+      "candidate_versions": [
+        "2.21.6"
+      ],
+      "relocation_rule": " -> org/apache/flink/shaded/jackson2",
+      "cve": "CVE-2026-91777",
+      "osv_id": "GHSA-cxp5-3px4-pw24",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "LIBRARY_API_EXPOSED",
+      "call_chain": [],
+      "detail": "exact normalized method match (10 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.flink:flink-shaded-jackson:2.22.2-22.0",
+      "domain": "BigData_Streaming",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-jackson__2.22.2-22.0.jar",
+      "ga": "com.fasterxml.jackson.core:jackson-databind",
+      "candidate_versions": [
+        "2.21.6"
+      ],
+      "relocation_rule": " -> org/apache/flink/shaded/jackson2",
+      "cve": "CVE-2026-91776",
+      "osv_id": "GHSA-wv8q-qhhj-9h54",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "LIBRARY_API_EXPOSED",
+      "call_chain": [],
+      "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.flink:flink-runtime:2.3.1",
+      "domain": "BigData_Streaming",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime__2.3.1.jar",
+      "ga": "io.airlift:aircompressor",
+      "candidate_versions": [
+        "2.0.2"
+      ],
+      "relocation_rule": " -> org/apache/flink/shaded",
+      "cve": "CVE-2025-67721",
+      "osv_id": "GHSA-vx9q-rhv9-3jvg",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "org/apache/flink/runtime/taskexecutor/TaskManagerRunner.main",
+        "org/apache/flink/runtime/taskexecutor/TaskManagerRunner.runTaskManagerProcessSecurely",
+        "org/apache/flink/runtime/taskexecutor/TaskManagerRunner.runTaskManagerProcessSecurely",
+        "org/apache/flink/runtime/security/contexts/NoOpSecurityContext.runSecured",
+        "org/apache/flink/runtime/filecache/FileCache$CopyFromBlobProcess.call",
+        "org/apache/flink/runtime/filecache/FileCache$CopyFromBlobProcess.call"
+      ],
+      "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.ratis:ratis-thirdparty-misc:1.1.1",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.ratis__ratis-thirdparty-misc__1.1.1.jar",
+      "ga": "io.netty:netty-all",
+      "candidate_versions": [
+        "4.0.19.Final"
+      ],
+      "relocation_rule": " -> org/apache/ratis/thirdparty",
+      "cve": "CVE-2019-16869",
+      "osv_id": "GHSA-p979-4mfw-53vg",
+      "state": "affected",
+      "confidence": 0.8811,
+      "evidence_tier": "SEMANTIC_TRIPLET",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "org/apache/ratis/thirdparty/io/netty/util/Version.main",
+        "org/apache/ratis/thirdparty/io/grpc/stub/ClientCalls$BlockingResponseStream.next",
+        "org/apache/ratis/thirdparty/io/grpc/internal/DelayedClientCall.request",
+        "org/apache/ratis/thirdparty/io/grpc/internal/DelayedClientCall.delayOrExecute",
+        "org/apache/ratis/thirdparty/io/netty/bootstrap/ServerBootstrap$ServerBootstrapAcceptor$1.run",
+        "org/apache/ratis/thirdparty/io/netty/channel/epoll/EpollDatagramChannel.config"
+      ],
+      "detail": "semantic graph triplet match (1 vulnerable, 6 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.shiro:shiro-all:1.13.0",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.shiro__shiro-all__1.13.0.jar",
+      "ga": "org.apache.shiro:shiro-core",
+      "candidate_versions": [
+        "3.0.0-alpha-1"
+      ],
+      "relocation_rule": "unrelocated",
+      "cve": "CVE-2026-56130",
+      "osv_id": "GHSA-m8g6-vrr2-x7ff",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "LIBRARY_API_EXPOSED",
+      "call_chain": [],
+      "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.shiro:shiro-all:1.13.0",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.shiro__shiro-all__1.13.0.jar",
+      "ga": "org.apache.shiro:shiro-guice",
+      "candidate_versions": [
+        "3.0.0",
+        "3.0.0-alpha-1"
+      ],
+      "relocation_rule": "unrelocated",
+      "cve": "CVE-2026-56091",
+      "osv_id": "GHSA-qj64-jj84-w38j",
+      "state": "affected",
+      "confidence": 0.8394,
+      "evidence_tier": "SEMANTIC_TRIPLET",
+      "reachability": "LIBRARY_API_EXPOSED",
+      "call_chain": [],
+      "detail": "semantic graph triplet match (1 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+      "ga": "com.fasterxml.jackson.core:jackson-core",
+      "candidate_versions": [
+        "2.21.6"
+      ],
+      "relocation_rule": " -> wiremock",
+      "cve": "CVE-2026-89425",
+      "osv_id": "GHSA-7hhh-6rmp-j9qf",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "wiremock/org/eclipse/jetty/xml/XmlConfiguration.main",
+        "wiremock/com/fasterxml/jackson/databind/MappingIterator.hasNext",
+        "wiremock/com/fasterxml/jackson/databind/MappingIterator.hasNextValue",
+        "wiremock/com/fasterxml/jackson/core/json/UTF8DataInputJsonParser.nextToken",
+        "wiremock/com/fasterxml/jackson/core/json/UTF8DataInputJsonParser._handleUnexpectedValue"
+      ],
+      "detail": "exact normalized method match (4 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+      "ga": "com.fasterxml.jackson.core:jackson-core",
+      "candidate_versions": [
+        "2.21.6"
+      ],
+      "relocation_rule": " -> wiremock",
+      "cve": "CVE-2026-89407",
+      "osv_id": "GHSA-p6pp-m3f8-5c89",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "wiremock/org/eclipse/jetty/xml/XmlConfiguration.main",
+        "wiremock/com/fasterxml/jackson/databind/MappingIterator.next",
+        "wiremock/com/fasterxml/jackson/databind/MappingIterator.nextValue",
+        "wiremock/com/fasterxml/jackson/databind/deser/std/NumberDeserializers$NumberDeserializer.deserialize",
+        "wiremock/com/fasterxml/jackson/core/io/NumberInput.looksLikeValidNumber"
+      ],
+      "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+      "ga": "com.fasterxml.jackson.core:jackson-databind",
+      "candidate_versions": [
+        "2.21.6"
+      ],
+      "relocation_rule": " -> wiremock",
+      "cve": "CVE-2026-91777",
+      "osv_id": "GHSA-cxp5-3px4-pw24",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "wiremock/org/eclipse/jetty/xml/XmlConfiguration.main",
+        "wiremock/com/fasterxml/jackson/databind/MappingIterator.next",
+        "wiremock/com/fasterxml/jackson/databind/MappingIterator.nextValue",
+        "wiremock/com/fasterxml/jackson/databind/deser/std/MapDeserializer.deserialize",
+        "wiremock/com/fasterxml/jackson/databind/deser/std/MapDeserializer.deserialize",
+        "wiremock/com/fasterxml/jackson/databind/deser/std/MapDeserializer._readAndBind"
+      ],
+      "detail": "exact normalized method match (10 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+      "ga": "com.fasterxml.jackson.core:jackson-databind",
+      "candidate_versions": [
+        "2.21.6"
+      ],
+      "relocation_rule": " -> wiremock",
+      "cve": "CVE-2026-91776",
+      "osv_id": "GHSA-wv8q-qhhj-9h54",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "wiremock/org/eclipse/jetty/xml/XmlConfiguration.main",
+        "wiremock/com/fasterxml/jackson/databind/MappingIterator.next",
+        "wiremock/com/fasterxml/jackson/databind/MappingIterator.nextValue",
+        "wiremock/com/fasterxml/jackson/databind/deser/impl/TypeWrappedDeserializer.deserialize",
+        "wiremock/com/fasterxml/jackson/databind/JsonDeserializer.deserializeWithType",
+        "wiremock/com/fasterxml/jackson/databind/jsontype/impl/AsArrayTypeDeserializer.deserializeTypedFromAny"
+      ],
+      "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+      "ga": "com.github.jknack:handlebars",
+      "candidate_versions": [
+        "4.5.1"
+      ],
+      "relocation_rule": " -> wiremock",
+      "cve": "CVE-2026-55760",
+      "osv_id": "GHSA-r4gv-qr8j-p3pg",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "wiremock/Run.main",
+        "com/github/tomakehurst/wiremock/standalone/WireMockServerRunner.run",
+        "com/github/tomakehurst/wiremock/standalone/CommandLineOptions.<init>",
+        "com/github/tomakehurst/wiremock/common/filemaker/FilenameMaker.<init>",
+        "com/github/tomakehurst/wiremock/extension/responsetemplating/TemplateEngine.defaultTemplateEngine",
+        "com/github/tomakehurst/wiremock/extension/responsetemplating/TemplateEngine.<init>"
+      ],
+      "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+      "ga": "org.apache.httpcomponents.client5:httpclient5",
+      "candidate_versions": [
+        "5.6.2"
+      ],
+      "relocation_rule": " -> wiremock",
+      "cve": "CVE-2026-64607",
+      "osv_id": "GHSA-hjcp-jmpx-g3qm",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "wiremock/org/eclipse/jetty/xml/XmlConfiguration.main",
+        "wiremock/org/eclipse/jetty/xml/XmlConfiguration.<init>",
+        "wiremock/org/apache/hc/client5/http/impl/nio/H2SharingConnPool.close",
+        "wiremock/com/fasterxml/jackson/databind/util/internal/PrivateMaxEntriesMap.clear",
+        "wiremock/com/google/common/util/concurrent/InterruptibleTask.run",
+        "wiremock/com/google/common/util/concurrent/CombinedFuture$CallableInterruptibleTask.runInterruptibly"
+      ],
+      "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+      "ga": "org.apache.httpcomponents.core5:httpcore5-h2",
+      "candidate_versions": [
+        "5.4.2",
+        "5.4.3"
+      ],
+      "relocation_rule": " -> wiremock",
+      "cve": "CVE-2026-54428",
+      "osv_id": "GHSA-v3jc-474w-2wm6",
+      "state": "affected",
+      "confidence": 0.8,
+      "evidence_tier": "SEMANTIC_TRIPLET",
+      "reachability": "REACHABLE_REFLECTION",
+      "call_chain": [
+        "wiremock/org/eclipse/jetty/xml/XmlConfiguration.main",
+        "wiremock/org/eclipse/jetty/util/component/AbstractLifeCycle.start",
+        "wiremock/org/eclipse/jetty/security/JDBCLoginService.doStart",
+        "java/lang/reflect/Constructor.newInstance"
+      ],
+      "detail": "semantic graph triplet match (1 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.wiremock:wiremock-standalone:3.13.2",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+      "ga": "org.eclipse.jetty.ee8:jetty-ee8-security",
+      "candidate_versions": [
+        "12.0.35"
+      ],
+      "relocation_rule": "org/eclipse/jetty/ee8 -> wiremock/org/eclipse/jetty",
+      "cve": "CVE-2026-10050",
+      "osv_id": "GHSA-2fvj-hgj9-j2gr",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "wiremock/org/eclipse/jetty/xml/XmlConfiguration.main",
+        "wiremock/org/eclipse/jetty/util/component/AbstractLifeCycle.start",
+        "wiremock/org/eclipse/jetty/security/SecurityHandler.doStart",
+        "wiremock/org/eclipse/jetty/security/DefaultAuthenticatorFactory.getAuthenticator",
+        "wiremock/org/eclipse/jetty/security/authentication/DigestAuthenticator.<init>"
+      ],
+      "detail": "exact normalized method match (5 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "io.prometheus.jmx:jmx_prometheus_httpserver:1.0.1",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus.jmx__jmx_prometheus_httpserver__1.0.1.jar",
+      "ga": "com.google.protobuf:protobuf-javalite",
+      "candidate_versions": [
+        "3.25.4"
+      ],
+      "relocation_rule": "com/google/protobuf -> io/prometheus/metrics/shaded/com_google_protobuf_3_25_3",
+      "cve": "CVE-2024-7254",
+      "osv_id": "GHSA-735f-pc8j-v9w8",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "io/prometheus/jmx/WebServer.main",
+        "io/prometheus/jmx/JmxCollector.<init>",
+        "io/prometheus/jmx/JmxCollector.loadConfig",
+        "io/prometheus/metrics/shaded/com_google_protobuf_3_25_3/LazyField$LazyEntry.getValue",
+        "io/prometheus/metrics/shaded/com_google_protobuf_3_25_3/LazyField.getValue",
+        "io/prometheus/metrics/shaded/com_google_protobuf_3_25_3/LazyFieldLite.getValue"
+      ],
+      "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+      "ga": "xerces:xercesImpl",
+      "candidate_versions": [
+        "2.11.0"
+      ],
+      "relocation_rule": "unrelocated",
+      "cve": "CVE-2013-4002",
+      "osv_id": "GHSA-7j4h-8wpf-rqfh",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "org/apache/poi/dev/RecordGenerator.main",
+        "org/apache/poi/dev/RecordGenerator.generateRecords",
+        "javax/xml/parsers/DocumentBuilder.parse",
+        "org/apache/xerces/jaxp/DocumentBuilderImpl.parse",
+        "org/apache/xerces/parsers/DOMParser.parse",
+        "org/apache/xerces/parsers/XMLParser.parse"
+      ],
+      "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+      "domain": "Enterprise_Web_Sec",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+      "ga": "xerces:xercesImpl",
+      "candidate_versions": [
+        "2.11.0"
+      ],
+      "relocation_rule": "unrelocated",
+      "cve": "CVE-2012-0881",
+      "osv_id": "GHSA-vmqm-g3vh-847m",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE",
+      "call_chain": [
+        "org/apache/xerces/impl/xpath/XPath.main",
+        "org/apache/xerces/util/SymbolTable.<init>"
+      ],
+      "detail": "exact normalized method match (21 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    },
+    {
+      "uber_gav": "org.apache.spark:spark-core_2.12:3.5.10",
+      "domain": "BigData_Streaming",
+      "jar_path": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.12__3.5.10.jar",
+      "ga": "com.google.protobuf:protobuf-javalite",
+      "candidate_versions": [
+        "3.25.4"
+      ],
+      "relocation_rule": "com/google -> org/sparkproject/spark_core",
+      "cve": "CVE-2024-7254",
+      "osv_id": "GHSA-735f-pc8j-v9w8",
+      "state": "affected",
+      "confidence": 1.0,
+      "evidence_tier": "EXACT_HASH",
+      "reachability": "REACHABLE_REFLECTION",
+      "call_chain": [
+        "org/apache/spark/deploy/worker/DriverWrapper$.main",
+        "java/lang/reflect/Method.invoke"
+      ],
+      "detail": "exact normalized method match (6 vulnerable, 0 fixed)",
+      "missed_by_trivy": true,
+      "missed_by_grype": true,
+      "missed_by_osv": true,
+      "missed_by_all_scanners": true
+    }
+  ],
+  "total_wall_sec": 6200.02
+}

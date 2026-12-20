@@ -5,7 +5,7 @@
   const routes = [
     ['Không gian làm việc', [['overview', 'Overview', '◫'], ['projects', 'Projects', '▤'], ['new', 'New Analysis', '+']]],
     ['Phân tích', [['before-after', 'Trước / Sau', '⇄'], ['jar-explorer', 'Cấu trúc JAR', '◰'], ['audit', 'SBOM Audit', '☷'], ['recovery', 'Recovery', '↻'], ['dependencies', 'Dependencies', '⌘'], ['vulnerabilities', 'Vulnerabilities', '◇'], ['remediation', 'Remediation', '↗']]],
-    ['Quản lý', [['history', 'History', '◷'], ['lab', 'Research Lab', '⊹'], ['settings', 'Settings', '⚙']]],
+    ['Quản lý', [['history', 'History', '◷'], ['settings', 'Settings', '⚙']]],
   ];
   const routeNames = Object.fromEntries(routes.flatMap(([, items]) => items.map(([page, label]) => [page, label])));
   const modes = {

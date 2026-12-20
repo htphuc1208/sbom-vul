@@ -1,0 +1,62 @@
+{
+  "version": "v5-scientific",
+  "frozen_utc": "2026-12-10T04:49:40Z",
+  "git_head": "b0371e59d09091385dcea52a173fd553d93a51ed",
+  "core_sha256_bundle": "efc5fb1d03af8cc43ffc17ac2372930f7050a7af9352023378afc133e3abb963",
+  "core_files_sha256": {
+    "sbom_recovery/__init__.py": "abc63744f4389ce47db393be3c31046e5b78b99a5114f8392aa7e29f22244ce2",
+    "sbom_recovery/baselines.py": "7e812e33381a92344f3fa920b31e9e0e89e2f9c6718c5234756359fbfe3f22f0",
+    "sbom_recovery/bytecode.py": "a124d5004b5d131c524d18368d1965226aa1e86ae09971e7b83877e3884ddb4a",
+    "sbom_recovery/cli.py": "401b73425716b8fd98fddd83510063b59f6ae5281de280d5b396dc0d551796a6",
+    "sbom_recovery/emitter.py": "ac080f7f5cca9a1ed9a0c17972d0b18c2e831395d3b773be485722d0d5db58a0",
+    "sbom_recovery/matcher.py": "9b58ce7e4a7f8e990ff3429922b8ba499339e72cdde203aa5d92d167807715af",
+    "sbom_recovery/method_evidence.py": "da1f3a5659196a301d63998cfc5fe4efe8dbe845ffb4c122b4b17b7996fa58b9",
+    "sbom_recovery/metrics.py": "ea8a5d88596a8580e5565c5e9ffdd238caf787fb635c932f7c87a1f81326d216",
+    "sbom_recovery/ondemand.py": "bf38a4dad4ef02112930484c006ed832768dd7cb10daddc5914587f685a48fe8",
+    "sbom_recovery/outer_identity.py": "5ee808eaaf3b24c7a067bfcf7e6655306b6b0840f16fcb89098f596447a8fcd0",
+    "sbom_recovery/reachability.py": "42399dcf3a24e0f5f81d1ddcb97f5221469def614b0a8d0d3c5db6068c66dfc8",
+    "sbom_recovery/scanners.py": "8d48b83263f2d3507cb73ddcc0f877dba122d9ed73f1c8696f5013677a9ea3fe"
+  },
+  "runtime_parameters": {
+    "bytecode": {
+      "OBF_NULL_P0_CLASS": 0.02,
+      "OBF_NULL_P0_MEMBER": 0.03,
+      "OBF_NULL_P0_TEMPLATE": 0.1,
+      "OBF_ALPHA": 0.0001,
+      "MAX_NESTED_JARS": 1024
+    },
+    "matcher": {
+      "MIN_MATCH": 3,
+      "MIN_CONTAIN": 0.1,
+      "BIRTH_TIME_MARGIN_SECONDS": 2592000,
+      "maven_namespace_prior_size": 593
+    },
+    "method_evidence": {
+      "THETA_CT": 0.5,
+      "TAU_DELTA": 0.5,
+      "THETA_CC": 0.3,
+      "SER_HOOKS": [
+        "readObject",
+        "readObjectNoData",
+        "readResolve",
+        "writeObject",
+        "writeReplace"
+      ]
+    },
+    "ondemand": {
+      "MAX_BRANCH_PAIRS": 6
+    },
+    "outer_identity": {
+      "rule_hierarchy": [
+        "A1_checksum",
+        "A2_pom_hierarchy_3_rules",
+        "A3_manifest_hint_only"
+      ]
+    },
+    "reachability": {
+      "entry_annotations_count": 11,
+      "reflection_sinks_count": 6,
+      "max_bfs_nodes": 30000
+    }
+  }
+}

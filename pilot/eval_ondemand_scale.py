@@ -130,17 +130,37 @@ def main() -> None:
     parser.add_argument("--sample", type=int, default=120, help="Number of distinct Maven advisories to evaluate")
     parser.add_argument("--seed", type=int, default=20261201)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--exclude-from", default="", help="Optional CSV whose (osv_id, cve, ga) entries are excluded for strict blind sampling")
+    parser.add_argument("--out-prefix", default="ondemand_scale", help="Output filename prefix under pilot/results/")
+    parser.add_argument("--cache-dir", default="", help="Optional isolated cache dir (defaults to pilot/work/ondemand_bench/cache)")
     args = parser.parse_args()
 
     WORK.mkdir(parents=True, exist_ok=True)
+    cache_dir = Path(args.cache_dir) if args.cache_dir else (WORK / "cache")
+    cache_dir.mkdir(parents=True, exist_ok=True)
+
+    exclude_osv: set[str] = set()
+    exclude_cve: set[str] = set()
+    if args.exclude_from and Path(args.exclude_from).is_file():
+        with Path(args.exclude_from).open(encoding="utf-8") as fp:
+            for row in csv.DictReader(fp):
+                if row.get("osv_id"):
+                    exclude_osv.add(row["osv_id"])
+                if row.get("cve"):
+                    exclude_cve.add(row["cve"])
+
     cat = OSVCatalog(OSV_ZIP, online=False)
     pool_all = cat.list_advisories_with_commits(limit=None)
+    pool_filtered = [
+        item for item in pool_all
+        if item["osv_id"] not in exclude_osv and item["cve"] not in exclude_cve
+    ]
     # Deduplicate by GA so we maximize library diversity (at most 2 advisories per GA)
     rng = random.Random(args.seed)
-    rng.shuffle(pool_all)
+    rng.shuffle(pool_filtered)
     ga_counts: dict[str, int] = collections.Counter()
     sample: list[dict[str, Any]] = []
-    for item in pool_all:
+    for item in pool_filtered:
         if ga_counts[item["ga"]] >= 2:
             continue
         ga_counts[item["ga"]] += 1
@@ -148,12 +168,16 @@ def main() -> None:
         if len(sample) >= args.sample:
             break
 
-    print(f"[ondemand-bench] total OSV Maven advisories with commit+fixed: {len(pool_all)}; sampled {len(sample)} across {len(ga_counts)} distinct GAs", flush=True)
+    print(
+        f"[ondemand-bench] total OSV Maven advisories with commit+fixed: {len(pool_all)} "
+        f"(excluded={len(pool_all) - len(pool_filtered)}); sampled {len(sample)} across {len(ga_counts)} distinct GAs",
+        flush=True,
+    )
 
     rows: list[dict[str, Any]] = []
     t_start = time.perf_counter()
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        futs = [ex.submit(evaluate_one, item, WORK / "cache", OSV_ZIP) for item in sample]
+        futs = [ex.submit(evaluate_one, item, cache_dir, OSV_ZIP) for item in sample]
         done = 0
         for fut in as_completed(futs):
             done += 1
@@ -209,11 +233,19 @@ def main() -> None:
         "mean_ms": round(sum(r["elapsed_ms"] for r in rows) / max(1, len(rows)), 1),
     }
 
-    (RESULTS / "ondemand_scale_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    with (RESULTS / "ondemand_scale.csv").open("w", newline="", encoding="utf-8") as fp:
+    summary_path = RESULTS / f"{args.out_prefix}_summary.json"
+    csv_path = RESULTS / f"{args.out_prefix}.csv"
+    summary["excluded_osv_count"] = len(exclude_osv)
+    summary["excluded_cve_count"] = len(exclude_cve)
+    summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    with csv_path.open("w", newline="", encoding="utf-8") as fp:
         w = csv.DictWriter(fp, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
+
+    if args.out_prefix == "ondemand_scale":
+        (ROOT / "docs" / "ondemand_scale_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"[ondemand-bench] Saved {summary_path} and {csv_path}", flush=True)
 
     fmt = lambda v: f"{v:.3f}" if isinstance(v, float) else "—"
     md = [
@@ -260,8 +292,9 @@ def main() -> None:
         )
 
     report_text = "\n".join(md) + "\n"
-    (ROOT / "docs" / "ondemand_scale_report.md").write_text(report_text, encoding="utf-8")
-    print(report_text)
+    if args.out_prefix == "ondemand_scale":
+        (ROOT / "docs" / "ondemand_scale_report.md").write_text(report_text, encoding="utf-8")
+    print(report_text[:1800])
 
 
 if __name__ == "__main__":

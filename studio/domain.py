@@ -288,8 +288,8 @@ def build_enriched_bundle(
         dec = decisions.get(prop["id"])
         if dec and dec["action"] == "reject":
             continue
-        if dec and dec["action"] in {"accept", "edit"} and dec.get("candidate"):
-            chosen = dec["candidate"]
+        chosen = dec.get("candidate") if dec and dec["action"] in {"accept", "edit"} else None
+        if chosen:
             cands = [chosen]
         elif preview:
             cands = prop["candidates"]
@@ -303,6 +303,17 @@ def build_enriched_bundle(
         seen_gas.add(ga)
         versions = sorted({c["version"] for c in cands})
         sources = list({e["kind"] for c in cands for e in c.get("evidence", [])})
+        equivalence_classes = prop.get("equivalence_classes", [])
+        equivalence = prop.get("advisory_equivalence", "SINGLETON" if len(versions) == 1 else "UNASSESSED")
+        disputed = prop.get("disputed_advisories", [])
+        common = prop.get("common_advisories", [])
+        if chosen:
+            # Emission policies may choose a representative only while the version is unresolved.
+            group = next((eq for eq in equivalence_classes if chosen["version"] in eq["versions"]), None)
+            equivalence = "SINGLETON" if group else "UNASSESSED"
+            equivalence_classes = []
+            disputed = []
+            common = group["advisories"] if group else []
         rc = RecoveredComponent(
             group=first["group"],
             artifact=first["name"],
@@ -314,10 +325,10 @@ def build_enriched_bundle(
             affinity=float(first.get("affinity", 1.0)),
             certain_in_db=bool(first.get("certain_in_db", len(versions) == 1)),
             sources=["bytecode" if any("Bytecode" in s for s in sources) else "metadata"],
-            advisory_equivalence=prop.get("advisory_equivalence", "SINGLETON" if len(versions) == 1 else "UNASSESSED"),
-            equivalence_classes=prop.get("equivalence_classes", []),
-            disputed_advisories=prop.get("disputed_advisories", []),
-            common_advisories=prop.get("common_advisories", []),
+            advisory_equivalence=equivalence,
+            equivalence_classes=equivalence_classes,
+            disputed_advisories=disputed,
+            common_advisories=common,
             confidence_score=float(first.get("confidence_score", 0.9 if first.get("confidence") == "high" else 0.7)),
         )
         recovered.append(rc)

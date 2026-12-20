@@ -1,0 +1,13 @@
+.git
+.studio-venv
+.studio-data
+.claude
+__pycache__
+*.pyc
+pilot/work
+third_party
+Tài liệu
+*.zip
+*.pptx
+*.pdf
+*.xlsx

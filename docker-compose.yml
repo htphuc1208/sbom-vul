@@ -1,0 +1,16 @@
+services:
+  sbom-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sbom-studio:v5.1.2
+    container_name: sbom-studio
+    ports:
+      - "127.0.0.1:8765:8765"
+    environment:
+      - SBOM_STUDIO_DATA=/app/.studio-data
+      - SBOM_STUDIO_HOST=0.0.0.0
+      - SBOM_STUDIO_PORT=8765
+    volumes:
+      - ./.studio-data:/app/.studio-data
+    restart: unless-stopped

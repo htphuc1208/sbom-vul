@@ -99,7 +99,7 @@ main:focus { outline: none; }
 .hero h2 { margin: 5px 0; font-size: 23px; letter-spacing: -.035em; }
 .hero p { color: #55476d; font-size: 13px; }
 .hero-kicker { color: #654dbc; font-size: 10px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
-.hero .button { border-color: #d8cff7; color: var(--accent-dark); }
+.hero .button:not(.primary) { border-color: #d8cff7; color: var(--accent-dark); }
 
 .grid { display: grid; gap: 15px; }
 .metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 16px; }
