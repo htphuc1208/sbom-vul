@@ -1,0 +1,5 @@
+jar,sha256,trivy_status,trivy_target_cve,trivy_any_advisory,osv_status,osv_target_cve,osv_any_advisory,grype_status,grype_target_cve,grype_any_advisory
+netty-codec-http2-4.1.100.Final.jar,23b4a74350f4cf8d41b93fb93d52b5050667d8d53fffc385672c86eab83b8749,ok,True,True,ok,True,True,ok,True,True
+flink-shaded-netty-4.1.100.Final-18.0.jar,6a3486235207c33f3b0f13f65decef23cc78c4ef499e39e9cab207e25b78bfbb,ok,False,False,ok,False,False,ok,False,False
+flink-shaded-netty-4.1.100.Final-19.0.jar,dcd521f7a40e462636df3655e9a0d3069661432dd17b8f6bfaaee49ce60cef4d,ok,False,False,ok,False,False,ok,False,False
+flink-shaded-netty-4.1.100.Final-20.0.jar,dfe49f4e089640d8527814d85cd441d4f90b564996d81e5c905b0d282d5f1a21,ok,False,False,ok,False,False,ok,False,False

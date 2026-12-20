@@ -1,0 +1,392 @@
+{
+ "embedded": {
+  "uber_jars": 514,
+  "third_party": 282,
+  "jars": 49,
+  "exact_meta": {
+   "n": 100,
+   "jars": 18,
+   "syft": 100,
+   "trivy": 100,
+   "osv": 100
+  },
+  "other_name_meta": {
+   "n": 20,
+   "jars": 17,
+   "syft": 20,
+   "trivy": 20,
+   "osv": 20
+  },
+  "no_meta": {
+   "n": 162,
+   "jars": 34,
+   "relocated": 124,
+   "reported_exact": {
+    "syft": 0,
+    "trivy": 0,
+    "osv": 0
+   },
+   "reported_nothing_in_family": {
+    "syft": 161,
+    "trivy": 161,
+    "osv": 161
+   },
+   "ga_with_osv_advisory": 79,
+   "jars_with_osv_ga": 21,
+   "distinct_ga": 114,
+   "outer_groups": 26,
+   "top5_jar_share": 91
+  },
+  "tool_disagreement": 0
+ },
+ "five_family_probe": {
+  "pairs": 40,
+  "jars": 26,
+  "with_props": 16,
+  "with_props_detected": 16,
+  "no_props": 24,
+  "no_props_missed_by_all": 24,
+  "no_props_jars": 16
+ },
+ "netty": [
+  {
+   "jar": "netty-codec-http2-4.1.100.Final.jar",
+   "sha256": "23b4a74350f4cf8d41b93fb93d52b5050667d8d53fffc385672c86eab83b8749",
+   "trivy_status": "ok",
+   "trivy_target_cve": "True",
+   "trivy_any_advisory": "True",
+   "osv_status": "ok",
+   "osv_target_cve": "True",
+   "osv_any_advisory": "True",
+   "grype_status": "ok",
+   "grype_target_cve": "True",
+   "grype_any_advisory": "True"
+  },
+  {
+   "jar": "flink-shaded-netty-4.1.100.Final-18.0.jar",
+   "sha256": "6a3486235207c33f3b0f13f65decef23cc78c4ef499e39e9cab207e25b78bfbb",
+   "trivy_status": "ok",
+   "trivy_target_cve": "False",
+   "trivy_any_advisory": "False",
+   "osv_status": "ok",
+   "osv_target_cve": "False",
+   "osv_any_advisory": "False",
+   "grype_status": "ok",
+   "grype_target_cve": "False",
+   "grype_any_advisory": "False"
+  },
+  {
+   "jar": "flink-shaded-netty-4.1.100.Final-19.0.jar",
+   "sha256": "dcd521f7a40e462636df3655e9a0d3069661432dd17b8f6bfaaee49ce60cef4d",
+   "trivy_status": "ok",
+   "trivy_target_cve": "False",
+   "trivy_any_advisory": "False",
+   "osv_status": "ok",
+   "osv_target_cve": "False",
+   "osv_any_advisory": "False",
+   "grype_status": "ok",
+   "grype_target_cve": "False",
+   "grype_any_advisory": "False"
+  },
+  {
+   "jar": "flink-shaded-netty-4.1.100.Final-20.0.jar",
+   "sha256": "dfe49f4e089640d8527814d85cd441d4f90b564996d81e5c905b0d282d5f1a21",
+   "trivy_status": "ok",
+   "trivy_target_cve": "False",
+   "trivy_any_advisory": "False",
+   "osv_status": "ok",
+   "osv_target_cve": "False",
+   "osv_any_advisory": "False",
+   "grype_status": "ok",
+   "grype_target_cve": "False",
+   "grype_any_advisory": "False"
+  }
+ ],
+ "backport": {
+  "pairs": 34,
+  "src_pkgs": 20,
+  "cves": 30,
+  "class_verified": 20,
+  "jar_only": {
+   "all": {
+    "trivy": {
+     "pre": 24,
+     "post": 24,
+     "post_given_pre": "24/24"
+    },
+    "osv": {
+     "pre": 24,
+     "post": 24,
+     "post_given_pre": "24/24"
+    },
+    "grype": {
+     "pre": 27,
+     "post": 27,
+     "post_given_pre": "27/27"
+    }
+   },
+   "class_verified": {
+    "trivy": {
+     "pre": 16,
+     "post": 16,
+     "post_given_pre": "16/16"
+    },
+    "osv": {
+     "pre": 16,
+     "post": 16,
+     "post_given_pre": "16/16"
+    },
+    "grype": {
+     "pre": 19,
+     "post": 19,
+     "post_given_pre": "19/19"
+    }
+   }
+  },
+  "incomplete_rootfs_combined_trivy": {
+   "all": {
+    "pre": 34,
+    "post": 27
+   },
+   "class_verified": {
+    "pre": 20,
+    "post": 16
+   }
+  },
+  "owned_rootfs": {
+   "all": {
+    "trivy": {
+     "pre": 34,
+     "post": 0
+    },
+    "grype": {
+     "pre": 34,
+     "post": 0
+    }
+   },
+   "class_verified": {
+    "trivy": {
+     "pre": 20,
+     "post": 0
+    },
+    "grype": {
+     "pre": 20,
+     "post": 0
+    }
+   }
+  },
+  "ubuntu": {
+   "u-core": {
+    "trivy_pre": "alert",
+    "trivy_post": "alert",
+    "osv_pre": "alert",
+    "osv_post": "alert",
+    "grype_pre": "alert",
+    "grype_post": "alert",
+    "distro_pre": "unavailable",
+    "distro_post": "no_alert",
+    "owned_trivy_pre": "unavailable",
+    "owned_trivy_post": "no_alert",
+    "owned_grype_pre": "unavailable",
+    "owned_grype_post": "no_alert"
+   },
+   "u-classic": {
+    "trivy_pre": "alert",
+    "trivy_post": "alert",
+    "osv_pre": "alert",
+    "osv_post": "alert",
+    "grype_pre": "alert",
+    "grype_post": "alert",
+    "distro_pre": "unavailable",
+    "distro_post": "no_alert",
+    "owned_trivy_pre": "unavailable",
+    "owned_trivy_post": "no_alert",
+    "owned_grype_pre": "unavailable",
+    "owned_grype_post": "no_alert"
+   },
+   "u-tomcat": {
+    "trivy_pre": "no_alert",
+    "trivy_post": "no_alert",
+    "osv_pre": "no_alert",
+    "osv_post": "no_alert",
+    "grype_pre": "no_alert",
+    "grype_post": "no_alert",
+    "distro_pre": "alert",
+    "distro_post": "no_alert",
+    "owned_trivy_pre": "alert",
+    "owned_trivy_post": "no_alert",
+    "owned_grype_pre": "alert",
+    "owned_grype_post": "no_alert"
+   }
+  },
+  "docker": [
+   {
+    "case": "d00pre",
+    "base": "debian:bookworm-slim",
+    "cve": "CVE-2026-55688",
+    "trivy": "alert",
+    "grype": "alert",
+    "trivy_lang_jars": "0"
+   },
+   {
+    "case": "d00post",
+    "base": "debian:bookworm-slim",
+    "cve": "CVE-2026-55688",
+    "trivy": "no_alert",
+    "grype": "no_alert",
+    "trivy_lang_jars": "0"
+   },
+   {
+    "case": "d06pre",
+    "base": "debian:bookworm-slim",
+    "cve": "CVE-2025-48924",
+    "trivy": "alert",
+    "grype": "alert",
+    "trivy_lang_jars": "0"
+   },
+   {
+    "case": "d06post",
+    "base": "debian:bookworm-slim",
+    "cve": "CVE-2025-48924",
+    "trivy": "no_alert",
+    "grype": "no_alert",
+    "trivy_lang_jars": "0"
+   },
+   {
+    "case": "d19pre",
+    "base": "debian:bookworm-slim",
+    "cve": "CVE-2024-29025",
+    "trivy": "alert",
+    "grype": "alert",
+    "trivy_lang_jars": "0"
+   },
+   {
+    "case": "d19post",
+    "base": "debian:bookworm-slim",
+    "cve": "CVE-2024-29025",
+    "trivy": "no_alert",
+    "grype": "no_alert",
+    "trivy_lang_jars": "0"
+   },
+   {
+    "case": "u-tomcat-pre",
+    "base": "ubuntu:jammy",
+    "cve": "CVE-2023-44487",
+    "trivy": "alert",
+    "grype": "alert",
+    "trivy_lang_jars": "0"
+   },
+   {
+    "case": "u-tomcat-post",
+    "base": "ubuntu:jammy",
+    "cve": "CVE-2023-44487",
+    "trivy": "no_alert",
+    "grype": "no_alert",
+    "trivy_lang_jars": "0"
+   }
+  ]
+ },
+ "redhat": {
+  "population": {
+   "ga_with_redhat_builds": 437,
+   "flagged_build_advisory_pairs": 83354,
+   "flagged_builds": 11239,
+   "distinct_build_cve_pairs": 41032,
+   "cves": 1320
+  },
+  "vendor_fixed": {
+   "pairs": 78,
+   "builds": 66,
+   "gas": 45,
+   "with_jar": 76,
+   "scanner_alerts_with_jar": {
+    "trivy": 72,
+    "grype": 72,
+    "osv": 72,
+    "any": 74,
+    "all3": 69
+   },
+   "verdicts": {
+    "patched": 28,
+    "unpatched": 6,
+    "fix_classes_absent": 6,
+    "no_fix_patch": 15,
+    "noisy_rebuild": 11,
+    "no_upstream_jar": 10,
+    "no_redhat_jar": 2
+   },
+   "patched": 28,
+   "patched_method_adoption": 25,
+   "patched_scanner_alerts": {
+    "trivy": 28,
+    "grype": 28,
+    "osv": 28,
+    "any": 28,
+    "all3": 28
+   },
+   "patched_all3_wilson": [
+    0.879,
+    1.0
+   ],
+   "patched_gas": [
+    "com.fasterxml.jackson.core:jackson-core",
+    "com.fasterxml.jackson.core:jackson-databind",
+    "io.netty:netty-codec-http2",
+    "io.quarkus:quarkus-vertx-http",
+    "io.undertow:undertow-core",
+    "io.vertx:vertx-grpc-server",
+    "org.apache.camel:camel-google-pubsub",
+    "org.apache.camel:camel-infinispan",
+    "org.apache.httpcomponents.client5:httpclient5",
+    "org.apache.httpcomponents.core5:httpcore5",
+    "org.apache.httpcomponents.core5:httpcore5-h2",
+    "org.glassfish:jakarta.el",
+    "org.hibernate.validator:hibernate-validator"
+   ]
+  },
+  "vendor_affected_control": {
+   "pairs": 37,
+   "verdicts": {
+    "no_fix_patch": 8,
+    "unpatched": 18,
+    "noisy_rebuild": 9,
+    "patched": 1,
+    "no_upstream_jar": 1
+   },
+   "scanner_alerts": {
+    "trivy": 35,
+    "grype": 36,
+    "osv": 36,
+    "any": 37,
+    "all3": 34
+   }
+  },
+  "random_sample": {
+   "n": 200,
+   "with_jar": 186,
+   "scanner_alerts": {
+    "trivy": 169,
+    "grype": 184,
+    "osv": 172,
+    "any": 186,
+    "all3": 167
+   },
+   "verdicts": {
+    "unpatched": 50,
+    "no_upstream_jar": 49,
+    "no_fix_patch": 49,
+    "patched": 8,
+    "fix_classes_absent": 20,
+    "noisy_rebuild": 9,
+    "no_redhat_jar": 15
+   },
+   "determinate": 58,
+   "changed": 8,
+   "changed_share_wilson": [
+    0.072,
+    0.249
+   ],
+   "changed_method_adoption": 6
+  }
+ }
+}

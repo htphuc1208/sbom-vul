@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-20",
+  "binaries": {
+    "syft": {
+      "version": "1.58.0",
+      "sha256": "13015b73402eaea5fb8eb3d681b8f7e687a1eb430d9a29e98cdb53c5d47affbc"
+    },
+    "grype": {
+      "version": "0.124.0",
+      "sha256": "57c793f2f08a564bee4d7f89744a799e94018e66eb1d9c4d140b39419ddddcc0"
+    },
+    "trivy": {
+      "version": "0.77.0",
+      "sha256": "ced1c210b96d6c27142c6d08b2abcd5a818cc3248c9d98deb23e8f93ed39ac37"
+    },
+    "osv-scanner": {
+      "version": "2.8.0",
+      "sha256": "8ef2f8645e489d8801cfa658c6e7baca2a51e8972170a09e80bedd4ccb768494"
+    }
+  },
+  "db": {
+    "trivy": {
+      "Version": 2,
+      "NextUpdate": "2026-12-21T13:09:48.089373035Z",
+      "UpdatedAt": "2026-12-20T13:09:48.089373296Z",
+      "DownloadedAt": "2026-12-20T14:58:53.122887139Z"
+    },
+    "trivy_java": {
+      "Version": 1,
+      "NextUpdate": "2026-12-23T00:58:29.809670801Z",
+      "UpdatedAt": "2026-12-20T00:58:29.809671272Z",
+      "DownloadedAt": "2026-12-20T15:04:00.226796174Z"
+    },
+    "grype": {
+      "digest": "xxh64:31d98b27c9394067",
+      "source": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.11_2026-12-20T00:17:58Z_1797747511.tar.zst?checksum=sha256%3A62f8dda9990be848d4a7898a1211bda0ec619322c5354802ef4ee1108de4f1a4",
+      "client_version": "v6.1.11"
+    },
+    "osv_maven": {
+      "sha256": "3dddd13ecb810c70933860dd74ce927a34143ec26b1d2276de12a9cf5b9cccae",
+      "http_headers": [
+        "HTTP/2 200 ",
+        "content-type: application/zip",
+        "x-guploader-uploadid: AEM5jnFG-4pyGQaVtVrITOEg0Lea9Mc1iLYyx-oFk2-ANc7xRW7ltoIlJ_M9bNK1CQTbcSHIbS5roNo",
+        "expires: Sun, 20 Dec 2026 16:04:15 GMT",
+        "date: Sun, 20 Dec 2026 15:04:15 GMT",
+        "cache-control: public, max-age=3600",
+        "last-modified: Fri, 18 Dec 2026 23:48:30 GMT",
+        "etag: \"bc73e785819fe5ba3b48d24ce5b936cb\"",
+        "x-goog-generation: 1797637710853092",
+        "x-goog-metageneration: 1",
+        "x-goog-stored-content-encoding: identity",
+        "x-goog-stored-content-length: 10787085",
+        "x-goog-hash: crc32c=HhkEdw==",
+        "x-goog-hash: md5=vHPnhYGf5bo7SNJM5bk2yw==",
+        "x-goog-storage-class: STANDARD",
+        "accept-ranges: bytes",
+        "content-length: 10787085",
+        "server: UploadServer",
+        "alt-svc: h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        ""
+      ]
+    }
+  },
+  "docker_images": [
+    "debian:bookworm-slim",
+    "ubuntu:jammy"
+  ],
+  "inputs": 597,
+  "distinct_sha256": 585,
+  "original_study3_overlap": 246,
+  "invocations": {
+    "syft": 118,
+    "trivy": 118,
+    "osv": 118,
+    "grype": 26,
+    "combined": 71,
+    "distro": 71
+  }
+}

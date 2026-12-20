@@ -1,0 +1,9 @@
+case,image,base,deb,cve,trivy_lang_jars,trivy_rc,trivy,trivy_match,grype_rc,grype,grype_match
+d00pre,sbomaudit/d00pre:latest,debian:bookworm-slim,libasync-http-client-java_2.12.3-1_all.deb,CVE-2026-55688,0,0,alert,os-pkgs:libasync-http-client-java,0,alert,deb:libasync-http-client-java
+d00post,sbomaudit/d00post:latest,debian:bookworm-slim,libasync-http-client-java_2.12.3-1+deb12u1_all.deb,CVE-2026-55688,0,0,no_alert,,0,no_alert,
+d06pre,sbomaudit/d06pre:latest,debian:bookworm-slim,libcommons-lang3-java_3.12.0-2_all.deb,CVE-2025-48924,0,0,alert,os-pkgs:libcommons-lang3-java,0,alert,deb:libcommons-lang3-java
+d06post,sbomaudit/d06post:latest,debian:bookworm-slim,libcommons-lang3-java_3.12.0-2+deb12u1_all.deb,CVE-2025-48924,0,0,no_alert,,0,no_alert,
+d19pre,sbomaudit/d19pre:latest,debian:bookworm-slim,libnetty-java_4.1.48-7+deb12u1_all.deb,CVE-2024-29025,0,0,alert,os-pkgs:libnetty-java,0,alert,deb:libnetty-java|java-archive:netty-codec-http
+d19post,sbomaudit/d19post:latest,debian:bookworm-slim,libnetty-java_4.1.48-7+deb12u2_all.deb,CVE-2024-29025,0,0,no_alert,,0,no_alert,
+u-tomcat-pre,sbomaudit/u-tomcat-pre:latest,ubuntu:jammy,libtomcat9-java_9.0.58-1_all.deb,CVE-2023-44487,0,0,alert,os-pkgs:libtomcat9-java,0,alert,deb:libtomcat9-java
+u-tomcat-post,sbomaudit/u-tomcat-post:latest,ubuntu:jammy,libtomcat9-java_9.0.58-1ubuntu0.2_all.deb,CVE-2023-44487,0,0,no_alert,,0,no_alert,
