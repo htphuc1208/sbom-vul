@@ -166,6 +166,32 @@ def _tsv_hashes_and_pkgs(tsv_path: Path) -> tuple[list[int], dict[str, str], int
     return sorted(unq), hash_pkg, failures
 
 
+def _jar_version(path: Path) -> str:
+    stem = path.name.removesuffix(".jar")
+    return stem.split("__")[-1] if "__" in stem else stem.rsplit("-", 1)[-1]
+
+
+def _form_provenance(*, kind: str, advisory: str, fix_commit: str, vuln_jars: list[Path], fixed_jars: list[Path],
+                     split_rule: str, method_source: str, advisory_record_sha256: str = "",
+                     maintainer_advisory: str = "") -> dict:
+    """Where a curated signature form came from (read by `sbom_recovery.trace`; ignored by the verifier)."""
+    def refs(paths: list[Path]) -> list[dict]:
+        return [{"version": _jar_version(p), "jar": p.name, "sha256": digest(p)} for p in paths]
+
+    return {
+        "kind": kind,
+        "advisory": advisory,
+        "advisory_record_sha256": advisory_record_sha256,
+        "maintainer_advisory": maintainer_advisory,
+        "fix_commit": fix_commit,
+        "vulnerable_references": refs(vuln_jars),
+        "fixed_references": refs(fixed_jars),
+        "split_rule": split_rule,
+        "method_source": method_source,
+        "built_by": "studio/bootstrap.py:_build_method_forms",
+    }
+
+
 def _build_method_forms() -> dict:
     """Precompute method-level signature forms from both pilot (Exp 3) and held-out families."""
     from sbom_recovery.method_evidence import build_signature_form
@@ -199,11 +225,14 @@ def _build_method_forms() -> dict:
             # Collect vuln & fixed JARs from central + scaling/jars
             vuln_jars: list[Path] = []
             fixed_jars: list[Path] = []
+            vuln_versions: list[str] = []
             # Check central first (guaranteed vuln & fixed)
             for ver, bucket in ((vuln_ver, vuln_jars), (fixed_ver, fixed_jars)):
                 jp = work / "central" / f"{a}-{ver}.jar"
                 if jp.is_file():
                     bucket.append(jp)
+                    if bucket is vuln_jars:
+                        vuln_versions.append(ver)
             # Also add reference versions from lib["reference"]
             for idx, ver in enumerate(lib["reference"]):
                 jp = work / "central" / f"{a}-{ver}.jar"
@@ -214,6 +243,7 @@ def _build_method_forms() -> dict:
                 # Versions before fixed_ver in the ordered list are vulnerable; after are fixed
                 if idx < lib["reference"].index(fixed_ver):
                     vuln_jars.append(jp)
+                    vuln_versions.append(ver)
                 else:
                     fixed_jars.append(jp)
             if vuln_jars and fixed_jars:
@@ -224,8 +254,19 @@ def _build_method_forms() -> dict:
                     touched_methods=touched,
                     vuln_jars=vuln_jars,
                     fixed_jars=fixed_jars,
+                    vuln_versions=vuln_versions,
                 )
-                forms.append(form.to_dict())
+                fd = form.to_dict()
+                fd["provenance"] = _form_provenance(
+                    kind="curated-pilot",
+                    advisory=lib.get("osv", lib["cve"]),
+                    fix_commit=", ".join(sorted({c for m in fix_methods[key]["methods"] for c in m.get("commits", [])})),
+                    vuln_jars=vuln_jars,
+                    fixed_jars=fixed_jars,
+                    split_rule="pilot/libraries.json: các version đứng trước bản `fixed` trong danh sách reference là phía chưa vá",
+                    method_source="pilot/results/fix_methods.json",
+                )
+                forms.append(fd)
 
     # 2) Held-out 5 families (netty, compress, jackson, protobuf, databind)
     heldout_cases_path = ROOT / "pilot" / "heldout_cases.json"
@@ -242,6 +283,7 @@ def _build_method_forms() -> dict:
             fix_simple = set(fam.get("fix_classes") or []) | {m["class"].rsplit("/", 1)[-1] for m in fam["methods"]}
             vuln_jars = []
             fixed_jars = []
+            vuln_versions = []
             v_ch: set[int] = set()
             f_ch: set[int] = set()
             for ver in fam["reference_versions"]:
@@ -259,6 +301,7 @@ def _build_method_forms() -> dict:
                             ch.add(int(parts[3]))
                 if gav in affected_set:
                     vuln_jars.append(jp)
+                    vuln_versions.append(ver)
                     v_ch |= ch
                 else:
                     fixed_jars.append(jp)
@@ -271,10 +314,23 @@ def _build_method_forms() -> dict:
                     touched_methods=fam["methods"],
                     vuln_jars=vuln_jars,
                     fixed_jars=fixed_jars,
+                    vuln_versions=vuln_versions,
                     vuln_class_hashes=v_ch,
                     fixed_class_hashes=f_ch,
                 )
-                forms.append(form.to_dict())
+                fd = form.to_dict()
+                fd["provenance"] = _form_provenance(
+                    kind="curated-heldout",
+                    advisory=fam.get("osv", fam["cve"]),
+                    advisory_record_sha256=advisories.get(fam_key, {}).get("sha256", ""),
+                    maintainer_advisory=fam.get("maintainer_advisory", ""),
+                    fix_commit=fam.get("fix_commit", ""),
+                    vuln_jars=vuln_jars,
+                    fixed_jars=fixed_jars,
+                    split_rule="version thuộc tập affected của bản ghi OSV đã khóa trong pilot/results/heldout_lock.json là phía chưa vá",
+                    method_source="pilot/heldout_cases.json",
+                )
+                forms.append(fd)
 
     return {"id": "method-forms-v2", "count": len(forms), "forms": forms}
 

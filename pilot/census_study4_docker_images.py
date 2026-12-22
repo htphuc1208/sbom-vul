@@ -137,12 +137,12 @@ def _run_trivy_and_osv_on_image_meta_sbom(
     """Run offline Trivy (`trivy sbom --skip-db-update`) and offline OSV-Scanner over all metadata-declared
     Java archives in the container image (zero `trivy-java-db` network stalls, <1s total)."""
     comps: list[RecoveredComponent] = []
-    ga_to_path: dict[str, str] = {}
+    gav_to_path: dict[str, str] = {}
     seen_gav: set[str] = set()
     for g, a, v, cpath in meta_gavs_with_path:
         ga = f"{g}:{a}"
-        ga_to_path.setdefault(ga, cpath)
         gav = f"{ga}:{v}"
+        gav_to_path.setdefault(gav, cpath)
         if gav in seen_gav:
             continue
         seen_gav.add(gav)
@@ -171,7 +171,7 @@ def _run_trivy_and_osv_on_image_meta_sbom(
                         "version": ver,
                         "cve": cve,
                         "severity": str(f.get("severity", "")),
-                        "pkg_path": ga_to_path.get(ga, ""),
+                        "pkg_path": gav_to_path.get(f"{ga}:{ver}", ""),
                     })
         except Exception:
             pass
@@ -277,6 +277,35 @@ def _run_osv_on_extracted_dir(blob_dir: Path) -> set[tuple[str, str]]:
     return found
 
 
+def locate_alert_archive(
+    ga: str,
+    version: str,
+    pkg_path: str,
+    cpath_to_arc: dict[str, Any],
+    gav_to_arcs: dict[str, list[Any]],
+) -> Any | None:
+    """Find the archive that an alert on `ga:version` is about, never one holding another version.
+
+    The scanner's path is trusted unless that archive declares only other versions of the library.
+    """
+    pp = pkg_path.lstrip("/")
+    arc = cpath_to_arc.get(pp)
+    if arc is None and pp:
+        base = "/" + pp.rsplit("/", 1)[-1]
+        arc = next((a for cp, a in cpath_to_arc.items() if ("/" + cp).endswith(base)), None)
+    declaring = gav_to_arcs.get(f"{ga}:{version}", [])
+    if arc is not None:
+        if any(arc is a for a in declaring) or not any(
+            arc is a for gav, arcs in gav_to_arcs.items() if gav.startswith(f"{ga}:") for a in arcs
+        ):
+            return arc
+    if declaring:
+        return declaring[0]
+    # some JARs carry no Maven metadata and show their version only in the file name
+    name = f"/{ga.split(':', 1)[1]}-{version}.jar"
+    return next((a for cp, a in cpath_to_arc.items() if ("/" + cp).endswith(name)), None)
+
+
 def audit_one_image(
     primary: str,
     fallback: str,
@@ -311,7 +340,7 @@ def audit_one_image(
         outer_by_sha: dict[str, Any] = {}
         image_meta_gas: set[str] = set()
         cpath_to_arc: dict[str, Any] = {}
-        ga_to_arcs: dict[str, list[Any]] = collections.defaultdict(list)
+        gav_to_arcs: dict[str, list[Any]] = collections.defaultdict(list)
         meta_gavs_with_path: list[tuple[str, str, str, str]] = []
 
         for arc in archives:
@@ -325,7 +354,7 @@ def audit_one_image(
                         g, a, v = gav.split(":", 2)
                         ga = f"{g}:{a}"
                         image_meta_gas.add(ga)
-                        ga_to_arcs[ga].append(arc)
+                        gav_to_arcs[f"{ga}:{v}"].append(arc)
                         meta_gavs_with_path.append((g, a, v, arc.container_paths[0]))
             except Exception:
                 continue
@@ -455,16 +484,7 @@ def audit_one_image(
         fatigue_rows: list[dict[str, Any]] = []
         for al in dedup_alerts[:max_verify_fatigue_per_img]:
             ga, ver, cve = al["ga"], al["version"], al["cve"]
-            # Locate exact container archive for this alert
-            pp = al.get("pkg_path", "").lstrip("/")
-            arc = cpath_to_arc.get(pp)
-            if arc is None and ga_to_arcs.get(ga):
-                arc = ga_to_arcs[ga][0]
-            if arc is None:
-                # Try basename match
-                base_pp = pp.rsplit("/", 1)[-1] if pp else ""
-                if base_pp:
-                    arc = next((a for a in archives if any(cp.endswith("/" + base_pp) or cp == base_pp for cp in a.container_paths)), None)
+            arc = locate_alert_archive(ga, ver, al.get("pkg_path", ""), cpath_to_arc, gav_to_arcs)
             if arc is None:
                 continue
             outer = outer_by_sha.get(arc.sha256)

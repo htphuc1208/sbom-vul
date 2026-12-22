@@ -12,11 +12,14 @@ Baseline SBOM generators (producing CycloneDX JSON fed into the same scanners):
 
 from __future__ import annotations
 
+import functools
+import hashlib
 import json
 import os
 import subprocess
 import tempfile
 from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +45,100 @@ def _canonical_ids(vuln_id: str, aliases: list[str] | None = None) -> tuple[str,
     cves = sorted(x for x in all_ids if x.startswith("CVE-"))
     canonical = cves[0] if cves else (sorted(all_ids)[0] if all_ids else vuln_id)
     return canonical, sorted(set(all_ids))
+
+
+# --------------------------------------------------------------------------- Run evidence (command / version / DB / raw)
+
+def _sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _redact_tmp(cmd: list[str], tmp: Path) -> list[str]:
+    root = str(tmp)
+    return [c.replace(root, "<tmp>") for c in cmd]
+
+
+def _run_record(cmd: list[str], tmp: Path, proc: subprocess.CompletedProcess | None, inputs: dict[str, str]) -> dict[str, Any]:
+    """Evidence of one real scanner invocation: exact argv, input digests, exit code and raw stdout."""
+    rec: dict[str, Any] = {
+        "command": _redact_tmp(cmd, tmp),
+        "inputs_sha256": {name: _sha256_text(text) for name, text in inputs.items()},
+        "started_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    if proc is not None:
+        rec["exit_code"] = proc.returncode
+        rec["stderr_tail"] = (proc.stderr or "")[-1500:]
+        rec["raw_output"] = proc.stdout or ""
+        rec["raw_output_sha256"] = _sha256_text(proc.stdout or "")
+    return rec
+
+
+def _first_line_value(text: str, key: str) -> str:
+    for line in text.splitlines():
+        line = line.strip()
+        if line.lower().startswith(key.lower() + ":"):
+            return line.split(":", 1)[1].strip()
+    return ""
+
+
+@functools.lru_cache(maxsize=16)
+def _tool_info_cached(kind: str, binary: str, cache: str, stamp: tuple[float, ...]) -> dict[str, Any]:
+    info: dict[str, Any] = {"scanner": kind, "binary": Path(binary).name}
+    try:
+        info["binary_sha256"] = hashlib.sha256(Path(binary).read_bytes()).hexdigest()
+    except OSError:
+        pass
+    try:
+        if kind == "trivy":
+            out = subprocess.run([binary, "--version", "--cache-dir", cache], capture_output=True, text=True, timeout=30).stdout
+            info["version"] = _first_line_value(out, "Version")
+            db_part = out.split("Vulnerability DB:", 1)[1] if "Vulnerability DB:" in out else ""
+            info["db"] = {
+                "schema": _first_line_value(db_part, "Version"),
+                "updated_at": _first_line_value(db_part, "UpdatedAt"),
+                "downloaded_at": _first_line_value(db_part, "DownloadedAt"),
+            }
+        elif kind == "grype":
+            env = {**os.environ, "GRYPE_DB_CACHE_DIR": cache, "GRYPE_DB_AUTO_UPDATE": "false",
+                   "GRYPE_CHECK_FOR_APP_UPDATE": "false", "GRYPE_DB_VALIDATE_AGE": "false"}
+            out = subprocess.run([binary, "version"], capture_output=True, text=True, timeout=30, env=env).stdout
+            info["version"] = _first_line_value(out, "Version")
+            st = subprocess.run([binary, "db", "status"], capture_output=True, text=True, timeout=30, env=env).stdout
+            info["db"] = {
+                "schema": _first_line_value(st, "Schema"),
+                "built": _first_line_value(st, "Built"),
+                "source": _first_line_value(st, "From").split("?", 1)[0],
+            }
+        elif kind == "osv":
+            out = subprocess.run([binary, "--version"], capture_output=True, text=True, timeout=30).stdout
+            info["version"] = _first_line_value(out, "osv-scanner version")
+            zp = Path(cache) / "osv-scalibr" / "Maven" / "all.zip"
+            if zp.is_file():
+                info["db"] = {
+                    "file": "osv-scalibr/Maven/all.zip",
+                    "sha256": hashlib.sha256(zp.read_bytes()).hexdigest(),
+                    "modified_utc": datetime.fromtimestamp(zp.stat().st_mtime, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                }
+    except (OSError, subprocess.SubprocessError) as err:
+        info["error"] = str(err)[:200]
+    return info
+
+
+def scanner_tool_info(kind: str, binary: Path, cache_dir: Path) -> dict[str, Any]:
+    """Version + DB snapshot of a local scanner (cached per binary/DB modification time)."""
+    stamps: list[float] = []
+    for p in (binary, cache_dir):
+        try:
+            stamps.append(p.stat().st_mtime)
+        except OSError:
+            stamps.append(0.0)
+    return dict(_tool_info_cached(kind, str(binary), str(cache_dir), tuple(stamps)))
+
+
+def _scan_error(message: str, run: dict[str, Any]) -> RuntimeError:
+    err = RuntimeError(message)
+    err.scan_run = run  # type: ignore[attr-defined]
+    return err
 
 
 def _vex_state_map(vex_items: list[dict[str, Any]] | None) -> dict[str, dict[str, str]]:
@@ -114,18 +211,23 @@ class OSVScannerAdapter:
         if not self.available():
             raise RuntimeError("OSV-Scanner binary or offline Maven snapshot is missing.")
 
+        tool = scanner_tool_info(self.name, self.binary, self.snapshot_dir)
         if not sbom.get("components"):
             return {
                 "scanner": self.name,
                 "vex_applied": False,
                 "vex_mechanism": "none (empty SBOM)",
                 "findings": [],
+                "tool": tool,
+                "run": {"skipped": "empty SBOM (scanner not invoked)"},
             }
 
         with tempfile.TemporaryDirectory(prefix="scan-osv-") as tmp:
             td = Path(tmp)
             sbom_path = td / "bom.cdx.json"
-            sbom_path.write_text(json.dumps(sbom), encoding="utf-8")
+            sbom_text = json.dumps(sbom)
+            run_inputs = {"bom.cdx.json": sbom_text}
+            sbom_path.write_text(sbom_text, encoding="utf-8")
             cmd = [
                 str(self.binary),
                 "scan",
@@ -139,6 +241,7 @@ class OSVScannerAdapter:
             if osv_toml and osv_toml.strip():
                 cfg = td / "osv-scanner.toml"
                 cfg.write_text(osv_toml, encoding="utf-8")
+                run_inputs["osv-scanner.toml"] = osv_toml
                 cmd.extend(["--config", str(cfg)])
             cmd.extend(["-L", str(sbom_path)])
             proc = subprocess.run(
@@ -150,15 +253,18 @@ class OSVScannerAdapter:
                 timeout=timeout,
                 env={**os.environ, "OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY": str(self.snapshot_dir)},
             )
+            run = _run_record(cmd, td, proc, run_inputs)
             if proc.returncode == 128 and "No package sources found" in proc.stderr:
                 return {
                     "scanner": self.name,
                     "vex_applied": bool(osv_toml and osv_toml.strip()),
                     "vex_mechanism": "osv-scanner.toml" if (osv_toml and osv_toml.strip()) else "none (empty SBOM)",
                     "findings": [],
+                    "tool": tool,
+                    "run": run,
                 }
             if proc.returncode not in (0, 1):
-                raise RuntimeError(f"OSV-Scanner failed ({proc.returncode}): {proc.stderr[:400]}")
+                raise _scan_error(f"OSV-Scanner failed ({proc.returncode}): {proc.stderr[:400]}", run)
             raw = json.loads(proc.stdout) if proc.stdout.strip() else {}
 
         findings: list[ScannerFinding] = []
@@ -196,6 +302,8 @@ class OSVScannerAdapter:
             "vex_applied": bool(osv_toml and osv_toml.strip()),
             "vex_mechanism": "osv-scanner.toml" if (osv_toml and osv_toml.strip()) else "none (CLI lacks native VEX)",
             "findings": [f.to_dict() for f in findings],
+            "tool": tool,
+            "run": run,
         }
 
 
@@ -221,8 +329,10 @@ class TrivyAdapter:
         if not self.available():
             raise RuntimeError("Trivy binary or offline vulnerability DB is missing.")
 
+        tool = scanner_tool_info(self.name, self.binary, self.cache_dir)
         if not sbom.get("components"):
-            return {"scanner": self.name, "vex_applied": False, "vex_mechanism": "none (empty SBOM)", "findings": []}
+            return {"scanner": self.name, "vex_applied": False, "vex_mechanism": "none (empty SBOM)", "findings": [],
+                    "tool": tool, "run": {"skipped": "empty SBOM (scanner not invoked)"}}
 
         with tempfile.TemporaryDirectory(prefix="scan-trivy-") as tmp:
             td = Path(tmp)
@@ -247,7 +357,9 @@ class TrivyAdapter:
                     new_meta["component"] = new_root
                     trivy_sbom["metadata"] = new_meta
             sbom_path = td / "bom.cdx.json"
-            sbom_path.write_text(json.dumps(trivy_sbom), encoding="utf-8")
+            sbom_text = json.dumps(trivy_sbom)
+            run_inputs = {"bom.cdx.json": sbom_text}
+            sbom_path.write_text(sbom_text, encoding="utf-8")
             cmd = [
                 str(self.binary),
                 "sbom",
@@ -262,18 +374,25 @@ class TrivyAdapter:
             vex_mech = "none"
             if cyclonedx_vex:
                 vex_path = td / "bom.vex.cdx.json"
-                vex_path.write_text(json.dumps(cyclonedx_vex), encoding="utf-8")
+                vex_text = json.dumps(cyclonedx_vex)
+                run_inputs["bom.vex.cdx.json"] = vex_text
+                vex_path.write_text(vex_text, encoding="utf-8")
                 cmd.extend(["--vex", str(vex_path)])
                 vex_mech = "cyclonedx-vex"
             elif openvex:
                 vex_path = td / "bom.openvex.json"
-                vex_path.write_text(json.dumps(openvex), encoding="utf-8")
+                vex_text = json.dumps(openvex)
+                run_inputs["bom.openvex.json"] = vex_text
+                vex_path.write_text(vex_text, encoding="utf-8")
                 cmd.extend(["--vex", str(vex_path)])
                 vex_mech = "openvex"
             cmd.append(str(sbom_path))
             proc = subprocess.run(cmd, cwd=td, capture_output=True, text=True, check=False, timeout=timeout)
+            run = _run_record(cmd, td, proc, run_inputs)
+            if trivy_sbom is not sbom:
+                run["note"] = "root metadata.component.purl stripped for Trivy (duplicate-root-PURL workaround)"
             if proc.returncode != 0:
-                raise RuntimeError(f"Trivy failed ({proc.returncode}): {proc.stderr[:400]}")
+                raise _scan_error(f"Trivy failed ({proc.returncode}): {proc.stderr[:400]}", run)
             raw = json.loads(proc.stdout) if proc.stdout.strip() else {}
 
         findings: list[ScannerFinding] = []
@@ -311,6 +430,8 @@ class TrivyAdapter:
             "vex_applied": vex_mech != "none",
             "vex_mechanism": vex_mech,
             "findings": [f.to_dict() for f in findings],
+            "tool": tool,
+            "run": run,
         }
 
 
@@ -337,13 +458,17 @@ class GrypeAdapter:
         if not self.available():
             raise RuntimeError("Grype binary or offline vulnerability DB is missing.")
 
+        tool = scanner_tool_info(self.name, self.binary, self.cache_dir)
         if not sbom.get("components"):
-            return {"scanner": self.name, "vex_applied": False, "vex_mechanism": "none (empty SBOM)", "findings": []}
+            return {"scanner": self.name, "vex_applied": False, "vex_mechanism": "none (empty SBOM)", "findings": [],
+                    "tool": tool, "run": {"skipped": "empty SBOM (scanner not invoked)"}}
 
         with tempfile.TemporaryDirectory(prefix="scan-grype-") as tmp:
             td = Path(tmp)
             sbom_path = td / "bom.cdx.json"
-            sbom_path.write_text(json.dumps(sbom), encoding="utf-8")
+            sbom_text = json.dumps(sbom)
+            run_inputs = {"bom.cdx.json": sbom_text}
+            sbom_path.write_text(sbom_text, encoding="utf-8")
             cmd = [
                 str(self.binary),
                 f"sbom:{sbom_path}",
@@ -354,7 +479,9 @@ class GrypeAdapter:
             vex_mech = "none"
             if openvex:
                 vex_path = td / "bom.openvex.json"
-                vex_path.write_text(json.dumps(openvex), encoding="utf-8")
+                vex_text = json.dumps(openvex)
+                run_inputs["bom.openvex.json"] = vex_text
+                vex_path.write_text(vex_text, encoding="utf-8")
                 cmd.extend(["--vex", str(vex_path)])
                 vex_mech = "openvex"
             env = {
@@ -366,8 +493,9 @@ class GrypeAdapter:
                 "GRYPE_DB_VALIDATE_BY_HASH_ON_START": "false",
             }
             proc = subprocess.run(cmd, cwd=td, capture_output=True, text=True, check=False, timeout=timeout, env=env)
+            run = _run_record(cmd, td, proc, run_inputs)
             if proc.returncode != 0:
-                raise RuntimeError(f"Grype failed ({proc.returncode}): {proc.stderr[:400]}")
+                raise _scan_error(f"Grype failed ({proc.returncode}): {proc.stderr[:400]}", run)
             raw = json.loads(proc.stdout) if proc.stdout.strip() else {}
 
         findings: list[ScannerFinding] = []
@@ -406,6 +534,8 @@ class GrypeAdapter:
             "vex_applied": vex_mech != "none",
             "vex_mechanism": vex_mech,
             "findings": [f.to_dict() for f in findings],
+            "tool": tool,
+            "run": run,
         }
 
 

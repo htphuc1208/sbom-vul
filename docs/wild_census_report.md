@@ -76,6 +76,8 @@ Automatically harvested **`34` verified Debian backport pairs (`68` real JARs)**
 | `trivy` | 27/34 | 27/34 (79.4%) | 9 (33.3% / 90.0%) | `0.0039` (wins 9 vs 0) |
 | `grype` | 27/34 | 27/34 (79.4%) | 9 (33.3% / 90.0%) | `0.0039` (wins 9 vs 0) |
 
+> Phạm vi đo: bảng trên là scanner quét SBOM CycloneDX do công cụ dựng (P1; khi JAR không có `pom.properties` thì lấy GA/version từ metadata Debian). Khi scanner tự đọc JAR rời (`pilot/results/direct_audit_report_numbers.json` → `backport.jar_only`), số cặp còn cảnh báo là Trivy 24/34, OSV-Scanner 24/34, Grype 27/34, trước và sau vá như nhau. `12/34` là số cặp tự dựng được chữ ký method, không phải kết quả scanner.
+
 ---
 
 ## 4. Study 3 — In-the-Wild Maven Central Uber / Shaded / Fat JAR Census (2020–2026)
@@ -105,7 +107,7 @@ Audited **`21` official production Java Docker images** (`223` OCI layers, `131`
 
 ### Part A: Silent Hidden Shaded Blind Spots (Missed by Trivy + Grype + OSV-Scanner)
 - `20/21` images contain hidden shaded components (`2641` archive-hidden; `2313` completely absent from ALL `pom.properties` anywhere in the image across `20` images).
-- **`21` strictly CVE-level silent bytecode-proven `affected` findings** (`30` total `(GA, CVE)` pairs) across `7` official images were missed by Trivy + Grype + OSV-Scanner — decomposed transparently into 3 categories (full evidence in [wild_hidden_cves_dossier.md](wild_hidden_cves_dossier.md)):
+- **`21` strictly CVE-level silent bytecode-proven `affected` findings** (`30` total `(GA, CVE)` pairs) across `7` official images were missed by Trivy + Grype + OSV-Scanner — decomposed transparently into 3 categories:
   1. **Package-Relocated Shaded Dependencies (`12` silent CVEs / `12` `(GA, CVE)` pairs — core shading blind spots):** e.g., `jetty:12` shading `xalan` under `org/eclipse/tags/shaded` & `com/oracle/wls/shaded`, `apache/flink:1.20` double-shading `jackson`, `gradle:8` shading `jline-reader` under `org/jetbrains/kotlin`, `webgoat` shading `handlebars`/`httpclient5`/`httpcore5-h2` under `wiremock`.
   2. **Unrelocated Bundled / Missing-`pom.properties` Archives (`8` silent CVEs / `11` `(GA, CVE)` pairs):** e.g., `flink-dist` bundling `lz4-java`, `StateMachineExample.jar` bundling `kafka-clients`, `gson-2.2.4.jar`, `junrar-7.5.3.jar`, `opentelemetry-api-1.44.1.jar`.
   3. **Cross-Classifier / Sibling-Artifact Variant Matches (`1` silent CVE / `7` `(GA, CVE)` pairs — separated for transparency):** same upstream bytecode published under sibling Maven coordinates (`bcprov-jdk15on` ↔ `bcprov-jdk14` `CVE-2025-8885`, `bcpkix-jdk18on` ↔ `bcpkix-*`, `protobuf-java` ↔ `protobuf-javalite`); NOT counted as shaded dependencies.

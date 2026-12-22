@@ -9,8 +9,9 @@ import re
 import subprocess
 import tempfile
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from urllib.parse import urlsplit
 
 from sbom_recovery.scanners import GrypeAdapter, OSVScannerAdapter, TrivyAdapter
@@ -150,6 +151,15 @@ def annotate_advisory_equivalence(proposals: list[dict], results: dict[tuple[str
             prop["advisory_equivalence"] = "ADVISORY_AMBIGUOUS"
 
 
+def _in_parallel(run: Callable[[str], dict[str, Any]], names: list[str]) -> dict[str, Any]:
+    """Each scanner is its own process with its own cache, so different scanners can run side by side."""
+    names = list(dict.fromkeys(names))
+    if not names:
+        return {}
+    with ThreadPoolExecutor(max_workers=len(names)) as pool:
+        return dict(zip(names, pool.map(run, names)))
+
+
 def scan_sbom_multi_scanner(
     runtime: Path,
     sbom: dict[str, Any],
@@ -158,27 +168,28 @@ def scan_sbom_multi_scanner(
 ) -> dict[str, Any]:
     """Run real downstream scanners (OSV-Scanner, Trivy, Grype) on a plain CycloneDX SBOM (no VEX)."""
     wanted = selected_scanners or ["osv", "trivy", "grype"]
-    out: dict[str, Any] = {}
     adapters = {
         "osv": OSVScannerAdapter(runtime / "osv-scanner", runtime / "osv"),
         "trivy": TrivyAdapter(runtime / "trivy", runtime / "trivy-cache"),
         "grype": GrypeAdapter(runtime / "grype", runtime / "grype-cache"),
     }
-    for name in wanted:
+    def run(name: str) -> dict[str, Any]:
         adapter = adapters.get(name)
         if not adapter or not adapter.available():
-            out[name] = {"available": False, "error": f"{name} chưa được cài đặt."}
-            continue
+            return {"available": False, "error": f"{name} chưa được cài đặt."}
         try:
             res = adapter.scan_sbom(sbom)
-            out[name] = {
+            return {
                 "available": True,
                 "count": len(res["findings"]),
                 "findings": res["findings"],
+                "run": res.get("run"),
+                "tool": res.get("tool"),
             }
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as err:
-            out[name] = {"available": True, "error": str(err)[:300]}
-    return out
+            return {"available": True, "error": str(err)[:300], "run": getattr(err, "scan_run", None)}
+
+    return _in_parallel(run, wanted)
 
 
 def diff_scanner_results(
@@ -230,19 +241,16 @@ def scan_bundle_multi_scanner(
     wanted = selected_scanners or ["osv", "trivy", "grype"]
     sbom = bundle["sbom"]
     has_vex = bool(bundle.get("cyclonedx_vex") or bundle.get("openvex") or bundle.get("osv_toml"))
-    out: dict[str, Any] = {}
-
     adapters = {
         "osv": OSVScannerAdapter(runtime / "osv-scanner", runtime / "osv"),
         "trivy": TrivyAdapter(runtime / "trivy", runtime / "trivy-cache"),
         "grype": GrypeAdapter(runtime / "grype", runtime / "grype-cache"),
     }
 
-    for name in wanted:
+    def run(name: str) -> dict[str, Any]:
         adapter = adapters.get(name)
         if not adapter or not adapter.available():
-            out[name] = {"available": False, "error": f"{name} chưa được cài đặt."}
-            continue
+            return {"available": False, "error": f"{name} chưa được cài đặt."}
         try:
             if name == "osv":
                 no_vex = adapter.scan_sbom(sbom, osv_toml=None, vex_items=None)
@@ -260,7 +268,7 @@ def scan_bundle_multi_scanner(
             after_ids = {f["cve_id"] for f in with_vex["findings"]}
             suppressed = sorted(before_ids - after_ids)
 
-            out[name] = {
+            return {
                 "available": True,
                 "vex_mechanism": with_vex["vex_mechanism"],
                 "no_vex_count": len(no_vex["findings"]),
@@ -269,10 +277,14 @@ def scan_bundle_multi_scanner(
                 "suppressed_by_vex": suppressed,
                 "no_vex_findings": no_vex["findings"],
                 "findings": with_vex["findings"],
+                "tool": no_vex.get("tool"),
+                "no_vex_run": no_vex.get("run"),
+                "with_vex_run": with_vex.get("run") if has_vex else {"skipped": "không có VEX/config để áp dụng; lượt C dùng lại kết quả B"},
             }
         except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as err:
-            out[name] = {"available": True, "error": str(err)[:300]}
-    return out
+            return {"available": True, "error": str(err)[:300], "run": getattr(err, "scan_run", None)}
+
+    return _in_parallel(run, wanted)
 
 
 def component_index(items: list) -> dict:

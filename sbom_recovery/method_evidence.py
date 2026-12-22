@@ -33,6 +33,7 @@ from __future__ import annotations
 
 import collections
 import json
+import re
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any, Protocol
@@ -150,6 +151,21 @@ def score_diff_signature(
     return ("abstain", r_ct, r_nt, r_pt)
 
 
+def version_branch(v: str) -> str:
+    """Return canonical `(major.minor)` release branch key for multi-branch Maven resolution."""
+    nums = re.findall(r"[0-9]+", v)
+    if len(nums) >= 2:
+        return f"{nums[0]}.{nums[1]}"
+    if len(nums) == 1:
+        return nums[0]
+    return v
+
+
+def version_key(v: str) -> tuple:
+    """Sort key that compares the numeric parts of a version as numbers."""
+    return tuple((0, int(p)) if p.isdigit() else (1, p.lower()) for p in re.split(r"([0-9]+)", v) if p)
+
+
 def _class_constructs(ci: ClassInfo) -> set[str]:
     """Jaralyzer (§III-C) Class Context construct set: non-synthetic non-ctor methods + fields."""
     out: set[str] = set()
@@ -195,6 +211,8 @@ class MethodSignatureForm:
     diff_forms: dict[str, dict[str, dict[str, int]]] = field(default_factory=dict)
     branch_tags: list[str] = field(default_factory=list)
     source: str = "curated"
+    # Vulnerable reference version -> fix classes it contains. Needed to read a missing class as evidence.
+    vuln_ref_classes: dict[str, list[str]] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -217,7 +235,49 @@ class MethodSignatureForm:
             diff_forms=data.get("diff_forms", {}),
             branch_tags=data.get("branch_tags", []),
             source=data.get("source", "curated"),
+            vuln_ref_classes=data.get("vuln_ref_classes", {}),
         )
+
+
+def absence_is_evidence(
+    form: MethodSignatureForm,
+    installed_versions: list[str] | None = None,
+    installed_ref_classes: dict[str, list[str]] | None = None,
+) -> bool:
+    """Whether missing fix classes prove that the vulnerable code was removed from the JAR.
+
+    They do only if the official release of the installed version contains those classes. Otherwise that
+    release may hold the same bug in differently named classes, or a later release (even the fix itself)
+    may have introduced the class. This is known when that release is a reference, when it was read
+    separately (`installed_ref_classes`: installed version -> fix classes in its official JAR), or when
+    both an older and a newer reference of the same branch contain the classes. Every version the JAR may
+    be must qualify; with no known version, every vulnerable reference must. Classes to which the fix
+    only added methods may be missing.
+    """
+    names = set(form.fix_classes) or {m["class"].rsplit("/", 1)[-1] for m in form.touched_methods}
+    changed = {m["class"].rsplit("/", 1)[-1] for m in form.touched_methods if m.get("kind", "changed") != "added"}
+    only_added = {m["class"].rsplit("/", 1)[-1] for m in form.touched_methods} - changed
+
+    def proves(present: list[str]) -> bool:
+        found = names & set(present)
+        return bool(found) and names - found <= only_added
+
+    refs = form.vuln_ref_classes
+    versions = {v for v in installed_versions or [] if v}
+    if not versions:
+        return bool(refs) and all(map(proves, refs.values()))
+    known = {**refs, **(installed_ref_classes or {})}
+
+    def qualifies(version: str) -> bool:
+        if version in known:
+            return proves(known[version])
+        key = version_key(version)
+        branch = sorted((v for v in known if version_branch(v) == version_branch(version)), key=version_key)
+        older = [v for v in branch if version_key(v) < key]
+        newer = [v for v in branch if version_key(v) > key]
+        return bool(older and newer) and proves(known[older[-1]]) and proves(known[newer[0]])
+
+    return all(map(qualifies, versions))
 
 
 @dataclass
@@ -238,9 +298,39 @@ class VexEvidence:
     matched_methods: list[str] = field(default_factory=list)
     reachability: str = ""
     call_chain: list[str] = field(default_factory=list)
+    # Evidence trace (read-only record of what the verdict logic observed; never used to decide):
+    #   - `rule`: which aggregation branch of `evaluate_form` produced this verdict
+    #   - `method_trace`: one record per signature method / class copy that was inspected
+    rule: str = ""
+    method_trace: list[dict[str, Any]] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+# Aggregation branches of `evaluate_form`, keyed by the unique `detail` prefix each branch writes.
+VERDICT_RULES: tuple[tuple[str, str], ...] = (
+    ("exact normalized method match (0 vulnerable", "R2_CLEAN_FIXED_EXACT"),
+    ("semantic graph triplet match (0 vulnerable", "R2_CLEAN_FIXED_TRIPLET"),
+    ("exact normalized method match", "R1_ANY_COPY_VULNERABLE_EXACT"),
+    ("missing guarded Serializable hook", "R1_MISSING_PROTOCOL_HOOK"),
+    ("semantic graph triplet match", "R1_ANY_COPY_VULNERABLE_TRIPLET"),
+    ("normalized class fallback", "R3_NORMALIZED_CLASS_FALLBACK"),
+    ("class-level fallback", "R3_RAW_CLASS_FALLBACK"),
+    ("fix class(es) absent, but JAR triggers statistical obfuscation", "R4_ABSENT_BUT_OBFUSCATED_ABSTAIN"),
+    ("fix class(es) absent from verified non-obfuscated JAR", "R4_CLASS_ABSENCE_VERIFIED"),
+    ("fix class(es) absent, but no vulnerable release", "R4_ABSENT_UNPROVEN_ABSTAIN"),
+    ("fix class(es) absent; conservative abstention", "R4_ABSENT_ABSTAIN"),
+    ("ambiguous/modified method bytecode", "R5_AMBIGUOUS_ABSTAIN"),
+    ("earlier fix found, but the advisory lists", "R6_REOPENED_ABSTAIN"),
+)
+
+
+def verdict_rule(detail: str) -> str:
+    for prefix, rule in VERDICT_RULES:
+        if detail.startswith(prefix):
+            return rule
+    return ""
 
 
 class EvidenceProvider(Protocol):
@@ -268,8 +358,14 @@ def build_signature_form(
     fixed_class_hashes: set[int] | None = None,
     branch_tags: list[str] | None = None,
     source: str = "curated",
+    vuln_versions: list[str] | None = None,
 ) -> MethodSignatureForm:
-    """Build exact, PyNorm v5, Class-Context, and CFG+DFG Triplet signatures for `(GA, CVE)`."""
+    """Build exact, PyNorm v5, Class-Context, and CFG+DFG Triplet signatures for `(GA, CVE)`.
+
+    `vuln_versions` names the release of each entry in `vuln_jars` (file stems are used if omitted).
+    """
+    if vuln_versions is not None and len(vuln_versions) != len(vuln_jars):
+        raise ValueError("vuln_versions must match vuln_jars one to one")
     simple_names = {m["class"].rsplit("/", 1)[-1] for m in touched_methods}
     wanted = {(m["class"].rsplit("/", 1)[-1], m["method"]) for m in touched_methods}
 
@@ -285,14 +381,18 @@ def build_signature_form(
     known_constructs_by_cls: dict[str, set[str]] = collections.defaultdict(set)
     method_counts_by_cls: dict[str, list[int]] = collections.defaultdict(list)
 
-    for _label, jars, raw_b, norm_b, feat_b, cls_b in (
+    vuln_ref_classes: dict[str, list[str]] = {}
+
+    for label, jars, raw_b, norm_b, feat_b, cls_b in (
         ("vuln", vuln_jars, vuln_raw, vuln_norm, vuln_feats, v_norm_cls),
         ("fixed", fixed_jars, fixed_raw, fixed_norm, fixed_feats, f_norm_cls),
     ):
-        for jp in jars:
+        for i, jp in enumerate(jars):
             if not jp.is_file():
                 continue
             extracted = extract_classes_by_simple_name(jp, simple_names, inspect_nested=False, keep_graph=True)
+            if label == "vuln":
+                vuln_ref_classes[vuln_versions[i] if vuln_versions else jp.stem] = sorted(sn for sn, cis in extracted.items() if cis)
             for sn, ci_list in extracted.items():
                 for ci in ci_list:
                     cls_b.add(ci.norm_class_hash)
@@ -365,6 +465,7 @@ def build_signature_form(
         diff_forms=diff_forms,
         branch_tags=list(branch_tags or []),
         source=source,
+        vuln_ref_classes=vuln_ref_classes,
     )
 
 
@@ -436,10 +537,12 @@ class BytecodeMethodEvidenceProvider:
         use_phase2_diff: bool = True,
         theta_ct: float | None = None,
         tau_delta: float | None = None,
+        trace: list[dict[str, Any]] | None = None,
     ) -> tuple[int, int, int, int, int, int, list[float], list[str]]:
         """Score one specific ClassInfo copy independently.
 
         Returns `(exact_v, exact_f, triplet_v, triplet_f, missing_hook_v, present_methods, triplet_margins, details)`.
+        When `trace` is given, appends one observation record per inspected signature method (no effect on scoring).
         """
         eff_ct = self.theta_ct if theta_ct is None else theta_ct
         eff_tau = self.tau_delta if tau_delta is None else tau_delta
@@ -466,30 +569,63 @@ class BytecodeMethodEvidenceProvider:
                 continue
             present_methods += 1
             matched = False
+            rec: dict[str, Any] | None = None
+            if trace is not None:
+                rec = {
+                    "kind": "method",
+                    "copy": ci.internal_name,
+                    "origin": ci.origin,
+                    "method": mname,
+                    "descriptor": mdesc,
+                    "raw_descriptor": minfo.raw_desc,
+                    "signature_key": key,
+                    "observed": {"raw": minfo.raw_hash, "norm": minfo.norm_hash},
+                    "reference": {"raw": raw_sig or None, "norm": norm_sig or None, "has_triplet_signature": bool(diff_sig)},
+                    "level": "",
+                    "result": "no_match",
+                }
+                trace.append(rec)
             if raw_sig:
                 if minfo.raw_hash in raw_sig["vuln"]:
                     exact_v += 1
                     details.append(f"{ci.internal_name}.{mname}:vulnerable(raw)")
                     matched = True
+                    if rec is not None:
+                        rec.update(level="raw", result="vulnerable")
                 elif minfo.raw_hash in raw_sig["fixed"]:
                     exact_f += 1
                     details.append(f"{ci.internal_name}.{mname}:fixed(raw)")
                     matched = True
+                    if rec is not None:
+                        rec.update(level="raw", result="fixed")
             if not matched and norm_sig:
                 if minfo.norm_hash in norm_sig["vuln"]:
                     exact_v += 1
                     details.append(f"{ci.internal_name}.{mname}:vulnerable(norm)")
                     matched = True
+                    if rec is not None:
+                        rec.update(level="norm", result="vulnerable")
                 elif minfo.norm_hash in norm_sig["fixed"]:
                     exact_f += 1
                     details.append(f"{ci.internal_name}.{mname}:fixed(norm)")
                     matched = True
+                    if rec is not None:
+                        rec.update(level="norm", result="fixed")
             if not matched and diff_sig:
                 obs_feats = minfo.triplets or (extract_method_triplets(minfo.norm_tokens) if minfo.norm_tokens else {})
+                if rec is not None and not obs_feats:
+                    rec.update(level="triplet", result="no_observed_triplets")
                 if obs_feats:
                     verdict, r_ct, r_nt, r_pt = score_diff_signature(
                         obs_feats, diff_sig, theta_ct=eff_ct, tau_delta=eff_tau
                     )
+                    if rec is not None:
+                        rec.update(
+                            level="triplet",
+                            result=verdict,
+                            triplet={"r_ct": round(r_ct, 4), "r_nt": round(r_nt, 4), "r_pt": round(r_pt, 4),
+                                     "theta_ct": eff_ct, "tau_delta": eff_tau},
+                        )
                     if verdict == "vulnerable":
                         triplet_v += 1
                         triplet_margins.append(abs(r_pt - r_nt) if (diff_sig.get("nt") and diff_sig.get("pt")) else abs(1.0 - 2.0 * r_nt if diff_sig.get("nt") else 2.0 * r_pt - 1.0))
@@ -510,7 +646,19 @@ class BytecodeMethodEvidenceProvider:
             )
             if not has_fixed_sig:
                 continue
-            if mname in SER_HOOKS and ci.is_serializable and class_ok:
+            hook_hit = mname in SER_HOOKS and ci.is_serializable and class_ok
+            if trace is not None:
+                trace.append({
+                    "kind": "added_method_absent",
+                    "copy": ci.internal_name,
+                    "origin": ci.origin,
+                    "method": mname,
+                    "is_serialization_hook": mname in SER_HOOKS,
+                    "class_serializable": ci.is_serializable,
+                    "class_context_verified": class_ok,
+                    "result": "missing_serializable_hook" if hook_hit else "not_counted",
+                })
+            if hook_hit:
                 missing_hook_v += 1
                 details.append(f"{ci.internal_name}.{mname}:missing_serializable_hook")
 
@@ -530,6 +678,47 @@ class BytecodeMethodEvidenceProvider:
         use_phase2_diff: bool = True,
         theta_ct: float | None = None,
         tau_delta: float | None = None,
+        installed_versions: list[str] | None = None,
+        installed_ref_classes: dict[str, list[str]] | None = None,
+    ) -> VexEvidence:
+        trace: list[dict[str, Any]] = []
+        ev = self._evaluate_form_core(
+            jar_path,
+            form,
+            declared_affected=declared_affected,
+            class_hashes=class_hashes,
+            norm_class_hashes=norm_class_hashes,
+            allow_class_absence_clear=allow_class_absence_clear,
+            jar_obfuscated=jar_obfuscated,
+            inspect_nested=inspect_nested,
+            use_phase2_diff=use_phase2_diff,
+            theta_ct=theta_ct,
+            tau_delta=tau_delta,
+            installed_versions=installed_versions,
+            installed_ref_classes=installed_ref_classes,
+            trace=trace,
+        )
+        ev.rule = verdict_rule(ev.detail)
+        ev.method_trace = trace
+        return ev
+
+    def _evaluate_form_core(
+        self,
+        jar_path: Path,
+        form: MethodSignatureForm,
+        *,
+        declared_affected: bool | None = None,
+        class_hashes: set[int] | None = None,
+        norm_class_hashes: set[int] | None = None,
+        allow_class_absence_clear: bool = False,
+        jar_obfuscated: bool | None = None,
+        inspect_nested: bool = True,
+        use_phase2_diff: bool = True,
+        theta_ct: float | None = None,
+        tau_delta: float | None = None,
+        installed_versions: list[str] | None = None,
+        installed_ref_classes: dict[str, list[str]] | None = None,
+        trace: list[dict[str, Any]] | None = None,
     ) -> VexEvidence:
         simple_names = set(form.fix_classes) or {m["class"].rsplit("/", 1)[-1] for m in form.touched_methods}
         need_graph = bool(use_phase2_diff and form.diff_forms)
@@ -563,6 +752,7 @@ class BytecodeMethodEvidenceProvider:
                     use_phase2_diff=use_phase2_diff,
                     theta_ct=theta_ct,
                     tau_delta=tau_delta,
+                    trace=trace,
                 )
                 tot_ev += ev
                 tot_ef += ef
@@ -591,6 +781,14 @@ class BytecodeMethodEvidenceProvider:
                     fixed_triplet_copies += 1
                 elif pm > 0:
                     ambiguous_copies += 1
+                if trace is not None:
+                    trace.append({
+                        "kind": "copy",
+                        "copy": ci.internal_name,
+                        "origin": ci.origin,
+                        "counts": {"exact_vulnerable": ev, "exact_fixed": ef, "triplet_vulnerable": tv,
+                                   "triplet_fixed": tf, "missing_hook": hv, "signature_methods_present": pm},
+                    })
 
         avg_margin = (sum(all_margins) / len(all_margins)) if all_margins else 0.5
         triplet_conf = round(0.50 + 0.40 * min(1.0, max(0.0, avg_margin)), 4)
@@ -729,6 +927,17 @@ class BytecodeMethodEvidenceProvider:
                         provider=self.name,
                         detail="fix class(es) absent, but JAR triggers statistical obfuscation test; refusing code_not_present",
                     )
+                if not absence_is_evidence(form, installed_versions, installed_ref_classes):
+                    return VexEvidence(
+                        cve=form.cve,
+                        osv_id=form.osv_id,
+                        ga=form.ga,
+                        state="in_triage",
+                        confidence=0.0,
+                        evidence_tier="ABSTAIN",
+                        provider=self.name,
+                        detail=f"fix class(es) absent, but no vulnerable release shows that the installed version ever had them: {', '.join(sorted(simple_names))}",
+                    )
                 return VexEvidence(
                     cve=form.cve,
                     osv_id=form.osv_id,
@@ -779,6 +988,7 @@ class BytecodeMethodEvidenceProvider:
         allow_class_absence_clear: bool = False,
         jar_obfuscated: bool | None = None,
         inspect_nested: bool = True,
+        installed_versions: list[str] | None = None,
     ) -> list[VexEvidence]:
         forms = self.forms_by_ga.get(ga, [])
         return [
@@ -791,6 +1001,7 @@ class BytecodeMethodEvidenceProvider:
                 allow_class_absence_clear=allow_class_absence_clear,
                 jar_obfuscated=jar_obfuscated,
                 inspect_nested=inspect_nested,
+                installed_versions=installed_versions,
             )
             for form in forms
         ]

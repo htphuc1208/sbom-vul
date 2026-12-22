@@ -1,0 +1,8 @@
+ga,redhat_version,cve,label,tool_state,resolution,detail
+org.keycloak:keycloak-services,18.0.21.redhat-00001,CVE-2024-4540,patched_code,resolved_with_pedigree,cached,"exact normalized method match (0 vulnerable, 5 fixed) — backport detected"
+org.keycloak:keycloak-services,26.4.14.redhat-00001,CVE-2026-2603,patched_code,resolved_with_pedigree,cached,"exact normalized method match (0 vulnerable, 5 fixed) — backport detected"
+org.keycloak:keycloak-services,26.4.13.redhat-00001,CVE-2026-9704,patched_code,resolved_with_pedigree,cached,"exact normalized method match (0 vulnerable, 16 fixed) — backport detected"
+org.keycloak:keycloak-services,18.0.22.redhat-00002,CVE-2024-4629,patched_vendor,resolved_with_pedigree,cached,"exact normalized method match (0 vulnerable, 6 fixed) — backport detected"
+org.keycloak:keycloak-services,22.0.12.redhat-00001,CVE-2023-6134,patched_vendor,in_triage,cached,"ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=1, ambig=1)"
+org.keycloak:keycloak-core,4.8.18.Final-redhat-00001,CVE-2019-14820,patched_vendor,in_triage,no_fix_commit,"could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)"
+org.keycloak:keycloak-model-storage-services,26.2.10.redhat-00002,CVE-2025-9162,patched_vendor,in_triage,no_fix_commit,"could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)"

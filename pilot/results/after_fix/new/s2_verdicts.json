@@ -1,0 +1,1342 @@
+{
+ "code_sha256": "4f4c10ac64f40dda81d1c689631481c3fac2ff8e82f0ca79a52c9a575469a3af",
+ "arm": "new",
+ "rows": [
+  {
+   "pair_id": "async-http-client__CVE-2026-55688__2.12.3-1+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/e946e50352483c_pre.jar",
+   "ga": "org.asynchttpclient:async-http-client",
+   "cve": "CVE-2026-55688",
+   "ver": "2.12.3",
+   "absence": false,
+   "published": "affected",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.15.0",
+    "3.0.10"
+   ],
+   "fixed_versions": [
+    "2.16.0",
+    "3.0.11"
+   ]
+  },
+  {
+   "pair_id": "async-http-client__CVE-2026-55688__2.12.3-1+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/e946e50352483c_post.jar",
+   "ga": "org.asynchttpclient:async-http-client",
+   "cve": "CVE-2026-55688",
+   "ver": "2.12.3",
+   "absence": false,
+   "published": "resolved_with_pedigree",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 2 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "2.15.0",
+    "3.0.10"
+   ],
+   "fixed_versions": [
+    "2.16.0",
+    "3.0.11"
+   ]
+  },
+  {
+   "pair_id": "batik__CVE-2022-44729__1.16+dfsg-1+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/0536e893d34e1d_pre.jar",
+   "ga": "org.apache.xmlgraphics:batik-bridge",
+   "cve": "CVE-2022-44729",
+   "ver": "1.16",
+   "absence": false,
+   "published": "affected",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "1.16"
+   ],
+   "fixed_versions": [
+    "1.17"
+   ]
+  },
+  {
+   "pair_id": "batik__CVE-2022-44729__1.16+dfsg-1+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/0536e893d34e1d_post.jar",
+   "ga": "org.apache.xmlgraphics:batik-bridge",
+   "cve": "CVE-2022-44729",
+   "ver": "1.16",
+   "absence": false,
+   "published": "resolved_with_pedigree",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 1 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "1.16"
+   ],
+   "fixed_versions": [
+    "1.17"
+   ]
+  },
+  {
+   "pair_id": "c3p0__CVE-2019-5427__0.9.1.2-10.1~deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/1553b001dd1524_pre.jar",
+   "ga": "com.mchange:c3p0",
+   "cve": "CVE-2019-5427",
+   "ver": "0.9.1.2",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "c3p0__CVE-2019-5427__0.9.1.2-10.1~deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/1553b001dd1524_post.jar",
+   "ga": "com.mchange:c3p0",
+   "cve": "CVE-2019-5427",
+   "ver": "0.9.1.2",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "commons-vfs__CVE-2025-27553__2.1-4+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/ce0dcf4cdd1bd7_pre.jar",
+   "ga": "org.apache.commons:commons-vfs2",
+   "cve": "CVE-2025-27553",
+   "ver": "2.1",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "commons-vfs__CVE-2025-27553__2.1-4+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/ce0dcf4cdd1bd7_post.jar",
+   "ga": "org.apache.commons:commons-vfs2",
+   "cve": "CVE-2025-27553",
+   "ver": "2.1",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "jetty12__CVE-2025-5115__12.0.17-3.1~deb13u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/d892733447f65a_pre.jar",
+   "ga": "org.eclipse.jetty.http2:jetty-http2-common",
+   "cve": "CVE-2025-5115",
+   "ver": "12.0.17",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (3 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "12.0.24",
+    "12.1.0.beta2"
+   ],
+   "fixed_versions": [
+    "12.0.25",
+    "12.1.0.beta3"
+   ]
+  },
+  {
+   "pair_id": "jetty12__CVE-2025-5115__12.0.17-3.1~deb13u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/d892733447f65a_post.jar",
+   "ga": "org.eclipse.jetty.http2:jetty-http2-common",
+   "cve": "CVE-2025-5115",
+   "ver": "12.0.17",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 8 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "12.0.24",
+    "12.1.0.beta2"
+   ],
+   "fixed_versions": [
+    "12.0.25",
+    "12.1.0.beta3"
+   ]
+  },
+  {
+   "pair_id": "libcommons-lang-java__CVE-2025-48924__2.6-10+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/8955431eba6d63_pre.jar",
+   "ga": "commons-lang:commons-lang",
+   "cve": "CVE-2025-48924",
+   "ver": "2.6",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "libcommons-lang-java__CVE-2025-48924__2.6-10+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/8955431eba6d63_post.jar",
+   "ga": "commons-lang:commons-lang",
+   "cve": "CVE-2025-48924",
+   "ver": "2.6",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "libcommons-lang3-java__CVE-2025-48924__3.12.0-2+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/fe5c79ad2145bf_pre.jar",
+   "ga": "org.apache.commons:commons-lang3",
+   "cve": "CVE-2025-48924",
+   "ver": "3.12.0",
+   "absence": false,
+   "published": "affected",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "semantic graph triplet match (2 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "3.17.0"
+   ],
+   "fixed_versions": [
+    "3.18.0"
+   ]
+  },
+  {
+   "pair_id": "libcommons-lang3-java__CVE-2025-48924__3.12.0-2+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/fe5c79ad2145bf_post.jar",
+   "ga": "org.apache.commons:commons-lang3",
+   "cve": "CVE-2025-48924",
+   "ver": "3.12.0",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=1, tf=1, hv=0, present=2, ambig=1)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.17.0"
+   ],
+   "fixed_versions": [
+    "3.18.0"
+   ]
+  },
+  {
+   "pair_id": "libhtmlcleaner-java__CVE-2023-34624__2.26-1+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/c2dc4145f10265_pre.jar",
+   "ga": "net.sourceforge.htmlcleaner:htmlcleaner",
+   "cve": "CVE-2023-34624",
+   "ver": "2.26",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "libhtmlcleaner-java__CVE-2023-34624__2.26-1+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/c2dc4145f10265_post.jar",
+   "ga": "net.sourceforge.htmlcleaner:htmlcleaner",
+   "cve": "CVE-2023-34624",
+   "ver": "2.26",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "libxml-security-java__CVE-2023-44483__2.1.7-3+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/81ab5cd4850686_pre.jar",
+   "ga": "org.apache.santuario:xmlsec",
+   "cve": "CVE-2023-44483",
+   "ver": "2.1.7",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "libxml-security-java__CVE-2023-44483__2.1.7-3+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/81ab5cd4850686_post.jar",
+   "ga": "org.apache.santuario:xmlsec",
+   "cve": "CVE-2023-44483",
+   "ver": "2.1.7",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "libxstream-java__CVE-2024-47072__1.4.20-1+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/abe62c6104d1cc_pre.jar",
+   "ga": "com.thoughtworks.xstream:xstream",
+   "cve": "CVE-2024-47072",
+   "ver": "1.4.20",
+   "absence": false,
+   "published": "affected",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "1.4.20"
+   ],
+   "fixed_versions": [
+    "1.4.21"
+   ]
+  },
+  {
+   "pair_id": "libxstream-java__CVE-2024-47072__1.4.20-1+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/abe62c6104d1cc_post.jar",
+   "ga": "com.thoughtworks.xstream:xstream",
+   "cve": "CVE-2024-47072",
+   "ver": "1.4.20",
+   "absence": false,
+   "published": "resolved_with_pedigree",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 1 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "1.4.20"
+   ],
+   "fixed_versions": [
+    "1.4.21"
+   ]
+  },
+  {
+   "pair_id": "netty__CVE-2023-34462__1:4.1.48-7+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/7f0d1f27d8ea19_pre.jar",
+   "ga": "io.netty:netty-handler",
+   "cve": "CVE-2023-34462",
+   "ver": "4.1.48.Final",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "fix class(es) absent; conservative abstention",
+   "status": "resolved",
+   "vuln_versions": [
+    "4.1.93.Final"
+   ],
+   "fixed_versions": [
+    "4.1.94.Final"
+   ]
+  },
+  {
+   "pair_id": "netty__CVE-2023-34462__1:4.1.48-7+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/7f0d1f27d8ea19_post.jar",
+   "ga": "io.netty:netty-handler",
+   "cve": "CVE-2023-34462",
+   "ver": "4.1.48.Final",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "fix class(es) absent; conservative abstention",
+   "status": "cached",
+   "vuln_versions": [
+    "4.1.93.Final"
+   ],
+   "fixed_versions": [
+    "4.1.94.Final"
+   ]
+  },
+  {
+   "pair_id": "xerial-sqlite-jdbc__CVE-2023-32697__3.40.1.0+dfsg-1+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/aa8e96334060e4_pre.jar",
+   "ga": "org.xerial:sqlite-jdbc",
+   "cve": "CVE-2023-32697",
+   "ver": "3.40.1.0",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "xerial-sqlite-jdbc__CVE-2023-32697__3.40.1.0+dfsg-1+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/aa8e96334060e4_post.jar",
+   "ga": "org.xerial:sqlite-jdbc",
+   "cve": "CVE-2023-32697",
+   "ver": "3.40.1.0",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "zookeeper__CVE-2024-23944__3.8.0-11+deb12u2",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/5107e2044f1d94_pre.jar",
+   "ga": "org.apache.zookeeper:zookeeper",
+   "cve": "CVE-2024-23944",
+   "ver": "3.8.0",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "fix class(es) absent; conservative abstention",
+   "status": "resolved",
+   "vuln_versions": [
+    "3.8.3",
+    "3.9.1"
+   ],
+   "fixed_versions": [
+    "3.8.4",
+    "3.9.2"
+   ]
+  },
+  {
+   "pair_id": "zookeeper__CVE-2024-23944__3.8.0-11+deb12u2",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/5107e2044f1d94_post.jar",
+   "ga": "org.apache.zookeeper:zookeeper",
+   "cve": "CVE-2024-23944",
+   "ver": "3.8.0",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "fix class(es) absent; conservative abstention",
+   "status": "cached",
+   "vuln_versions": [
+    "3.8.3",
+    "3.9.1"
+   ],
+   "fixed_versions": [
+    "3.8.4",
+    "3.9.2"
+   ]
+  },
+  {
+   "pair_id": "activemq__CVE-2023-46604__5.17.2+dfsg-2+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/2166509b7a12b9_pre.jar",
+   "ga": "org.apache.activemq:activemq-client",
+   "cve": "CVE-2023-46604",
+   "ver": "5.17.2",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "fix class(es) absent; conservative abstention",
+   "status": "resolved",
+   "vuln_versions": [
+    "5.17.5",
+    "5.15.15",
+    "5.16.6",
+    "5.18.2"
+   ],
+   "fixed_versions": [
+    "5.17.6",
+    "5.15.16",
+    "5.16.7",
+    "5.18.3"
+   ]
+  },
+  {
+   "pair_id": "activemq__CVE-2023-46604__5.17.2+dfsg-2+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/2166509b7a12b9_post.jar",
+   "ga": "org.apache.activemq:activemq-client",
+   "cve": "CVE-2023-46604",
+   "ver": "5.17.2",
+   "absence": false,
+   "published": "resolved_with_pedigree",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 1 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "5.17.5",
+    "5.15.15",
+    "5.16.6",
+    "5.18.2"
+   ],
+   "fixed_versions": [
+    "5.17.6",
+    "5.15.16",
+    "5.16.7",
+    "5.18.3"
+   ]
+  },
+  {
+   "pair_id": "batik__CVE-2022-44730__1.16+dfsg-1+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/227cf2f119510d_pre.jar",
+   "ga": "org.apache.xmlgraphics:batik-script",
+   "cve": "CVE-2022-44730",
+   "ver": "1.16",
+   "absence": false,
+   "published": "affected",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "1.16"
+   ],
+   "fixed_versions": [
+    "1.17"
+   ]
+  },
+  {
+   "pair_id": "batik__CVE-2022-44730__1.16+dfsg-1+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/227cf2f119510d_post.jar",
+   "ga": "org.apache.xmlgraphics:batik-script",
+   "cve": "CVE-2022-44730",
+   "ver": "1.16",
+   "absence": false,
+   "published": "resolved_with_pedigree",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 1 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "1.16"
+   ],
+   "fixed_versions": [
+    "1.17"
+   ]
+  },
+  {
+   "pair_id": "libcommons-lang3-java__CVE-2025-48924__3.17.0-1+deb13u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/a5734119fd94e7_pre.jar",
+   "ga": "org.apache.commons:commons-lang3",
+   "cve": "CVE-2025-48924",
+   "ver": "3.17.0",
+   "absence": false,
+   "published": "affected",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.17.0"
+   ],
+   "fixed_versions": [
+    "3.18.0"
+   ]
+  },
+  {
+   "pair_id": "libcommons-lang3-java__CVE-2025-48924__3.17.0-1+deb13u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/a5734119fd94e7_post.jar",
+   "ga": "org.apache.commons:commons-lang3",
+   "cve": "CVE-2025-48924",
+   "ver": "3.17.0",
+   "absence": false,
+   "published": "resolved_with_pedigree",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 1 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "3.17.0"
+   ],
+   "fixed_versions": [
+    "3.18.0"
+   ]
+  },
+  {
+   "pair_id": "libxml-security-java__CVE-2023-44483__2.1.8-1.1~deb13u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/de70b0499f69cc_pre.jar",
+   "ga": "org.apache.santuario:xmlsec",
+   "cve": "CVE-2023-44483",
+   "ver": "2.1.8",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "libxml-security-java__CVE-2023-44483__2.1.8-1.1~deb13u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/de70b0499f69cc_post.jar",
+   "ga": "org.apache.santuario:xmlsec",
+   "cve": "CVE-2023-44483",
+   "ver": "2.1.8",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "zookeeper__CVE-2023-44981__3.8.0-11+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/0032c47cc8d7ec_pre.jar",
+   "ga": "org.apache.zookeeper:zookeeper",
+   "cve": "CVE-2023-44981",
+   "ver": "3.8.0",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "zookeeper__CVE-2023-44981__3.8.0-11+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/0032c47cc8d7ec_post.jar",
+   "ga": "org.apache.zookeeper:zookeeper",
+   "cve": "CVE-2023-44981",
+   "ver": "3.8.0",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "jetty9__CVE-2023-36478__9.4.50-4+deb12u2",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/690828c68ed5ae_pre.jar",
+   "ga": "org.eclipse.jetty.http2:http2-hpack",
+   "cve": "CVE-2023-36478",
+   "ver": "9.4.50.v20221107",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (8 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "9.4.52.v20230823",
+    "10.0.15",
+    "11.0.15"
+   ],
+   "fixed_versions": [
+    "9.4.53",
+    "10.0.16",
+    "11.0.16"
+   ]
+  },
+  {
+   "pair_id": "jetty9__CVE-2023-36478__9.4.50-4+deb12u2",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/690828c68ed5ae_post.jar",
+   "ga": "org.eclipse.jetty.http2:http2-hpack",
+   "cve": "CVE-2023-36478",
+   "ver": "9.4.50.v20221107",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=4, tv=0, tf=2, hv=0, present=9, ambig=1)",
+   "status": "cached",
+   "vuln_versions": [
+    "9.4.52.v20230823",
+    "10.0.15",
+    "11.0.15"
+   ],
+   "fixed_versions": [
+    "9.4.53",
+    "10.0.16",
+    "11.0.16"
+   ]
+  },
+  {
+   "pair_id": "netty__CVE-2024-29025__1:4.1.48-7+deb12u2",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/afed82d5ca5ee6_pre.jar",
+   "ga": "io.netty:netty-codec-http",
+   "cve": "CVE-2024-29025",
+   "ver": "4.1.48.Final",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "4.1.107.Final"
+   ],
+   "fixed_versions": [
+    "4.1.108.Final"
+   ]
+  },
+  {
+   "pair_id": "netty__CVE-2024-29025__1:4.1.48-7+deb12u2",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/afed82d5ca5ee6_post.jar",
+   "ga": "io.netty:netty-codec-http",
+   "cve": "CVE-2024-29025",
+   "ver": "4.1.48.Final",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 9 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "4.1.107.Final"
+   ],
+   "fixed_versions": [
+    "4.1.108.Final"
+   ]
+  },
+  {
+   "pair_id": "netty__CVE-2025-55163__1:4.1.48-7+deb12u2",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/d2e638436027d4_pre.jar",
+   "ga": "io.netty:netty-codec-http2",
+   "cve": "CVE-2025-55163",
+   "ver": "4.1.48.Final",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "4.1.123.Final",
+    "4.2.3.Final"
+   ],
+   "fixed_versions": [
+    "4.1.124.Final",
+    "4.2.4.Final"
+   ]
+  },
+  {
+   "pair_id": "netty__CVE-2025-55163__1:4.1.48-7+deb12u2",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/d2e638436027d4_post.jar",
+   "ga": "io.netty:netty-codec-http2",
+   "cve": "CVE-2025-55163",
+   "ver": "4.1.48.Final",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "4.1.123.Final",
+    "4.2.3.Final"
+   ],
+   "fixed_versions": [
+    "4.1.124.Final",
+    "4.2.4.Final"
+   ]
+  },
+  {
+   "pair_id": "netty__CVE-2025-58056__1:4.1.48-7+deb12u2",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/3879c749083966_pre.jar",
+   "ga": "io.netty:netty-codec-http",
+   "cve": "CVE-2025-58056",
+   "ver": "4.1.48.Final",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=4, ambig=1)",
+   "status": "resolved",
+   "vuln_versions": [
+    "4.1.124.Final",
+    "4.2.4.Final"
+   ],
+   "fixed_versions": [
+    "4.1.125.Final",
+    "4.2.5.Final"
+   ]
+  },
+  {
+   "pair_id": "netty__CVE-2025-58056__1:4.1.48-7+deb12u2",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/3879c749083966_post.jar",
+   "ga": "io.netty:netty-codec-http",
+   "cve": "CVE-2025-58056",
+   "ver": "4.1.48.Final",
+   "absence": false,
+   "published": "resolved_with_pedigree",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 13 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "4.1.124.Final",
+    "4.2.4.Final"
+   ],
+   "fixed_versions": [
+    "4.1.125.Final",
+    "4.2.5.Final"
+   ]
+  },
+  {
+   "pair_id": "openrefine__CVE-2024-47880__3.6.2-2+deb12u3",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/f015fdc2630d5f_pre.jar",
+   "ga": "org.openrefine:openrefine",
+   "cve": "CVE-2024-47880",
+   "ver": "3.6.2-server",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "3.8.2"
+   ],
+   "fixed_versions": [
+    "3.8.3"
+   ]
+  },
+  {
+   "pair_id": "openrefine__CVE-2024-47880__3.6.2-2+deb12u3",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/f015fdc2630d5f_post.jar",
+   "ga": "org.openrefine:openrefine",
+   "cve": "CVE-2024-47880",
+   "ver": "3.6.2-server",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "3.8.2"
+   ],
+   "fixed_versions": [
+    "3.8.3"
+   ]
+  },
+  {
+   "pair_id": "axis__CVE-2023-40743__1.4-28+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/f1d6449083e474_pre.jar",
+   "ga": "org.apache.axis:axis",
+   "cve": "CVE-2023-40743",
+   "ver": "1.4",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "axis__CVE-2023-40743__1.4-28+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/f1d6449083e474_post.jar",
+   "ga": "org.apache.axis:axis",
+   "cve": "CVE-2023-40743",
+   "ver": "1.4",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "commons-beanutils__CVE-2025-48734__1.9.4-1+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/eac333fbae5930_pre.jar",
+   "ga": "commons-beanutils:commons-beanutils",
+   "cve": "CVE-2025-48734",
+   "ver": "1.9.4",
+   "absence": false,
+   "published": "affected",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "1.10.1"
+   ],
+   "fixed_versions": [
+    "1.11.0"
+   ]
+  },
+  {
+   "pair_id": "commons-beanutils__CVE-2025-48734__1.9.4-1+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/eac333fbae5930_post.jar",
+   "ga": "commons-beanutils:commons-beanutils",
+   "cve": "CVE-2025-48734",
+   "ver": "1.9.4",
+   "absence": false,
+   "published": "resolved_with_pedigree",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 2 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "1.10.1"
+   ],
+   "fixed_versions": [
+    "1.11.0"
+   ]
+  },
+  {
+   "pair_id": "jackson-core__CVE-2025-52999__2.14.1-2~deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/326415cca40a26_pre.jar",
+   "ga": "com.fasterxml.jackson.core:jackson-core",
+   "cve": "CVE-2025-52999",
+   "ver": "2.14.1",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "2.15.0-rc3"
+   ],
+   "fixed_versions": [
+    "2.15.0"
+   ]
+  },
+  {
+   "pair_id": "jackson-core__CVE-2025-52999__2.14.1-2~deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/326415cca40a26_post.jar",
+   "ga": "com.fasterxml.jackson.core:jackson-core",
+   "cve": "CVE-2025-52999",
+   "ver": "2.14.1",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "2.15.0-rc3"
+   ],
+   "fixed_versions": [
+    "2.15.0"
+   ]
+  },
+  {
+   "pair_id": "jetty9__CVE-2023-26048__9.4.50-4+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/ca093406478f53_pre.jar",
+   "ga": "org.eclipse.jetty:jetty-server",
+   "cve": "CVE-2023-26048",
+   "ver": "9.4.50.v20221107",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "9.4.50.v20221201",
+    "10.0.13",
+    "11.0.13"
+   ],
+   "fixed_versions": [
+    "9.4.51.v20230217",
+    "10.0.14",
+    "11.0.14"
+   ]
+  },
+  {
+   "pair_id": "jetty9__CVE-2023-26048__9.4.50-4+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/ca093406478f53_post.jar",
+   "ga": "org.eclipse.jetty:jetty-server",
+   "cve": "CVE-2023-26048",
+   "ver": "9.4.50.v20221107",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 2 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "9.4.50.v20221201",
+    "10.0.13",
+    "11.0.13"
+   ],
+   "fixed_versions": [
+    "9.4.51.v20230217",
+    "10.0.14",
+    "11.0.14"
+   ]
+  },
+  {
+   "pair_id": "json-smart__CVE-2021-31684__2.2-2+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/090bd71ea23f25_pre.jar",
+   "ga": "net.minidev:json-smart",
+   "cve": "CVE-2021-31684",
+   "ver": "2.2",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "1.3.2",
+    "2.4.2"
+   ],
+   "fixed_versions": [
+    "1.3.3",
+    "2.4.4"
+   ]
+  },
+  {
+   "pair_id": "json-smart__CVE-2021-31684__2.2-2+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/090bd71ea23f25_post.jar",
+   "ga": "net.minidev:json-smart",
+   "cve": "CVE-2021-31684",
+   "ver": "2.2",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "1.3.2",
+    "2.4.2"
+   ],
+   "fixed_versions": [
+    "1.3.3",
+    "2.4.4"
+   ]
+  },
+  {
+   "pair_id": "jetty9__CVE-2023-26049__9.4.50-4+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/1bce48bc420db9_pre.jar",
+   "ga": "org.eclipse.jetty:jetty-server",
+   "cve": "CVE-2023-26049",
+   "ver": "9.4.50.v20221107",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "9.4.50.v20221201",
+    "10.0.13",
+    "11.0.13",
+    "12.0.0.alpha3"
+   ],
+   "fixed_versions": [
+    "9.4.51.v20230217",
+    "10.0.14",
+    "11.0.14",
+    "12.0.0.beta0"
+   ]
+  },
+  {
+   "pair_id": "jetty9__CVE-2023-26049__9.4.50-4+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/1bce48bc420db9_post.jar",
+   "ga": "org.eclipse.jetty:jetty-server",
+   "cve": "CVE-2023-26049",
+   "ver": "9.4.50.v20221107",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 2 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "9.4.50.v20221201",
+    "10.0.13",
+    "11.0.13",
+    "12.0.0.alpha3"
+   ],
+   "fixed_versions": [
+    "9.4.51.v20230217",
+    "10.0.14",
+    "11.0.14",
+    "12.0.0.beta0"
+   ]
+  },
+  {
+   "pair_id": "json-smart__CVE-2023-1370__2.2-2+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/01d4637873f3ff_pre.jar",
+   "ga": "net.minidev:json-smart",
+   "cve": "CVE-2023-1370",
+   "ver": "2.2",
+   "absence": false,
+   "published": "affected",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.4.8"
+   ],
+   "fixed_versions": [
+    "2.4.9"
+   ]
+  },
+  {
+   "pair_id": "json-smart__CVE-2023-1370__2.2-2+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/01d4637873f3ff_post.jar",
+   "ga": "net.minidev:json-smart",
+   "cve": "CVE-2023-1370",
+   "ver": "2.2",
+   "absence": false,
+   "published": "resolved_with_pedigree",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 3 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "2.4.8"
+   ],
+   "fixed_versions": [
+    "2.4.9"
+   ]
+  },
+  {
+   "pair_id": "libcommons-lang-java__CVE-2025-48924__2.6-10+deb13u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/da3ead4a397b55_pre.jar",
+   "ga": "commons-lang:commons-lang",
+   "cve": "CVE-2025-48924",
+   "ver": "2.6",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "libcommons-lang-java__CVE-2025-48924__2.6-10+deb13u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/da3ead4a397b55_post.jar",
+   "ga": "commons-lang:commons-lang",
+   "cve": "CVE-2025-48924",
+   "ver": "2.6",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "jetty9__CVE-2023-36479__9.4.50-4+deb12u1",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/bce0a74d83cd37_pre.jar",
+   "ga": "org.eclipse.jetty:jetty-servlets",
+   "cve": "CVE-2023-36479",
+   "ver": "9.4.50.v20221107",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "status": "non_method_patch",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "jetty9__CVE-2023-36479__9.4.50-4+deb12u1",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/bce0a74d83cd37_post.jar",
+   "ga": "org.eclipse.jetty:jetty-servlets",
+   "cve": "CVE-2023-36479",
+   "ver": "9.4.50.v20221107",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "status": "non_method_patch",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "pair_id": "openrefine__CVE-2024-47882__3.6.2-2+deb12u3",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/e719b36e8469c0_pre.jar",
+   "ga": "org.openrefine:openrefine",
+   "cve": "CVE-2024-47882",
+   "ver": "3.6.2-server",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "3.8.2"
+   ],
+   "fixed_versions": [
+    "3.8.3"
+   ]
+  },
+  {
+   "pair_id": "openrefine__CVE-2024-47882__3.6.2-2+deb12u3",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/e719b36e8469c0_post.jar",
+   "ga": "org.openrefine:openrefine",
+   "cve": "CVE-2024-47882",
+   "ver": "3.6.2-server",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "3.8.2"
+   ],
+   "fixed_versions": [
+    "3.8.3"
+   ]
+  },
+  {
+   "pair_id": "openrefine__CVE-2024-49760__3.6.2-2+deb12u3",
+   "role": "pre",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/47c3717935cd63_pre.jar",
+   "ga": "org.openrefine:openrefine",
+   "cve": "CVE-2024-49760",
+   "ver": "3.6.2-server",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "3.8.2"
+   ],
+   "fixed_versions": [
+    "3.8.3"
+   ]
+  },
+  {
+   "pair_id": "openrefine__CVE-2024-49760__3.6.2-2+deb12u3",
+   "role": "post",
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s2/jars/47c3717935cd63_post.jar",
+   "ga": "org.openrefine:openrefine",
+   "cve": "CVE-2024-49760",
+   "ver": "3.6.2-server",
+   "absence": false,
+   "published": "in_triage",
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/new/pilot/work/census_s2/ondemand_cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "3.8.2"
+   ],
+   "fixed_versions": [
+    "3.8.3"
+   ]
+  }
+ ]
+}

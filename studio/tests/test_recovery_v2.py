@@ -165,6 +165,10 @@ class ScopedMatcherAndEquivalenceTests(unittest.TestCase):
         prov = BytecodeMethodEvidenceProvider({form.ga: [form]})
         ev_cons = prov.evaluate(jar, form.ga, allow_class_absence_clear=False)[0]
         self.assertEqual(ev_cons.state, "in_triage")
+        # A missing class proves nothing until a vulnerable release is known to contain it
+        ev_unproven = prov.evaluate(jar, form.ga, allow_class_absence_clear=True)[0]
+        self.assertEqual(ev_unproven.state, "in_triage")
+        form.vuln_ref_classes = {"2.12.1": ["UntypedObjectDeserializer"]}
         ev_clear = prov.evaluate(jar, form.ga, allow_class_absence_clear=True)[0]
         self.assertEqual(ev_clear.state, "not_affected")
         self.assertEqual(ev_clear.justification, "code_not_present")

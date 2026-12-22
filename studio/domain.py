@@ -227,34 +227,72 @@ def new_document(name: str, release: str) -> dict:
     }
 
 
+def is_inactive_variant(proposal: dict, decisions: dict) -> bool:
+    """A repackaged sibling of a library that is already represented; active again once that one is rejected."""
+    primary = proposal.get("variant_of")
+    return bool(primary) and (decisions.get(primary) or {}).get("action") != "reject"
+
+
+def chosen_candidates(proposal: dict, decisions: dict, *, preview: bool) -> list[dict]:
+    """Candidates of one proposal that belong in the SBOM.
+
+    A reviewer's decision always wins. Without one, versions the JAR states in its own `pom.properties`
+    are part of the input and stay in both SBOMs, so the confirmed SBOM can never list less than the JAR
+    itself declares. Everything else is only a suggestion and stays in the preview.
+    """
+    decision = decisions.get(proposal["id"]) or {}
+    if decision.get("action") in {"accept", "edit"}:
+        return [decision["candidate"]] if decision.get("candidate") else []
+    if decision.get("action") == "reject":
+        return []
+    declared = proposal.get("declared") or {}
+    stated = [c for c in proposal["candidates"] if c["version"] in declared.get("versions", ())]
+    if declared.get("auto") and stated:
+        return stated
+    if not preview or is_inactive_variant(proposal, decisions):
+        return []
+    return stated or proposal["candidates"]
+
+
 def build_revision(original: dict, proposals: list, decisions: dict, *, preview: bool) -> dict:
     document = copy.deepcopy(original)
     for proposal in proposals:
-        decision = decisions.get(proposal["id"])
-        if decision and decision["action"] in {"accept", "edit"}:
-            candidate = decision["candidate"]
-        elif preview and not decision:
-            candidate = proposal["default"]
-        else:
+        chosen = chosen_candidates(proposal, decisions, preview=preview)
+        if len(chosen) > 1 and not proposal.get("declared"):
+            chosen = [proposal["default"]] if proposal["default"] else []
+        if not chosen:
             continue
-        if not candidate:
+        if proposal["pointer"] is None:
+            for index, candidate in enumerate(chosen):
+                document.setdefault("components", []).append({
+                    "type": "library", "bom-ref": proposal["component"] + (f"-{index + 1}" if index else ""),
+                    "group": candidate["group"], "name": candidate["name"], "version": candidate["version"],
+                    "purl": candidate["purl"],
+                })
             continue
+        candidate = chosen[0]
         change = {
             "group": candidate["group"], "name": candidate["name"], "version": candidate["version"],
             "purl": candidate["purl"],
         }
-        if proposal["pointer"] is None:
-            document.setdefault("components", []).append({
-                "type": "library", "bom-ref": proposal["component"], **change,
-            })
+        component = at_pointer(document, proposal["pointer"])
+        existing = parse_purl(component.get("purl"))
+        if existing and existing.type == "maven" and (existing.namespace, existing.name) == (candidate["group"], candidate["name"]):
+            component.update(version=candidate["version"], purl=existing._replace(version=candidate["version"]).to_string())
         else:
-            component = at_pointer(document, proposal["pointer"])
-            existing = parse_purl(component.get("purl"))
-            if existing and existing.type == "maven" and (existing.namespace, existing.name) == (candidate["group"], candidate["name"]):
-                component.update(version=candidate["version"], purl=existing._replace(version=candidate["version"]).to_string())
-            else:
-                component.update(change)
+            component.update(change)
     return document
+
+
+DEPENDENCIES_KIND = "META-INF/DEPENDENCIES"
+
+
+def _evidence_sources(cand: dict) -> list[str]:
+    """Emitter source tags. A version read from META-INF/DEPENDENCIES must not be presented as a bytecode match."""
+    kinds = {e["kind"] for e in cand.get("evidence", [])}
+    if any("Bytecode" in k for k in kinds):
+        return ["bytecode"]
+    return [DEPENDENCIES_KIND] if DEPENDENCIES_KIND in kinds else ["metadata"]
 
 
 def build_enriched_bundle(
@@ -286,17 +324,22 @@ def build_enriched_bundle(
     # 1) Add proposals (taking into account review decisions & full candidate version sets!)
     for prop in proposals:
         dec = decisions.get(prop["id"])
-        if dec and dec["action"] == "reject":
-            continue
         chosen = dec.get("candidate") if dec and dec["action"] in {"accept", "edit"} else None
-        if chosen:
-            cands = [chosen]
-        elif preview:
-            cands = prop["candidates"]
-        else:
-            # Approved mode: include accepted/edited proposals only
-            continue
+        cands = chosen_candidates(prop, decisions, preview=preview)
         if not cands:
+            continue
+        declared = prop.get("declared") or {}
+        if not chosen and declared:
+            # Versions stated by the JAR are facts, not alternatives: keep each of them.
+            for cand in cands:
+                seen_gas.add(cand["key"])
+                recovered.append(RecoveredComponent(
+                    group=cand["group"], artifact=cand["name"], ga=cand["key"], candidate_versions=[cand["version"]],
+                    matched_classes=int(cand.get("matched", 0)), reference_classes=int(cand.get("reference_classes", 0)),
+                    containment=float(cand.get("containment", 1.0)), affinity=float(cand.get("affinity", 1.0)),
+                    certain_in_db=True, sources=_evidence_sources(cand), advisory_equivalence="SINGLETON",
+                    confidence_score=float(cand.get("confidence_score", 0.9)),
+                ))
             continue
         first = cands[0]
         ga = first["key"]
@@ -324,7 +367,7 @@ def build_enriched_bundle(
             containment=float(first.get("containment", 1.0)),
             affinity=float(first.get("affinity", 1.0)),
             certain_in_db=bool(first.get("certain_in_db", len(versions) == 1)),
-            sources=["bytecode" if any("Bytecode" in s for s in sources) else "metadata"],
+            sources=_evidence_sources(first) if chosen else ["bytecode" if any("Bytecode" in s for s in sources) else "metadata"],
             advisory_equivalence=equivalence,
             equivalence_classes=equivalence_classes,
             disputed_advisories=disputed,

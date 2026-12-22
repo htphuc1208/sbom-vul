@@ -17,16 +17,16 @@ import zipfile
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path, PurePosixPath
-from typing import Any, Protocol
+from typing import Any, Callable, Protocol
 
 from sbom_recovery.bytecode import analyze_jar, parse_classfile
 from sbom_recovery.matcher import ReferenceEntry, ReferenceIndex
 from sbom_recovery.method_evidence import BytecodeMethodEvidenceProvider
-from sbom_recovery.ondemand import OnDemandMethodVerifier
+from sbom_recovery.ondemand import OnDemandMethodVerifier, evaluate_with_installed_proof
 from sbom_recovery.outer_identity import OuterIdentity, inspect_outer_identity
 from sbom_recovery.reachability import analyze_reachability
 
-from .domain import exact_version, issue, parse_purl, purl_for, valid_part
+from .domain import DEPENDENCIES_KIND, exact_version, issue, parse_purl, purl_for, valid_part
 
 MAVEN = "https://repo.maven.apache.org/maven2/"
 MAX_EXPANDED = 500 * 1024 * 1024
@@ -145,6 +145,7 @@ class PurePythonNormFingerprint:
         self.last_observed_hashes: set[int] = set()
         self.last_obfuscated: bool = False
         self.last_profile: Any = None
+        self.last_recovered: list[Any] = []
 
     def recover(self, artifact: Path, db_path: Path) -> list[dict]:
         prof = analyze_jar(artifact, inspect_nested=True, collect_calls=True, keep_classes=True)
@@ -159,6 +160,7 @@ class PurePythonNormFingerprint:
         except ValueError:
             index = ReferenceIndex.load_sqlite(db_path)
             recovered = index.match_origin_aware(q_hashes, query_hash_to_names=prof.hash_to_names)
+        self.last_recovered = list(recovered)
         result: list[dict] = []
         for comp in recovered:
             for ver in comp.candidate_versions:
@@ -298,12 +300,15 @@ def evaluate_method_vex(
     outer: OuterIdentity | None = None,
     bytecode_profile: Any | None = None,
     allow_online_ondemand: bool = False,
+    report: Callable[[int, int], None] | None = None,
+    versions_by_ga: dict[str, set[str]] | None = None,
 ) -> list[dict[str, Any]]:
     """Run pluggable method-level bytecode VEX + static reachability (plus optional on-demand OSV resolution)."""
     forms_path = method_forms_path(runtime)
     provider = BytecodeMethodEvidenceProvider.from_json(forms_path) if forms_path.is_file() else BytecodeMethodEvidenceProvider({})
     out: list[dict[str, Any]] = []
     aff_gas = declared_affected_gas or set()
+    installed = {ga: sorted(versions) for ga, versions in (versions_by_ga or {}).items()}
     seen_ga_cve: set[tuple[str, str]] = set()
 
     # Reuse or lazily compute call-graph profile once for reachability across all CVEs
@@ -315,25 +320,41 @@ def evaluate_method_vex(
             prof = None
     eff_obf = jar_obfuscated if jar_obfuscated is not None else (prof.obfuscated if prof is not None else None)
 
+    total = sum(len(provider.forms_by_ga.get(ga, ())) for ga in retrieved_gas) + sum(map(len, (declared_cves_by_ga or {}).values()))
+    done = 0
+
+    def tick() -> None:
+        nonlocal done
+        done += 1
+        if report:
+            report(min(done, total), total)
+
     for ga in sorted(retrieved_gas):
         if ga not in provider.forms_by_ga:
             continue
         for form in provider.forms_by_ga[ga]:
-            ev = provider.evaluate_form(
+            tick()
+            ev = evaluate_with_installed_proof(
+                provider,
                 artifact,
                 form,
+                cache_dir=runtime / "ondemand-cache",
+                online=allow_online_ondemand,
                 declared_affected=(ga in aff_gas),
                 class_hashes=class_hashes,
                 norm_class_hashes=norm_class_hashes or (prof.norm_hashes if prof else None),
                 allow_class_absence_clear=True,
                 jar_obfuscated=eff_obf,
+                installed_versions=installed.get(ga),
             )
             if prof is not None:
                 rr = analyze_reachability(artifact, form.touched_methods, outer=outer, profile=prof)
                 ev.reachability = rr.status
                 ev.call_chain = rr.call_chain
             seen_ga_cve.add((ga, ev.cve))
-            out.append(ev.to_dict())
+            d = ev.to_dict()
+            d["profile_source"] = "curated"
+            out.append(d)
 
     # On-demand fallback for scanner-reported CVEs outside the curated seed forms
     if declared_cves_by_ga:
@@ -346,6 +367,7 @@ def evaluate_method_vex(
         )
         for ga, cves in sorted(declared_cves_by_ga.items()):
             for cve in sorted(cves):
+                tick()
                 if (ga, cve) in seen_ga_cve:
                     continue
                 ev, res = od_verifier.verify_finding(
@@ -355,13 +377,18 @@ def evaluate_method_vex(
                     declared_affected=True,
                     allow_class_absence_clear=True,
                     jar_obfuscated=eff_obf,
+                    installed_version=installed[ga][0] if len(installed.get(ga, ())) == 1 else "",
+                    candidate_versions=installed.get(ga),
                 )
                 if res.form is not None and prof is not None:
                     rr = analyze_reachability(artifact, res.form.touched_methods, outer=outer, profile=prof)
                     ev.reachability = rr.status
                     ev.call_chain = rr.call_chain
                 seen_ga_cve.add((ga, ev.cve))
-                out.append(ev.to_dict())
+                d = ev.to_dict()
+                d["profile_source"] = "on-demand"
+                d["resolution"] = res.to_dict()
+                out.append(d)
     return out
 
 
@@ -471,6 +498,80 @@ def annotate_version_checks(proposals: list[dict], outer: OuterIdentity | None) 
                 choice["version_check"] = {"status": "confirmed", "detail": "Version khớp metadata trong JAR."}
             elif any(kind.startswith("Bytecode") for kind in kinds):
                 choice["version_check"] = {"status": "unconfirmed", "detail": "Fingerprint khớp, version cần metadata hoặc checksum để xác nhận."}
+
+
+def apply_declared_versions(proposals: list[dict], outer: OuterIdentity | None, *, artifact_only: bool) -> None:
+    """Prefer the version the JAR itself states over a fingerprint guess.
+
+    The matcher proves that a library is present; its version is only as good as the reference database.
+    `pom.properties` inside the JAR (or a nested JAR) wins, then `META-INF/DEPENDENCIES` when it names exactly
+    one version. Matcher results are kept as the other candidates, so nothing the engine found is lost.
+    """
+    if not outer:
+        return
+    stated: dict[str, dict[str, set[str]]] = {"pom.properties": defaultdict(set), DEPENDENCIES_KIND: defaultdict(set)}
+    for gav in [*outer.pom_properties, *(f"{j['group']}:{j['artifact']}:{j['version']}" for j in outer.nested_jars)]:
+        ga, _, version = gav.rpartition(":")
+        stated["pom.properties"][ga].add(version)
+    for gav in outer.dependencies_coords:
+        ga, _, version = gav.rpartition(":")
+        if exact_version(version):
+            stated[DEPENDENCIES_KIND][ga].add(version)
+    listed = bool(outer.dependencies_coords)
+
+    for proposal in proposals:
+        if proposal["pointer"] is not None:
+            continue  # the uploaded SBOM already names this component; changing it needs a decision
+        key = proposal["key"]
+        source = next((s for s in stated if stated[s].get(key)), None)
+        if source is None:
+            proposal["unlisted"] = listed
+            continue
+        versions = stated[source][key]
+        if source == DEPENDENCIES_KIND and len(versions) != 1:
+            continue
+        for version in sorted(versions - {c["version"] for c in proposal["candidates"]}):
+            first = proposal["candidates"][0]
+            choice = candidate(first["group"], first["name"], version, "medium", [
+                evidence(source, f"JAR khai báo {key}:{version}; bytecode của thư viện có trong JAR.", source),
+            ])
+            choice["version_check"] = {"status": "confirmed", "detail": f"Version lấy từ {source} trong JAR."}
+            proposal["candidates"].insert(0, choice)
+        proposal["declared"] = {
+            "source": source, "versions": sorted(versions), "auto": artifact_only and source == "pom.properties",
+        }
+        if len(versions) == 1:
+            proposal["default"] = next(c for c in proposal["candidates"] if c["version"] in versions)
+
+
+# Artifact-name parts that mark another packaging of the same code (bcprov-jdk18on / bcprov-ext-debug-jdk14).
+_PACKAGING_TOKEN = re.compile(r"(?:debug|ext|fips|lite|jre|android|jdk\d\w*|lts\d\w*)\Z")
+
+
+def library_family(key: str) -> str:
+    group, _, artifact = key.partition(":")
+    tokens = artifact.split("-")
+    return group + ":" + "-".join([tokens[0], *(t for t in tokens[1:] if not _PACKAGING_TOKEN.match(t))])
+
+
+def group_variants(proposals: list[dict]) -> None:
+    """Point repackaged siblings at one representative instead of asking about each of them."""
+    families = defaultdict(list)
+    for proposal in proposals:
+        if proposal["pointer"] is None:
+            families[library_family(proposal["key"])].append(proposal)
+
+    def strength(proposal: dict) -> tuple:
+        return max((c.get("matched", 0), c.get("containment", 0.0)) for c in proposal["candidates"])
+
+    for members in families.values():
+        if len(members) < 2:
+            continue
+        stated = [p for p in members if p.get("declared")]
+        primary = max(stated or members, key=strength)
+        for proposal in members:
+            if proposal is not primary and not proposal.get("declared"):
+                proposal["variant_of"] = primary["id"]
 
 
 def identifier_for(*values: str) -> str:

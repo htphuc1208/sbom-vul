@@ -3,26 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Giao diện kiểm định, khôi phục và đánh giá SBOM cho Java/Maven.">
+  <meta name="description" content="Tìm thư viện ẩn trong JAR Java và kiểm tra cảnh báo bảo mật nào là thật.">
   <title>SBOM Studio</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="fixtures.js" defer></script>
-  <script src="live.js?v=19" defer></script>
-  <script src="studio.js?v=2" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Đến nội dung</a>
   <aside class="rail" aria-label="Điều hướng chính">
-    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i></span><span>SBOM <b>Studio</b></span></a>
-    <div id="workspace-context" class="workspace-context"></div>
+    <a class="brand" href="#new"><span class="brand-mark" aria-hidden="true"><i></i></span><span>SBOM <b>Studio</b></span></a>
     <nav id="navigation"></nav>
-    <div class="rail-footer"><span class="avatar" aria-hidden="true">LC</span><span><strong>Workspace cục bộ</strong><small><i></i> Chế độ minh họa</small></span></div>
+    <div id="scanner-status" class="rail-footer status-line"></div>
   </aside>
   <div class="shell">
     <header class="topbar">
-      <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false"><span aria-hidden="true">☰</span></button>
-      <div id="breadcrumbs" class="breadcrumbs"></div>
-      <div class="topbar-end"><span class="pill neutral"><span class="dot"></span>Dữ liệu mẫu</span><a class="icon-button settings-shortcut" href="#settings" aria-label="Settings">⚙</a></div>
+      <button id="menu-toggle" class="icon-button menu-toggle" type="button" aria-label="Mở menu"><span aria-hidden="true">☰</span></button>
+      <span class="topbar-name">SBOM Studio</span>
     </header>
     <main id="main" tabindex="-1"></main>
   </div>

@@ -31,7 +31,16 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .method_evidence import BytecodeMethodEvidenceProvider, MethodSignatureForm, VexEvidence, build_signature_form
+from .method_evidence import (
+    BytecodeMethodEvidenceProvider,
+    MethodSignatureForm,
+    VexEvidence,
+    build_signature_form,
+    extract_classes_by_simple_name,
+    verdict_rule,
+    version_branch as _version_branch,
+    version_key as _ver_sort_key,
+)
 
 try:
     import tree_sitter as _ts
@@ -46,11 +55,19 @@ except Exception:
 MAVEN_CENTRAL = "https://repo1.maven.org/maven2/"
 OSV_API = "https://api.osv.dev/v1/vulns/"
 GHSA_API = "https://api.github.com/advisories/"
+# SAP Project KB: hand-curated fix commits (github.com/SAP/project-kb, Apache-2.0; Ponta et al., MSR 2019).
+PROJECT_KB = "https://raw.githubusercontent.com/SAP/project-kb/vulnerability-data/statements/"
 NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId="
 UA = {"User-Agent": "sbom-proof/0.5.1 (bytecode-vex-verifier)"}
 
 MAX_REF_JAR_BYTES = 35 * 1024 * 1024
+MAX_TEXT_BYTES = 4 * 1024 * 1024
 MAX_BRANCH_PAIRS = 6
+# Bump when signature synthesis changes, so signatures cached by older code are rebuilt.
+# 2: reads every `affected` entry of a library and records which vulnerable releases contain the fix classes.
+# 3: pairs references within one build variant and rejects incomplete downloads.
+# 4: uses the version names Maven publishes and reads fix commits from Project KB.
+RESOLVER_VERSION = 4
 
 _GH_COMMIT_RE = re.compile(r"https?://github\.com/([^/\s]+)/([^/\s]+)/commit/([0-9a-fA-F]{7,40})")
 _GH_PR_RE = re.compile(r"https?://github\.com/([^/\s]+)/([^/\s]+)/pull/(\d+)")
@@ -62,6 +79,7 @@ _APACHE_GITBOX_RE = re.compile(
 _APACHE_GITBOX_PATH_RE = re.compile(
     r"https?://gitbox\.apache\.org/repos/asf/([A-Za-z0-9_.\-]+?)(?:\.git)?/commit/([0-9a-fA-F]{7,40})"
 )
+_KB_COMMIT_RE = re.compile(r"^\s*- id: ['\"]?([0-9a-fA-F]{7,40})['\"]?\s*\n\s*repository: ['\"]?(https?://[^\s'\"]+)", re.M)
 _BB_COMMIT_RE = re.compile(r"https?://bitbucket\.org/([^/\s]+)/([^/\s]+)/commits/([0-9a-fA-F]{7,40})")
 
 _TEST_PATH_RE = re.compile(r"(?:^|/)(?:test|tests|src/test|src/it|src/jmh|testing|benchmarks?)/", re.I)
@@ -560,16 +578,16 @@ class OSVCatalog:
                     if pkg.get("ecosystem") != "Maven" or ":" not in str(pkg.get("name", "")):
                         continue
                     ga = pkg["name"]
-                    fixed_vs = _extract_fixed_versions(aff)
-                    if fixed_vs:
+                    if _extract_fixed_versions(aff):
+                        merged = _merged_affected_entry(rec, ga) or aff
                         aliases = rec.get("aliases") or []
                         cve = next((a for a in aliases if a.startswith("CVE-")), rec.get("id", ""))
                         out.append({
                             "osv_id": rec.get("id", ""),
                             "cve": cve,
                             "ga": ga,
-                            "fixed_versions": fixed_vs,
-                            "affected_versions": list(aff.get("versions") or []),
+                            "fixed_versions": _extract_fixed_versions(merged),
+                            "affected_versions": list(merged.get("versions") or []),
                             "commits": commits,
                         })
                         if limit and len(out) >= limit:
@@ -594,8 +612,8 @@ class OSVCatalog:
                     if pkg.get("ecosystem") != "Maven" or ":" not in str(pkg.get("name", "")):
                         continue
                     ga = pkg["name"]
-                    fixed_vs = _extract_fixed_versions(aff)
-                    if fixed_vs:
+                    if _extract_fixed_versions(aff):
+                        merged = _merged_affected_entry(rec, ga) or aff
                         aliases = rec.get("aliases") or []
                         cve = next((a for a in aliases if a.startswith("CVE-")), rec.get("id", ""))
                         out.append({
@@ -603,8 +621,8 @@ class OSVCatalog:
                             "cve": cve,
                             "ga": ga,
                             "published": str(rec.get("published", "")),
-                            "fixed_versions": fixed_vs,
-                            "affected_versions": list(aff.get("versions") or []),
+                            "fixed_versions": _extract_fixed_versions(merged),
+                            "affected_versions": list(merged.get("versions") or []),
                             "commits": commits,
                         })
                         if limit and len(out) >= limit:
@@ -746,7 +764,7 @@ def _discover_extra_commit_refs(
     *,
     online: bool = True,
 ) -> list[dict[str, str]]:
-    """Multi-channel secondary commit discovery via GHSA REST API and NVD CVE API v2.0 (cached)."""
+    """Look for fix commits in the GHSA REST API, then NVD, then SAP Project KB (all cached)."""
     ext_dir = cache_dir / "ext_advisories"
     ghsa_id = osv_id if osv_id.startswith("GHSA-") else next((a for a in aliases if a.startswith("GHSA-")), "")
     if ghsa_id:
@@ -785,7 +803,30 @@ def _discover_extra_commit_refs(
                     return found
             except Exception:
                 pass
+        txt = _fetch_text(f"{PROJECT_KB}{canon_cve}/statement.yaml", ext_dir / f"kb_{canon_cve}.yaml", online=online, timeout=15)
+        if txt:
+            # all-digit ids are Subversion revisions, which have no patch URL
+            urls = [
+                f"{repo.rstrip('/').removesuffix('.git')}/commit/{sha}"
+                for sha, repo in _KB_COMMIT_RE.findall(txt) if len(sha) == 40 or not sha.isdigit()
+            ]
+            return extract_commit_refs_from_urls(urls, channel="project_kb")
     return []
+
+
+def _merged_affected_entry(advisory: dict[str, Any], ga: str) -> dict[str, Any] | None:
+    """Merge every Maven `affected` entry for `ga`; OSV commonly emits one entry per release branch."""
+    entries = [
+        aff for aff in advisory.get("affected") or []
+        if (aff.get("package") or {}).get("ecosystem") == "Maven" and (aff.get("package") or {}).get("name") == ga
+    ]
+    if not entries:
+        return None
+    return {
+        **entries[0],
+        "ranges": [rng for aff in entries for rng in aff.get("ranges") or []],
+        "versions": list(dict.fromkeys(str(v) for aff in entries for v in aff.get("versions") or [] if v)),
+    }
 
 
 def _extract_fixed_versions(aff_entry: dict[str, Any]) -> list[str]:
@@ -797,19 +838,23 @@ def _extract_fixed_versions(aff_entry: dict[str, Any]) -> list[str]:
     return list(dict.fromkeys(fixed))
 
 
-def _ver_sort_key(v: str) -> tuple:
-    parts = re.split(r"([0-9]+)", v)
-    return tuple((0, int(p)) if p.isdigit() else (1, p.lower()) for p in parts if p)
+_VARIANT_RE = re.compile(r"[.\-_+](jre\d*|jdk\d+|java\d+|android|jakarta|hadoop\d+)(?=$|[.\-_])", re.I)
+_RELEASE_SUFFIX_RE = re.compile(r"[.\-](?:Final|RELEASE|GA)$", re.I)
+_VENDOR_SUFFIX_RE = re.compile(r"[.\-](?:redhat|jbossorg|fuse|sonatype|cloudera|ccs)(?:$|[.\-].*)", re.I)
 
 
-def _version_branch(v: str) -> str:
-    """Return canonical `(major.minor)` release branch key for multi-branch Maven resolution."""
-    nums = re.findall(r"[0-9]+", v)
-    if len(nums) >= 2:
-        return f"{nums[0]}.{nums[1]}"
-    if len(nums) == 1:
-        return nums[0]
-    return v
+def _published_name(version: str, released: list[str]) -> str:
+    """Return the name Maven uses for `version`: advisories write `4.1.44` for the release `4.1.44.Final`."""
+    if version in released:
+        return version
+    release = _RELEASE_SUFFIX_RE.sub("", version)
+    return next((v for v in released if _RELEASE_SUFFIX_RE.sub("", v) == release), version)
+
+
+def _split_build_variant(v: str) -> tuple[str, str]:
+    """Split a version into its release and build variant: `12.8.2.jre11` -> (`12.8.2`, `jre11`)."""
+    m = _VARIANT_RE.search(v)
+    return (v[: m.start()] + v[m.end():], m[1].lower()) if m else (v, "")
 
 
 def advisory_affects_version(advisory: dict[str, Any], ga: str, version: str) -> bool:
@@ -845,6 +890,40 @@ def advisory_affects_version(advisory: dict[str, Any], ga: str, version: str) ->
     return False
 
 
+def reopened_after_fix(advisory: dict[str, Any], ga: str, versions: list[str] | None) -> str:
+    """Return the first of `versions` that is affected although its branch was fixed earlier, else "".
+
+    XStream fixed CVE-2013-7285 in 1.4.7, was vulnerable again in 1.4.10 and fixed that in 1.4.11, so finding
+    the first fix in 1.4.10 proves nothing. Without a known version, any such release of `ga` counts.
+    """
+    entry = _merged_affected_entry(advisory, ga)
+    if not entry:
+        return ""
+    fixes = _extract_fixed_versions(entry)
+    known = [_VENDOR_SUFFIX_RE.sub("", v) for v in versions or [] if v]
+    for rng in entry["ranges"]:
+        start = ""
+        for ev in rng.get("events") or []:
+            if ev.get("introduced"):
+                start = str(ev["introduced"])
+                continue
+            if not start or not any(
+                f == start or (_version_branch(f) == _version_branch(start) and _release_numbers(f) < _release_numbers(start))
+                for f in fixes
+            ):
+                continue
+            again = {"affected": [{"package": {"ecosystem": "Maven", "name": ga}, "ranges": [{"events": [{"introduced": start}, ev]}]}]}
+            for v in known or [start]:
+                if advisory_affects_version(again, ga, v):
+                    return v
+    return ""
+
+
+def _release_numbers(v: str) -> tuple[int, ...]:
+    """Leading numbers of a version, so that `2.15.0-rc1` never counts as newer than `2.15.0`."""
+    return tuple(int(n) for n in re.match(r"[\d.]*", v)[0].split(".") if n)
+
+
 def _fetch_text(url: str, cache_file: Path, *, online: bool = True, timeout: int = 20) -> str | None:
     if cache_file.is_file():
         return cache_file.read_text(encoding="utf-8", errors="replace")
@@ -857,7 +936,11 @@ def _fetch_text(url: str, cache_file: Path, *, online: bool = True, timeout: int
             headers["Authorization"] = f"Bearer {gh_tok}"
         req = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(req, timeout=timeout) as resp:
-            data = resp.read(4 * 1024 * 1024).decode("utf-8", "replace")
+            raw = resp.read(MAX_TEXT_BYTES)
+            length = resp.headers.get("Content-Length") or ""
+        if length.isdigit() and len(raw) < min(int(length), MAX_TEXT_BYTES):
+            return None  # connection closed early: never cache part of a patch or source file
+        data = raw.decode("utf-8", "replace")
         cache_file.parent.mkdir(parents=True, exist_ok=True)
         tmp = cache_file.with_suffix(f"{cache_file.suffix}.tmp.{threading.get_ident()}")
         tmp.write_text(data, encoding="utf-8")
@@ -881,38 +964,77 @@ def _fetch_maven_versions(ga: str, cache_dir: Path, *, online: bool = True) -> l
         return []
 
 
+def _is_complete_jar(path: Path) -> bool:
+    """A cut-off JAR has lost its central directory, which is stored at the end of the file."""
+    try:
+        with zipfile.ZipFile(path) as zf:
+            return bool(zf.namelist())
+    except (OSError, zipfile.BadZipFile):
+        return False
+
+
 def _download_maven_jar(ga: str, version: str, cache_dir: Path, *, online: bool = True, timeout: int = 30) -> Path | None:
     g, a = ga.split(":", 1)
     dest = cache_dir / "jars" / f"{g}__{a}__{version}.jar"
-    if dest.is_file() and dest.stat().st_size > 0:
+    if dest.is_file() and _is_complete_jar(dest):
         return dest
     if not online:
         return None
     url = f"{MAVEN_CENTRAL}{g.replace('.', '/')}/{a}/{version}/{a}-{version}.jar"
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(f".jar.tmp.{threading.get_ident()}")
-    try:
-        req = urllib.request.Request(url, headers=UA)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            cl = resp.headers.get("Content-Length")
-            if cl and cl.isdigit() and int(cl) > MAX_REF_JAR_BYTES:
+    for _ in range(3):  # a dropped connection is retried; a missing or oversized JAR is not
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                cl = resp.headers.get("Content-Length") or ""
+                if cl.isdigit() and int(cl) > MAX_REF_JAR_BYTES:
+                    return None
+                total = 0
+                with tmp.open("wb") as out:
+                    while chunk := resp.read(256 * 1024):
+                        total += len(chunk)
+                        if total > MAX_REF_JAR_BYTES:
+                            return None
+                        out.write(chunk)
+            if (not cl.isdigit() or total == int(cl)) and _is_complete_jar(tmp):
+                tmp.replace(dest)
+                return dest
+        except urllib.error.HTTPError as err:
+            if err.code < 500 and err.code != 429:
                 return None
-            total = 0
-            with tmp.open("wb") as out:
-                while chunk := resp.read(256 * 1024):
-                    total += len(chunk)
-                    if total > MAX_REF_JAR_BYTES:
-                        tmp.unlink(missing_ok=True)
-                        return None
-                    out.write(chunk)
-        if total == 0:
+        except Exception:
+            pass
+        finally:
             tmp.unlink(missing_ok=True)
-            return None
-        tmp.replace(dest)
-        return dest
-    except Exception:
-        tmp.unlink(missing_ok=True)
-        return None
+    return None
+
+
+def installed_reference_classes(
+    form: MethodSignatureForm, versions: list[str] | None, cache_dir: Path, *, online: bool = True
+) -> dict[str, list[str]]:
+    """Read which fix classes the official releases of the installed `versions` contain.
+
+    For many candidate versions, the oldest and newest of each branch are enough: `absence_is_evidence`
+    accepts a version between two releases that both contain the classes. A vendor rebuild is looked up
+    under its upstream version. Releases that cannot be downloaded are left out, so they prove nothing.
+    """
+    names = set(form.fix_classes) or {m["class"].rsplit("/", 1)[-1] for m in form.touched_methods}
+    by_branch: dict[str, list[str]] = collections.defaultdict(list)
+    for v in sorted({v for v in versions or [] if v}, key=_ver_sort_key):
+        by_branch[_version_branch(v)].append(v)
+    found: dict[str, list[str]] = {}
+    for vs in by_branch.values():
+        for v in dict.fromkeys((vs[0], vs[-1])):
+            if v in form.vuln_ref_classes:
+                continue
+            for name in dict.fromkeys((v, _VENDOR_SUFFIX_RE.sub("", v))):
+                jar = _download_maven_jar(form.ga, name, cache_dir, online=online)
+                if jar is not None:
+                    got = extract_classes_by_simple_name(jar, names, inspect_nested=False, keep_graph=False)
+                    found[v] = sorted(sn for sn, cis in got.items() if cis)
+                    break
+    return found
 
 
 def select_branch_boundary_pairs(
@@ -928,14 +1050,10 @@ def select_branch_boundary_pairs(
 
     Prevents parallel-branch contamination (e.g. `5.16.7 -> 5.16.8` vs `5.17.5 -> 5.17.6`) by pairing
     each fixed release with the tightest preceding affected release on the same `(major.minor)` branch
-    whenever available in Maven Central metadata.
+    whenever available in Maven Central metadata. A later fix on the same branch is not paired: the
+    signature is built from the first fix's commit. `reopened_after_fix` covers the releases in between.
     """
-    aff_entry = None
-    for aff in advisory.get("affected") or []:
-        pkg = aff.get("package") or {}
-        if pkg.get("ecosystem") == "Maven" and pkg.get("name") == ga:
-            aff_entry = aff
-            break
+    aff_entry = _merged_affected_entry(advisory, ga)
     if not aff_entry:
         return []
 
@@ -951,6 +1069,27 @@ def select_branch_boundary_pairs(
     for v in meta_sorted:
         by_branch[_version_branch(v)].append(v)
 
+    # The same release in another build variant is not a vulnerable reference, even when the advisory's
+    # range covers it: `12.8.2.jre8` sorts before the fix `12.8.2.jre11` but contains the same patch.
+    fixed_list = list(dict.fromkeys(_published_name(f, all_meta) for f in fixed_list))
+    fixed_releases = {_split_build_variant(f)[0] for f in fixed_list}
+
+    def last_affected(ordered: list[str], variant: str, *, strict: bool = False) -> str:
+        """Newest affected release in `ordered`, in the same build variant when a comparable one exists."""
+        usable = [
+            v for v in reversed(ordered)
+            if _split_build_variant(v)[0] not in fixed_releases and (not aff_set or v in aff_set)
+        ]
+        same = next((v for v in usable if _split_build_variant(v)[1] == variant), "")
+        if strict or not usable:
+            return same
+        # a plain release from a much older branch is no better than a nearby variant build
+        near = same and (variant or _version_branch(same) == _version_branch(usable[0]))
+        return same if near else usable[0]
+
+    def before(fv: str, ordered: list[str]) -> list[str]:
+        return ordered[: ordered.index(fv)] if fv in ordered else []
+
     pairs: list[tuple[str, str, str]] = []
     seen_branches: set[str] = set()
     for fv in fixed_list:
@@ -958,41 +1097,34 @@ def select_branch_boundary_pairs(
         if br in seen_branches:
             continue
         seen_branches.add(br)
+        release, variant = _split_build_variant(fv)
         # 1. Prefer immediately preceding affected version on the SAME release branch
-        br_vs = by_branch.get(br, [])
-        chosen_v = ""
-        if fv in br_vs:
-            idx = br_vs.index(fv)
-            for j in range(idx - 1, -1, -1):
-                cand = br_vs[j]
-                if not aff_set or cand in aff_set:
-                    chosen_v = cand
-                    break
+        chosen_v = last_affected(before(fv, by_branch.get(br, [])), variant)
         # 2. Fallback: immediately preceding affected version in global Maven release order
-        if not chosen_v and fv in all_meta:
-            idx = all_meta.index(fv)
-            for j in range(idx - 1, -1, -1):
-                cand = all_meta[j]
-                if not aff_set or cand in aff_set:
-                    chosen_v = cand
-                    break
+        if not chosen_v:
+            chosen_v = last_affected(before(fv, all_meta), variant)
         # 3. Fallback: highest affected version < fv
         if not chosen_v and aff_versions:
-            fv_key = _ver_sort_key(fv)
-            older = [v for v in aff_versions if _ver_sort_key(v) < fv_key]
-            if older:
-                chosen_v = max(older, key=_ver_sort_key)
-            else:
-                chosen_v = max(aff_versions, key=_ver_sort_key)
+            ordered = sorted(aff_versions, key=_ver_sort_key)
+            older = [v for v in ordered if _ver_sort_key(v) < _ver_sort_key(fv)]
+            chosen_v = last_affected(older or ordered, variant)
         if chosen_v:
             pairs.append((br, chosen_v, fv))
+        # The fixed release may exist in further variants (`32.0.0-android`, `32.0.0-jre`); each adds its own pair.
+        for sibling in by_branch.get(br, []):
+            if sibling == fv or _split_build_variant(sibling)[0] != release or advisory_affects_version(advisory, ga, sibling):
+                continue
+            own = _split_build_variant(sibling)[1]
+            if chosen := (
+                last_affected(before(sibling, by_branch[br]), own, strict=True)
+                or last_affected(before(sibling, all_meta), own, strict=True)
+            ):
+                pairs.append((br, chosen, sibling))
 
-    if installed_version:
-        inst_br = _version_branch(installed_version)
-        pairs.sort(key=lambda t: (t[0] != inst_br, _ver_sort_key(t[2])))
-    else:
-        pairs.sort(key=lambda t: _ver_sort_key(t[2]))
-    return pairs[:max_branches]
+    inst_br = _version_branch(installed_version) if installed_version else ""
+    pairs.sort(key=lambda t: (bool(inst_br) and t[0] != inst_br, _ver_sort_key(t[2])))
+    kept = list(dict.fromkeys(br for br, _, _ in pairs))[:max_branches]
+    return [t for t in pairs if t[0] in kept]
 
 
 def select_boundary_version_pair(
@@ -1010,14 +1142,32 @@ def select_boundary_version_pair(
     vuln_vs = list(dict.fromkeys(v for _, v, _ in pairs))
     fixed_vs = list(dict.fromkeys(f for _, _, f in pairs))
     if installed_version:
-        # Include installed_version only if OSV explicitly lists it as affected and same branch
-        for aff in advisory.get("affected") or []:
-            pkg = aff.get("package") or {}
-            if pkg.get("ecosystem") == "Maven" and pkg.get("name") == ga:
-                if installed_version in set(aff.get("versions") or []) and installed_version not in vuln_vs:
-                    vuln_vs.insert(0, installed_version)
-                break
+        # Include installed_version only if OSV explicitly lists it as affected
+        aff_entry = _merged_affected_entry(advisory, ga) or {}
+        if installed_version in (aff_entry.get("versions") or []) and installed_version not in vuln_vs:
+            vuln_vs.insert(0, installed_version)
     return vuln_vs, fixed_vs
+
+
+def evaluate_with_installed_proof(
+    provider: BytecodeMethodEvidenceProvider,
+    jar_path: Path,
+    form: MethodSignatureForm,
+    *,
+    cache_dir: Path,
+    online: bool,
+    installed_versions: list[str] | None,
+    **kwargs: Any,
+) -> VexEvidence:
+    """Evaluate `form`; if only the proof for missing classes is lacking, read the installed release and retry."""
+    ev = provider.evaluate_form(jar_path, form, installed_versions=installed_versions, **kwargs)
+    if ev.rule == "R4_ABSENT_UNPROVEN_ABSTAIN" and installed_versions:
+        proof = installed_reference_classes(form, installed_versions, cache_dir, online=online)
+        if proof:
+            ev = provider.evaluate_form(
+                jar_path, form, installed_versions=installed_versions, installed_ref_classes=proof, **kwargs
+            )
+    return ev
 
 
 class OnDemandMethodVerifier:
@@ -1071,7 +1221,7 @@ class OnDemandMethodVerifier:
         finally:
             conn.close()
 
-    def _load_cached(self, ga: str, cve: str) -> ResolutionResult | None:
+    def _load_cached(self, ga: str, cve: str, *, installed_version: str = "") -> ResolutionResult | None:
         conn = sqlite3.connect(self.db_path, timeout=30.0)
         try:
             row = conn.execute(
@@ -1082,6 +1232,17 @@ class OnDemandMethodVerifier:
                 return None
             osv_id, status, detail, meta_json, form_json = row
             meta = json.loads(meta_json) if meta_json else {}
+            if self.online:  # offline there is nothing to rebuild from, so older rows stay usable
+                if meta.get("resolver_version") != RESOLVER_VERSION:
+                    return None
+                branches = meta.get("source_branches") or []
+                if (
+                    installed_version
+                    and len(branches) >= MAX_BRANCH_PAIRS
+                    and _version_branch(installed_version) not in branches
+                    and installed_version not in (meta.get("resolved_for") or [])
+                ):
+                    return None  # the branch cap may have dropped this JAR's own branch
             form = MethodSignatureForm.from_dict(json.loads(form_json)) if form_json else None
             return ResolutionResult(
                 ga=ga,
@@ -1100,10 +1261,12 @@ class OnDemandMethodVerifier:
         finally:
             conn.close()
 
-    def _save_cached(self, res: ResolutionResult) -> None:
+    def _save_cached(self, res: ResolutionResult, *, installed_version: str = "") -> None:
         conn = sqlite3.connect(self.db_path, timeout=30.0)
         try:
             meta = {
+                "resolver_version": RESOLVER_VERSION,
+                "resolved_for": [installed_version] if installed_version else [],
                 "commit_urls": res.commit_urls,
                 "commit_channel": res.commit_channel,
                 "source_branches": res.source_branches,
@@ -1143,7 +1306,7 @@ class OnDemandMethodVerifier:
             )
 
         if use_cache:
-            cached = self._load_cached(ga, cve)
+            cached = self._load_cached(ga, cve, installed_version=installed_version)
             if cached is not None:
                 return cached
 
@@ -1151,7 +1314,7 @@ class OnDemandMethodVerifier:
         if not adv:
             res = ResolutionResult(ga=ga, cve=cve, status="no_advisory", detail=f"advisory {cve} not found in OSV")
             if self.online:
-                self._save_cached(res)
+                self._save_cached(res, installed_version=installed_version)
             return res
 
         osv_id = adv.get("id", cve)
@@ -1167,7 +1330,7 @@ class OnDemandMethodVerifier:
                 ga=ga, cve=canon_cve, osv_id=osv_id, status="no_fix_commit",
                 detail="no commit/PR reference in OSV, GHSA, or NVD",
             )
-            self._save_cached(res)
+            self._save_cached(res, installed_version=installed_version)
             return res
 
         if not self.online:
@@ -1222,7 +1385,7 @@ class OnDemandMethodVerifier:
                 commit_channel=used_channel,
                 detail="fix patch touched no semantically modified Java method/initializer bodies",
             )
-            self._save_cached(res)
+            self._save_cached(res, installed_version=installed_version)
             return res
 
         pairs = select_branch_boundary_pairs(
@@ -1239,10 +1402,11 @@ class OnDemandMethodVerifier:
                 touched_methods_count=len(touched_list),
                 detail="could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven",
             )
-            self._save_cached(res)
+            self._save_cached(res, installed_version=installed_version)
             return res
 
-        vuln_jars = [p for v in vuln_vs if (p := _download_maven_jar(ga, v, self.cache_dir, online=True)) is not None]
+        vuln_refs = [(v, p) for v in vuln_vs if (p := _download_maven_jar(ga, v, self.cache_dir, online=True)) is not None]
+        vuln_jars = [p for _, p in vuln_refs]
         fixed_jars = [p for v in fixed_vs if (p := _download_maven_jar(ga, v, self.cache_dir, online=True)) is not None]
         if not vuln_jars or not fixed_jars:
             res = ResolutionResult(
@@ -1252,7 +1416,7 @@ class OnDemandMethodVerifier:
                 touched_methods_count=len(touched_list),
                 detail="could not download reference Maven Central JAR pair (missing/non-JAR/oversized)",
             )
-            self._save_cached(res)
+            self._save_cached(res, installed_version=installed_version)
             return res
 
         form = build_signature_form(
@@ -1262,6 +1426,7 @@ class OnDemandMethodVerifier:
             touched_methods=touched_list,
             vuln_jars=vuln_jars,
             fixed_jars=fixed_jars,
+            vuln_versions=[v for v, _ in vuln_refs],
             branch_tags=branch_tags,
             source="ondemand",
         )
@@ -1273,7 +1438,7 @@ class OnDemandMethodVerifier:
                 touched_methods_count=len(touched_list),
                 detail="touched methods had identical bytecode across downloaded boundary JARs",
             )
-            self._save_cached(res)
+            self._save_cached(res, installed_version=installed_version)
             return res
 
         res = ResolutionResult(
@@ -1284,7 +1449,7 @@ class OnDemandMethodVerifier:
             detail=f"synthesized {len(form.norm_forms)} method signatures across {len(branch_tags)} branch(es)",
             form=form,
         )
-        self._save_cached(res)
+        self._save_cached(res, installed_version=installed_version)
         return res
 
     def verify_finding(
@@ -1298,8 +1463,12 @@ class OnDemandMethodVerifier:
         allow_class_absence_clear: bool = True,
         jar_obfuscated: bool | None = None,
         inspect_nested: bool = True,
+        candidate_versions: list[str] | None = None,
     ) -> tuple[VexEvidence, ResolutionResult]:
-        """Verify a single scanner finding (ga, cve) against `jar_path` using on-demand bytecode proof."""
+        """Verify a single scanner finding (ga, cve) against `jar_path` using on-demand bytecode proof.
+
+        `candidate_versions` lists every version the component may be when its identity is a tie.
+        """
         res = self.resolve_form(ga, cve, installed_version=installed_version)
         if res.form is None:
             return (
@@ -1315,16 +1484,26 @@ class OnDemandMethodVerifier:
                 ),
                 res,
             )
-        prov = BytecodeMethodEvidenceProvider({ga: [res.form]})
-        ev = prov.evaluate_form(
+        ev = evaluate_with_installed_proof(
+            BytecodeMethodEvidenceProvider({ga: [res.form]}),
             jar_path,
             res.form,
+            cache_dir=self.cache_dir,
+            online=self.online,
             declared_affected=declared_affected,
             allow_class_absence_clear=allow_class_absence_clear,
             jar_obfuscated=jar_obfuscated,
             inspect_nested=inspect_nested,
+            installed_versions=candidate_versions or ([installed_version] if installed_version else []),
         )
         ev.provider = f"ondemand:{res.form.source}"
+        if ev.state in ("not_affected", "resolved_with_pedigree"):
+            versions = candidate_versions or ([installed_version] if installed_version else [])
+            again = reopened_after_fix(self.catalog.get_advisory(cve) or {}, ga, versions)
+            if again:
+                ev.state, ev.justification, ev.confidence, ev.evidence_tier = "in_triage", "", 0.0, "ABSTAIN"
+                ev.detail = f"earlier fix found, but the advisory lists {again} as affected again after it ({ev.detail})"
+                ev.rule = verdict_rule(ev.detail)
         return ev, res
 
     def verify_jar(

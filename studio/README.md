@@ -28,16 +28,17 @@ Khởi động Studio trực tiếp hoặc qua Docker:
 docker compose up --build
 ```
 
-Mở **Projects** để tạo project và release, rồi nộp CycloneDX JSON, `.jar` hoặc cả hai trong **New Analysis**. **Chỉ kiểm định** rà soát schema, định danh và liên kết phụ thuộc trong SBOM. **Kiểm định và khôi phục** còn đưa ra đề xuất thêm hoặc sửa thành phần. Với JAR-only, Studio dựng danh sách thành phần từ JAR. [Mở Studio](http://127.0.0.1:8765)
+Mở [Studio](http://127.0.0.1:8765), thả tệp `.jar` hoặc `.war` vào trang **Kiểm tra JAR** và bấm **Kiểm tra**. Có thể thêm SBOM CycloneDX có sẵn. Cách đọc kết quả và các quy tắc an toàn của danh sách cảnh báo: [ui/README.md](../ui/README.md).
 
 ## Cấu hình phân tích
 
 - **Động cơ phân tích JAR.** `norm` đọc và chuẩn hóa `.class` bằng Python rồi đối chiếu kho tham chiếu SQLite. `raw` lấy fingerprint class bằng Unshade. `jnorm` chuẩn hóa Jimple trước khi tạo fingerprint. Cả ba dùng matcher Origin-Aware v5, xét các phiên bản theo từng `groupId:artifactId`. `raw` và `jnorm` cần Docker và runtime được nhập qua `studio.bootstrap --java-from-pilot`.
-- **Duyệt đề xuất.** Duyệt thủ công trong Recovery cho phép chấp nhận, sửa phiên bản, từ chối hoặc hoãn. Chế độ tự động yêu cầu duy nhất một ứng viên tin cậy cao. Với đề xuất từ bytecode, version phải được xác nhận bằng metadata trong JAR hoặc checksum toàn JAR khớp bản tham chiếu. Version mâu thuẫn với metadata được giữ để người dùng rà soát.
+- **Chọn phiên bản.** Phiên bản JAR tự khai báo được ưu tiên hơn phiên bản đoán từ fingerprint. Các bản đóng gói khác của cùng thư viện (ví dụ `bcprov-jdk14` và `bcprov-jdk18on`) được gom về một đại diện.
+- **Duyệt.** `POST /api/v1/analyses/{id}/decisions` ghi nhiều quyết định một lần: chấp nhận, sửa phiên bản hoặc loại thư viện; bỏ qua (cần lý do và kết luận đã vá hoặc không có mã lỗi) hoặc giữ cảnh báo. Sau mỗi quyết định, chỉ thư viện bị đổi mới phải so sánh lại mã. Chế độ tự động yêu cầu duy nhất một ứng viên tin cậy cao. Với đề xuất từ bytecode, version phải được xác nhận bằng metadata trong JAR hoặc checksum toàn JAR khớp bản tham chiếu. Version mâu thuẫn với metadata được giữ để người dùng rà soát.
 - **Chính sách xuất.** P1 chọn đại diện nhóm có nhiều cảnh báo nhất. P2 xuất đại diện của từng nhóm version có cùng tập cảnh báo. P3 giữ một đại diện, thêm bằng chứng định danh và thông tin bản vá khi có. P4 thêm VEX dựa trên bằng chứng. Version đã chấp nhận hoặc sửa được dùng nhất quán trong SBOM xuất và kết quả quét lại.
 - **Kiểm tra Maven Central (Tier B).** Mặc định tắt. Khi bật, Studio xác minh tọa độ đã khai báo, có thể tra SHA-1 để định danh JAR ngoài, và cho phép tìm thêm bằng chứng bản vá qua mạng. [Tra cứu Maven Central](https://central.sonatype.org/search/rest-api-guide/)
 
-Settings hiển thị lõi và kho tham chiếu đang dùng. Overview và Recovery hiển thị thông tin của lượt đang xem. History giữ cả lượt mới và lượt lưu trước khi có thông tin phiên bản lõi. Với CI/CD, xem CLI `sbom-proof`. [README gốc](../README.md)
+Lượt chạy do phiên bản cũ tạo ra vẫn mở được; bấm **Chạy lại** để tính bằng phiên bản hiện tại, các quyết định đã có được giữ. Với CI/CD, xem CLI `sbom-proof`. [README gốc](../README.md)
 
 ## Đầu ra và công cụ rà soát
 
@@ -52,10 +53,10 @@ Settings hiển thị lõi và kho tham chiếu đang dùng. Overview và Recove
   - OpenVEX v0.2.0 (`*.openvex.json` có `products[].subcomponents` cho **Grype**).
   - `osv-scanner.toml` (`[[IgnoredVulns]]` có guard chống xung đột nhiều phiên bản cùng GA cho **OSV-Scanner**).
   - **SARIF 2.1.0** (`/api/v1/analyses/{id}/exports/sarif`) tương thích GitHub Code Scanning.
-- **Đối chiếu SBOM & Quét lỗ hổng Trước / Sau (`#before-after`):** Tự động dựng SBOM trước khi khôi phục (giữ nguyên SBOM tải lên hoặc tạo SBOM *metadata-only* cho JAR-only) và chạy đồng thời **OSV-Scanner / Trivy / Grype** trên cả SBOM trước và sau khi khôi phục + VEX; hiển thị 2 cột song song component, danh sách CVE mới phát hiện (cứu FN), CVE đã lọc nhờ VEX (giảm FP), và trình xem JSON Trước / Sau trực tiếp (`/api/v1/analyses/{id}/sbom-diff`, xuất `cyclonedx-before`).
-- **Khám phá cấu trúc thư mục JAR trực tiếp (`#jar-explorer` & xem trước khi tải tệp):** Duyệt cây thư mục JAR không cần giải nén (`POST /api/v1/inspect-jar-tree`, `GET /api/v1/analyses/{id}/jar-tree`, `/jar-entry`), lọc nhanh `META-INF` / `Relocated` / `.class` / `Nested JAR`, đọc trực tiếp `MANIFEST.MF`, `pom.properties` và giải mã bytecode `.class` (phiên bản JDK, package bị relocate, danh sách method & hash chuẩn hóa).
+- **Đối chiếu SBOM & Quét lỗ hổng Trước / Sau (API):** Tự động dựng SBOM trước khi khôi phục (giữ nguyên SBOM tải lên hoặc tạo SBOM *metadata-only* cho JAR-only) và chạy đồng thời **OSV-Scanner / Trivy / Grype** trên cả SBOM trước và sau khi khôi phục + VEX (`/api/v1/analyses/{id}/sbom-diff`, xuất `cyclonedx-before`).
+- **Khám phá cấu trúc thư mục JAR (API, không có trong giao diện):** Duyệt cây thư mục JAR không cần giải nén (`POST /api/v1/inspect-jar-tree`, `GET /api/v1/analyses/{id}/jar-tree`, `/jar-entry`), lọc nhanh `META-INF` / `Relocated` / `.class` / `Nested JAR`, đọc trực tiếp `MANIFEST.MF`, `pom.properties` và giải mã bytecode `.class` (phiên bản JDK, package bị relocate, danh sách method & hash chuẩn hóa).
 - **Multi-Scanner Offline:** OSV-Scanner 2.7.1, Trivy 0.76.2 và Grype 0.122.1 chạy offline với DB cục bộ kiểm tra SHA-256.
-- **Research Lab** hiển thị đầy đủ 7 bộ thực nghiệm đã đóng băng trong repo:
+- **Số liệu thực nghiệm (API `/api/v1/research/suites`, không có trong giao diện)** gồm 7 bộ đã đóng băng trong repo:
   - `census-v51`: Khảo sát thực địa `v5.1` (Watchlist Prod 4.985 JARs + 1.000 unseen OSV CVEs + 34 cặp Debian backport + 246 Maven Uber-JARs + kiểm toán 21 Official Docker Images).
   - `vul4j-sota`: Đối đầu trực diện SOTA trên Vul4J Full (`42` CVE × `4` điều kiện gồm ProGuard 7.10.0 = `311` nhị phân, so với `Jaralyzer-CPG`, `PPT4J`, `jNorm`).
   - `blind-v5`: Frozen Blind Test (`17` JAR chưa thấy, `0%` trùng SHA-256) trên OSV / Trivy / Grype.

@@ -1,0 +1,121 @@
+osv_id,cve,ga,status,touched_methods,vuln_versions,fixed_versions,sig_count,boundary_vuln_ok,boundary_fixed_ok,unseen_vuln_ver,unseen_vuln_state,unseen_fixed_ver,unseen_fixed_state,elapsed_ms,detail
+GHSA-xx22-p4ch-683r,CVE-2026-59949,at.yawk.lz4:lz4-java,resolved,4,1.11.0,1.11.1,4,True,True,1.10.4,affected,1.11.2,resolved_with_pedigree,57.6,synthesized 4 method signatures across 1 branch(es)
+GHSA-hcw3-6459-pwhc,CVE-2022-43431,com.compuware.jenkins:compuware-strobe-measurement,non_method_patch,0,,,0,,,,,,,44.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-2x49-wj38-78q9,CVE-2022-43422,com.compuware.jenkins:compuware-topaz-utilities,jar_download_failed,1,1.0.8,1.0.9,0,,,,,,,1037.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-cjjf-94ff-43w7,CVE-2018-12022,com.fasterxml.jackson.core:jackson-databind,resolved,1,2.7.9.3,2.7.9.4,1,True,True,2.7.9.2,affected,2.7.9.5,resolved_with_pedigree,52.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-qr7j-h6gg-jmgc,CVE-2018-11307,com.fasterxml.jackson.core:jackson-databind,resolved,1,2.7.9.3,2.7.9.4,1,True,True,2.7.9.2,affected,2.7.9.5,resolved_with_pedigree,50.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-248h-974q-xrc2,GHSA-248h-974q-xrc2,com.getaxonflow:axonflow-sdk,non_method_patch,0,,,0,,,,,,,47.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-hf5p-q87m-crj7,CVE-2026-41245,com.github.junrar:junrar,resolved,2,7.5.9,7.5.10,2,True,True,7.5.8,affected,7.6.0,resolved_with_pedigree,42.1,synthesized 2 method signatures across 1 branch(es)
+GHSA-g5vf-v6wf-7w2r,CVE-2020-8929,com.google.crypto.tink:tink,resolved,8,1.4.0,1.5.0,10,True,True,1.4.0-rc2,affected,1.6.0,resolved_with_pedigree,51.1,synthesized 10 method signatures across 1 branch(es)
+GHSA-hw42-3568-wj87,CVE-2021-22573,com.google.oauth-client:google-oauth-client,non_method_patch,0,,,0,,,,,,,42.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-cm99-x97g-9qx8,CVE-2017-12648,com.liferay.portal:release.portal.bom,no_version_pair,10,,,0,,,,,,,38.1,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-56qj-wp5r-mvhj,CVE-2025-43750,com.liferay:com.liferay.dynamic.data.mapping.form.web,resolved,2,4.0.179,4.0.180,2,True,True,4.0.178,affected,4.0.181,resolved_with_pedigree,53.0,synthesized 2 method signatures across 1 branch(es)
+GHSA-jhgr-j9cj-8j62,CVE-2025-43783,com.liferay:com.liferay.frontend.editor.ckeditor.web,non_method_patch,0,,,0,,,,,,,35.8,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-58cq-8wm2-6m87,CVE-2025-43755,com.liferay:com.liferay.layout.admin.web,non_method_patch,0,,,0,,,,,,,36.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-f3hf-r62c-mfrj,CVE-2025-43796,com.liferay:com.liferay.portal.vulcan.api,no_discriminative_signature,1,40.1.0,40.2.0,0,,,,,,,596.0,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-wpcv-5jgp-69f3,CVE-2024-4701,com.netflix.genie:genie-web,resolved,1,4.3.17,4.3.18,1,True,True,4.3.16,affected,4.3.19,resolved_with_pedigree,47.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-xwmg-2g98-w7v9,CVE-2025-53864,com.nimbusds:nimbus-jose-jwt,resolved,4,10.0.1,10.0.2,3,True,True,10.0,affected,10.1,resolved_with_pedigree,122.4,synthesized 3 method signatures across 1 branch(es)
+GHSA-w8rc-pgxq-x2cj,CVE-2020-11007,com.shopizer:sm-core-model,no_discriminative_signature,5,2.10.0,2.11.0,0,,,,,,,51.6,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-4r39-f4rh-j6q8,CVE-2019-16552,com.sonyericsson.hudson.plugins.gerrit:gerrit-trigger,jar_download_failed,2,2.30.1,2.30.2,0,,,,,,,863.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-75xc-qvxh-27f8,CVE-2021-31403,com.vaadin:vaadin-bom,non_method_patch,0,,,0,,,,,,,42.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-q3vw-4jx3-rrr2,GHSA-q3vw-4jx3-rrr2,dev.personnummer:personnummer,no_version_pair,1,,,0,,,,,,,43.5,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-g6wm-2v64-wq36,CVE-2025-27136,io.github.robothy:local-s3-rest,resolved,2,1.20,1.21,2,True,True,1.19,affected,1.22,resolved_with_pedigree,48.9,synthesized 2 method signatures across 1 branch(es)
+GHSA-xg8p-cp7f-cphx,CVE-2019-10433,io.jenkins.plugins:dingding-notifications,no_version_pair,42,,,0,,,,,,,295.7,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-xqpp-26pp-2365,CVE-2021-21660,io.jenkins.plugins:markdown-formatter,jar_download_failed,2,0.1.0,0.2.0,0,,,,,,,1429.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-cj2x-r74q-vcx9,CVE-2023-3442,io.jenkins.plugins:servicenow-devops,jar_download_failed,1,1.38.0-beta,1.38.1,0,,,,,,,1516.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-cghx-9gcr-r42x,CVE-2020-8570,io.kubernetes:client-java,no_discriminative_signature,1,9.0.1,9.0.2,0,,,,,,,48.7,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-694p-xrhg-x3wm,CVE-2020-7611,io.micronaut:micronaut-http-client,no_discriminative_signature,1,1.2.10,1.2.11,0,,,,,,,41.9,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-cjx7-399x-p2rj,CVE-2021-32769,io.micronaut:micronaut-http-server-netty,no_discriminative_signature,11,2.5.8,2.5.9,0,,,,,,,69.4,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-5jpm-x58v-624v,CVE-2024-29025,io.netty:netty-codec-http,resolved,10,4.1.107.Final,4.1.108.Final,10,True,True,4.1.106.Final,affected,4.1.109.Final,resolved_with_pedigree,116.4,synthesized 10 method signatures across 1 branch(es)
+GHSA-83m8-7hj8-ff5w,CVE-2019-19899,io.pebbletemplates:pebble-project,jar_download_failed,18,3.1.3,3.1.4,0,,,,,,,1030.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-269g-pwp5-87pp,CVE-2020-15250,junit:junit,resolved,3,4.13-rc-2,4.13.1,3,True,True,4.13-rc-1,affected,4.13.2,resolved_with_pedigree,55.1,synthesized 3 method signatures across 1 branch(es)
+GHSA-5vvx-3h34-f3gj,CVE-2026-61570,net.sf.mpxj:mpxj,resolved,4,16.4.0,16.4.1,2,True,True,16.3.0,affected,16.5.0,resolved_with_pedigree,81.6,synthesized 2 method signatures across 1 branch(es)
+GHSA-j945-c44v-97g6,CVE-2024-49771,net.sf.mpxj:mpxj,resolved,1,13.5.0,13.5.1,1,True,True,13.4.2,affected,13.6.0,resolved_with_pedigree,55.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-jr45-52cw-69h5,CVE-2026-54683,nl.nl-portal:documenten-api,non_method_patch,0,,,0,,,,,,,50.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-whxr-3p84-rf3c,CVE-2025-27533,org.apache.activemq:activemq-openwire-legacy,resolved,62,5.16.7,5.16.8,8,True,True,5.16.6,affected,5.17.0,affected,165.9,synthesized 8 method signatures across 1 branch(es)
+GHSA-97xg-phpr-rg8q,CVE-2022-42920,org.apache.bcel:bcel,resolved,4,6.5.0,6.6.0,2,True,True,6.4.1,affected,6.6.1,resolved_with_pedigree,75.1,synthesized 2 method signatures across 1 branch(es)
+GHSA-c2rv-hwqm-wjpg,CVE-2026-46718,org.apache.calcite:calcite-core,resolved,14,1.41.0,1.42.0,21,True,True,1.40.0,affected,,,899.1,synthesized 21 method signatures across 1 branch(es)
+GHSA-p5c5-6564-vvr8,CVE-2013-0239,org.apache.cxf:cxf-rt-frontend-jaxrs,no_discriminative_signature,4,2.5.8,2.5.9,0,,,,,,,49.5,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-v7cq-pq7v-mh5v,CVE-2006-7217,org.apache.derby:derby,resolved,2,10.1.3.1,10.2.1.6,2,True,True,,,,,77.0,synthesized 2 method signatures across 1 branch(es)
+GHSA-ff2w-wm48-jhqj,CVE-2023-51770,org.apache.dolphinscheduler:dolphinscheduler,jar_download_failed,3,3.2.0,3.2.1,0,,,,,,,518.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-wqg7-mx6p-2rw3,CVE-2022-45462,org.apache.dolphinscheduler:dolphinscheduler-alert-plugins,jar_download_failed,1,2.0.5,2.0.6,0,,,,,,,768.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-x5m7-rwfx-w7qm,CVE-2022-25167,org.apache.flume.flume-ng-sources:flume-jms-source,resolved,3,1.9.0,1.10.0,2,True,True,1.8.0,affected,1.10.1,resolved_with_pedigree,64.7,synthesized 2 method signatures across 1 branch(es)
+GHSA-29rc-vq7f-x335,CVE-2024-27348,org.apache.hugegraph:hugegraph-api,resolved,9,1.2.0,1.3.0,7,True,True,1.0.0,affected,1.5.0,resolved_with_pedigree,131.6,synthesized 7 method signatures across 1 branch(es)
+GHSA-9284-j4c9-779q,CVE-2015-1833,org.apache.jackrabbit:jackrabbit-core,jar_download_failed,9,2.0.5,2.0.6,0,,,,,,,1263.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-gq67-pp9w-43gp,CVE-2021-26296,org.apache.myfaces.core:myfaces-core-module,jar_download_failed,1,2.0.24,2.0.25,0,,,,,,,955.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-43fp-vwwg-qgv6,CVE-2018-17194,org.apache.nifi:nifi-framework-cluster,resolved,3,1.7.1,1.8.0,3,True,True,1.7.0,affected,1.9.0,resolved_with_pedigree,99.5,synthesized 3 method signatures across 1 branch(es)
+GHSA-35gq-cvrm-xf94,CVE-2025-27017,org.apache.nifi:nifi-mongodb-services,resolved,4,2.2.0,2.3.0,4,True,True,2.1.0,affected,2.4.0,resolved_with_pedigree,46.6,synthesized 4 method signatures across 1 branch(es)
+GHSA-j65f-mvgw-prp2,CVE-2013-1768,org.apache.openjpa:openjpa,resolved,3,1.2.2,1.2.3,3,True,True,1.2.1,affected,2.0.0-beta,affected,95.6,synthesized 3 method signatures across 1 branch(es)
+GHSA-83q5-whqp-r8jr,CVE-2023-37544,org.apache.pulsar:pulsar-websocket,resolved,3,2.10.4,2.10.5,1,True,True,2.10.3,affected,2.10.6,resolved_with_pedigree,2394.0,synthesized 1 method signatures across 1 branch(es)
+GHSA-22v7-w6c5-v4rr,CVE-2016-0735,org.apache.ranger:ranger,no_version_pair,4,,,0,,,,,,,53.5,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-g9gf-g5jq-9h3v,CVE-2024-45479,org.apache.ranger:ranger,jar_download_failed,67,2.4.0,2.5.0,0,,,,,,,1464.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-4p5m-gvpf-f3x5,CVE-2024-52012,org.apache.solr:solr-core,resolved,2,9.7.0,9.8.0,2,True,True,9.6.1,affected,9.8.1,resolved_with_pedigree,102.4,synthesized 2 method signatures across 1 branch(es)
+GHSA-fhw8-8j55-vwgq,CVE-2022-45047,org.apache.sshd:sshd-common,resolved,37,2.9.1,2.9.2,0,True,True,2.9.0,affected,2.9.3,affected,95.6,synthesized 0 method signatures across 1 branch(es)
+GHSA-cf3q-vg8w-mw84,CVE-2024-29868,org.apache.streampipes:streampipes-resource-management,resolved,6,0.93.0,0.95.0,5,True,True,0.92.0,affected,0.95.1,resolved_with_pedigree,63.2,synthesized 5 method signatures across 1 branch(es)
+GHSA-jgcr-9c2q-rvp8,CVE-2008-6682,org.apache.struts:struts2-core,resolved,1,2.0.11,2.0.11.1,1,True,True,2.0.9,in_triage,2.0.11.2,resolved_with_pedigree,65.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-pw8r-x2qm-3h5m,CVE-2013-2135,org.apache.struts:struts2-core,resolved,5,2.3.14.2,2.3.14.3,4,True,True,2.3.14.1,affected,2.3.15.1,resolved_with_pedigree,61.5,synthesized 4 method signatures across 1 branch(es)
+GHSA-f525-44xv-f2qj,CVE-2026-65637,org.apache.tomcat:tomcat-coyote,resolved,1,11.0.24,11.0.25,1,True,True,11.0.23,affected,11.0.26,resolved_with_pedigree,93.2,synthesized 1 method signatures across 1 branch(es)
+GHSA-w3j5-q8f2-3cqq,CVE-2016-8745,org.apache.tomcat:tomcat-util,jar_download_failed,1,9.0.0.M13,9.0.0.M14,0,,,,,,,741.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-rrvf-5w4r-3x7v,CVE-2024-31868,org.apache.zeppelin:zeppelin-interpreter,resolved,4,0.11.0,0.11.1,5,True,True,0.10.1,affected,0.11.2,resolved_with_pedigree,59.9,synthesized 5 method signatures across 1 branch(es)
+GHSA-g93m-8x6h-g5gv,CVE-2024-51504,org.apache.zookeeper:zookeeper,resolved,2,3.9.2,3.9.3,1,True,True,3.9.1,affected,3.9.4,resolved_with_pedigree,46.3,synthesized 1 method signatures across 1 branch(es)
+GHSA-2j2x-hx4g-2gf4,CVE-2016-1000344,org.bouncycastle:bcprov-jdk14,resolved,29,1.55,1.56,31,True,True,1.54,affected,1.57,resolved_with_pedigree,160.4,synthesized 31 method signatures across 1 branch(es)
+GHSA-6wcw-r64p-qrrw,CVE-2026-22723,org.cloudfoundry.identity:cloudfoundry-identity-server,no_version_pair,4,,,0,,,,,,,47.1,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-fm5c-2rwc-887w,CVE-2016-3084,org.cloudfoundry.identity:cloudfoundry-identity-server,resolved,2,3.3.0,3.3.0.1,1,True,True,3.2.1,affected,3.3.0.2,resolved_with_pedigree,51.8,synthesized 1 method signatures across 1 branch(es)
+GHSA-wh3p-fphp-9h2m,CVE-2023-37460,org.codehaus.plexus:plexus-archiver,resolved,1,4.7.1,4.8.0,1,True,True,4.7.0,affected,4.9.0,resolved_with_pedigree,47.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-rc57-9r3x-98cq,CVE-2021-41411,org.drools:drools-core,no_discriminative_signature,1,7.59.0.Final,7.60.0.Final,0,,,,,,,53.1,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-9342-92gg-6v29,CVE-2025-7962,org.eclipse.angus:smtp,resolved,2,2.0.3,2.0.4,2,True,True,2.0.2,affected,2.0.5,resolved_with_pedigree,138.8,synthesized 2 method signatures across 1 branch(es)
+GHSA-9rfr-pf2x-g4xf,CVE-2024-23640,org.geoserver:gs-main,no_version_pair,5,,,0,,,,,,,376.0,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-2q4p-f6gf-mqr5,CVE-2023-41044,org.graylog2:graylog2-server,resolved,3,5.1.2,5.1.3,4,True,True,5.1.1,affected,5.1.4,resolved_with_pedigree,175.5,synthesized 4 method signatures across 1 branch(es)
+GHSA-3fqm-frhg-7c85,CVE-2023-41041,org.graylog2:graylog2-server,resolved,10,5.0.8,5.0.9,13,True,True,5.0.7,affected,5.0.10,resolved_with_pedigree,835.6,synthesized 13 method signatures across 1 branch(es)
+GHSA-66q9-f7ff-mmx6,CVE-2020-5280,org.http4s:http4s-server_2.12,non_method_patch,0,,,0,,,,,,,35.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-wxvr-vqfp-9cqw,CVE-2016-6346,org.jboss.resteasy:resteasy-jaxrs,resolved,3,3.0.19.Final,3.0.20.Final,3,True,True,3.0.18.Final,affected,3.0.21.Final,resolved_with_pedigree,44.5,synthesized 3 method signatures across 1 branch(es)
+GHSA-53ph-2r2x-vqw8,CVE-2024-23898,org.jenkins-ci.main:jenkins-core,jar_download_failed,2,2.426.2,2.426.3,0,,,,,,,1290.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6456-xjm5-g3pg,CVE-2018-1999007,org.jenkins-ci.main:jenkins-core,jar_download_failed,1,2.121.1,2.121.2,0,,,,,,,1356.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-79rm-f26g-296p,CVE-2019-10360,org.jenkins-ci.plugins.m2release:m2release,non_method_patch,0,,,0,,,,,,,44.5,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-g975-f26h-93g8,CVE-2022-43408,org.jenkins-ci.plugins.pipeline-stage-view:pipeline-stage-view,jar_download_failed,2,2.26,2.27,0,,,,,,,886.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-vqcx-jw4r-6fp3,CVE-2022-28136,org.jenkins-ci.plugins:JiraTestResultReporter,jar_download_failed,1,165.v817928553942,166.v0cc6208295b5,0,,,,,,,1844.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-fx9p-2qvx-pgjv,CVE-2019-10335,org.jenkins-ci.plugins:electricflow,jar_download_failed,15,1.1.6,1.1.7,0,,,,,,,3329.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-h3rg-4h5g-8fqg,CVE-2019-1003047,org.jenkins-ci.plugins:fortify-on-demand-uploader,jar_download_failed,6,3.0.10,3.0.11,0,,,,,,,990.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-f655-xhvm-cwp4,CVE-2022-34777,org.jenkins-ci.plugins:gitlab-plugin,non_method_patch,0,,,0,,,,,,,40.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-fm3j-r98g-97jh,CVE-2019-1003033,org.jenkins-ci.plugins:groovy,jar_download_failed,1,2.1,2.2,0,,,,,,,1233.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-mwg2-3xpv-5v28,CVE-2021-22512,org.jenkins-ci.plugins:hp-application-automation-tools-plugin,jar_download_failed,4,6.7.1-beta,6.8,0,,,,,,,805.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-m3p3-2gp6-ghq8,CVE-2022-29041,org.jenkins-ci.plugins:jira,non_method_patch,0,,,0,,,,,,,35.4,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5r74-pgmq-92mm,CVE-2019-1003034,org.jenkins-ci.plugins:job-dsl,non_method_patch,0,,,0,,,,,,,32.1,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5786-3qjg-mr88,CVE-2022-30948,org.jenkins-ci.plugins:mercurial,jar_download_failed,3,2.16,2.16.1,0,,,,,,,1290.4,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-8cxw-wvhc-p4x4,CVE-2022-43414,org.jenkins-ci.plugins:nunit,jar_download_failed,1,0.27,0.28,0,,,,,,,1342.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-8vfc-fcr2-47pj,CVE-2022-30949,org.jenkins-ci.plugins:repo,jar_download_failed,3,1.14.0,1.14.1,0,,,,,,,1684.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-436g-2f92-cvhh,CVE-2023-28668,org.jenkins-ci.plugins:role-strategy,jar_download_failed,3,584.vf8e515397ecd,587.588.v850a_20a_30162,0,,,,,,,1582.5,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-jgpm-2862-q5m8,CVE-2019-1003024,org.jenkins-ci.plugins:script-security,jar_download_failed,5,1.52,1.53,0,,,,,,,1018.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-qvhf-3567-pc4v,CVE-2020-2135,org.jenkins-ci.plugins:script-security,jar_download_failed,2,1.70,1.71,0,,,,,,,2362.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6fv3-w7j6-5xfc,CVE-2019-10467,org.jenkins-ci.plugins:sonar-gerrit,jar_download_failed,6,2.4.4,2.4.5,0,,,,,,,1425.0,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-h8w6-c53g-53vv,CVE-2020-2097,org.jenkins-ci.plugins:sounds,jar_download_failed,1,0.5,0.6,0,,,,,,,1239.7,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-3v9f-4vff-rx42,CVE-2019-10307,org.jvnet.hudson.plugins:analysis-core,jar_download_failed,2,1.95,1.96,0,,,,,,,2333.9,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-959q-32g8-vvp7,CVE-2017-12161,org.keycloak:keycloak-core,non_method_patch,0,,,0,,,,,,,50.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-5v8v-xvjv-57x7,CVE-2026-37977,org.keycloak:keycloak-services,jar_download_failed,1,26.4.7,26.4.13,0,,,,,,,430.8,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-6wxg-wh7f-rqpr,CVE-2023-23926,org.neo4j.procedure:apoc-core,resolved,2,5.4.1,5.5.0,2,True,True,5.4.0,affected,5.6.0,resolved_with_pedigree,57.2,synthesized 2 method signatures across 1 branch(es)
+GHSA-9849-p7jc-9rmv,CVE-2022-24839,org.nokogiri:nekohtml,no_version_pair,1,,,0,,,,,,,96.6,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-hcxx-mp6g-6gr9,CVE-2018-16153,org.opencastproject:opencast-common,no_discriminative_signature,3,10.5,10.6,0,,,,,,,117.5,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-44cw-p2hm-gpf6,CVE-2020-26234,org.opencastproject:opencast-kernel,resolved,4,7.8,7.9,4,True,True,7.7,affected,8.0,affected,36.3,synthesized 4 method signatures across 1 branch(es)
+GHSA-4fg8-5hwc-wg5v,CVE-2008-1510,org.opencms:opencms-core,no_version_pair,2,,,0,,,,,,,47.1,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-pcwp-26pw-j98w,CVE-2024-42468,org.openhab.ui.bundles:org.openhab.ui.cometvisu,no_version_pair,10,,,0,,,,,,,436.1,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-wg5r-wc3x-39vc,CVE-2026-62379,org.openidentityplatform.openam:openam-core,resolved,4,16.1.1,16.1.2,4,True,True,16.1.0,affected,16.1.3,resolved_with_pedigree,142.7,synthesized 4 method signatures across 1 branch(es)
+GHSA-7726-43hg-m23v,CVE-2024-41667,org.openidentityplatform.openam:openam-oauth2,resolved,1,15.0.3,15.0.4,1,True,True,15.0.2,affected,15.1.0,resolved_with_pedigree,90.7,synthesized 1 method signatures across 1 branch(es)
+GHSA-cvx8-9ff6-54xq,CVE-2026-76088,org.pgpainless:pgpainless-core,non_method_patch,0,,,0,,,,,,,33.2,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-9m39-3mf3-xwch,CVE-2025-54949,org.pytorch:executorch-android,non_method_patch,0,,,0,,,,,,,36.6,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-9284-fjc3-fmmj,CVE-2026-54050,org.sakaiproject.profile2:profile2-api,no_discriminative_signature,13,23.3,23.5,0,,,,,,,65.7,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-cv2m-5pfp-f245,CVE-2025-46047,org.silverpeas.core:silverpeas-core,no_version_pair,1,,,0,,,,,,,827.6,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-88fw-v6x4-3f58,CVE-2026-41695,org.springframework.data:spring-data-commons,resolved,3,4.0.5,4.0.6,3,True,True,4.0.4,affected,4.0.7,resolved_with_pedigree,76.5,synthesized 3 method signatures across 1 branch(es)
+GHSA-m9jm-rhrm-gcxj,CVE-2018-1261,org.springframework.integration:spring-integration-zip,jar_download_failed,1,1.0.0.RELEASE,1.0.1,0,,,,,,,379.2,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-pgf9-h69p-pcgf,CVE-2015-5211,org.springframework:spring-core,jar_download_failed,11,4.2.1.RELEASE,4.2.2,0,,,,,,,305.6,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-hhm4-hwq6-3c6w,CVE-2014-3625,org.springframework:spring-webmvc,jar_download_failed,1,3.2.11.RELEASE,3.2.12,0,,,,,,,355.3,could not download reference Maven Central JAR pair (missing/non-JAR/oversized)
+GHSA-jrmc-qg6p-94fp,CVE-2026-54080,org.verapdf:parser,resolved,5,1.30.1,1.30.2,4,True,True,1.28.2,affected,1.30.3,resolved_with_pedigree,85.4,synthesized 4 method signatures across 1 branch(es)
+GHSA-hgq9-q8g2-3jmg,CVE-2019-6986,org.vivoweb:vitro-project,non_method_patch,0,,,0,,,,,,,31.0,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-cr8h-fr86-8vfv,CVE-2023-6836,org.wso2.carbon.commons:org.wso2.carbon.ntask.core,no_discriminative_signature,5,4.7.22,4.7.24,0,,,,,,,52.7,touched methods had identical bytecode across downloaded boundary JARs
+GHSA-rfq3-wpjh-ppvg,CVE-2023-6911,org.wso2.carbon.registry:carbon-registry,non_method_patch,0,,,0,,,,,,,31.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-gwq9-9ffj-mvrv,CVE-2026-93451,org.xerial.snappy:snappy-java,resolved,19,1.1.10.8,1.1.10.9,22,True,True,1.1.10.7,affected,1.1.10.10,resolved_with_pedigree,96.2,synthesized 22 method signatures across 1 branch(es)
+GHSA-4655-wh7v-3vmg,CVE-2023-29213,org.xwiki.platform:xwiki-platform-logging-ui,non_method_patch,0,,,0,,,,,,,37.9,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-2gj2-vj98-j2qq,CVE-2022-41929,org.xwiki.platform:xwiki-platform-oldcore,no_version_pair,1,,,0,,,,,,,522.8,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-2jhm-qp48-hv5j,CVE-2022-23621,org.xwiki.platform:xwiki-platform-oldcore,no_version_pair,2,,,0,,,,,,,621.6,"could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+GHSA-c5f4-p5wv-2475,CVE-2023-29212,org.xwiki.platform:xwiki-platform-panels-ui,non_method_patch,0,,,0,,,,,,,31.7,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-f9c6-2f9p-82jj,CVE-2025-46557,org.xwiki.platform:xwiki-platform-security-authentication-ui,non_method_patch,0,,,0,,,,,,,33.3,fix patch touched no semantically modified Java method/initializer bodies
+GHSA-q4xh-88c3-wmh7,CVE-2026-68497,tools.jackson.core:jackson-databind,resolved,1,3.2.1,3.2.2,1,True,True,3.2.0,affected,3.2.3,resolved_with_pedigree,50.3,synthesized 1 method signatures across 1 branch(es)

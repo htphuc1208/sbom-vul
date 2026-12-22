@@ -1,0 +1,125 @@
+{
+  "v51_freeze_bundle": "b5dad6d9ab342a38ba31e50735a0b920bb3512a21342fbde475a2cb41d3e9ab6",
+  "v51_frozen_utc": "NOT FROZEN: old-code rerun",
+  "osv_maven_total_fixed_advisories": 6107,
+  "osv_maven_unseen_pool": 5867,
+  "excluded_dev_plus_blind_c": 240,
+  "sample_size": 1000,
+  "distinct_gas": 750,
+  "seed": 20261210,
+  "status_counts": {
+    "no_fix_commit": 410,
+    "non_method_patch": 136,
+    "jar_download_failed": 151,
+    "no_discriminative_signature": 55,
+    "no_version_pair": 46,
+    "resolved": 202
+  },
+  "commit_channels_all": {
+    "none": 410,
+    "osv_direct": 583,
+    "osv_gitbox": 1,
+    "nvd_api": 5,
+    "ghsa_api": 1
+  },
+  "commit_channels_resolved": {
+    "osv_direct": 197,
+    "nvd_api": 3,
+    "ghsa_api": 1
+  },
+  "funnel": {
+    "total_sampled": 1000,
+    "direct_osv_commit": 584,
+    "any_channel_commit": 590,
+    "extra_channel_commits_gained": 6,
+    "resolved_total": 201,
+    "e2e_resolution_rate": 0.201,
+    "e2e_resolution_wilson_95": [
+      0.1773,
+      0.227
+    ],
+    "conditional_resolution_given_commit": 0.3407,
+    "conditional_resolution_wilson_95": [
+      0.3036,
+      0.3798
+    ]
+  },
+  "boundary_sanity": {
+    "vuln_ok": 198,
+    "fixed_ok": 201,
+    "total": 201
+  },
+  "unseen_adjacent_releases": {
+    "unseen_vuln_tested": 188,
+    "unseen_vuln_tp": 178,
+    "unseen_vuln_fn": 3,
+    "unseen_vuln_in_triage": 7,
+    "unseen_fixed_tested": 195,
+    "unseen_fixed_tn": 172,
+    "unseen_fixed_fp": 9,
+    "unseen_fixed_in_triage": 14,
+    "total_unseen_jars_tested": 383,
+    "decided_coverage": 0.9452,
+    "decided_accuracy": 0.9669,
+    "decided_accuracy_wilson_95": [
+      0.943,
+      0.9809
+    ],
+    "precision_decided": 0.9519,
+    "precision_decided_wilson_95": [
+      0.9111,
+      0.9745
+    ],
+    "recall_decided": 0.9834,
+    "recall_decided_wilson_95": [
+      0.9524,
+      0.9943
+    ],
+    "f1_decided": 0.9674,
+    "recall_overall": 0.9468
+  },
+  "by_publication_year": {
+    "<=2021": {
+      "total": 147,
+      "with_commit": 69,
+      "resolved": 25,
+      "e2e_rate": 0.1701,
+      "cond_commit_rate": 0.3623
+    },
+    "2022": {
+      "total": 407,
+      "with_commit": 224,
+      "resolved": 38,
+      "e2e_rate": 0.0934,
+      "cond_commit_rate": 0.1696
+    },
+    "2023": {
+      "total": 113,
+      "with_commit": 75,
+      "resolved": 19,
+      "e2e_rate": 0.1681,
+      "cond_commit_rate": 0.2533
+    },
+    "2024": {
+      "total": 81,
+      "with_commit": 53,
+      "resolved": 20,
+      "e2e_rate": 0.2469,
+      "cond_commit_rate": 0.3774
+    },
+    "2025-2026": {
+      "total": 252,
+      "with_commit": 169,
+      "resolved": 99,
+      "e2e_rate": 0.3929,
+      "cond_commit_rate": 0.5858
+    }
+  },
+  "latency_ms": {
+    "median": 175.0,
+    "p90": 558.6,
+    "p95": 748.4,
+    "mean": 347.1
+  },
+  "total_wall_sec": 137.47
+}

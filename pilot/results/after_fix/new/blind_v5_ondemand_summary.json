@@ -1,0 +1,35 @@
+{
+  "osv_maven_total_with_commit_and_fixed": 120,
+  "sample_size": 120,
+  "distinct_gas": 110,
+  "seed": 20261210,
+  "status_counts": {
+    "resolved": 45,
+    "no_version_pair": 10,
+    "non_method_patch": 19,
+    "jar_download_failed": 35,
+    "no_discriminative_signature": 11
+  },
+  "auto_resolution_rate": 0.375,
+  "boundary_sanity": {
+    "vuln_ok": 40,
+    "fixed_ok": 37,
+    "total": 45
+  },
+  "unseen_adjacent_releases": {
+    "unseen_vuln_tested": 43,
+    "unseen_vuln_tp": 40,
+    "unseen_vuln_fn": 0,
+    "unseen_vuln_in_triage": 3,
+    "unseen_fixed_tested": 38,
+    "unseen_fixed_tn": 33,
+    "unseen_fixed_fp": 3,
+    "unseen_fixed_in_triage": 2,
+    "precision_decided": 0.9302,
+    "recall_decided": 1.0,
+    "recall_overall": 0.9302
+  },
+  "mean_ms": 686.2,
+  "excluded_osv_count": 120,
+  "excluded_cve_count": 120
+}

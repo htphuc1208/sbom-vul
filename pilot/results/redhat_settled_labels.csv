@@ -1,0 +1,87 @@
+group,ga,redhat_version,cve,label,basis,tool_state
+random_unchanged,org.mariadb.jdbc:mariadb-java-client,3.0.8.redhat-00001,CVE-2026-119210,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.netty:netty-codec-http,4.1.34.Final-redhat-00001,CVE-2025-67735,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.netty:netty-codec-http,4.1.63.Final-redhat-00001,CVE-2026-56745,vulnerable,every class the fix touches equals upstream,affected
+random_changed,org.apache.activemq:artemis-server,2.28.0.redhat-00016,CVE-2025-27427,vulnerable,createQueue() has no routing-type check; Red Hat VEX: fix deferred,affected
+random_unchanged,org.kie.server:kie-server-common,7.5.0.Final-redhat-6,CVE-2016-7043,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.13.1.redhat-00002,CVE-2026-54512,vulnerable,every class the fix touches equals upstream,affected
+random_changed,io.undertow:undertow-core,2.0.21.Final-redhat-00001,CVE-2024-1459,vulnerable,handlePath() and ParseState.reset() equal upstream; the class differs only in member order,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.22.1.redhat-00003,CVE-2026-91777,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.undertow:undertow-core,2.2.5.SP1-redhat-00001,CVE-2024-3653,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.undertow:undertow-core,2.0.31.SP1-redhat-00001,CVE-2022-4492,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,io.netty:netty-codec,4.1.94.Final-redhat-00001,CVE-2025-58057,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,org.apache.camel:camel-jms,4.0.0.redhat-00014,CVE-2026-43866,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.9.5.redhat-2,CVE-2022-42004,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,org.apache.camel:camel-netty-http,4.8.3.redhat-00004,CVE-2026-49365,vulnerable,every class the fix touches equals upstream,affected
+random_changed,org.apache.camel:camel-sql,3.20.1.redhat-00050,CVE-2024-22369,patched,"deserializationFilter + setObjectInputFilter present, methods equal the 3.21.4 release",resolved_with_pedigree
+random_unchanged,io.undertow:undertow-core,1.3.25.Final-redhat-1,CVE-2023-1973,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.10.5.1-redhat-00001,CVE-2026-91777,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.netty:netty-codec-http2,4.1.48.Final-redhat-00001,CVE-2021-21409,vulnerable,every class the fix touches equals upstream,in_triage
+random_changed,io.undertow:undertow-core,2.2.26.SP1-redhat-00001,CVE-2024-1635,vulnerable,WriteTimeoutStreamSinkConduit equals upstream; the change is the CVE-2023-5379 patch,affected
+random_unchanged,io.undertow:undertow-core,2.0.28.SP2-redhat-00001,CVE-2026-28368,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.9.10.redhat-00005,CVE-2020-14195,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.undertow:undertow-core,2.0.38.SP1-redhat-00001,CVE-2024-7885,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,org.apache.camel:camel-infinispan,4.14.1.redhat-00011,CVE-2026-6857,vulnerable,every class the fix touches equals upstream,affected
+random_changed,org.apache.activemq:activemq-client,5.11.0.redhat-630262,CVE-2018-11775,vulnerable,no verifyHostName anywhere; Red Hat VEX: known_affected,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.21.1.redhat-00013,CVE-2026-19032,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.16.1.redhat-00003,CVE-2026-19032,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.undertow:undertow-core,2.2.19.SP2-redhat-00001,CVE-2022-4492,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,org.apache.cxf:cxf-rt-rs-service-description,3.3.9.redhat-00001,CVE-2024-29736,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,org.jline:jline-builtins,3.29.0.redhat-00002,CVE-2026-77422,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,org.jboss.resteasy:resteasy-multipart-provider,2.3.7.Final-redhat-2,CVE-2023-0482,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,org.wildfly.core:wildfly-elytron-integration,9.0.2.Final-redhat-00001,CVE-2025-23368,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.9.8.redhat-00004,CVE-2019-20330,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.netty:netty-codec-http,4.1.119.Final-redhat-00005,CVE-2025-67735,vulnerable,every class the fix touches equals upstream,affected
+random_changed,io.undertow:undertow-core,2.0.28.SP1-redhat-00002,CVE-2026-28368,vulnerable,strict parser absent; the change is one unrelated AJP option; Red Hat VEX: will not fix,affected
+random_unchanged,org.apache.activemq:artemis-core-client,2.9.0.redhat-00010,CVE-2022-23913,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,org.apache.camel:camel-jackson,2.10.0.redhat-60092,CVE-2016-8749,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.13.4.redhat-00004,CVE-2026-91777,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.netty:netty-handler-ssl-ocsp,4.1.128.Final-redhat-00001,CVE-2026-56820,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,org.hibernate.validator:hibernate-validator,6.0.21.Final-redhat-00001,CVE-2025-35036,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,org.apache.camel:camel-core,2.15.1.redhat-621169,CVE-2020-11971,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,org.keycloak:keycloak-services,26.4.4.redhat-00001,CVE-2026-9802,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,ca.uhn.hapi.fhir:org.hl7.fhir.dstu2,4.2.0.redhat-00002,CVE-2024-51132,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.netty:netty-codec-http,4.1.49.Final-redhat-00001,CVE-2021-21290,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.netty:netty-handler,4.1.19.Final-redhat-1,CVE-2026-75596,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,org.infinispan:infinispan-cachestore-remote,9.4.16.Final-redhat-00003,CVE-2023-5384,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,org.xerial.snappy:snappy-java,1.1.7.2-redhat-00002,CVE-2023-34454,vulnerable,every class the fix touches equals upstream,affected
+random_changed,org.wildfly.security:wildfly-elytron-http-oidc,2.2.4.SP01-redhat-00001,CVE-2024-12369,vulnerable,no nonce validation; Red Hat fixed it in 2.2.9,affected
+random_unchanged,io.netty:netty-codec-http,4.1.16.Final-redhat-1,CVE-2025-67735,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,org.apache.cxf:cxf-rt-management,3.3.4.redhat-00001,CVE-2020-1954,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,io.netty:netty-codec-http,4.1.114.Final-redhat-00001,CVE-2026-56745,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.15.4.redhat-00001,CVE-2026-54514,vulnerable,every class the fix touches equals upstream,in_triage
+random_changed,org.apache.activemq:activemq-client,5.11.0.redhat-630310,CVE-2018-11775,vulnerable,no verifyHostName anywhere; Red Hat VEX: known_affected,affected
+random_unchanged,org.apache.cxf:cxf-rt-transports-jms,3.1.5.redhat-630347,CVE-2025-48913,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,org.apache.camel:camel-mail,4.0.0.redhat-00027,CVE-2026-59230,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.21.2.redhat-00002,CVE-2026-54512,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,com.fasterxml.jackson.core:jackson-databind,2.13.5.redhat-00002,CVE-2026-54514,vulnerable,every class the fix touches equals upstream,in_triage
+random_unchanged,io.netty:netty-codec-http,4.1.93.Final-redhat-00001,CVE-2024-29025,vulnerable,every class the fix touches equals upstream,affected
+random_unchanged,io.netty:netty-common,4.1.107.Final-redhat-00001,CVE-2024-47535,vulnerable,every class the fix touches equals upstream,affected
+redhat_fixed,com.fasterxml.jackson.core:jackson-core,2.12.7.SP1-redhat-00001,CVE-2025-52999,patched,the CVE's own fix is present; Red Hat lists the build as fixed,in_triage
+redhat_fixed,com.fasterxml.jackson.core:jackson-databind,2.12.7.redhat-00003,CVE-2022-42003,patched,the CVE's own fix is present; Red Hat lists the build as fixed,affected
+redhat_fixed,com.fasterxml.jackson.core:jackson-databind,2.12.7.redhat-00003,CVE-2022-42004,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.netty:netty-codec-http2,4.1.121.Final-redhat-00003,CVE-2025-55163,patched,the CVE's own fix is present; Red Hat lists the build as fixed,in_triage
+redhat_fixed,io.quarkus:quarkus-vertx-http,3.20.6.redhat-00004,CVE-2026-50559,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.quarkus:quarkus-vertx-http,3.27.4.redhat-00005,CVE-2026-50559,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.quarkus:quarkus-vertx-http,3.33.2.redhat-00004,CVE-2026-50559,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.undertow:undertow-core,2.2.13.SP2-redhat-00001,CVE-2021-3859,patched,the CVE's own fix is present; Red Hat lists the build as fixed,in_triage
+redhat_fixed,io.undertow:undertow-core,2.2.23.SP2-redhat-00001,CVE-2023-1108,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.undertow:undertow-core,2.2.23.SP2-redhat-00001,CVE-2022-4492,patched,the CVE's own fix is present; Red Hat lists the build as fixed,in_triage
+redhat_fixed,io.undertow:undertow-core,2.2.30.SP1-redhat-00001,CVE-2023-1973,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.undertow:undertow-core,2.2.30.SP1-redhat-00001,CVE-2024-1635,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.undertow:undertow-core,2.2.33.SP1-redhat-00001,CVE-2024-3653,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.undertow:undertow-core,2.2.33.SP1-redhat-00001,CVE-2024-5971,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.undertow:undertow-core,2.2.33.SP2-redhat-00001,CVE-2024-7885,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.undertow:undertow-core,2.3.20.SP4-redhat-00001,CVE-2024-3884,patched,the CVE's own fix is present; Red Hat lists the build as fixed,affected
+redhat_fixed,io.undertow:undertow-core,2.3.20.SP4-redhat-00001,CVE-2025-12543,patched,the CVE's own fix is present; Red Hat lists the build as fixed,affected
+redhat_fixed,io.undertow:undertow-core,2.3.24.SP2-redhat-00001,CVE-2026-28367,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.undertow:undertow-core,2.3.24.SP2-redhat-00001,CVE-2026-28368,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.undertow:undertow-core,2.3.24.SP2-redhat-00001,CVE-2026-28369,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,io.vertx:vertx-grpc-server,4.5.7.redhat-00003,CVE-2024-8391,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,org.apache.camel:camel-google-pubsub,4.14.2.redhat-00021,CVE-2026-40453,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,org.apache.camel:camel-infinispan,4.18.1.redhat-00020,CVE-2026-6857,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,org.apache.httpcomponents.client5:httpclient5,5.5.2.redhat-00002,CVE-2026-64607,patched,the CVE's own fix is present; Red Hat lists the build as fixed,resolved_with_pedigree
+redhat_fixed,org.apache.httpcomponents.core5:httpcore5,5.3.6.redhat-00002,CVE-2026-54399,patched,the CVE's own fix is present; Red Hat lists the build as fixed,in_triage
+redhat_fixed,org.apache.httpcomponents.core5:httpcore5-h2,5.3.6.redhat-00002,CVE-2026-54428,patched,the CVE's own fix is present; Red Hat lists the build as fixed,in_triage
+redhat_fixed,org.glassfish:jakarta.el,3.0.3.redhat-00006,CVE-2021-28170,patched,the CVE's own fix is present; Red Hat lists the build as fixed,in_triage
+redhat_fixed,org.hibernate.validator:hibernate-validator,6.0.23.SP2-redhat-00001,CVE-2025-35036,patched,Red Hat's own switch: expression language off unless enabled (upstream redesigned the API),affected

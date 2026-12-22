@@ -1,0 +1,3871 @@
+{
+ "code_sha256": "b5dad6d9ab342a38ba31e50735a0b920bb3512a21342fbde475a2cb41d3e9ab6",
+ "arm": "old",
+ "rows": [
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3",
+    "3.25.4",
+    "3.25.5"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 14 fixed) \u2014 backport detected",
+   "status": "resolved",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-codec",
+   "cve": "CVE-2026-59901",
+   "ver": "4.1.135.Final",
+   "cands": [
+    "4.1.135.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-codec-http",
+   "cve": "CVE-2026-59903",
+   "ver": "4.2.16.Final",
+   "cands": [
+    "4.2.16.Final",
+    "4.2.17.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "4.2.16.Final"
+   ],
+   "fixed_versions": [
+    "4.2.17.Final"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-codec-http2",
+   "cve": "CVE-2026-50560",
+   "ver": "4.1.124.Final",
+   "cands": [
+    "4.1.124.Final",
+    "4.1.125.Final",
+    "4.1.127.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-codec-http2",
+   "cve": "CVE-2026-47244",
+   "ver": "4.1.124.Final",
+   "cands": [
+    "4.1.124.Final",
+    "4.1.125.Final",
+    "4.1.127.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-codec-http2",
+   "cve": "CVE-2026-56819",
+   "ver": "4.1.124.Final",
+   "cands": [
+    "4.1.124.Final",
+    "4.1.125.Final",
+    "4.1.127.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "4.2.15.Final"
+   ],
+   "fixed_versions": [
+    "4.2.16.Final"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-codec-http2",
+   "cve": "CVE-2026-48043",
+   "ver": "4.1.124.Final",
+   "cands": [
+    "4.1.124.Final",
+    "4.1.125.Final",
+    "4.1.127.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "4.1.134.Final"
+   ],
+   "fixed_versions": [
+    "4.1.135.Final"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-codec-http2",
+   "cve": "CVE-2026-59900",
+   "ver": "4.1.124.Final",
+   "cands": [
+    "4.1.124.Final",
+    "4.1.125.Final",
+    "4.1.127.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-codec-http2",
+   "cve": "CVE-2026-42587",
+   "ver": "4.1.124.Final",
+   "cands": [
+    "4.1.124.Final",
+    "4.1.125.Final",
+    "4.1.127.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-codec-http2",
+   "cve": "CVE-2026-33871",
+   "ver": "4.1.124.Final",
+   "cands": [
+    "4.1.124.Final",
+    "4.1.125.Final",
+    "4.1.127.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alibaba.nacos__nacos-client__3.3.1.jar",
+   "gav": "com.alibaba.nacos:nacos-client:3.3.1",
+   "ga": "io.netty:netty-handler-proxy",
+   "cve": "CVE-2026-42578",
+   "ver": "4.1.132.Final",
+   "cands": [
+    "4.1.132.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.alipay.sofa__sofa-rpc-all__5.14.3.jar",
+   "gav": "com.alipay.sofa:sofa-rpc-all:5.14.3",
+   "ga": "org.iq80.snappy:snappy",
+   "cve": "CVE-2024-36124",
+   "ver": "0.4",
+   "cands": [
+    "0.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.diamondq.common__common-thirdparty.jcasbin__1.4.0.jar",
+   "gav": "com.diamondq.common:common-thirdparty.jcasbin:1.4.0",
+   "ga": "com.github.seancfoley:ipaddress",
+   "cve": "CVE-2023-50570",
+   "ver": "5.2.0",
+   "cands": [
+    "5.2.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "status": "non_method_patch",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.diamondq.common__common-thirdparty.jcasbin__1.4.0.jar",
+   "gav": "com.diamondq.common:common-thirdparty.jcasbin:1.4.0",
+   "ga": "org.apache.commons:commons-io",
+   "cve": "CVE-2021-29425",
+   "ver": "1.3.2",
+   "cands": [
+    "1.3.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.diffplug.spotless__spotless-eclipse-groovy__4.3.0.jar",
+   "gav": "com.diffplug.spotless:spotless-eclipse-groovy:4.3.0",
+   "ga": "com.liferay:com.liferay.portal.security.ldap.impl",
+   "cve": "CVE-2025-62262",
+   "ver": "4.0.53",
+   "cands": [
+    "4.0.53",
+    "4.0.54",
+    "4.0.69"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: LDAPUserImporterImpl",
+   "status": "resolved",
+   "vuln_versions": [
+    "4.0.53"
+   ],
+   "fixed_versions": [
+    "4.0.54"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.diffplug.spotless__spotless-eclipse-groovy__4.3.0.jar",
+   "gav": "com.diffplug.spotless:spotless-eclipse-groovy:4.3.0",
+   "ga": "org.codehaus.groovy:groovy-all",
+   "cve": "CVE-2015-3253",
+   "ver": "2.4.3",
+   "cands": [
+    "2.4.3",
+    "2.4.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.diffplug.spotless__spotless-eclipse-groovy__4.3.0.jar",
+   "gav": "com.diffplug.spotless:spotless-eclipse-groovy:4.3.0",
+   "ga": "org.codehaus.groovy:groovy-all",
+   "cve": "CVE-2020-17521",
+   "ver": "2.4.3",
+   "cands": [
+    "2.4.3",
+    "2.4.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=2, ambig=1)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.4.20"
+   ],
+   "fixed_versions": [
+    "2.4.21"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.diffplug.spotless__spotless-eclipse-groovy__4.3.0.jar",
+   "gav": "com.diffplug.spotless:spotless-eclipse-groovy:4.3.0",
+   "ga": "org.codehaus.groovy:groovy-all",
+   "cve": "CVE-2016-6814",
+   "ver": "2.4.3",
+   "cands": [
+    "2.4.3",
+    "2.4.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.sun.jersey__jersey-bundle__1.19.4.jar",
+   "gav": "com.sun.jersey:jersey-bundle:1.19.4",
+   "ga": "org.apache.juddi:juddi-client",
+   "cve": "CVE-2018-1307",
+   "ver": "3.3.10",
+   "cands": [
+    "3.3.10",
+    "3.3.4",
+    "3.3.5"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/groovy__groovy-all__1.0-jsr-04.jar",
+   "gav": "groovy:groovy-all:1.0-jsr-04",
+   "ga": "com.liferay:com.liferay.portal.security.ldap.impl",
+   "cve": "CVE-2025-62262",
+   "ver": "4.0.53",
+   "cands": [
+    "4.0.53",
+    "4.0.54",
+    "4.0.69"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: LDAPUserImporterImpl",
+   "status": "cached",
+   "vuln_versions": [
+    "4.0.53"
+   ],
+   "fixed_versions": [
+    "4.0.54"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus.jmx__jmx_prometheus_javaagent__1.0.1.jar",
+   "gav": "io.prometheus.jmx:jmx_prometheus_javaagent:1.0.1",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus.jmx__jmx_prometheus_javaagent__1.0.1.jar",
+   "gav": "io.prometheus.jmx:jmx_prometheus_javaagent:1.0.1",
+   "ga": "com.google.protobuf:protobuf-javalite",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.4",
+   "cands": [
+    "3.25.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus__prometheus-metrics-shaded-protobuf__1.3.1.jar",
+   "gav": "io.prometheus:prometheus-metrics-shaded-protobuf:1.3.1",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus__prometheus-metrics-shaded-protobuf__1.3.1.jar",
+   "gav": "io.prometheus:prometheus-metrics-shaded-protobuf:1.3.1",
+   "ga": "com.google.protobuf:protobuf-javalite",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.4",
+   "cands": [
+    "3.25.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.activemq__activemq-client__6.4.0.jar",
+   "gav": "org.apache.activemq:activemq-client:6.4.0",
+   "ga": "org.apache.activemq:activemq-core",
+   "cve": "CVE-2013-1880",
+   "ver": "5.7.0",
+   "cands": [
+    "5.7.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "5.7.0"
+   ],
+   "fixed_versions": [
+    "5.9.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.activemq__activemq-client__6.4.0.jar",
+   "gav": "org.apache.activemq:activemq-client:6.4.0",
+   "ga": "org.apache.activemq:activemq-core",
+   "cve": "CVE-2012-6092",
+   "ver": "5.7.0",
+   "cands": [
+    "5.7.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "5.7.0"
+   ],
+   "fixed_versions": [
+    "5.8.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.curator__curator-client__5.9.0.jar",
+   "gav": "org.apache.curator:curator-client:5.9.0",
+   "ga": "com.google.guava:guava",
+   "cve": "CVE-2026-102554",
+   "ver": "33.7.1-jre",
+   "cands": [
+    "33.7.1-jre"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "33.7.1-jre"
+   ],
+   "fixed_versions": [
+    "33.7.2"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.curator__curator-client__5.9.0.jar",
+   "gav": "org.apache.curator:curator-client:5.9.0",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.curator__curator-client__5.9.0.jar",
+   "gav": "org.apache.curator:curator-client:5.9.0",
+   "ga": "org.apache.spark:spark-network-common_2.12",
+   "cve": "CVE-2025-55039",
+   "ver": "3.4.3",
+   "cands": [
+    "3.4.3",
+    "3.4.4",
+    "3.5.10"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: AuthEngine, ByteBufferWriteableChannel, CtrTransportCipher, CtrTransportCipher$DecryptionHandler, CtrTransportCipher$EncryptedMessage, CtrTransportCipher$EncryptionHandler, GcmTransportCipher, GcmTransportCipher$DecryptionHandler, GcmTransportCipher$EncryptionHandler, GcmTransportCipher$GcmEncryptedMessage, TransportCipher, TransportCipher$DecryptionHandler, TransportCipher$EncryptedMessage, TransportCipher$EncryptionHandler, TransportCipherUtil",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: AuthEngine, ByteBufferWriteableChannel, CtrTransportCipher, CtrTransportCipher$DecryptionHandler, CtrTransportCipher$EncryptedMessage, CtrTransportCipher$EncryptionHandler, GcmTransportCipher, GcmTransportCipher$DecryptionHandler, GcmTransportCipher$EncryptionHandler, GcmTransportCipher$GcmEncryptedMessage, TransportCipher, TransportCipher$DecryptionHandler, TransportCipher$EncryptedMessage, TransportCipher$EncryptionHandler, TransportCipherUtil",
+   "status": "resolved",
+   "vuln_versions": [
+    "3.4.3"
+   ],
+   "fixed_versions": [
+    "3.4.4"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.activemq__activemq-all__6.4.0.jar",
+   "gav": "org.apache.activemq:activemq-all:6.4.0",
+   "ga": "org.apache.activemq:activemq-core",
+   "cve": "CVE-2013-1880",
+   "ver": "5.7.0",
+   "cands": [
+    "5.7.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "5.7.0"
+   ],
+   "fixed_versions": [
+    "5.9.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.activemq__activemq-all__6.4.0.jar",
+   "gav": "org.apache.activemq:activemq-all:6.4.0",
+   "ga": "org.apache.activemq:activemq-core",
+   "cve": "CVE-2012-6092",
+   "ver": "5.7.0",
+   "cands": [
+    "5.7.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "5.7.0"
+   ],
+   "fixed_versions": [
+    "5.8.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.felix__org.apache.felix.bundlerepository__2.0.10.jar",
+   "gav": "org.apache.felix:org.apache.felix.bundlerepository:2.0.10",
+   "ga": "org.apache.sling:org.apache.sling.jcr.contentloader",
+   "cve": "CVE-2012-3353",
+   "ver": "2.1.4",
+   "cands": [
+    "2.1.4",
+    "2.1.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "io.netty:netty",
+   "cve": "CVE-2021-21290",
+   "ver": "3.10.6.Final",
+   "cands": [
+    "3.10.6.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "io.netty:netty",
+   "cve": "CVE-2021-37137",
+   "ver": "3.10.6.Final",
+   "cands": [
+    "3.10.6.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "io.netty:netty",
+   "cve": "CVE-2019-20444",
+   "ver": "3.10.6.Final",
+   "cands": [
+    "3.10.6.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "io.netty:netty",
+   "cve": "CVE-2021-21409",
+   "ver": "3.10.6.Final",
+   "cands": [
+    "3.10.6.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "io.netty:netty",
+   "cve": "CVE-2021-37136",
+   "ver": "3.10.6.Final",
+   "cands": [
+    "3.10.6.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "io.netty:netty",
+   "cve": "CVE-2019-20445",
+   "ver": "3.10.6.Final",
+   "cands": [
+    "3.10.6.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "io.netty:netty",
+   "cve": "CVE-2019-16869",
+   "ver": "3.10.6.Final",
+   "cands": [
+    "3.10.6.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "io.netty:netty",
+   "cve": "CVE-2021-21295",
+   "ver": "3.10.6.Final",
+   "cands": [
+    "3.10.6.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "io.netty:netty",
+   "cve": "CVE-2021-43797",
+   "ver": "3.10.6.Final",
+   "cands": [
+    "3.10.6.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "org.jboss.netty:netty",
+   "cve": "CVE-2021-21290",
+   "ver": "3.2.10.Final",
+   "cands": [
+    "3.2.10.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "org.jboss.netty:netty",
+   "cve": "CVE-2021-37137",
+   "ver": "3.2.10.Final",
+   "cands": [
+    "3.2.10.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime_2.11__1.13.6.jar",
+   "gav": "org.apache.flink:flink-runtime_2.11:1.13.6",
+   "ga": "org.jboss.netty:netty",
+   "cve": "CVE-2019-20444",
+   "ver": "3.2.10.Final",
+   "cands": [
+    "3.2.10.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-jackson__2.22.2-22.0.jar",
+   "gav": "org.apache.flink:flink-shaded-jackson:2.22.2-22.0",
+   "ga": "com.fasterxml.jackson.core:jackson-core",
+   "cve": "CVE-2026-89425",
+   "ver": "2.21.6",
+   "cands": [
+    "2.21.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (5 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (5 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.21.6"
+   ],
+   "fixed_versions": [
+    "2.21.7"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-jackson__2.22.2-22.0.jar",
+   "gav": "org.apache.flink:flink-shaded-jackson:2.22.2-22.0",
+   "ga": "com.fasterxml.jackson.core:jackson-core",
+   "cve": "CVE-2026-89407",
+   "ver": "2.21.6",
+   "cands": [
+    "2.21.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.18.10"
+   ],
+   "fixed_versions": [
+    "2.18.11"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-jackson__2.22.2-22.0.jar",
+   "gav": "org.apache.flink:flink-shaded-jackson:2.22.2-22.0",
+   "ga": "com.fasterxml.jackson.core:jackson-databind",
+   "cve": "CVE-2026-91777",
+   "ver": "2.21.6",
+   "cands": [
+    "2.21.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (10 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (10 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.21.6"
+   ],
+   "fixed_versions": [
+    "2.21.7"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-jackson__2.22.2-22.0.jar",
+   "gav": "org.apache.flink:flink-shaded-jackson:2.22.2-22.0",
+   "ga": "com.fasterxml.jackson.core:jackson-databind",
+   "cve": "CVE-2026-91776",
+   "ver": "2.21.6",
+   "cands": [
+    "2.21.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.18.10"
+   ],
+   "fixed_versions": [
+    "2.18.11"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-netty__4.2.21.Final-21.1.jar",
+   "gav": "org.apache.flink:flink-shaded-netty:4.2.21.Final-21.1",
+   "ga": "io.netty:netty-all",
+   "cve": "CVE-2019-16869",
+   "ver": "4.0.19.Final",
+   "cands": [
+    "4.0.19.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "ambiguous/modified method bytecode (ev=0, ef=16, tv=0, tf=9, hv=0, present=41, ambig=2)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=16, tv=0, tf=9, hv=0, present=41, ambig=2)",
+   "status": "resolved",
+   "vuln_versions": [
+    "4.1.41.Final"
+   ],
+   "fixed_versions": [
+    "4.1.42.Final"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-guava__33.7.2-jre-21.1.jar",
+   "gav": "org.apache.flink:flink-shaded-guava:33.7.2-jre-21.1",
+   "ga": "com.google.guava:guava",
+   "cve": "CVE-2026-102554",
+   "ver": "33.7.1-jre",
+   "cands": [
+    "33.7.1-jre"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "33.7.1-jre"
+   ],
+   "fixed_versions": [
+    "33.7.2"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-guava__33.7.2-jre-21.1.jar",
+   "gav": "org.apache.flink:flink-shaded-guava:33.7.2-jre-21.1",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hadoop.thirdparty__hadoop-shaded-protobuf_3_21__1.2.0.jar",
+   "gav": "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_21:1.2.0",
+   "ga": "com.google.protobuf:protobuf-javalite",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.4",
+   "cands": [
+    "3.25.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (6 vulnerable, 0 fixed)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (6 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hadoop.thirdparty__hadoop-shaded-guava__1.6.0.jar",
+   "gav": "org.apache.hadoop.thirdparty:hadoop-shaded-guava:1.6.0",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hadoop.thirdparty__hadoop-shaded-protobuf_3_7__1.1.1.jar",
+   "gav": "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7:1.1.1",
+   "ga": "com.google.protobuf:protobuf-javalite",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.4",
+   "cands": [
+    "3.25.4",
+    "3.25.5"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=0, ambig=0)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=0, ambig=0)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-zookeeper-3__3.8.8-21.1.jar",
+   "gav": "org.apache.flink:flink-shaded-zookeeper-3:3.8.8-21.1",
+   "ga": "com.google.guava:guava",
+   "cve": "CVE-2026-102554",
+   "ver": "33.7.1-jre",
+   "cands": [
+    "33.7.1-jre"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "33.7.1-jre"
+   ],
+   "fixed_versions": [
+    "33.7.2"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-zookeeper-3__3.8.8-21.1.jar",
+   "gav": "org.apache.flink:flink-shaded-zookeeper-3:3.8.8-21.1",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-shaded-zookeeper-3__3.8.8-21.1.jar",
+   "gav": "org.apache.flink:flink-shaded-zookeeper-3:3.8.8-21.1",
+   "ga": "org.apache.spark:spark-network-common_2.12",
+   "cve": "CVE-2025-55039",
+   "ver": "3.4.3",
+   "cands": [
+    "3.4.3",
+    "3.4.4",
+    "3.5.10"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: AuthEngine, ByteBufferWriteableChannel, CtrTransportCipher, CtrTransportCipher$DecryptionHandler, CtrTransportCipher$EncryptedMessage, CtrTransportCipher$EncryptionHandler, GcmTransportCipher, GcmTransportCipher$DecryptionHandler, GcmTransportCipher$EncryptionHandler, GcmTransportCipher$GcmEncryptedMessage, TransportCipher, TransportCipher$DecryptionHandler, TransportCipher$EncryptedMessage, TransportCipher$EncryptionHandler, TransportCipherUtil",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: AuthEngine, ByteBufferWriteableChannel, CtrTransportCipher, CtrTransportCipher$DecryptionHandler, CtrTransportCipher$EncryptedMessage, CtrTransportCipher$EncryptionHandler, GcmTransportCipher, GcmTransportCipher$DecryptionHandler, GcmTransportCipher$EncryptionHandler, GcmTransportCipher$GcmEncryptedMessage, TransportCipher, TransportCipher$DecryptionHandler, TransportCipher$EncryptedMessage, TransportCipher$EncryptionHandler, TransportCipherUtil",
+   "status": "cached",
+   "vuln_versions": [
+    "3.4.3"
+   ],
+   "fixed_versions": [
+    "3.4.4"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.flink__flink-runtime__2.3.1.jar",
+   "gav": "org.apache.flink:flink-runtime:2.3.1",
+   "ga": "io.airlift:aircompressor",
+   "cve": "CVE-2025-67721",
+   "ver": "2.0.2",
+   "cands": [
+    "2.0.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.0.2"
+   ],
+   "fixed_versions": [
+    "2.0.3"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hbase.thirdparty__hbase-shaded-miscellaneous__4.1.15.jar",
+   "gav": "org.apache.hbase.thirdparty:hbase-shaded-miscellaneous:4.1.15",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hadoop__hadoop-client-runtime__3.5.0.jar",
+   "gav": "org.apache.hadoop:hadoop-client-runtime:3.5.0",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hadoop__hadoop-client-runtime__3.5.0.jar",
+   "gav": "org.apache.hadoop:hadoop-client-runtime:3.5.0",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3",
+    "3.25.4",
+    "3.25.5"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 14 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hadoop__hadoop-client-runtime__3.5.0.jar",
+   "gav": "org.apache.hadoop:hadoop-client-runtime:3.5.0",
+   "ga": "com.googlecode.guava-osgi:guava-osgi",
+   "cve": "CVE-2018-10237",
+   "ver": "11.0.1",
+   "cands": [
+    "11.0.1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hadoop__hadoop-client-runtime__3.5.0.jar",
+   "gav": "org.apache.hadoop:hadoop-client-runtime:3.5.0",
+   "ga": "commons-configuration:commons-configuration",
+   "cve": "CVE-2025-46392",
+   "ver": "1.10",
+   "cands": [
+    "1.10"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hadoop__hadoop-client-runtime__3.5.0.jar",
+   "gav": "org.apache.hadoop:hadoop-client-runtime:3.5.0",
+   "ga": "org.apache.spark:spark-network-common_2.12",
+   "cve": "CVE-2025-55039",
+   "ver": "3.4.3",
+   "cands": [
+    "3.4.3",
+    "3.4.4",
+    "3.5.10"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: AuthEngine, ByteBufferWriteableChannel, CtrTransportCipher, CtrTransportCipher$DecryptionHandler, CtrTransportCipher$EncryptedMessage, CtrTransportCipher$EncryptionHandler, GcmTransportCipher, GcmTransportCipher$DecryptionHandler, GcmTransportCipher$EncryptionHandler, GcmTransportCipher$GcmEncryptedMessage, TransportCipher, TransportCipher$DecryptionHandler, TransportCipher$EncryptedMessage, TransportCipher$EncryptionHandler, TransportCipherUtil",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: AuthEngine, ByteBufferWriteableChannel, CtrTransportCipher, CtrTransportCipher$DecryptionHandler, CtrTransportCipher$EncryptedMessage, CtrTransportCipher$EncryptionHandler, GcmTransportCipher, GcmTransportCipher$DecryptionHandler, GcmTransportCipher$EncryptionHandler, GcmTransportCipher$GcmEncryptedMessage, TransportCipher, TransportCipher$DecryptionHandler, TransportCipher$EncryptedMessage, TransportCipher$EncryptionHandler, TransportCipherUtil",
+   "status": "cached",
+   "vuln_versions": [
+    "3.4.3"
+   ],
+   "fixed_versions": [
+    "3.4.4"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hbase__hbase-shaded-client-byo-hadoop__3.0.0.jar",
+   "gav": "org.apache.hbase:hbase-shaded-client-byo-hadoop:3.0.0",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hbase__hbase-shaded-client-byo-hadoop__3.0.0.jar",
+   "gav": "org.apache.hbase:hbase-shaded-client-byo-hadoop:3.0.0",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3",
+    "3.25.4",
+    "3.25.5",
+    "3.25.6",
+    "3.25.8"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=9, tv=0, tf=3, hv=0, present=14, ambig=1)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hbase__hbase-shaded-client-byo-hadoop__3.0.0.jar",
+   "gav": "org.apache.hbase:hbase-shaded-client-byo-hadoop:3.0.0",
+   "ga": "io.netty:netty-codec-compression",
+   "cve": "CVE-2026-59901",
+   "ver": "4.2.15.Final",
+   "cands": [
+    "4.2.15.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.hbase__hbase-shaded-client-byo-hadoop__3.0.0.jar",
+   "gav": "org.apache.hbase:hbase-shaded-client-byo-hadoop:3.0.0",
+   "ga": "net.sourceforge.collections:collections-generic",
+   "cve": "CVE-2015-7501",
+   "ver": "4.01",
+   "cands": [
+    "4.01"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.kudu__kudu-client__1.18.3.jar",
+   "gav": "org.apache.kudu:kudu-client:1.18.3",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3",
+    "3.25.4",
+    "3.25.5"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 14 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.kudu__kudu-client__1.18.3.jar",
+   "gav": "org.apache.kudu:kudu-client:1.18.3",
+   "ga": "io.micrometer:micrometer-core",
+   "cve": "CVE-2026-40984",
+   "ver": "1.16.5",
+   "cands": [
+    "1.16.5",
+    "1.16.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: DefaultJerseyObservationConvention, DefaultJettyCoreRequestTagsProvider, HttpJakartaServletRequestTags, HttpMethods, HttpRequestTags, JerseyKeyValues, JerseyTags",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: DefaultJerseyObservationConvention, DefaultJettyCoreRequestTagsProvider, HttpJakartaServletRequestTags, HttpMethods, HttpRequestTags, JerseyKeyValues, JerseyTags",
+   "status": "resolved",
+   "vuln_versions": [
+    "1.16.5"
+   ],
+   "fixed_versions": [
+    "1.16.6"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.kudu__kudu-client__1.18.3.jar",
+   "gav": "org.apache.kudu:kudu-client:1.18.3",
+   "ga": "io.micrometer:micrometer-core",
+   "cve": "CVE-2026-40983",
+   "ver": "1.16.5",
+   "cands": [
+    "1.16.5",
+    "1.16.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.kafka__kafka-clients__4.4.0.jar",
+   "gav": "org.apache.kafka:kafka-clients:4.4.0",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3",
+    "3.25.4",
+    "3.25.5"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "resolved_with_pedigree",
+   "detail": "exact normalized method match (0 vulnerable, 14 fixed) \u2014 backport detected",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "com.sun.el:el-ri",
+   "cve": "CVE-2021-28170",
+   "ver": "1.0",
+   "cands": [
+    "1.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "status": "non_method_patch",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "commons-collections:commons-collections",
+   "cve": "CVE-2015-6420",
+   "ver": "3.1",
+   "cands": [
+    "3.1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "commons-collections:commons-collections",
+   "cve": "CVE-2015-7501",
+   "ver": "3.1",
+   "cands": [
+    "3.1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "commons-httpclient:commons-httpclient",
+   "cve": "CVE-2012-5783",
+   "ver": "3.1",
+   "cands": [
+    "3.1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "log4j:log4j",
+   "cve": "CVE-2019-17571",
+   "ver": "1.2.17",
+   "cands": [
+    "1.2.17"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "log4j:log4j",
+   "cve": "CVE-2022-23305",
+   "ver": "1.2.17",
+   "cands": [
+    "1.2.17"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "log4j:log4j",
+   "cve": "CVE-2022-23307",
+   "ver": "1.2.17",
+   "cands": [
+    "1.2.17"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "log4j:log4j",
+   "cve": "CVE-2021-4104",
+   "ver": "1.2.17",
+   "cands": [
+    "1.2.17"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "log4j:log4j",
+   "cve": "CVE-2023-26464",
+   "ver": "1.2.17",
+   "cands": [
+    "1.2.17"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "log4j:log4j",
+   "cve": "CVE-2022-23302",
+   "ver": "1.2.17",
+   "cands": [
+    "1.2.17"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "org.apache.commons:commons-io",
+   "cve": "CVE-2021-29425",
+   "ver": "1.3.2",
+   "cands": [
+    "1.3.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.jackrabbit__jackrabbit-standalone__1.6.5.jar",
+   "gav": "org.apache.jackrabbit:jackrabbit-standalone:1.6.5",
+   "ga": "org.apache.derby:derby",
+   "cve": "CVE-2018-1313",
+   "ver": "10.11.1.1",
+   "cands": [
+    "10.11.1.1"
+   ],
+   "obf": false,
+   "same_recovery": false,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.servicemix.bundles__org.apache.servicemix.bundles.collections-generic__4.01_1.jar",
+   "gav": "org.apache.servicemix.bundles:org.apache.servicemix.bundles.collections-generic:4.01_1",
+   "ga": "net.sourceforge.collections:collections-generic",
+   "cve": "CVE-2015-7501",
+   "ver": "4.01",
+   "cands": [
+    "4.01"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.servicemix.bundles__org.apache.servicemix.bundles.commons-collections__3.2.1_3.jar",
+   "gav": "org.apache.servicemix.bundles:org.apache.servicemix.bundles.commons-collections:3.2.1_3",
+   "ga": "commons-collections:commons-collections",
+   "cve": "CVE-2015-6420",
+   "ver": "3.2.1",
+   "cands": [
+    "3.2.1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.servicemix.bundles__org.apache.servicemix.bundles.commons-collections__3.2.1_3.jar",
+   "gav": "org.apache.servicemix.bundles:org.apache.servicemix.bundles.commons-collections:3.2.1_3",
+   "ga": "commons-collections:commons-collections",
+   "cve": "CVE-2015-7501",
+   "ver": "3.2.1",
+   "cands": [
+    "3.2.1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.servicemix.bundles__org.apache.servicemix.bundles.commons-collections__3.2.1_3.jar",
+   "gav": "org.apache.servicemix.bundles:org.apache.servicemix.bundles.commons-collections:3.2.1_3",
+   "ga": "net.sourceforge.collections:collections-generic",
+   "cve": "CVE-2015-7501",
+   "ver": "4.01",
+   "cands": [
+    "4.01"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.ratis__ratis-thirdparty-misc__1.1.1.jar",
+   "gav": "org.apache.ratis:ratis-thirdparty-misc:1.1.1",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.ratis__ratis-thirdparty-misc__1.1.1.jar",
+   "gav": "org.apache.ratis:ratis-thirdparty-misc:1.1.1",
+   "ga": "io.netty:netty-all",
+   "cve": "CVE-2019-16869",
+   "ver": "4.0.19.Final",
+   "cands": [
+    "4.0.19.Final"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "semantic graph triplet match (1 vulnerable, 6 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "semantic graph triplet match (1 vulnerable, 6 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "4.1.41.Final"
+   ],
+   "fixed_versions": [
+    "4.1.42.Final"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.pulsar__pulsar-client-admin__5.0.1.jar",
+   "gav": "org.apache.pulsar:pulsar-client-admin:5.0.1",
+   "ga": "com.google.guava:guava",
+   "cve": "CVE-2026-102554",
+   "ver": "33.7.1-jre",
+   "cands": [
+    "33.7.1-jre"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "33.7.1-jre"
+   ],
+   "fixed_versions": [
+    "33.7.2"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.pulsar__pulsar-client-admin__5.0.1.jar",
+   "gav": "org.apache.pulsar:pulsar-client-admin:5.0.1",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.pulsar__pulsar-client-admin__5.0.1.jar",
+   "gav": "org.apache.pulsar:pulsar-client-admin:5.0.1",
+   "ga": "io.prometheus.jmx:jmx_prometheus_httpserver_java6",
+   "cve": "CVE-2022-38749",
+   "ver": "0.17.2",
+   "cands": [
+    "0.17.2",
+    "0.18.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.pulsar__pulsar-client-admin__5.0.1.jar",
+   "gav": "org.apache.pulsar:pulsar-client-admin:5.0.1",
+   "ga": "org.apache.pulsar:pulsar-websocket",
+   "cve": "CVE-2023-37544",
+   "ver": "2.10.4",
+   "cands": [
+    "2.10.4",
+    "2.10.5"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: ProxyServiceStarter, PulsarService, WebSocketServiceStarter",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: ProxyServiceStarter, PulsarService, WebSocketServiceStarter",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.10.4"
+   ],
+   "fixed_versions": [
+    "2.10.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.pulsar__pulsar-client__5.0.1.jar",
+   "gav": "org.apache.pulsar:pulsar-client:5.0.1",
+   "ga": "com.google.guava:guava",
+   "cve": "CVE-2026-102554",
+   "ver": "33.7.1-jre",
+   "cands": [
+    "33.7.1-jre"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "33.7.1-jre"
+   ],
+   "fixed_versions": [
+    "33.7.2"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.pulsar__pulsar-client__5.0.1.jar",
+   "gav": "org.apache.pulsar:pulsar-client:5.0.1",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.pulsar__pulsar-client__5.0.1.jar",
+   "gav": "org.apache.pulsar:pulsar-client:5.0.1",
+   "ga": "io.prometheus.jmx:jmx_prometheus_httpserver_java6",
+   "cve": "CVE-2022-38749",
+   "ver": "0.17.2",
+   "cands": [
+    "0.17.2",
+    "0.18.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.pulsar__pulsar-client__5.0.1.jar",
+   "gav": "org.apache.pulsar:pulsar-client:5.0.1",
+   "ga": "org.apache.pulsar:pulsar-websocket",
+   "cve": "CVE-2023-37544",
+   "ver": "2.10.4",
+   "cands": [
+    "2.10.4",
+    "2.10.5"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: ProxyServiceStarter, PulsarService, WebSocketServiceStarter",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: ProxyServiceStarter, PulsarService, WebSocketServiceStarter",
+   "status": "cached",
+   "vuln_versions": [
+    "2.10.4"
+   ],
+   "fixed_versions": [
+    "2.10.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.shiro__shiro-all__1.13.0.jar",
+   "gav": "org.apache.shiro:shiro-all:1.13.0",
+   "ga": "org.apache.shiro:shiro-core",
+   "cve": "CVE-2026-43827",
+   "ver": "3.0.0-alpha-1",
+   "cands": [
+    "3.0.0-alpha-1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.shiro__shiro-all__1.13.0.jar",
+   "gav": "org.apache.shiro:shiro-all:1.13.0",
+   "ga": "org.apache.shiro:shiro-core",
+   "cve": "CVE-2026-56130",
+   "ver": "3.0.0-alpha-1",
+   "cands": [
+    "3.0.0-alpha-1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "3.0.0-alpha-1"
+   ],
+   "fixed_versions": [
+    "3.0.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.shiro__shiro-all__1.13.0.jar",
+   "gav": "org.apache.shiro:shiro-all:1.13.0",
+   "ga": "org.apache.shiro:shiro-core",
+   "cve": "CVE-2026-49268",
+   "ver": "3.0.0-alpha-1",
+   "cands": [
+    "3.0.0-alpha-1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.shiro__shiro-all__1.13.0.jar",
+   "gav": "org.apache.shiro:shiro-all:1.13.0",
+   "ga": "org.apache.shiro:shiro-guice",
+   "cve": "CVE-2026-56091",
+   "ver": "3.0.0",
+   "cands": [
+    "3.0.0",
+    "3.0.0-alpha-1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "semantic graph triplet match (1 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "semantic graph triplet match (1 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.0.0-alpha-1"
+   ],
+   "fixed_versions": [
+    "3.0.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.shiro__shiro-all__1.13.0.jar",
+   "gav": "org.apache.shiro:shiro-all:1.13.0",
+   "ga": "org.apache.shiro:shiro-spring",
+   "cve": "CVE-2026-23903",
+   "ver": "2.0.6",
+   "cands": [
+    "2.0.6",
+    "2.1.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.0.6"
+   ],
+   "fixed_versions": [
+    "2.1.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.shiro__shiro-all__1.13.0.jar",
+   "gav": "org.apache.shiro:shiro-all:1.13.0",
+   "ga": "org.apache.shiro:shiro-web",
+   "cve": "CVE-2026-43828",
+   "ver": "3.0.0",
+   "cands": [
+    "3.0.0",
+    "3.0.0-alpha-1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.shiro__shiro-all__1.13.0.jar",
+   "gav": "org.apache.shiro:shiro-all:1.13.0",
+   "ga": "org.apache.shiro:shiro-web",
+   "cve": "CVE-2026-56130",
+   "ver": "3.0.0",
+   "cands": [
+    "3.0.0",
+    "3.0.0-alpha-1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=0, ambig=0)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=0, ambig=0)",
+   "status": "resolved",
+   "vuln_versions": [
+    "3.0.0-alpha-1"
+   ],
+   "fixed_versions": [
+    "3.0.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.syncope.client.idrepo__syncope-client-idrepo-console__4.1.4.jar",
+   "gav": "org.apache.syncope.client.idrepo:syncope-client-idrepo-console:4.1.4",
+   "ga": "org.apache.syncope.client:syncope-client-console",
+   "cve": "CVE-2024-45031",
+   "ver": "2.1.14",
+   "cands": [
+    "2.1.14"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.codelibs.fesen.client__fesen-httpclient__3.10.0.jar",
+   "gav": "org.codelibs.fesen.client:fesen-httpclient:3.10.0",
+   "ga": "org.opensearch:opensearch-common",
+   "cve": "CVE-2025-9624",
+   "ver": "3.10.1",
+   "cands": [
+    "3.10.1",
+    "3.2.0",
+    "3.3.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "3.2.0"
+   ],
+   "fixed_versions": [
+    "3.3.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.mariadb.jdbc__mariadb-java-client__4.0.0.jar",
+   "gav": "org.mariadb.jdbc:mariadb-java-client:4.0.0",
+   "ga": "net.i2p.crypto:eddsa",
+   "cve": "CVE-2020-36843",
+   "ver": "0.2.0",
+   "cands": [
+    "0.2.0",
+    "0.3.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_version_pair: could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven)",
+   "status": "no_version_pair",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.mlflow__mlflow-client__3.11.1.jar",
+   "gav": "org.mlflow:mlflow-client:3.11.1",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.mlflow__mlflow-client__3.11.1.jar",
+   "gav": "org.mlflow:mlflow-client:3.11.1",
+   "ga": "com.google.protobuf:protobuf-javalite",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.4",
+   "cands": [
+    "3.25.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (6 vulnerable, 0 fixed)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (6 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.mlflow__mlflow-client__3.11.1.jar",
+   "gav": "org.mlflow:mlflow-client:3.11.1",
+   "ga": "org.apache.commons:commons-io",
+   "cve": "CVE-2021-29425",
+   "ver": "1.3.2",
+   "cands": [
+    "1.3.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.mlflow__mlflow-client__3.11.1.jar",
+   "gav": "org.mlflow:mlflow-client:3.11.1",
+   "ga": "org.apache.spark:spark-network-common_2.12",
+   "cve": "CVE-2025-55039",
+   "ver": "3.4.3",
+   "cands": [
+    "3.4.3",
+    "3.4.4",
+    "3.5.10"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: AuthEngine, ByteBufferWriteableChannel, CtrTransportCipher, CtrTransportCipher$DecryptionHandler, CtrTransportCipher$EncryptedMessage, CtrTransportCipher$EncryptionHandler, GcmTransportCipher, GcmTransportCipher$DecryptionHandler, GcmTransportCipher$EncryptionHandler, GcmTransportCipher$GcmEncryptedMessage, TransportCipher, TransportCipher$DecryptionHandler, TransportCipher$EncryptedMessage, TransportCipher$EncryptionHandler, TransportCipherUtil",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: AuthEngine, ByteBufferWriteableChannel, CtrTransportCipher, CtrTransportCipher$DecryptionHandler, CtrTransportCipher$EncryptedMessage, CtrTransportCipher$EncryptionHandler, GcmTransportCipher, GcmTransportCipher$DecryptionHandler, GcmTransportCipher$EncryptionHandler, GcmTransportCipher$GcmEncryptedMessage, TransportCipher, TransportCipher$DecryptionHandler, TransportCipher$EncryptedMessage, TransportCipher$EncryptionHandler, TransportCipherUtil",
+   "status": "cached",
+   "vuln_versions": [
+    "3.4.3"
+   ],
+   "fixed_versions": [
+    "3.4.4"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.tachyonproject__tachyon-client__0.8.2.jar",
+   "gav": "org.tachyonproject:tachyon-client:0.8.2",
+   "ga": "org.apache.thrift:libthrift",
+   "cve": "CVE-2026-43871",
+   "ver": "0.23.0",
+   "cands": [
+    "0.23.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wso2.orbit.org.apache.httpcomponents__httpclient__4.5.13.wso2v1.jar",
+   "gav": "org.wso2.orbit.org.apache.httpcomponents:httpclient:4.5.13.wso2v1",
+   "ga": "org.apache.httpcomponents:httpclient",
+   "cve": "CVE-2012-6153",
+   "ver": "4.1.1",
+   "cands": [
+    "4.1.1",
+    "4.5.14"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=2, ambig=1)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=2, ambig=1)",
+   "status": "resolved",
+   "vuln_versions": [
+    "4.2.2"
+   ],
+   "fixed_versions": [
+    "4.2.3"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wso2.orbit.org.apache.httpcomponents__httpclient__4.5.13.wso2v1.jar",
+   "gav": "org.wso2.orbit.org.apache.httpcomponents:httpclient:4.5.13.wso2v1",
+   "ga": "org.apache.httpcomponents:httpclient",
+   "cve": "CVE-2020-13956",
+   "ver": "4.1.1",
+   "cands": [
+    "4.1.1",
+    "4.5.14"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wso2.orbit.org.apache.httpcomponents__httpclient__4.5.13.wso2v1.jar",
+   "gav": "org.wso2.orbit.org.apache.httpcomponents:httpclient:4.5.13.wso2v1",
+   "ga": "org.apache.httpcomponents:httpclient",
+   "cve": "CVE-2014-3577",
+   "ver": "4.1.1",
+   "cands": [
+    "4.1.1",
+    "4.5.14"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=1, ambig=1)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=0, tv=0, tf=0, hv=0, present=1, ambig=1)",
+   "status": "resolved",
+   "vuln_versions": [
+    "4.3.4"
+   ],
+   "fixed_versions": [
+    "4.3.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wso2.orbit.org.apache.httpcomponents__httpclient__4.5.13.wso2v1.jar",
+   "gav": "org.wso2.orbit.org.apache.httpcomponents:httpclient:4.5.13.wso2v1",
+   "ga": "org.apache.httpcomponents:httpclient",
+   "cve": "CVE-2015-5262",
+   "ver": "4.1.1",
+   "cands": [
+    "4.1.1",
+    "4.5.14"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "com.fasterxml.jackson.core:jackson-core",
+   "cve": "CVE-2026-89425",
+   "ver": "2.21.6",
+   "cands": [
+    "2.21.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (4 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (5 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "2.21.6"
+   ],
+   "fixed_versions": [
+    "2.21.7"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "com.fasterxml.jackson.core:jackson-core",
+   "cve": "CVE-2026-89407",
+   "ver": "2.21.6",
+   "cands": [
+    "2.21.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (2 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "2.18.10"
+   ],
+   "fixed_versions": [
+    "2.18.11"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "com.fasterxml.jackson.core:jackson-databind",
+   "cve": "CVE-2026-91777",
+   "ver": "2.21.6",
+   "cands": [
+    "2.21.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (10 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (10 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "2.21.6"
+   ],
+   "fixed_versions": [
+    "2.21.7"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "com.fasterxml.jackson.core:jackson-databind",
+   "cve": "CVE-2026-91776",
+   "ver": "2.21.6",
+   "cands": [
+    "2.21.6"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "2.18.10"
+   ],
+   "fixed_versions": [
+    "2.18.11"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "com.github.jknack:handlebars",
+   "cve": "CVE-2026-55760",
+   "ver": "4.5.1",
+   "cands": [
+    "4.5.1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "4.5.1"
+   ],
+   "fixed_versions": [
+    "4.5.2"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "com.github.tomakehurst:wiremock-jre8-standalone",
+   "cve": "CVE-2023-41329",
+   "ver": "2.35.0",
+   "cands": [
+    "2.35.0",
+    "2.35.1"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "com.google.guava:guava",
+   "cve": "CVE-2026-102554",
+   "ver": "33.7.1-jre",
+   "cands": [
+    "33.7.1-jre"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "33.7.1-jre"
+   ],
+   "fixed_versions": [
+    "33.7.2"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "org.apache.httpcomponents.client5:httpclient5",
+   "cve": "CVE-2026-64607",
+   "ver": "5.6.2",
+   "cands": [
+    "5.6.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "5.6.2"
+   ],
+   "fixed_versions": [
+    "5.6.3"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "org.apache.httpcomponents.core5:httpcore5",
+   "cve": "CVE-2026-54399",
+   "ver": "5.4.2",
+   "cands": [
+    "5.4.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_discriminative_signature: touched methods had identical bytecode across downloaded boundary JARs)",
+   "status": "no_discriminative_signature",
+   "vuln_versions": [
+    "5.4.2"
+   ],
+   "fixed_versions": [
+    "5.4.3"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "org.apache.httpcomponents.core5:httpcore5-h2",
+   "cve": "CVE-2026-54428",
+   "ver": "5.4.2",
+   "cands": [
+    "5.4.2",
+    "5.4.3"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "semantic graph triplet match (1 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "semantic graph triplet match (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "5.4.2"
+   ],
+   "fixed_versions": [
+    "5.4.3"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.wiremock__wiremock-standalone__3.13.2.jar",
+   "gav": "org.wiremock:wiremock-standalone:3.13.2",
+   "ga": "org.eclipse.jetty.ee8:jetty-ee8-security",
+   "cve": "CVE-2026-10050",
+   "ver": "12.0.35",
+   "cands": [
+    "12.0.35"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (5 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (5 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "12.0.35"
+   ],
+   "fixed_versions": [
+    "12.0.36"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.google.appengine__appengine-api-1.0-sdk__5.2.1.jar",
+   "gav": "com.google.appengine:appengine-api-1.0-sdk:5.2.1",
+   "ga": "com.google.guava:guava",
+   "cve": "CVE-2026-102554",
+   "ver": "33.7.1-jre",
+   "cands": [
+    "33.7.1-jre"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (jar_download_failed: could not download reference Maven Central JAR pair (missing/non-JAR/oversized))",
+   "status": "jar_download_failed",
+   "vuln_versions": [
+    "33.7.1-jre"
+   ],
+   "fixed_versions": [
+    "33.7.2"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/com.google.appengine__appengine-api-1.0-sdk__5.2.1.jar",
+   "gav": "com.google.appengine:appengine-api-1.0-sdk:5.2.1",
+   "ga": "com.google.guava:guava-jdk5",
+   "cve": "CVE-2018-10237",
+   "ver": "17.0",
+   "cands": [
+    "17.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus.jmx__jmx_prometheus_httpserver__1.0.1.jar",
+   "gav": "io.prometheus.jmx:jmx_prometheus_httpserver:1.0.1",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus.jmx__jmx_prometheus_httpserver__1.0.1.jar",
+   "gav": "io.prometheus.jmx:jmx_prometheus_httpserver:1.0.1",
+   "ga": "com.google.protobuf:protobuf-javalite",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.4",
+   "cands": [
+    "3.25.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (7 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/io.prometheus.jmx__jmx_prometheus_httpserver_java6__0.18.0.jar",
+   "gav": "io.prometheus.jmx:jmx_prometheus_httpserver_java6:0.18.0",
+   "ga": "org.apache.heron:heron-simulator",
+   "cve": "CVE-2020-1964",
+   "ver": "0.20.1-incubating-rc2",
+   "cands": [
+    "0.20.1-incubating-rc2",
+    "0.20.3-incubating"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "org.apache.poi:poi",
+   "cve": "CVE-2019-12415",
+   "ver": "4.1.0",
+   "cands": [
+    "4.1.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "org.apache.sling:org.apache.sling.xss",
+   "cve": "CVE-2016-6798",
+   "ver": "1.0.12",
+   "cands": [
+    "1.0.12",
+    "1.0.8"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: XSSAPI, XSSAPIImpl, XSSFilterImpl",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: XSSAPI, XSSAPIImpl, XSSFilterImpl",
+   "status": "resolved",
+   "vuln_versions": [
+    "1.0.8"
+   ],
+   "fixed_versions": [
+    "1.0.12"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "org.apache.sling:org.apache.sling.xss",
+   "cve": "CVE-2017-15717",
+   "ver": "1.0.12",
+   "cands": [
+    "1.0.12",
+    "1.0.8"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "org.apache.sling:org.apache.sling.xss",
+   "cve": "CVE-2016-5394",
+   "ver": "1.0.12",
+   "cands": [
+    "1.0.12",
+    "1.0.8"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: XSSAPI, XSSAPIImpl, XSSFilterImpl",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: XSSAPI, XSSAPIImpl, XSSFilterImpl",
+   "status": "resolved",
+   "vuln_versions": [
+    "1.0.8"
+   ],
+   "fixed_versions": [
+    "1.0.12"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "org.apache.sling:org.apache.sling.xss.compat",
+   "cve": "CVE-2016-6798",
+   "ver": "1.0.0",
+   "cands": [
+    "1.0.0",
+    "1.1.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: XSSAPI, XSSAPIImpl, XSSFilterImpl",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: XSSAPI, XSSAPIImpl, XSSFilterImpl",
+   "status": "resolved",
+   "vuln_versions": [
+    "1.0.0"
+   ],
+   "fixed_versions": [
+    "1.1.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "org.apache.sling:org.apache.sling.xss.compat",
+   "cve": "CVE-2017-15717",
+   "ver": "1.0.0",
+   "cands": [
+    "1.0.0",
+    "1.1.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "org.apache.sling:org.apache.sling.xss.compat",
+   "cve": "CVE-2016-5394",
+   "ver": "1.0.0",
+   "cands": [
+    "1.0.0",
+    "1.1.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "not_affected",
+   "published_detail": "fix class(es) absent from verified non-obfuscated JAR: XSSAPI, XSSAPIImpl, XSSFilterImpl",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "not_affected",
+   "detail": "fix class(es) absent from verified non-obfuscated JAR: XSSAPI, XSSAPIImpl, XSSFilterImpl",
+   "status": "resolved",
+   "vuln_versions": [
+    "1.0.0"
+   ],
+   "fixed_versions": [
+    "1.1.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "xerces:xercesImpl",
+   "cve": "CVE-2013-4002",
+   "ver": "2.11.0",
+   "cands": [
+    "2.11.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (1 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "normalized class fallback (1 vulnerable, 0 fixed)",
+   "status": "resolved",
+   "vuln_versions": [
+    "2.11.0"
+   ],
+   "fixed_versions": [
+    "2.12.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "xerces:xercesImpl",
+   "cve": "CVE-2022-23437",
+   "ver": "2.11.0",
+   "cands": [
+    "2.11.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "xerces:xercesImpl",
+   "cve": "CVE-2012-0881",
+   "ver": "2.11.0",
+   "cands": [
+    "2.11.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (21 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (16 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "2.11.0"
+   ],
+   "fixed_versions": [
+    "2.12.0"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.directory.studio__org.apache.directory.studio.ldapbrowser.core__2.0.0.v20210717-M17.jar",
+   "gav": "org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17",
+   "ga": "xerces:xercesImpl",
+   "cve": "CVE-2020-14338",
+   "ver": "2.11.0",
+   "cands": [
+    "2.11.0"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.13__4.3.0.jar",
+   "gav": "org.apache.spark:spark-core_2.13:4.3.0",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3",
+    "3.25.4",
+    "3.25.5",
+    "3.25.6",
+    "3.25.8"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "ambiguous/modified method bytecode (ev=0, ef=9, tv=0, tf=3, hv=0, present=14, ambig=1)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.10__2.2.3.jar",
+   "gav": "org.apache.spark:spark-core_2.10:2.2.3",
+   "ga": "org.apache.spark:spark-core_2.11",
+   "cve": "CVE-2022-31777",
+   "ver": "2.1.2",
+   "cands": [
+    "2.1.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "status": "non_method_patch",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.10__2.2.3.jar",
+   "gav": "org.apache.spark:spark-core_2.10:2.2.3",
+   "ga": "org.apache.spark:spark-core_2.11",
+   "cve": "CVE-2018-11804",
+   "ver": "2.1.2",
+   "cands": [
+    "2.1.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.10__2.2.3.jar",
+   "gav": "org.apache.spark:spark-core_2.10:2.2.3",
+   "ga": "org.apache.spark:spark-core_2.11",
+   "cve": "CVE-2018-1334",
+   "ver": "2.1.2",
+   "cands": [
+    "2.1.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.10__2.2.3.jar",
+   "gav": "org.apache.spark:spark-core_2.10:2.2.3",
+   "ga": "org.apache.spark:spark-core_2.11",
+   "cve": "CVE-2018-8024",
+   "ver": "2.1.2",
+   "cands": [
+    "2.1.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.10__2.2.3.jar",
+   "gav": "org.apache.spark:spark-core_2.10:2.2.3",
+   "ga": "org.apache.spark:spark-core_2.11",
+   "cve": "CVE-2019-10099",
+   "ver": "2.1.2",
+   "cands": [
+    "2.1.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.10__2.2.3.jar",
+   "gav": "org.apache.spark:spark-core_2.10:2.2.3",
+   "ga": "org.apache.spark:spark-core_2.11",
+   "cve": "CVE-2025-54920",
+   "ver": "2.1.2",
+   "cands": [
+    "2.1.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "status": "non_method_patch",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.10__2.2.3.jar",
+   "gav": "org.apache.spark:spark-core_2.10:2.2.3",
+   "ga": "org.apache.spark:spark-core_2.11",
+   "cve": "CVE-2018-17190",
+   "ver": "2.1.2",
+   "cands": [
+    "2.1.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": false,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.10__2.2.3.jar",
+   "gav": "org.apache.spark:spark-core_2.10:2.2.3",
+   "ga": "org.apache.spark:spark-core_2.11",
+   "cve": "CVE-2017-7678",
+   "ver": "2.1.2",
+   "cands": [
+    "2.1.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.10__2.2.3.jar",
+   "gav": "org.apache.spark:spark-core_2.10:2.2.3",
+   "ga": "org.apache.spark:spark-core_2.11",
+   "cve": "CVE-2018-11770",
+   "ver": "2.1.2",
+   "cands": [
+    "2.1.2"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.12__3.5.10.jar",
+   "gav": "org.apache.spark:spark-core_2.12:3.5.10",
+   "ga": "com.google.protobuf:protobuf-java",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.2",
+   "cands": [
+    "3.25.2",
+    "3.25.3"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (6 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.12__3.5.10.jar",
+   "gav": "org.apache.spark:spark-core_2.12:3.5.10",
+   "ga": "com.google.protobuf:protobuf-javalite",
+   "cve": "CVE-2024-7254",
+   "ver": "3.25.4",
+   "cands": [
+    "3.25.4"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "affected",
+   "published_detail": "exact normalized method match (6 vulnerable, 0 fixed)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "affected",
+   "detail": "exact normalized method match (6 vulnerable, 0 fixed)",
+   "status": "cached",
+   "vuln_versions": [
+    "3.25.4"
+   ],
+   "fixed_versions": [
+    "3.25.5"
+   ]
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.apache.spark__spark-core_2.12__3.5.10.jar",
+   "gav": "org.apache.spark:spark-core_2.12:3.5.10",
+   "ga": "org.apache.spark:spark-core_2.13",
+   "cve": "CVE-2026-32773",
+   "ver": "3.5.7",
+   "cands": [
+    "3.5.7",
+    "3.5.8"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (non_method_patch: fix patch touched no semantically modified Java method/initializer bodies)",
+   "status": "non_method_patch",
+   "vuln_versions": [],
+   "fixed_versions": []
+  },
+  {
+   "jar": "/home/phucht/project/recovery_sbom2/pilot/work/census_s3/uber_jars/org.http4s__http4s-core_2.12__1.0-234-d1a2b53.jar",
+   "gav": "org.http4s:http4s-core_2.12:1.0-234-d1a2b53",
+   "ga": "org.http4s:http4s-core_2.13",
+   "cve": "CVE-2023-22465",
+   "ver": "0.21.33",
+   "cands": [
+    "0.21.33"
+   ],
+   "obf": false,
+   "same_recovery": true,
+   "absence": true,
+   "published": "in_triage",
+   "published_detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "missed_by_all": true,
+   "cache": "/home/phucht/project/recovery_sbom2/pilot/work/rerun_after_fix/old/pilot/work/census_s1/cache",
+   "state": "in_triage",
+   "detail": "could not synthesize method proof (no_fix_commit: no commit/PR reference in OSV, GHSA, or NVD)",
+   "status": "no_fix_commit",
+   "vuln_versions": [],
+   "fixed_versions": []
+  }
+ ]
+}

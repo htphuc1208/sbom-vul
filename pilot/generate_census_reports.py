@@ -11,7 +11,6 @@ Verifies `pilot/freeze_v5.py --tag v5.1 --verify` FIRST, then reads all 6 Census
 
 Emits:
   - docs/wild_census_report.md
-  - docs/wild_hidden_cves_dossier.md
   - docs/figures/fig1_ondemand_1000_funnel.svg
   - docs/figures/fig2_docker_22_wild_scan.svg
   - docs/figures/fig3_vul4j_4cond_sota.svg
@@ -520,7 +519,7 @@ def build_census_report(
         "",
         "### Part A: Silent Hidden Shaded Blind Spots (Missed by Trivy + Grype + OSV-Scanner)",
         f"- `{t4['images_with_hidden_shaded_components']}/{s4['images_audited_ok']}` images contain hidden shaded components (`{t4['total_hidden_in_archive_components']}` archive-hidden; `{t4['total_hidden_in_image_components']}` completely absent from ALL `pom.properties` anywhere in the image across `{t4['images_with_hidden_in_image_components']}` images).",
-        f"- **`{t4['total_silent_confirmed_cves_missed_by_all']}` strictly CVE-level silent bytecode-proven `affected` findings** (`{t4['total_silent_confirmed_ga_cves_missed_by_all']}` total `(GA, CVE)` pairs) across `{t4['images_with_silent_confirmed_cves']}` official images were missed by Trivy + Grype + OSV-Scanner — decomposed transparently into 3 categories (full evidence in [wild_hidden_cves_dossier.md](wild_hidden_cves_dossier.md)):",
+        f"- **`{t4['total_silent_confirmed_cves_missed_by_all']}` strictly CVE-level silent bytecode-proven `affected` findings** (`{t4['total_silent_confirmed_ga_cves_missed_by_all']}` total `(GA, CVE)` pairs) across `{t4['images_with_silent_confirmed_cves']}` official images were missed by Trivy + Grype + OSV-Scanner — decomposed transparently into 3 categories:",
         f"  1. **Package-Relocated Shaded Dependencies (`{len(s4_cve_reloc)}` silent CVEs / `{len(s4_ga_reloc)}` `(GA, CVE)` pairs — core shading blind spots):** e.g., `jetty:12` shading `xalan` under `org/eclipse/tags/shaded` & `com/oracle/wls/shaded`, `apache/flink:1.20` double-shading `jackson`, `gradle:8` shading `jline-reader` under `org/jetbrains/kotlin`, `webgoat` shading `handlebars`/`httpclient5`/`httpcore5-h2` under `wiremock`.",
         f"  2. **Unrelocated Bundled / Missing-`pom.properties` Archives (`{len(s4_cve_bundled)}` silent CVEs / `{len(s4_ga_bundled)}` `(GA, CVE)` pairs):** e.g., `flink-dist` bundling `lz4-java`, `StateMachineExample.jar` bundling `kafka-clients`, `gson-2.2.4.jar`, `junrar-7.5.3.jar`, `opentelemetry-api-1.44.1.jar`.",
         f"  3. **Cross-Classifier / Sibling-Artifact Variant Matches (`{len(s4_cve_sibling)}` silent CVE / `{len(s4_ga_sibling)}` `(GA, CVE)` pairs — separated for transparency):** same upstream bytecode published under sibling Maven coordinates (`bcprov-jdk15on` ↔ `bcprov-jdk14` `CVE-2025-8885`, `bcpkix-jdk18on` ↔ `bcpkix-*`, `protobuf-java` ↔ `protobuf-javalite`); NOT counted as shaded dependencies.",
@@ -602,92 +601,6 @@ def build_census_report(
     return "\n".join(lines)
 
 
-def build_hidden_cves_dossier(freeze: dict[str, Any], s3: dict[str, Any], s4: dict[str, Any]) -> str:
-    lines: list[str] = [
-        "# Verified Silent Hidden Shaded CVEs Dossier (Studies 3 & 4 — Frozen `v5.1`)",
-        "",
-        f"> **Auto-generated evidence dossier** from frozen `v5.1` (`{freeze['core_sha256_bundle'][:16]}`) scans on live Maven Central uber-JARs (Study 3) and official Docker images (Study 4).",
-        "> Every entry below was **confirmed `affected` by normalized method-bytecode proof** AND **missed by all three metadata scanners (`Trivy`, `Grype`, `OSV-Scanner`)**.",
-        "",
-        "## Part I — Official Production Docker Images (Study 4)",
-        "",
-    ]
-    s4_findings = s4.get("silent_confirmed_findings") or []
-    s4_ga_findings = s4.get("silent_confirmed_ga_findings") or []
-    reloc_rows = [f for f in s4_ga_findings if classify_docker_finding(f) == "relocated_shaded"]
-    bundled_rows = [f for f in s4_ga_findings if classify_docker_finding(f) == "unrelocated_bundled"]
-    sibling_rows = [f for f in s4_ga_findings if classify_docker_finding(f) == "sibling_variant"]
-    non_sib_cve = sum(1 for f in s4_findings if classify_docker_finding(f) != "sibling_variant")
-
-    lines.append(f"- Strictly CVE-level silent findings (CVE absent anywhere in Trivy/Grype/OSV output): **{len(s4_findings)}** (**{non_sib_cve}** non-sibling: **{len(reloc_rows)}** package-relocated shaded + **{sum(1 for f in s4_findings if classify_docker_finding(f) == 'unrelocated_bundled')}** unrelocated bundled/missing-POM; plus **{sum(1 for f in s4_findings if classify_docker_finding(f) == 'sibling_variant')}** cross-classifier sibling variant).")
-    lines.append(f"- Component-pair `(GA, CVE)` silent findings: **{len(s4_ga_findings)}** total = **{len(reloc_rows)}** relocated shaded + **{len(bundled_rows)}** unrelocated bundled/missing-POM + **{len(sibling_rows)}** sibling-artifact variant matches (separated below for full transparency).")
-    lines.append("")
-
-    def _emit_docker_table(title: str, subtitle: str, rows: list[dict[str, Any]]) -> None:
-        lines.append(f"### {title}")
-        lines.append("")
-        lines.append(subtitle)
-        lines.append("")
-        if not rows:
-            lines.append("_None._")
-            lines.append("")
-            return
-        lines.extend([
-            "| # | Official Docker Image | Container Archive Path | Matched GA | Reloc Rule | Confirmed CVE | CVE-Silent? | Tier | Reachability | Bytecode Proof Detail |",
-            "|---:|---|---|---|---|---|---|---|---|---|",
-        ])
-        for idx, f in enumerate(rows[:60], 1):
-            cp = (f.get("container_paths") or [""])[0]
-            reloc = f.get("relocation_rule") or "unrelocated"
-            cs = "YES" if f.get("missed_by_all_scanners_cve") else "no (pair-only)"
-            lines.append(
-                f"| {idx} | `{f['image']}` | `{cp}` | `{f['ga']}` | `{reloc}` | `{f['cve']}` | {cs} | "
-                f"`{f.get('evidence_tier', '')}` | `{f.get('reachability', '—')}` | {f.get('detail', '')} |"
-            )
-        lines.append("")
-
-    _emit_docker_table(
-        f"Part I-A — Package-Relocated Shaded Dependencies ({len(reloc_rows)} findings, all strictly CVE-silent)",
-        "True package-relocated shaded libraries embedded inside published JARs and completely invisible to Trivy, Grype, and OSV-Scanner.",
-        reloc_rows,
-    )
-    _emit_docker_table(
-        f"Part I-B — Unrelocated Bundled / Missing-`pom.properties` Archives ({len(bundled_rows)} pairs, {sum(1 for f in s4_findings if classify_docker_finding(f) == 'unrelocated_bundled')} strictly CVE-silent)",
-        "Unrelocated embedded dependencies inside fat JARs (e.g., `flink-dist`, `StateMachineExample`, `webgoat`) or standalone JARs lacking Maven `pom.properties` metadata.",
-        bundled_rows,
-    )
-    _emit_docker_table(
-        f"Part I-C — Cross-Classifier / Sibling-Artifact Variant Matches ({len(sibling_rows)} pairs, {sum(1 for f in s4_findings if classify_docker_finding(f) == 'sibling_variant')} strictly CVE-silent — NOT shaded)",
-        "Bytecode matches across sibling Maven artifacts sharing upstream code under different JDK classifiers or `-lite` variants (`bcprov-jdk15on` ↔ `bcprov-jdk14`, `bcpkix-jdk18on` ↔ `bcpkix-*`, `protobuf-java` ↔ `protobuf-javalite`). Kept separate from shaded-dependency counts to avoid conflation.",
-        sibling_rows,
-    )
-
-    lines += [
-        "",
-        "## Part II — Published Maven Central Uber / Shaded / Fat JARs (Study 3)",
-        "",
-    ]
-    s3_findings = s3.get("silent_confirmed_findings") or []
-    lines.append(f"- Total silent bytecode-proven `affected` CVEs missed by Trivy + Grype + OSV-Scanner: **{len(s3_findings)}** across **{s3['hidden_cve_verification']['silent_distinct_jars']}** published Maven Central uber-JARs.")
-    lines.append("")
-    if s3_findings:
-        lines += [
-            "| # | Published Maven Central Uber-JAR (GAV) | Domain | Hidden Shaded GA | Reloc Rule | Confirmed CVE | Tier | Reachability | Bytecode Proof Detail |",
-            "|---:|---|---|---|---|---|---|---|---|",
-        ]
-        for idx, f in enumerate(s3_findings[:80], 1):
-            reloc = f.get("relocation_rule") or "unrelocated"
-            lines.append(
-                f"| {idx} | `{f['uber_gav']}` | `{f.get('domain', '')}` | `{f['ga']}` | `{reloc}` | `{f['cve']}` | "
-                f"`{f.get('evidence_tier', '')}` | `{f.get('reachability', '—')}` | {f.get('detail', '')} |"
-            )
-    else:
-        lines.append("_No silent confirmed Maven Central uber-JAR findings recorded._")
-
-    lines.append("")
-    return "\n".join(lines)
-
-
 def main() -> None:
     freeze = verify_v51_freeze()
     pw = _load("prod_watchlist_eval.json")
@@ -706,9 +619,8 @@ def main() -> None:
     (FIGS / "fig4_prod_watchlist_scale.svg").write_text(make_fig4_prod_scale(pw), encoding="utf-8")
 
     (DOCS / "wild_census_report.md").write_text(build_census_report(freeze, pw, s1, s2, s3, s4, s5), encoding="utf-8")
-    (DOCS / "wild_hidden_cves_dossier.md").write_text(build_hidden_cves_dossier(freeze, s3, s4), encoding="utf-8")
 
-    print("[ok] Generated docs/wild_census_report.md, docs/wild_hidden_cves_dossier.md, and 4 SVG figures in docs/figures/")
+    print("[ok] Generated docs/wild_census_report.md and 4 SVG figures in docs/figures/")
 
 
 if __name__ == "__main__":

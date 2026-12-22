@@ -40,6 +40,7 @@ from .ondemand import (
 from .outer_identity import inspect_outer_identity
 from .reachability import analyze_reachability
 from .scanners import GrypeAdapter, OSVScannerAdapter, TrivyAdapter, _purl_ga_ver
+from . import trace as evtrace
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RUNTIME = DEFAULT_ROOT / ".studio-data" / "runtime"
@@ -208,6 +209,57 @@ def _write_outputs(
 
 # --------------------------------------------------------------------------- Subcommand: verify
 
+OUTPUT_FILES = ["bom.cdx.json", "bom.vex.cdx.json", "bom.openvex.json", "osv-scanner.toml", "results.sarif", "proof-report.json"]
+
+
+def _declared_versions(outer: Any) -> dict[str, set[str]]:
+    out: dict[str, set[str]] = {}
+    if outer is None:
+        return out
+    for gav in [*outer.pom_properties, *outer.dependencies_coords]:
+        ga, _, ver = gav.rpartition(":")
+        if ga:
+            out.setdefault(ga, set()).add(ver)
+    return out
+
+
+def _trace_artifact(jp: Path, prof: Any, outer: Any, comps: list[dict[str, Any]], verdicts: list[dict[str, Any]],
+                    comp_objs: list[RecoveredComponent]) -> dict[str, Any]:
+    """Assemble steps 1–3 for one JAR from what this run already computed."""
+    focus: dict[str, set[str]] = {}
+    for c in comp_objs:
+        for n in c.matched_class_names or []:
+            focus.setdefault(n, set())
+    example_cls, example_m = None, None
+    for v in verdicts:
+        for m in v.get("methods") or []:
+            focus.setdefault(m["copy"], set()).add(m["method"])
+            if example_cls is None:
+                example_cls, example_m = m["copy"], m["method"]
+    if example_cls is None:
+        for c in comp_objs:
+            if c.matched_class_names:
+                example_cls = c.matched_class_names[0]
+                break
+    step1 = evtrace.jar_contents(jp, prof, outer, focus_classes=focus)
+    step1["normalization"]["example"] = evtrace.normalized_tokens_example(jp, example_cls, method=example_m) if example_cls else None
+    return {"jar": step1["jar"], "step1": step1, "components": comps, "verdicts": verdicts}
+
+
+def _write_trace(trace_doc: dict[str, Any], *, emit_dir: Path | None, dump_dir: Path | None) -> list[Path]:
+    written = []
+    for d in (emit_dir, dump_dir):
+        if d is None:
+            continue
+        d.mkdir(parents=True, exist_ok=True)
+        doc = dict(trace_doc)
+        doc["outputs"] = evtrace.output_files(d, OUTPUT_FILES)
+        path = d / "proof-trace.json"
+        path.write_text(json.dumps(doc, indent=2, default=str), encoding="utf-8")
+        written.append(path)
+    return written
+
+
 def cmd_verify(args: argparse.Namespace) -> int:
     target = Path(args.target)
     jars = _collect_jars(target)
@@ -243,6 +295,9 @@ def cmd_verify(args: argparse.Namespace) -> int:
     all_comps: dict[str, RecoveredComponent] = {}
     records: list[dict[str, Any]] = []
     first_outer = None
+    tracing = bool(args.emit_dir or getattr(args, "dump_dir", None))
+    form_info = evtrace.load_form_provenance(seed_forms) if tracing else {}
+    trace_artifacts: list[dict[str, Any]] = []
 
     for jp in jars:
         t0 = time.perf_counter()
@@ -257,7 +312,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
             continue
 
         # Parse bytecode + call graph once per JAR (single pass!)
-        prof = analyze_jar(jp, inspect_nested=True, collect_calls=not args.no_reachability, keep_classes=not args.no_reachability)
+        prof = analyze_jar(jp, inspect_nested=True, collect_calls=not args.no_reachability, keep_classes=tracing or not args.no_reachability)
+        jar_verdicts: list[dict[str, Any]] = []
 
         for f in jar_findings:
             ga, ver, cve = f["ga"], f.get("version", ""), f["cve"]
@@ -294,6 +350,17 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 "vex": ev.to_dict(),
                 "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
             })
+            if tracing:
+                jar_verdicts.append(evtrace.verdict_evidence(
+                    ev.to_dict(),
+                    profile_info=form_info.get((ga, ev.cve)) or form_info.get((ga, ev.osv_id)),
+                    resolution=res.to_dict(),
+                ))
+        if tracing:
+            art = _trace_artifact(jp, prof, outer, [], jar_verdicts, [])
+            art["components_note"] = ("Lệnh verify nhận thành phần từ finding đầu vào (--cve/--from-*/--auto-scan), "
+                                      "không qua so khớp bytecode; bước 2 không áp dụng.")
+            trace_artifacts.append(art)
 
     # Print crisp terminal table
     print(f"\n{'JAR':28s} | {'COMPONENT':34s} | {'CVE':16s} | {'PROOF STATE':22s} | {'REACHABILITY':20s}")
@@ -319,6 +386,17 @@ def cmd_verify(args: argparse.Namespace) -> int:
         },
         "records": records,
     }
+    trace_doc = None
+    if tracing:
+        trace_doc = {
+            "schema": evtrace.SCHEMA,
+            "run": evtrace.new_run("cli verify", command=sys.argv[1:] or ["verify", str(target)],
+                                   references=evtrace.reference_files(None, seed_forms)),
+            "artifacts": trace_artifacts,
+            "scanners": {"status": "not_run",
+                         "reason": "CLI verify không chạy scanner trên SBOM đã bổ sung; xem lượt A/B/C trong SBOM Studio."},
+        }
+        summary["evidence_trace"] = {"schema": evtrace.SCHEMA, "file": "proof-trace.json", "run_id": trace_doc["run"]["id"]}
     if args.emit_dir:
         _write_outputs(
             Path(args.emit_dir),
@@ -331,6 +409,10 @@ def cmd_verify(args: argparse.Namespace) -> int:
         print(f"\n[ok] Emitted CycloneDX 1.6 + VEX + SARIF 2.1.0 + proof-report.json to {args.emit_dir}")
     elif args.json:
         print(json.dumps(summary, indent=2))
+    if trace_doc is not None:
+        for path in _write_trace(trace_doc, emit_dir=Path(args.emit_dir) if args.emit_dir else None,
+                                 dump_dir=Path(args.dump_dir) if getattr(args, "dump_dir", None) else None):
+            print(f"[ok] Step-by-step evidence: {path} (run {trace_doc['run']['id'][:12]})")
 
     # Optional CI fail-on-confirmed-affected exit code
     if args.fail_on_affected and any(r["vex"]["state"] == "affected" for r in records):
@@ -379,6 +461,9 @@ def cmd_hunt(args: argparse.Namespace) -> int:
     all_vex: list[VexEvidence] = []
     hunt_rows: list[dict[str, Any]] = []
     first_outer = None
+    tracing = bool(args.emit_dir or getattr(args, "dump_dir", None))
+    form_info = evtrace.load_form_provenance(seed_forms) if tracing else {}
+    trace_artifacts: list[dict[str, Any]] = []
 
     try:
         for jp in jars:
@@ -386,7 +471,7 @@ def cmd_hunt(args: argparse.Namespace) -> int:
             outer = inspect_outer_identity(jp, allow_checksum_lookup=False, inspect_nested=True)
             if first_outer is None:
                 first_outer = outer
-            prof = analyze_jar(jp, inspect_nested=True, collect_calls=not args.no_reachability, keep_classes=not args.no_reachability)
+            prof = analyze_jar(jp, inspect_nested=True, collect_calls=not args.no_reachability, keep_classes=tracing or not args.no_reachability)
             if disk_index is not None:
                 recovered = disk_index.match_origin_aware(prof.informative_hashes, query_hash_to_names=prof.hash_to_names)
             elif matcher_mode == "origin" and ram_index is not None:
@@ -395,6 +480,8 @@ def cmd_hunt(args: argparse.Namespace) -> int:
                 assert ram_index is not None
                 recovered = ram_index.match_scoped_origin5(prof.norm_hashes, query_hash_to_names=prof.hash_to_names)
             meta_gas = {":".join(g.split(":")[:2]) for g in outer.pom_properties}
+            jar_comps: list[dict[str, Any]] = []
+            jar_verdicts: list[dict[str, Any]] = []
 
             for comp in recovered:
                 is_hidden = comp.ga not in meta_gas
@@ -404,6 +491,7 @@ def cmd_hunt(args: argparse.Namespace) -> int:
                     norm_class_hashes=prof.norm_hashes,
                     allow_class_absence_clear=True,
                     jar_obfuscated=prof.obfuscated,
+                    installed_versions=comp.candidate_versions,
                 )
                 for ev in evs:
                     if not args.no_reachability:
@@ -425,6 +513,17 @@ def cmd_hunt(args: argparse.Namespace) -> int:
                     "vex": [e.to_dict() for e in evs],
                     "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
                 })
+                if tracing:
+                    jar_comps.append(evtrace.component_match(
+                        comp, db_path=db_path, profile=prof, declared_gas=meta_gas,
+                        declared_versions=_declared_versions(outer),
+                    ))
+                    for e in evs:
+                        jar_verdicts.append(evtrace.verdict_evidence(
+                            e.to_dict(), profile_info=form_info.get((comp.ga, e.cve)) or form_info.get((comp.ga, e.osv_id)),
+                        ))
+            if tracing:
+                trace_artifacts.append(_trace_artifact(jp, prof, outer, jar_comps, jar_verdicts, recovered))
     finally:
         if disk_index is not None:
             disk_index.close()
@@ -443,6 +542,17 @@ def cmd_hunt(args: argparse.Namespace) -> int:
         print(" | ".join(f"{c:{w}s}" for c, w in zip(row[:5], widths)) + f" | {row[5]}")
 
     summary = {"command": "hunt", "target": str(target), "jars_scanned": len(jars), "findings": hunt_rows}
+    trace_doc = None
+    if tracing:
+        trace_doc = {
+            "schema": evtrace.SCHEMA,
+            "run": evtrace.new_run("cli hunt", command=sys.argv[1:] or ["hunt", str(target)],
+                                   references=evtrace.reference_files(db_path, seed_forms)),
+            "artifacts": trace_artifacts,
+            "scanners": {"status": "not_run",
+                         "reason": "CLI hunt không chạy scanner; xem lượt A/B/C trong SBOM Studio."},
+        }
+        summary["evidence_trace"] = {"schema": evtrace.SCHEMA, "file": "proof-trace.json", "run_id": trace_doc["run"]["id"]}
     if args.emit_dir:
         _write_outputs(
             Path(args.emit_dir),
@@ -453,6 +563,10 @@ def cmd_hunt(args: argparse.Namespace) -> int:
             report_summary=summary,
         )
         print(f"\n[ok] Emitted CycloneDX 1.6 + VEX + SARIF 2.1.0 to {args.emit_dir}")
+    if trace_doc is not None:
+        for path in _write_trace(trace_doc, emit_dir=Path(args.emit_dir) if args.emit_dir else None,
+                                 dump_dir=Path(args.dump_dir) if getattr(args, "dump_dir", None) else None):
+            print(f"[ok] Step-by-step evidence: {path} (run {trace_doc['run']['id'][:12]})")
     return 0
 
 
@@ -681,6 +795,7 @@ def cmd_scan_image(args: argparse.Namespace) -> int:
                             comp.ga,
                             cve,
                             installed_version=comp.candidate_versions[0] if comp.candidate_versions else "",
+                            candidate_versions=comp.candidate_versions,
                             declared_affected=True,
                             allow_class_absence_clear=True,
                             jar_obfuscated=prof.obfuscated,
@@ -842,6 +957,7 @@ def build_parser() -> argparse.ArgumentParser:
     pv.add_argument("--no-absence-clear", action="store_true", help="Never emit code_not_present when fix classes are absent")
     pv.add_argument("--fail-on-affected", action="store_true", help="Exit 1 if any finding is confirmed affected")
     pv.add_argument("--json", action="store_true", help="Print JSON summary to stdout")
+    pv.add_argument("--dump-dir", help="Write proof-trace.json (step-by-step evidence) to this directory")
     pv.set_defaults(func=cmd_verify)
 
     # hunt
@@ -852,6 +968,7 @@ def build_parser() -> argparse.ArgumentParser:
     ph.add_argument("--emit-dir", "--out-dir", dest="emit_dir", help="Write CycloneDX 1.6 + VEX + SARIF 2.1.0 to directory")
     ph.add_argument("--matcher", choices=["origin", "heuristic"], default="origin", help="Matcher engine: origin (v5 Origin-Aware + IDF) or heuristic (v3 4-layer baseline)")
     ph.add_argument("--no-reachability", action="store_true")
+    ph.add_argument("--dump-dir", help="Write proof-trace.json (step-by-step evidence) to this directory")
     ph.set_defaults(func=cmd_hunt)
 
     # scan-image
