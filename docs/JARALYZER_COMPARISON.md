@@ -27,6 +27,20 @@
 
 The sections below describe the earlier **development data**. For that run, all locked test CVEs were removed from Jaralyzer's database.
 
+## After the comparison: better patch finding (23 Dec 2026, development data only)
+
+**Every other number on this page belongs to the tool before this change.** The comparison showed that this tool loses because it finds too few patches, so that part was improved ([D10-D16](RND_GUIDE_THESIS.md#11-defects-in-the-method)). The same 35 development CVEs, with Jaralyzer's saved answers:
+
+| 102 releases | Answered | Correct when answered | Per CVE against Jaralyzer: better / worse / tie | p |
+|---|---:|---:|---:|---:|
+| This tool, as compared below | 50 (49.0%) | 50/50 | 2 / 13 / 20 | 0.007 |
+| This tool, improved | 72 (70.6%) | 72/72 | 3 / 6 / 26 | 0.51 |
+| Jaralyzer | 85 (83.3%) | 78/85 | | |
+
+- **This does not show that the tool caught up.** It was improved on these very CVEs, and Jaralyzer was not. The main-test result, 0 to 10, stands.
+- 13 of the 102 releases now build a signature themselves. Without them the improved tool answers 59 of 89, all correct, and the count is 2 / 6 / 27.
+- The main test cannot be repeated for the new version, because its answers have been seen. Only the 38 reserve CVEs could show a real gain, and few of them may be in Jaralyzer's database.
+
 ## What was run
 
 - The authors' release [v0.0.1](https://github.com/stschott/jaralyzer/releases/tag/v0.0.1), with matching checksums and no network access, on 348 JARs.

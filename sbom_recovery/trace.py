@@ -43,7 +43,7 @@ NORMALIZATION_RULES = [
 RULE_TEXT = {
     "R1_ANY_COPY_VULNERABLE_EXACT": "Có ít nhất một bản sao lớp mà method khớp chính xác phía chưa vá → JAR còn lỗi (một bản sao còn lỗi là đủ).",
     "R1_MISSING_PROTOCOL_HOOK": "Lớp Serializable đã xác minh ngữ cảnh nhưng thiếu hook bảo vệ mà bản vá thêm vào → còn lỗi.",
-    "R1_ANY_COPY_VULNERABLE_TRIPLET": "Có bản sao khớp triplet CFG/DFG phía chưa vá → còn lỗi.",
+    "R1_ANY_COPY_VULNERABLE_TRIPLET": "Có bản sao khớp triplet CFG/DFG phía chưa vá, không method nào khớp phía đã vá (hoặc JAR có nhiều bản sao của lớp) → còn lỗi.",
     "R2_CLEAN_FIXED_EXACT": "Mọi bản sao có method khớp chính xác phía đã vá, không bản sao nào khớp phía chưa vá hoặc mơ hồ.",
     "R2_CLEAN_FIXED_TRIPLET": "Mọi bản sao khớp triplet phía đã vá, không bản sao nào khớp phía chưa vá hoặc mơ hồ.",
     "R3_NORMALIZED_CLASS_FALLBACK": "Không quyết được ở mức method; hash lớp chuẩn hóa trùng đúng một phía (muốn kết luận đã vá thì mọi lớp bị bản vá thay đổi có trong JAR đều phải khớp).",
@@ -59,7 +59,7 @@ RULE_TEXT = {
 # Why the on-demand path produced no patch profile (no rule ran; verdict stays in_triage).
 RESOLUTION_TEXT = {
     "no_advisory": "Không tìm thấy advisory trong OSV → không có hồ sơ bản vá; giữ ở cần rà soát.",
-    "no_fix_commit": "Advisory không trỏ tới commit/PR sửa lỗi (OSV, GHSA, NVD) → không dựng được hồ sơ method; giữ ở cần rà soát.",
+    "no_fix_commit": "Advisory không trỏ tới commit/PR sửa lỗi (OSV, GHSA, NVD, Project KB, Debian) → không dựng được hồ sơ method; giữ ở cần rà soát.",
     "offline_miss": "Chế độ offline và bản vá/JAR tham chiếu chưa có trong cache → không dựng được hồ sơ; giữ ở cần rà soát.",
     "non_method_patch": "Bản vá không sửa thân method Java (cấu hình, tài liệu, build…) → không có chữ ký method; giữ ở cần rà soát.",
     "no_version_pair": "Không xác định được cặp phiên bản lỗi/đã vá để lấy JAR tham chiếu; giữ ở cần rà soát.",

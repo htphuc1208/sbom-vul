@@ -62,6 +62,18 @@ The exploit-backed labels exposed four more defects after Round 2; they are desc
 
 **The other studies on this page were not repeated.** D6 and D9 can only move cases to *needs review*. D7 and D8 can add signatures, so coverage there may now be higher.
 
+## Added later on 23 Dec 2026: patch finding (D10-D16)
+
+Seven more defects, all in finding the fix or reading weak evidence, are described in [the thesis guide](RND_GUIDE_THESIS.md#11-defects-in-the-method). Run again with all of D1-D16 fixed:
+
+| Study | Result |
+|---|---|
+| Exploit labels, 82 development CVEs | CVEs with an answer: 50 before, **64** after. Undisputed releases answered: 182 before, **237** after, all correct. Two correct "safe" answers (`log4j-core` 2.3.2 and 2.24.1) are now *needs review* |
+| Red Hat trial, 173 rows | [12 verdicts changed](../pilot/results/redhat_tool_trial_patch_finding.csv). The 28 verified backports: 20 recognised (17 before), 4 wrongly *affected* (unchanged), 4 *needs review*. On 57 vulnerable builds: 47 confirmed (43 before), 10 *needs review*, **0 cleared**. Two correct *affected* answers outside those 85 became *needs review* |
+| Vul4J, 311 files | No verdict changed. The patch is given there, so only the verdict rules are tested |
+
+**The other studies on this page were not repeated.** Their coverage would probably be higher now, because more fixes are found. D16 can move a *vulnerable* answer to *needs review* there.
+
 ## How to read the Round 1 columns
 
 | Column | Meaning |

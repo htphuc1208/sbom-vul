@@ -329,6 +329,9 @@ VERDICT_RULES: tuple[tuple[str, str], ...] = (
 )
 
 
+_ANONYMOUS_RE = re.compile(r"\$\d+(?=[$#])")
+
+
 def verdict_rule(detail: str) -> str:
     for prefix, rule in VERDICT_RULES:
         if detail.startswith(prefix):
@@ -414,6 +417,19 @@ def build_signature_form(
                             if minfo.triplets:
                                 feat_b[key].append(minfo.triplets)
 
+    # `Outer$1` may be `Outer$2` in the next release because a class was added before it. Code found on the other
+    # side under any number of the same outer class is therefore no difference.
+    for vuln_side, fixed_side in ((vuln_raw, fixed_raw), (vuln_norm, fixed_norm)):
+        by_place: dict[str, tuple[set[str], set[str]]] = collections.defaultdict(lambda: (set(), set()))
+        for i, side in enumerate((vuln_side, fixed_side)):
+            for key, hashes in side.items():
+                by_place[_ANONYMOUS_RE.sub("$*", key)][i].update(hashes)
+        for i, side in enumerate((vuln_side, fixed_side)):
+            for key in [k for k in side if _ANONYMOUS_RE.search(k)]:
+                side[key] = side[key] - by_place[_ANONYMOUS_RE.sub("$*", key)][1 - i]
+                if not side[key]:
+                    del side[key]
+
     forms: dict[str, dict[str, list[str]]] = {}
     for key in sorted(vuln_raw.keys() | fixed_raw.keys()):
         v_only = sorted(vuln_raw[key] - fixed_raw[key])
@@ -432,7 +448,7 @@ def build_signature_form(
     # bytecode actually differs between vulnerable and fixed releases.
     diff_forms: dict[str, dict[str, dict[str, int]]] = {}
     for key in sorted(vuln_feats.keys() | fixed_feats.keys()):
-        if key not in norm_forms:
+        if key not in norm_forms or _ANONYMOUS_RE.search(key):  # anonymous classes only by exact match
             continue
         if key in vuln_feats and key in fixed_feats:
             tv = _aggregate_feature_multisets(vuln_feats[key])
@@ -838,7 +854,11 @@ class BytecodeMethodEvidenceProvider:
                 matched_methods=matched_details,
             )
 
-        if vuln_triplet_copies > 0:
+        # A later release may change part of a fix back, so that one method resembles the vulnerable release while
+        # another has the fix (log4j-core 2.24.1). Resemblance is then no proof. With several copies of a class,
+        # one of them may really be vulnerable, so there the fail-safe rule stays.
+        contradicted = tot_ef + tot_tf > 0 and all(len(copies) == 1 for copies in extracted.values())
+        if vuln_triplet_copies > 0 and not contradicted:
             return VexEvidence(
                 cve=form.cve,
                 osv_id=form.osv_id,
@@ -856,7 +876,7 @@ class BytecodeMethodEvidenceProvider:
             )
 
         # 2. Clean fixed match across present copies (no vulnerable or ambiguous copies)
-        if (fixed_exact_copies > 0 or fixed_triplet_copies > 0) and ambiguous_copies == 0:
+        if (fixed_exact_copies > 0 or fixed_triplet_copies > 0) and ambiguous_copies + vuln_triplet_copies == 0:
             is_exact = fixed_exact_copies > 0
             tier = "EXACT_HASH" if is_exact else "SEMANTIC_TRIPLET"
             conf = 1.0 if is_exact else triplet_conf
@@ -884,7 +904,7 @@ class BytecodeMethodEvidenceProvider:
         # 3. Class-level normalized/raw fallback (exact class identity). One matching class proves a vulnerable
         #    JAR, but not a fixed one: a small helper can equal the fixed release by chance, so every changed
         #    class in the JAR must be shown to be fixed.
-        may_clear = unproven_copies == 0 and (any(extracted.values()) or len(simple_names) == 1)
+        may_clear = unproven_copies + vuln_triplet_copies == 0 and (any(extracted.values()) or len(simple_names) == 1)
         eff_norm_cls = (norm_class_hashes or set()) | observed_norm_cls_hashes
         if eff_norm_cls and (form.norm_class_forms.get("vuln") or form.norm_class_forms.get("fixed")):
             cv = len(eff_norm_cls & set(form.norm_class_forms.get("vuln", [])))

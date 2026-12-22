@@ -38,7 +38,13 @@ These are the points a careful committee member could use to discredit the whole
 
 ### 1.1 Defects in the method
 
-**Status (23 Dec 2026): D1-D9 are fixed in code**, with regression tests in [test_branch_and_absence_rules.py](../studio/tests/test_branch_and_absence_rules.py). After D1-D5 the affected studies were run again: see [the re-run report](RERUN_AFTER_FIX_2026-12-22.md). After D6-D9 only the exploit-label development set and the Red Hat trial were, so every other study still shows the code with D1-D5 fixed.
+**Status (23 Dec 2026): D1-D16 are fixed in code**, with regression tests in [test_branch_and_absence_rules.py](../studio/tests/test_branch_and_absence_rules.py) (D1-D9) and [test_patch_finding.py](../studio/tests/test_patch_finding.py) (D10-D16). Which results belong to which code:
+
+| Result | Code with these defects fixed |
+|---|---|
+| Main test and the comparison with Jaralyzer | D1-D8 (commit `2c49b09`) |
+| Exploit-label development set, Red Hat trial | D1-D16 |
+| Every other study, see [the re-run report](RERUN_AFTER_FIX_2026-12-22.md) | D1-D5 |
 
 **D1 and D2** are described in the last table of this section, as the code was before the first fix. Re-running after them exposed four more defects:
 
@@ -62,6 +68,34 @@ The exploit-backed labels then exposed four more. D6-D8 came from the developmen
 
 D6-D8 raised the development CVEs with an answer from 41 to 50 of 82. D9 changed no development answer. It can only turn "safe" into *needs review*, so it also costs some correct answers, such as one Red Hat build ([section 4.1](#41-what-the-red-hat-trial-already-tells-you)).
 
+The main test and Jaralyzer both showed that the tool's weak point is **finding the patch**. The cause of every missing signature in the 82 development CVEs was therefore looked up, which gave seven more defects:
+
+| ID | Defect | Evidence | Fix |
+|---|---|---|---|
+| **D10** | An advisory that names only another module of the project gave no version range | CVE-2016-4465 names `struts2-core`; the flaw is in `xwork-core` | The range of a sibling module is used if this library also published the fixed version. The report says so |
+| **D11** | Only the first commit was tried, and other sources only when the advisory had none | `commons-beanutils` / CVE-2019-10086 | Commits are tried one after another: OSV, GitHub, NVD, Project KB, then the Debian security tracker (new) |
+| **D12** | For a pull request, method names were read from the patch's section headers, which name the method *above* the change | `json-smart` / CVE-2021-27568: `extractStringTrim` instead of `extractFloat` | The whole files before and after are compared |
+| **D13** | Code in an anonymous class was looked for in the outer class | `spring-integration-zip` / CVE-2018-1261 | Such classes are numbered as `javac` does. They count only by exact match, and a shifted number is no difference |
+| **D14** | Using another variable or primitive type was taken for a rename | `commons-compress` / CVE-2018-1324 (`int` to `long`) | Both count as a change; a consistent rename still does not |
+| **D15** | A link comparing two whole releases was used like a fix commit | `netty-all` / CVE-2019-20445: a false alarm, seen during this work | Used only when nothing else exists |
+| **D16** | A JAR was called vulnerable because one method *resembled* the vulnerable release, although another had the fix | `log4j-core 2.24.1` / CVE-2021-44228, seen during this work | *Needs review*, unless the JAR holds several copies of a class |
+
+**Effect on the development set** ([per case](../pilot/results/exploit_eval_dev.csv), [summary](../pilot/results/exploit_eval_dev.json)):
+
+| | D1-D9 fixed | D1-D16 fixed |
+|---|---:|---:|
+| CVEs with a signature | 50/82 (61.0%) | **64/82 (78.0%)** |
+| Undisputed releases answered | 182/342 (53.2%) | **237/342 (69.3%)** |
+| Correct when answered | 182/182 | **237/237** |
+| The same, without the releases that built the signature | 92/92 | 114/114 |
+
+- The 15 newly covered library/CVE pairs come from D10 (5), the Debian tracker (4), D12 (2), D14 (2), D11 (1) and D13 (1).
+- **Cost:** `log4j-core` 2.3.2 and 2.24.1 were correctly called safe and are now *needs review* (D16).
+- Three disputed releases are still answered against their label, as before.
+- **Do not present these numbers as a test result.** The fixes were designed on these CVEs. How far they carry over is unknown until the reserve is run.
+- **Still open:** the first commit that gives a signature is used alone. If a fix is spread over several commits, a JAR that has only that part can still be called patched.
+- 18 CVEs are still without a signature: for 13 no public source names the fix commit (4 of them XStream 2021), for 3 the listed commits change no Java method, and for 2 the listed releases do not differ in the changed code.
+
 **First two defects**
 
 | ID | Defect | Evidence | Required action |
@@ -83,7 +117,7 @@ Merging branches does **not** fix D2. I tested D1's fix in memory and the MariaD
 | Current claim | What the evidence shows | Write instead |
 |---|---|---|
 | Independent audit, 50/50 correct; described elsewhere as a manual check | It is an automatic rule. Its POM and path checks accepted a deliberately wrong library in 416 of 1,000 random trials (42%) | Remove until people have labelled the sample (Stage 3) |
-| Beats Jaralyzer, p = 4.17e-7 | That counts 311 binaries as independent, but they are variants of 42 CVEs. Per CVE: 7 wins, 1 loss, 34 ties, **p = 0.07**. The authors' own tool was then run. It is ahead on the development CVEs, 13 to 2 (p = 0.007), and on the main test, **10 to 0** of 22 CVEs (p = 0.002) | "On 22 unseen CVEs that both tools cover, Jaralyzer gave more correct answers on 10 and our tool on none". See [the comparison](JARALYZER_COMPARISON.md) |
+| Beats Jaralyzer, p = 4.17e-7 | That counts 311 binaries as independent, but they are variants of 42 CVEs. Per CVE: 7 wins, 1 loss, 34 ties, **p = 0.07**. The authors' own tool was then run. It is ahead on the development CVEs, 13 to 2 (p = 0.007), and on the main test, **10 to 0** of 22 CVEs (p = 0.002), both before D10-D16 | "On 22 unseen CVEs that both tools cover, Jaralyzer gave more correct answers on 10 and our tool on none". See [the comparison](JARALYZER_COMPARISON.md) |
 | More accurate than the state of the art | When a verdict is given: yours 95.8%, Jaralyzer-style 96.9%, jNorm 98.2%. Your advantage is answering more often (92.6% vs 83.3% and 71.7%), **but only on Vul4J, where the patch is given**. On the main test the real Jaralyzer answers 83% of the shared releases and yours 29% | "Fewer answers: 22 of 22 correct, against 57 of 62 for Jaralyzer". Do not add "safer": the difference in wrong answers is not significant (p = 0.25) |
 | Compared with Jaralyzer | The baseline is your reimplementation (`JaralyzerCpgBench.java`) | "Jaralyzer-style reimplementation" for the old numbers. **Done 22-23 Dec 2026:** the authors' release was run on development CVEs, then once on the main test |
 | 42 unseen Vul4J CVEs | 30 were already evaluated before v5.1 was frozen; 12 were new | Report 30 and 12 separately |
@@ -95,7 +129,7 @@ Merging branches does **not** fix D2. I tested D1's fix in memory and the MariaD
 
 Also explain why recovery on the 79-JAR set is 52/52 in the end-to-end report but 49/52 in the matcher ablation.
 
-**Gate 1 (code half passed):** D1-D9 are fixed with regression tests. The rows above are corrected in the overview, README, video script and slides (2026-12-22).
+**Gate 1 (code half passed):** D1-D16 are fixed with regression tests. The rows above are corrected in the overview, README, video script and slides (2026-12-22).
 
 ---
 
@@ -146,7 +180,7 @@ JAR -> 1. Read and normalize bytecode
 
 **Deliverable:** Chapter 3, the decision table, and one regression test per rule.
 **Gate 3:** no rule returns *patched* or *not affected* without positive same-branch evidence, and all tests pass.
-**Status:** all 139 tests pass, and D9 closed the gap in rule R3. One smaller gap is left: rule R2 (all matched methods equal the fixed release) does not check that every changed class is in the JAR. This was so in 5 of its 97 development "safe" answers; all 5 were correct.
+**Status:** all 158 tests pass, and D9 closed the gap in rule R3. D16 answers the mixed-evidence question for *approximate* matches; exact matches on both sides (point 3) are still called *affected*. One smaller gap is left: rule R2 (all matched methods equal the fixed release) does not check that every changed class is in the JAR. This was so in 5 of its 97 development "safe" answers; all 5 were correct.
 
 ---
 
@@ -169,11 +203,17 @@ With D1 and D2 fixed, these become 17/4/7, 23/**0**/14 and 36/0/14 (correct/wron
 - *Lost:* `httpclient5 5.5.2.redhat-00002` / CVE-2026-64607 goes from *patched* to *needs review*. This is the cost of D9.
 - *Gained:* `undertow-core 2.2.13.SP2-redhat-00001` / CVE-2021-3859 goes from *needs review* to *patched*, because D7 now finds the fixed release `2.2.15.Final`.
 
+**With D1-D16 fixed (all 173 rows again, [per case](../pilot/results/redhat_tool_trial_patch_finding.csv))** the rows become **20/4/4**, 21/**0**/16 and 40/0/10. These cases were not used to design D10-D15 (only D16 was checked against them), so they are some evidence that the better patch finding also helps elsewhere:
+
+- *Gained:* three real backports are now recognised (`undertow-core 2.2.23.SP2` / CVE-2022-4492, `netty-codec-http2 4.1.121` / CVE-2025-55163, `jakarta.el 3.0.3` / CVE-2021-28170), and four more vulnerable builds in the random sample are confirmed.
+- *Lost:* two ActiveMQ 5.11 builds (CVE-2026-49434), correctly called *affected* before, are now *needs review*. This is the cost of D16.
+- Still no vulnerable build is cleared.
+
 **Decision: go.** This is your most convincing experiment, but it is still a pilot:
 
-- Most successes are one library. With the current code, 10 of the 17 are Undertow, and the 17 cover only 6 libraries (as shipped: 9 of 18, 8 libraries).
-- **Settled labels (22 Dec 2026).** All 8 "changed" cases in the random sample were re-read against the CVE's own fix: only 1 is a real backport (`camel-sql`), so the old labelling rule was wrong on 7 of 8. With those labels the fixed tool scores 43 *affected*, 14 *needs review* and **0 cleared** on 57 vulnerable cases, and 18 cleared, 4 *affected*, 7 *needs review* on 29 patched cases. The reading was done by an AI assistant: open these 8 cases yourself before writing "manually verified".
-- "Verified" labels come from a bytecode comparison related to your method. Red Hat's own statement is the independent label. Against it, on all 76 available "fixed" builds, the shipped tool cleared 30, called 10 affected and left 36 for review. The current code: 31, 12 and 33.
+- Most successes are one library. With the current code, 11 of the 20 are Undertow, and the 20 cover only 8 libraries (as shipped: 9 of 18, 8 libraries).
+- **Settled labels (22 Dec 2026).** All 8 "changed" cases in the random sample were re-read against the CVE's own fix: only 1 is a real backport (`camel-sql`), so the old labelling rule was wrong on 7 of 8. With those labels the current code scores 47 *affected*, 10 *needs review* and **0 cleared** on 57 vulnerable cases, and 21 cleared, 4 *affected*, 4 *needs review* on 29 patched cases (with D1-D9 fixed: 43/14/0 and 18/4/7). The reading was done by an AI assistant: open these 8 cases yourself before writing "manually verified".
+- "Verified" labels come from a bytecode comparison related to your method. Red Hat's own statement is the independent label. Against it, on all 76 available "fixed" builds, the shipped tool cleared 30, called 10 affected and left 36 for review. The current code: 36, 13 and 27.
 - You have now seen these cases. They are **development data** and cannot be the final test.
 
 ### 4.2 Research questions
@@ -242,7 +282,7 @@ All rows except the first and last count only *independent* releases, meaning th
 
 1. **One real wrong "safe".** `spring-web 3.2.6` / CVE-2018-11039 is in the disputed group, because the sources disagree about it. The bytecode shows that it is vulnerable. The cause was D9.
 2. **The target was missed.** The plan asked for 60 CVEs with an answer; there are 55.
-3. **The numbers belong to the frozen code only.** D9 was fixed after seeing this result. Do not write that the fixed version passed this test.
+3. **The numbers belong to the frozen code only.** D9-D16 were fixed after seeing this result. Do not write that the fixed version passed this test.
 
 **Why 47 CVEs got no answer:** no fix commit found (20), no usable version pair (11), the fix changes no method (10), no distinguishing method (3), JAR unavailable (2), no advisory (1).
 
@@ -251,7 +291,7 @@ All rows except the first and last count only *independent* releases, meaning th
 - **False alarm:** `armeria 0.98.5` / CVE-2021-43795 is older than the flaw, but 7 of its methods equal the vulnerable release. Comparing methods alone cannot tell these apart.
 - **Disputed cases:** 23 are reported separately until two people have read them. Among them, `bsh 2.0b6` / CVE-2016-2510 was also called safe against its label. The advisory names 2.0b6 as the fix, so the label is probably wrong. `delight-nashorn-sandbox 0.1.5` / CVE-2021-40660 was called vulnerable against its label, and the GitHub advisory agrees with the tool.
 
-**What Gate 4 says now:** the row "any false-safe" applies. The rule was found and fixed, so what is missing is a new test set. The reserve (38 CVEs from only 6 library groups) is still unseen, but it is weak evidence on its own. Use it once, after a second freeze, when no more rule changes are planned.
+**What Gate 4 says now:** the row "any false-safe" applies. The rule was found and fixed, so what is missing is a new test set. The reserve (38 CVEs from only 6 library groups) is still unseen, but it is weak evidence on its own. Use it once, after a second freeze, when no more rule changes are planned. It is also the only unseen data for the better patch finding (D10-D16).
 
 Files: [per-case answers](../pilot/results/exploit_eval_test_main.csv), [summary](../pilot/results/exploit_eval_test_main.json), [label rules and hashes](../pilot/results/exploit_labels_lock.json).
 
@@ -320,9 +360,9 @@ Write in this order: experiments, method, problem, related work, conclusion, abs
 
 | # | Task | Depends on |
 |---|---|---|
-| 1 | ~~Fix D1-D9, with regression tests~~ **Done** | - |
+| 1 | ~~Fix D1-D16, with regression tests~~ **Done** | - |
 | 2 | ~~Correct the claims in section 1.2: overview, README, video script, slides~~ **Done** | - |
-| 3 | ~~Re-run every study that used on-demand signatures~~ **Done** for D1-D5; for D6-D9 only the development labels and Red Hat | 1 |
+| 3 | ~~Re-run every study that used on-demand signatures~~ **Done** for D1-D5; for D6-D16 only the development labels and Red Hat | 1 |
 | 4 | ~~Commit the evaluation plan and the freeze~~ **Done** for the main test (commit `2c49b09`, no tag). Freeze again, with a tag, before the reserve | 1, 3 |
 | 5 | ~~Build the exploit-backed test set~~ **Done.** Left: two people read the 23 disputed cases; collect new cases | 4 |
 | 6 | ~~Run once; analyse failures~~ **Done** for the main test (section 4.4). Left: one run on unseen data with the fixed code | 5 |
@@ -345,7 +385,7 @@ It needs the cached JARs in `pilot/work/redhat/jars` and network access.
 .venv/bin/python pilot/redhat_tool_trial.py
 ```
 
-Per-case results: [before the fixes](../pilot/results/redhat_tool_trial.csv), [D1 fixed in memory only](../pilot/results/redhat_tool_trial_merged.csv), [D1 and D2 fixed](../pilot/results/redhat_tool_trial_after_fix.csv), [D1-D5 fixed](../pilot/results/redhat_tool_trial_after_fix2.csv) and [D1-D9 fixed](../pilot/results/redhat_tool_trial_after_d9.csv). Give each new run its own name with `--label`, for example `--label after_d9`; without it the script overwrites the `after_fix` file. The trial changes nothing in `sbom_recovery/`.
+Per-case results: [before the fixes](../pilot/results/redhat_tool_trial.csv), [D1 fixed in memory only](../pilot/results/redhat_tool_trial_merged.csv), [D1 and D2 fixed](../pilot/results/redhat_tool_trial_after_fix.csv), [D1-D5 fixed](../pilot/results/redhat_tool_trial_after_fix2.csv), [D1-D9 fixed](../pilot/results/redhat_tool_trial_after_d9.csv) and [D1-D16 fixed](../pilot/results/redhat_tool_trial_patch_finding.csv). Give each new run its own name with `--label`, for example `--label after_d9`; without it the script overwrites the `after_fix` file. The trial changes nothing in `sbom_recovery/`.
 
 ## Appendix: reproduce the exploit-label results
 

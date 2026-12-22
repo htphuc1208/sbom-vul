@@ -72,7 +72,17 @@ Ba scanner báo động cả 86 ca dưới đây.
 - `httpclient5 5.5.2.redhat-00002` / CVE-2026-64607: từ "đã vá" sang "cần xem lại", do quy tắc dự phòng nay chặt hơn (D9).
 - `undertow-core 2.2.13.SP2-redhat-00001` / CVE-2021-3859: từ "cần xem lại" sang "đã vá", do đã tìm được bản `2.2.15.Final` trên Maven (D7).
 
-**Kiểm tra thêm trên ca mới:** 7 ca Keycloak đã vá tìm được ở Bước 2 chưa từng dùng khi phát triển. Công cụ xác nhận đúng 4 ca, để 3 ca "cần xem lại", không sai ca nào. Bản ngày 23/12/2026 cho cùng kết quả.
+**Chạy lại lần nữa, cùng ngày 23/12/2026,** sau khi cải thiện khâu tìm bản vá (D10–D16, [kết quả từng ca](../pilot/results/redhat_tool_trial_patch_finding.csv)):
+
+| Đáp án | Số ca | Công cụ nói "còn lỗi" | "Đã vá" | "Cần xem lại" |
+|---|---:|---:|---:|---:|
+| Còn lỗi | 57 | 47 | **0** | 10 |
+| Đã vá | 29 | 4 | **21** | 4 |
+
+- Nhận thêm 3 bản đã vá: Undertow / CVE-2022-4492, Netty / CVE-2025-55163 và `jakarta.el` / CVE-2021-28170. Vẫn không gỡ nhầm ca còn lỗi nào.
+- Đổi lại, hai bản ActiveMQ 5.11 / CVE-2026-49434 (ngoài 86 ca này) từ "còn lỗi" sang "cần xem lại", vì bằng chứng gần đúng của chúng mâu thuẫn nhau (D16).
+
+**Kiểm tra thêm trên ca mới:** 7 ca Keycloak đã vá tìm được ở Bước 2 chưa từng dùng khi phát triển. Công cụ xác nhận đúng 4 ca, để 3 ca "cần xem lại", không sai ca nào. Bản đã sửa D1–D9 cho cùng kết quả; phần này chưa chạy lại với D10–D16.
 
 ## Giới hạn
 

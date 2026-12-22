@@ -212,4 +212,4 @@ rm -rf /tmp/demo_q07 /tmp/demo_v28
 - Ví dụ 2 là file JAR **đã lấy ra khỏi gói Debian**. Không nói "scanner sai trên Debian": khi còn đủ dữ liệu `dpkg`, Trivy và Grype đúng 34/34 cặp.
 - Không nói "chính xác hơn Jaralyzer", "nhanh hơn hàng trăm lần", "đã đóng băng mã nguồn trước khi chạy" (chỉ đúng với kiểm thử chính trên 102 CVE, commit `2c49b09`) hay "kiểm toán độc lập".
 - Danh sách 7 tệp của lệnh `verify`: `bom.cdx.json`, `bom.vex.cdx.json`, `bom.openvex.json`, `osv-scanner.toml`, `results.sarif`, `proof-report.json`, `proof-trace.json`.
-- Bộ kiểm thử tự động hiện có **139 test**, đều chạy qua (`.studio-venv/bin/python -m unittest discover -s studio/tests`).
+- Bộ kiểm thử tự động hiện có **158 test**, đều chạy qua (`.studio-venv/bin/python -m unittest discover -s studio/tests`).

@@ -463,9 +463,11 @@ class ProjectKbTests(_Fixture):
             return answers.get(asked[-1])
 
         with mock.patch.object(ondemand, "_fetch_text", fetch):
-            return ondemand._discover_extra_commit_refs("GHSA-test-test-test", CVE, [], self.dir), asked
+            # one group of commits per source; the next source is read only when the caller goes on
+            refs = next((group for group in ondemand._extra_commit_refs("GHSA-test-test-test", CVE, [], self.dir) if group), [])
+        return refs, asked
 
-    def test_curated_commits_are_the_last_source(self):
+    def test_curated_commits_come_after_the_databases(self):
         refs, asked = self._discover(kb=self.STATEMENT)
         self.assertEqual(asked, ["ghsa", "nvd", "kb"])
         self.assertEqual([(r["kind"], r["repo"], r["sha"], r["channel"]) for r in refs],
@@ -476,7 +478,8 @@ class ProjectKbTests(_Fixture):
         self.assertEqual((asked, refs[0]["channel"]), (["ghsa"], "ghsa_api"))
 
     def test_statement_without_commits_finds_nothing(self):
-        self.assertEqual(self._discover(kb="vulnerability_id: CVE-2099-0001\n")[0], [])
+        refs, asked = self._discover(kb="vulnerability_id: CVE-2099-0001\n")
+        self.assertEqual((refs, asked), ([], ["ghsa", "nvd", "kb", "debian"]))
 
 
 class DownloadTests(_Fixture):

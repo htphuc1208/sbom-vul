@@ -17,6 +17,8 @@ from __future__ import annotations
 import collections
 import functools
 import hashlib
+import html
+import itertools
 import json
 import os
 import re
@@ -27,6 +29,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
+from collections.abc import Iterator
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -57,18 +61,22 @@ OSV_API = "https://api.osv.dev/v1/vulns/"
 GHSA_API = "https://api.github.com/advisories/"
 # SAP Project KB: hand-curated fix commits (github.com/SAP/project-kb, Apache-2.0; Ponta et al., MSR 2019).
 PROJECT_KB = "https://raw.githubusercontent.com/SAP/project-kb/vulnerability-data/statements/"
+DEBIAN_TRACKER = "https://security-tracker.debian.org/tracker/"
 NVD_API = "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId="
 UA = {"User-Agent": "sbom-proof/0.5.1 (bytecode-vex-verifier)"}
 
 MAX_REF_JAR_BYTES = 35 * 1024 * 1024
 MAX_TEXT_BYTES = 4 * 1024 * 1024
 MAX_BRANCH_PAIRS = 6
+MAX_PATCH_FILES = 40  # above this, methods are read from the section headers of the patch, which is less exact
 # Bump when signature synthesis changes, so signatures cached by older code are rebuilt.
 # 2: reads every `affected` entry of a library and records which vulnerable releases contain the fix classes.
 # 3: pairs references within one build variant and rejects incomplete downloads.
 # 4: uses the version names Maven publishes and reads fix commits from Project KB.
 # 5: records the classes that are the same in vulnerable and fixed releases.
-RESOLVER_VERSION = 5
+# 6: finds more fixes: version ranges of a sibling package, further commits and sources, whole pull requests,
+#    code in anonymous classes, changed primitive types.
+RESOLVER_VERSION = 6
 
 _GH_COMMIT_RE = re.compile(r"https?://github\.com/([^/\s]+)/([^/\s]+)/commit/([0-9a-fA-F]{7,40})")
 _GH_PR_RE = re.compile(r"https?://github\.com/([^/\s]+)/([^/\s]+)/pull/(\d+)")
@@ -196,8 +204,11 @@ def _extract_ast_semantic_multiset(node: Any, src_bytes: bytes) -> collections.C
     Captures literals, method invocations (name + arity), constructor calls, field accesses,
     control-flow/exception constructs, casts, and operators while ignoring comments, formatting,
     and local variable identifier names (so comment/rename-only hunks yield identical multisets).
+    Names are only numbered by first use, so that using another variable (`pos < len` -> `i < len`) counts.
     """
     counts: collections.Counter[str] = collections.Counter()
+    numbers: dict[str, int] = {}
+    uses: list[int] = []
     stack = [node]
     while stack:
         cur = stack.pop()
@@ -207,6 +218,8 @@ def _extract_ast_semantic_multiset(node: Any, src_bytes: bytes) -> collections.C
         if t in _TS_SEMANTIC_LITERAL_NODES:
             counts[f"LIT:{t}:{_node_text(cur, src_bytes)}"] += 1
             continue
+        if t == "identifier":
+            uses.append(numbers.setdefault(_node_text(cur, src_bytes), len(numbers)))
         if t == "method_invocation":
             name_n = cur.child_by_field_name("name")
             args_n = cur.child_by_field_name("arguments")
@@ -235,10 +248,13 @@ def _extract_ast_semantic_multiset(node: Any, src_bytes: bytes) -> collections.C
             param_n = cur.child_by_field_name("parameter")
             pname = _node_text(param_n, src_bytes) if param_n else ""
             counts[f"CATCH:{pname.split()[0] if pname.split() else '?'}"] += 1
+        elif t in ("integral_type", "floating_point_type", "boolean_type"):
+            counts[f"PRIM:{_node_text(cur, src_bytes)}"] += 1
         elif t in _TS_SEMANTIC_CONTROL_NODES:
             counts[f"CTRL:{t}"] += 1
         for ch in cur.children:
             stack.append(ch)
+    counts[f"NAMES:{hashlib.sha256(repr(uses).encode()).hexdigest()[:16]}"] += 1
     return counts
 
 
@@ -246,7 +262,8 @@ def _parse_java_ast_units(src: str) -> list[tuple[str, str, int, int, collection
     """Parse Java source via Tree-Sitter into `(owner_chain, method_name, start_line, end_line, sem_bag)`.
 
     Includes methods, constructors (`<init>`), static initializers (`<clinit>`), and initialized
-    fields (attributed to `<clinit>` for static fields and `<init>` for instance fields).
+    fields (attributed to `<clinit>` for static fields and `<init>` for instance fields). The body of an
+    anonymous class is compiled into its own class `Outer$1`, so its methods are listed under that name too.
     """
     parser = _java_parser()
     if parser is None:
@@ -254,6 +271,20 @@ def _parse_java_ast_units(src: str) -> list[tuple[str, str, int, int, collection
     src_bytes = src.encode("utf-8", "replace")
     tree = parser.parse(src_bytes)
     units: list[tuple[str, str, int, int, collections.Counter[str]]] = []
+    anonymous: collections.Counter[str] = collections.Counter()  # classes numbered so far, per enclosing class
+
+    def _walk_anonymous(node: Any, owners: list[str]) -> None:
+        """Number anonymous classes as javac does: per enclosing class, in source order, arguments first."""
+        if node.type in _TS_TYPE_DECLS:
+            return
+        for ch in node.children:
+            if ch.type == "class_body" and node.type in ("object_creation_expression", "enum_constant"):
+                outer = "$".join(owners)
+                anonymous[outer] += 1
+                for member in ch.children:
+                    _walk(member, [*owners, str(anonymous[outer])], False)
+            else:
+                _walk_anonymous(ch, owners)
 
     def _has_static_modifier(node: Any) -> bool:
         for ch in node.children:
@@ -280,18 +311,21 @@ def _parse_java_ast_units(src: str) -> list[tuple[str, str, int, int, collection
                 s_ln = node.start_point[0] + 1
                 e_ln = node.end_point[0] + 1
                 units.append(("$".join(owners), mname, s_ln, e_ln, _extract_ast_semantic_multiset(node, src_bytes)))
+            _walk_anonymous(node, owners)
             return
 
         if t in ("constructor_declaration", "compact_constructor_declaration") and owners and not inside_method:
             s_ln = node.start_point[0] + 1
             e_ln = node.end_point[0] + 1
             units.append(("$".join(owners), "<init>", s_ln, e_ln, _extract_ast_semantic_multiset(node, src_bytes)))
+            _walk_anonymous(node, owners)
             return
 
         if t == "static_initializer" and owners and not inside_method:
             s_ln = node.start_point[0] + 1
             e_ln = node.end_point[0] + 1
             units.append(("$".join(owners), "<clinit>", s_ln, e_ln, _extract_ast_semantic_multiset(node, src_bytes)))
+            _walk_anonymous(node, owners)
             return
 
         if t == "field_declaration" and owners and not inside_method:
@@ -302,6 +336,11 @@ def _parse_java_ast_units(src: str) -> list[tuple[str, str, int, int, collection
                 e_ln = node.end_point[0] + 1
                 mname = "<clinit>" if _has_static_modifier(node) else "<init>"
                 units.append(("$".join(owners), mname, s_ln, e_ln, _extract_ast_semantic_multiset(node, src_bytes)))
+            _walk_anonymous(node, owners)
+            return
+
+        if t == "enum_constant" and owners:
+            _walk_anonymous(node, owners)
             return
 
         for ch in node.children:
@@ -752,20 +791,28 @@ def extract_commit_refs_from_urls(urls: list[str], *, channel: str = "osv_direct
     return refs
 
 
+def _is_release_diff(cref: dict[str, str]) -> bool:
+    """A comparison of two release tags holds everything that changed in a release, not only the fix."""
+    return cref["kind"] == "github_compare" and all(re.search(r"\d[._]\d", cref[side]) for side in ("base", "head"))
+
+
 def extract_commit_refs(advisory: dict[str, Any]) -> list[dict[str, str]]:
     urls = [str(r.get("url", "")).strip() for r in (advisory.get("references") or []) if r.get("url")]
     return extract_commit_refs_from_urls(urls, channel="osv_direct")
 
 
-def _discover_extra_commit_refs(
+def _extra_commit_refs(
     osv_id: str,
     cve: str,
     aliases: list[str],
     cache_dir: Path,
     *,
     online: bool = True,
-) -> list[dict[str, str]]:
-    """Look for fix commits in the GHSA REST API, then NVD, then SAP Project KB (all cached)."""
+) -> Iterator[list[dict[str, str]]]:
+    """Yield the fix commits of the GHSA REST API, NVD, SAP Project KB and the Debian security tracker, in this order.
+
+    Each source is only read (and cached) when the ones before it did not lead to a signature.
+    """
     ext_dir = cache_dir / "ext_advisories"
     ghsa_id = osv_id if osv_id.startswith("GHSA-") else next((a for a in aliases if a.startswith("GHSA-")), "")
     if ghsa_id:
@@ -773,46 +820,46 @@ def _discover_extra_commit_refs(
         if txt:
             try:
                 data = json.loads(txt)
-                urls: list[str] = []
-                for r in data.get("references") or []:
-                    if isinstance(r, str):
-                        urls.append(r)
-                    elif isinstance(r, dict) and r.get("url"):
-                        urls.append(str(r["url"]))
-                desc = str(data.get("description") or "")
-                urls.extend(re.findall(r"https?://[^\s<>\"'\)\]]+", desc))
-                found = extract_commit_refs_from_urls(urls, channel="ghsa_api")
-                if found:
-                    return found
-            except Exception:
+                urls = [r if isinstance(r, str) else str(r.get("url") or "") for r in data.get("references") or []]
+                urls.extend(re.findall(r"https?://[^\s<>\"'\)\]]+", str(data.get("description") or "")))
+                yield extract_commit_refs_from_urls(urls, channel="ghsa_api")
+            except (ValueError, AttributeError):
                 pass
 
     canon_cve = cve if cve.startswith("CVE-") else next((a for a in aliases if a.startswith("CVE-")), "")
-    if canon_cve:
-        txt = _fetch_text(f"{NVD_API}{canon_cve}", ext_dir / f"nvd_{canon_cve}.json", online=online, timeout=15)
-        if txt:
-            try:
-                data = json.loads(txt)
-                urls = []
-                for v in data.get("vulnerabilities") or []:
-                    cve_obj = v.get("cve") or {}
-                    for r in cve_obj.get("references") or []:
-                        if r.get("url"):
-                            urls.append(str(r["url"]))
-                found = extract_commit_refs_from_urls(urls, channel="nvd_api")
-                if found:
-                    return found
-            except Exception:
-                pass
-        txt = _fetch_text(f"{PROJECT_KB}{canon_cve}/statement.yaml", ext_dir / f"kb_{canon_cve}.yaml", online=online, timeout=15)
-        if txt:
-            # all-digit ids are Subversion revisions, which have no patch URL
+    if not canon_cve:
+        return
+    txt = _fetch_text(f"{NVD_API}{canon_cve}", ext_dir / f"nvd_{canon_cve}.json", online=online, timeout=15)
+    if txt:
+        try:
             urls = [
-                f"{repo.rstrip('/').removesuffix('.git')}/commit/{sha}"
-                for sha, repo in _KB_COMMIT_RE.findall(txt) if len(sha) == 40 or not sha.isdigit()
+                str(r.get("url") or "")
+                for v in json.loads(txt).get("vulnerabilities") or [] for r in (v.get("cve") or {}).get("references") or []
             ]
-            return extract_commit_refs_from_urls(urls, channel="project_kb")
-    return []
+            yield extract_commit_refs_from_urls(urls, channel="nvd_api")
+        except (ValueError, AttributeError):
+            pass
+    txt = _fetch_text(f"{PROJECT_KB}{canon_cve}/statement.yaml", ext_dir / f"kb_{canon_cve}.yaml", online=online, timeout=15)
+    if txt:
+        # all-digit ids are Subversion revisions, which have no patch URL
+        urls = [
+            f"{repo.rstrip('/').removesuffix('.git')}/commit/{sha}"
+            for sha, repo in _KB_COMMIT_RE.findall(txt) if len(sha) == 40 or not sha.isdigit()
+        ]
+        yield extract_commit_refs_from_urls(urls, channel="project_kb")
+    txt = _fetch_text(f"{DEBIAN_TRACKER}{canon_cve}", ext_dir / f"debian_{canon_cve}.html", online=online, timeout=15)
+    if txt:
+        yield extract_commit_refs_from_urls(_debian_fix_urls(txt), channel="debian_tracker")
+
+
+def _debian_fix_urls(page: str) -> list[str]:
+    """Links in the notes of a Debian security tracker page, without those to the commit that added the flaw or a test."""
+    notes = re.search(r"<h2>Notes</h2>(.*?)(?:<h2|<hr|</body|\Z)", page, re.S)
+    urls: list[str] = []
+    for line in re.split(r"<br\s*/?>|</?p>|</?pre>|\n", notes[1] if notes else ""):
+        if not re.search(r"introduc|test ?case|revert|prerequisite", re.sub(r"<[^>]+>", " ", line), re.I):
+            urls.extend(html.unescape(u) for u in re.findall(r"https?://[^\s<>\"')\]]+", line))
+    return list(dict.fromkeys(urls))
 
 
 def _merged_affected_entry(advisory: dict[str, Any], ga: str) -> dict[str, Any] | None:
@@ -830,6 +877,28 @@ def _merged_affected_entry(advisory: dict[str, Any], ga: str) -> dict[str, Any] 
     }
 
 
+def advisory_for_library(advisory: dict[str, Any], ga: str, released: list[str]) -> dict[str, Any]:
+    """Return the advisory with an entry for `ga`, taken from a sibling package if it names only that one.
+
+    Advisories often name the parent POM or another module of the same build: CVE-2019-12415 lists `poi`, but
+    the flaw is in `poi-ooxml`. Modules of one build share their version numbers, so the range is used when
+    the group is the same (or nested) and `ga` itself was released in a fixed version. Whether `ga` holds the
+    patched code at all is decided later: without the patched methods in its JARs no signature is built.
+    """
+    group = ga.split(":", 1)[0]
+    entries = [a for a in advisory.get("affected") or [] if (a.get("package") or {}).get("ecosystem") == "Maven"]
+    if any(a["package"].get("name") == ga for a in entries):
+        return advisory
+    borrowed = []
+    for aff in entries:
+        other = str(aff["package"].get("name") or "").split(":", 1)[0]
+        short, long = sorted((group, other), key=len)
+        nested = short.count(".") >= 2 and long.startswith(f"{short}.")
+        if (group == other or nested) and any(_published_name(f, released) in released for f in _extract_fixed_versions(aff)):
+            borrowed.append({**aff, "package": {**aff["package"], "name": ga}, "borrowed_from": aff["package"]["name"]})
+    return {**advisory, "affected": [*(advisory.get("affected") or []), *borrowed]} if borrowed else advisory
+
+
 def _extract_fixed_versions(aff_entry: dict[str, Any]) -> list[str]:
     fixed: list[str] = []
     for rng in aff_entry.get("ranges") or []:
@@ -841,6 +910,7 @@ def _extract_fixed_versions(aff_entry: dict[str, Any]) -> list[str]:
 
 _VARIANT_RE = re.compile(r"[.\-_+](jre\d*|jdk\d+|java\d+|android|jakarta|hadoop\d+)(?=$|[.\-_])", re.I)
 _RELEASE_SUFFIX_RE = re.compile(r"[.\-](?:Final|RELEASE|GA)$", re.I)
+_PATCH_SHA_RE = re.compile(r"^From ([0-9a-f]{40}) ", re.M)
 _VENDOR_SUFFIX_RE = re.compile(r"[.\-](?:redhat|jbossorg|fuse|sonatype|cloudera|ccs)(?:$|[.\-].*)", re.I)
 
 
@@ -1203,7 +1273,10 @@ class OnDemandMethodVerifier:
     def _init_db(self) -> None:
         conn = sqlite3.connect(self.db_path, timeout=30.0)
         try:
-            conn.execute("PRAGMA journal_mode=WAL")
+            try:
+                conn.execute("PRAGMA journal_mode=WAL")
+            except sqlite3.OperationalError:
+                pass  # another process is switching the new file to WAL right now; the timeout does not cover this
             conn.execute(
                 """
                 CREATE TABLE IF NOT EXISTS resolved_forms (
@@ -1291,6 +1364,12 @@ class OnDemandMethodVerifier:
         finally:
             conn.close()
 
+    def _advisory(self, cve: str, ga: str) -> dict[str, Any] | None:
+        adv = self.catalog.get_advisory(cve)
+        if not adv or _merged_affected_entry(adv, ga):
+            return adv
+        return advisory_for_library(adv, ga, _fetch_maven_versions(ga, self.cache_dir, online=self.online))
+
     def resolve_form(
         self,
         ga: str,
@@ -1311,7 +1390,7 @@ class OnDemandMethodVerifier:
             if cached is not None:
                 return cached
 
-        adv = self.catalog.get_advisory(cve)
+        adv = self._advisory(cve, ga)
         if not adv:
             res = ResolutionResult(ga=ga, cve=cve, status="no_advisory", detail=f"advisory {cve} not found in OSV")
             if self.online:
@@ -1323,135 +1402,137 @@ class OnDemandMethodVerifier:
         canon_cve = cve if cve.startswith("CVE-") else next((a for a in aliases if a.startswith("CVE-")), osv_id)
 
         commits = extract_commit_refs(adv)
-        if not commits and self.online:
-            commits = _discover_extra_commit_refs(osv_id, canon_cve, aliases, self.cache_dir, online=True)
-        commit_channel = commits[0].get("channel", "osv_direct") if commits else ""
-        if not commits:
-            res = ResolutionResult(
-                ga=ga, cve=canon_cve, osv_id=osv_id, status="no_fix_commit",
-                detail="no commit/PR reference in OSV, GHSA, or NVD",
-            )
-            self._save_cached(res, installed_version=installed_version)
-            return res
-
-        if not self.online:
+        if commits and not self.online:
             return ResolutionResult(
                 ga=ga, cve=canon_cve, osv_id=osv_id, status="offline_miss",
-                commit_urls=[c["url"] for c in commits], commit_channel=commit_channel,
+                commit_urls=[c["url"] for c in commits], commit_channel=commits[0].get("channel", "osv_direct"),
                 detail="offline mode; patch/JARs not cached",
             )
 
-        all_touched: dict[str, dict[str, str]] = {}
+        # Take the first commit that gives a signature. The advisory's own commits come first; the other sources
+        # are read only if those fail, e.g. because they change only tests or were made for another branch.
+        # Comparing whole releases brings in unrelated methods, so that comes last.
+        failed = ResolutionResult(
+            ga=ga, cve=canon_cve, osv_id=osv_id, status="no_fix_commit",
+            detail="no commit/PR reference in OSV, GHSA, NVD, Project KB or Debian",
+        )
+        refs: tuple[list[str], list[tuple[str, Path]], list[str], list[Path], list[str]] | None = None
+        tried: set[str] = set()
         used_urls: list[str] = []
-        used_channel = commit_channel
-        for cref in commits[:3]:
-            purl = cref["patch_url"]
-            phash = hashlib.sha256(purl.encode()).hexdigest()[:16]
-            patch_text = _fetch_text(purl, self.cache_dir / "patches" / f"{phash}.patch", online=True, timeout=20)
-            if (not patch_text or "diff --git " not in patch_text) and cref.get("fallback_patch_url"):
-                fpurl = cref["fallback_patch_url"]
-                fphash = hashlib.sha256(fpurl.encode()).hexdigest()[:16]
-                patch_text = _fetch_text(fpurl, self.cache_dir / "patches" / f"{fphash}.patch", online=True, timeout=20)
-            if not patch_text:
-                continue
-            used_urls.append(cref["url"])
-            used_channel = cref.get("channel", commit_channel)
-            file_hunks = parse_unified_patch_java_hunks(patch_text)
-            post_sources: dict[str, str] = {}
-            pre_sources: dict[str, str] = {}
-            if cref["kind"] in ("github_commit", "apache_gitbox") and len(file_hunks) <= 12:
-                owner, repo, sha = cref["owner"], cref["repo"], cref["sha"]
-                for fpath in file_hunks:
-                    raw_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{sha}/{fpath}"
-                    sh = hashlib.sha256(raw_url.encode()).hexdigest()[:16]
-                    txt = _fetch_text(raw_url, self.cache_dir / "src" / f"{sh}.java", online=True, timeout=15)
-                    if txt:
-                        post_sources[fpath] = txt
-                    par_url = f"https://raw.githubusercontent.com/{owner}/{repo}/{sha}~1/{fpath}"
-                    psh = hashlib.sha256(par_url.encode()).hexdigest()[:16]
-                    ptxt = _fetch_text(par_url, self.cache_dir / "src" / f"{psh}.java", online=True, timeout=15)
-                    if ptxt:
-                        pre_sources[fpath] = ptxt
+        sources = [commits] if not self.online else itertools.chain(
+            [commits], _extra_commit_refs(osv_id, canon_cve, aliases, self.cache_dir, online=True)
+        )
 
-            for m in extract_methods_from_patch_and_sources(patch_text, post_sources, pre_sources):
-                all_touched[f"{m['class']}#{m['method']}"] = m
-            if all_touched:
+        def candidates() -> Iterator[dict[str, str]]:
+            release_diffs: list[dict[str, str]] = []
+            for found in sources:
+                release_diffs += filter(_is_release_diff, found)
+                yield from list(itertools.filterfalse(_is_release_diff, found))[:3]
+            if failed.status in ("no_fix_commit", "non_method_patch"):
+                yield from release_diffs[:3]
+
+        for cref in candidates():
+            if cref["patch_url"] in tried:
+                continue
+            tried.add(cref["patch_url"])
+            touched_list = self._touched_methods(cref)
+            if touched_list is not None:
+                used_urls.append(cref["url"])
+            if not touched_list:
+                if failed.status in ("no_fix_commit", "non_method_patch"):
+                    failed = ResolutionResult(
+                        ga=ga, cve=canon_cve, osv_id=osv_id, status="non_method_patch",
+                        commit_urls=used_urls or [cref["url"]],
+                        commit_channel=cref["channel"],
+                        detail="fix patch touched no semantically modified Java method/initializer bodies",
+                    )
+                continue
+
+            if refs is None:
+                pairs = select_branch_boundary_pairs(adv, ga, self.cache_dir, online=True, installed_version=installed_version)
+                vuln_vs = list(dict.fromkeys(v for _, v, _ in pairs))
+                fixed_vs = list(dict.fromkeys(f for _, _, f in pairs))
+                refs = (
+                    list(dict.fromkeys(br for br, _, _ in pairs)),
+                    [(v, p) for v in vuln_vs if (p := _download_maven_jar(ga, v, self.cache_dir, online=True)) is not None],
+                    vuln_vs,
+                    [p for v in fixed_vs if (p := _download_maven_jar(ga, v, self.cache_dir, online=True)) is not None],
+                    fixed_vs,
+                )
+            branch_tags, vuln_refs, vuln_vs, fixed_jars, fixed_vs = refs
+            res = ResolutionResult(
+                ga=ga, cve=canon_cve, osv_id=osv_id,
+                commit_urls=list(used_urls), commit_channel=cref["channel"], source_branches=branch_tags,
+                vuln_versions=vuln_vs, fixed_versions=fixed_vs,
+                touched_methods_count=len(touched_list),
+            )
+            if not vuln_vs or not fixed_vs:
+                res.status = "no_version_pair"
+                res.detail = "could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
+                failed = res
+                break  # another commit would not change this
+            if not vuln_refs or not fixed_jars:
+                res.status = "jar_download_failed"
+                res.detail = "could not download reference Maven Central JAR pair (missing/non-JAR/oversized)"
+                failed = res
                 break
 
-        touched_list = sorted(all_touched.values(), key=lambda x: (x["class"], x["method"]))
-        if not touched_list:
-            res = ResolutionResult(
-                ga=ga, cve=canon_cve, osv_id=osv_id, status="non_method_patch",
-                commit_urls=used_urls or [c["url"] for c in commits],
-                commit_channel=used_channel,
-                detail="fix patch touched no semantically modified Java method/initializer bodies",
+            form = build_signature_form(
+                cve=canon_cve,
+                osv_id=osv_id,
+                ga=ga,
+                touched_methods=touched_list,
+                vuln_jars=[p for _, p in vuln_refs],
+                fixed_jars=fixed_jars,
+                vuln_versions=[v for v, _ in vuln_refs],
+                branch_tags=branch_tags,
+                source="ondemand",
             )
-            self._save_cached(res, installed_version=installed_version)
-            return res
+            if form.forms or form.norm_forms:
+                res.status, res.form = "resolved", form
+                res.detail = f"synthesized {len(form.norm_forms)} method signatures across {len(branch_tags)} branch(es)"
+                if borrowed := sorted({a["borrowed_from"] for a in adv["affected"] if a.get("borrowed_from")}):
+                    res.detail += f"; the advisory names only {', '.join(borrowed)}, whose version range is used"
+                self._save_cached(res, installed_version=installed_version)
+                return res
+            if failed.status != "no_discriminative_signature":
+                res.status = "no_discriminative_signature"
+                res.detail = "touched methods had identical bytecode across downloaded boundary JARs"
+                failed = res
+        self._save_cached(failed, installed_version=installed_version)
+        return failed
 
-        pairs = select_branch_boundary_pairs(
-            adv, ga, self.cache_dir, online=True, installed_version=installed_version
-        )
-        vuln_vs = list(dict.fromkeys(v for _, v, _ in pairs))
-        fixed_vs = list(dict.fromkeys(f for _, _, f in pairs))
-        branch_tags = list(dict.fromkeys(br for br, _, _ in pairs))
-        if not vuln_vs or not fixed_vs:
-            res = ResolutionResult(
-                ga=ga, cve=canon_cve, osv_id=osv_id, status="no_version_pair",
-                commit_urls=used_urls, commit_channel=used_channel, source_branches=branch_tags,
-                vuln_versions=vuln_vs, fixed_versions=fixed_vs,
-                touched_methods_count=len(touched_list),
-                detail="could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven",
-            )
-            self._save_cached(res, installed_version=installed_version)
-            return res
+    def _touched_methods(self, cref: dict[str, str]) -> list[dict[str, str]] | None:
+        """Java methods that a fix commit or pull request changes; None if its patch cannot be read."""
+        def cached(url: str, folder: str, suffix: str, timeout: int) -> str | None:
+            name = hashlib.sha256(url.encode()).hexdigest()[:16] + suffix
+            return _fetch_text(url, self.cache_dir / folder / name, online=True, timeout=timeout)
 
-        vuln_refs = [(v, p) for v in vuln_vs if (p := _download_maven_jar(ga, v, self.cache_dir, online=True)) is not None]
-        vuln_jars = [p for _, p in vuln_refs]
-        fixed_jars = [p for v in fixed_vs if (p := _download_maven_jar(ga, v, self.cache_dir, online=True)) is not None]
-        if not vuln_jars or not fixed_jars:
-            res = ResolutionResult(
-                ga=ga, cve=canon_cve, osv_id=osv_id, status="jar_download_failed",
-                commit_urls=used_urls, commit_channel=used_channel, source_branches=branch_tags,
-                vuln_versions=vuln_vs, fixed_versions=fixed_vs,
-                touched_methods_count=len(touched_list),
-                detail="could not download reference Maven Central JAR pair (missing/non-JAR/oversized)",
-            )
-            self._save_cached(res, installed_version=installed_version)
-            return res
-
-        form = build_signature_form(
-            cve=canon_cve,
-            osv_id=osv_id,
-            ga=ga,
-            touched_methods=touched_list,
-            vuln_jars=vuln_jars,
-            fixed_jars=fixed_jars,
-            vuln_versions=[v for v, _ in vuln_refs],
-            branch_tags=branch_tags,
-            source="ondemand",
-        )
-        if not form.forms and not form.norm_forms:
-            res = ResolutionResult(
-                ga=ga, cve=canon_cve, osv_id=osv_id, status="no_discriminative_signature",
-                commit_urls=used_urls, commit_channel=used_channel, source_branches=branch_tags,
-                vuln_versions=vuln_vs, fixed_versions=fixed_vs,
-                touched_methods_count=len(touched_list),
-                detail="touched methods had identical bytecode across downloaded boundary JARs",
-            )
-            self._save_cached(res, installed_version=installed_version)
-            return res
-
-        res = ResolutionResult(
-            ga=ga, cve=canon_cve, osv_id=osv_id, status="resolved",
-            commit_urls=used_urls, commit_channel=used_channel, source_branches=branch_tags,
-            vuln_versions=vuln_vs, fixed_versions=fixed_vs,
-            touched_methods_count=len(touched_list),
-            detail=f"synthesized {len(form.norm_forms)} method signatures across {len(branch_tags)} branch(es)",
-            form=form,
-        )
-        self._save_cached(res, installed_version=installed_version)
-        return res
+        patch_text = cached(cref["patch_url"], "patches", ".patch", 20)
+        if (not patch_text or "diff --git " not in patch_text) and cref.get("fallback_patch_url"):
+            patch_text = cached(cref["fallback_patch_url"], "patches", ".patch", 20)
+        if not patch_text:
+            return None
+        before, after = "", ""
+        if cref["kind"] in ("github_commit", "apache_gitbox"):
+            before, after = f"{cref['sha']}~1", cref["sha"]
+        elif cref["kind"] in ("github_pr", "github_compare") and (shas := _PATCH_SHA_RE.findall(patch_text)):
+            # A `.patch` lists the commits one by one, so its line numbers do not fit the final files; the `.diff` does.
+            combined = cached(cref["patch_url"].removesuffix(".patch") + ".diff", "patches", ".patch", 20)
+            if combined and "diff --git " in combined:
+                before, after, patch_text = f"{shas[0]}~1", shas[-1], combined
+        file_hunks = parse_unified_patch_java_hunks(patch_text)
+        post_sources: dict[str, str] = {}
+        pre_sources: dict[str, str] = {}
+        if after and len(file_hunks) <= MAX_PATCH_FILES:
+            wanted = [(sha, fpath, sources) for fpath in file_hunks for sha, sources in ((after, post_sources), (before, pre_sources))]
+            base = f"https://raw.githubusercontent.com/{cref['owner']}/{cref['repo']}"
+            with ThreadPoolExecutor(4) as pool:
+                texts = pool.map(lambda w: cached(f"{base}/{w[0]}/{w[1]}", "src", ".java", 15), wanted)
+                for (_, fpath, sources), txt in zip(wanted, texts):
+                    if txt:
+                        sources[fpath] = txt
+        return extract_methods_from_patch_and_sources(patch_text, post_sources, pre_sources)
 
     def verify_finding(
         self,
@@ -1500,7 +1581,7 @@ class OnDemandMethodVerifier:
         ev.provider = f"ondemand:{res.form.source}"
         if ev.state in ("not_affected", "resolved_with_pedigree"):
             versions = candidate_versions or ([installed_version] if installed_version else [])
-            again = reopened_after_fix(self.catalog.get_advisory(cve) or {}, ga, versions)
+            again = reopened_after_fix(self._advisory(cve, ga) or {}, ga, versions)
             if again:
                 ev.state, ev.justification, ev.confidence, ev.evidence_tier = "in_triage", "", 0.0, "ABSTAIN"
                 ev.detail = f"earlier fix found, but the advisory lists {again} as affected again after it ({ev.detail})"
