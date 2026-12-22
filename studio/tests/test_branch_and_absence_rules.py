@@ -13,6 +13,8 @@ D6: a release that became vulnerable again after an earlier fix was cleared beca
     was found in it (XStream 1.4.10 / CVE-2013-7285).
 D7: a fix named `4.1.44` by the advisory was not found, because Maven publishes `4.1.44.Final`.
 D8: fix commits that only SAP Project KB records were reported as "no fix commit".
+D9: a JAR was cleared because one small class equalled the fixed release, although the class with the flaw
+    was there and matched nothing (spring-web 3.2.6 / CVE-2018-11039).
 """
 
 from __future__ import annotations
@@ -300,6 +302,57 @@ class ClassAbsenceRuleTests(_Fixture):
         self.assertEqual(self._verdict(reloaded, ["1.2.0"]).state, "not_affected")
         data.pop("vuln_ref_classes")
         self.assertUnproven(self._verdict(MethodSignatureForm.from_dict(data), ["1.2.0"]))
+
+
+class ClassFallbackTests(_Fixture):
+    """The fix changes `Filter` (the flaw) and `Wrapper` (a helper)."""
+
+    TOUCHED = [{"class": f"org/example/{c}", "method": "run", "kind": "changed"} for c in ("Filter", "Wrapper")]
+
+    def _form(self, vulnerable: list[dict[str, int]], fixed: list[dict[str, int]], touched=None) -> MethodSignatureForm:
+        refs = {k: [_jar(self.dir / f"{k}-{i}.jar", c) for i, c in enumerate(jars)] for k, jars in (("v", vulnerable), ("f", fixed))}
+        return build_signature_form(CVE, CVE, GA, touched or self.TOUCHED, refs["v"], refs["f"])
+
+    def _verdict(self, form: MethodSignatureForm, jar: Path, **kw):
+        return BytecodeMethodEvidenceProvider({GA: [form]}).evaluate_form(jar, form, declared_affected=True, **kw)
+
+    def test_helper_class_alone_does_not_clear(self):
+        form = self._form([{"Filter": 1, "Wrapper": 1}], [{"Filter": 2, "Wrapper": 2}])
+        ev = self._verdict(form, _jar(self.dir / "old.jar", {"Filter": 0, "Wrapper": 2}))
+        self.assertEqual((ev.state, ev.rule), ("in_triage", "R5_AMBIGUOUS_ABSTAIN"), ev.detail)
+        self.assertIn("unproven=1", ev.detail)
+        ev = self._verdict(form, _jar(self.dir / "new.jar", {"Filter": 2, "Wrapper": 2}))
+        self.assertEqual(ev.state, "resolved_with_pedigree", ev.detail)
+
+    def test_second_unknown_copy_does_not_clear(self):
+        form = self._form([{"Filter": 1}], [{"Filter": 2}], touched=self.TOUCHED[:1])
+        jar = _jar(self.dir / "fat.jar", {"Filter": 2})
+        with zipfile.ZipFile(jar, "a") as zf:
+            name = "shaded/org/example/Filter"
+            zf.writestr(name + ".class", _assemble_classfile(name, methods=[(1, "run", "()I", bytes([3, 0xAC]))]))
+        ev = self._verdict(form, jar)
+        self.assertEqual((ev.state, ev.rule), ("in_triage", "R5_AMBIGUOUS_ABSTAIN"), ev.detail)
+
+    def test_class_shared_by_both_sides_does_not_block(self):
+        # `Wrapper` 4 is fixed on one branch and vulnerable on the other (jackson-databind 2.12.7.1 / CVE-2022-42003)
+        form = self._form([{"Filter": 1, "Wrapper": 3}, {"Filter": 1, "Wrapper": 4}],
+                          [{"Filter": 2, "Wrapper": 4}, {"Filter": 2, "Wrapper": 5}])
+        jar = _jar(self.dir / "backport.jar", {"Filter": 2, "Wrapper": 4})
+        data = json.loads(json.dumps(form.to_dict()))
+        ev = self._verdict(MethodSignatureForm.from_dict(data), jar)
+        self.assertEqual((ev.state, ev.rule), ("resolved_with_pedigree", "R3_NORMALIZED_CLASS_FALLBACK"), ev.detail)
+        data.pop("shared_class_hashes")  # a signature saved by an older version cannot prove this
+        self.assertEqual(self._verdict(MethodSignatureForm.from_dict(data), jar).state, "in_triage")
+
+    def test_hash_of_a_renamed_class(self):
+        both = self._form([{"Filter": 1, "Wrapper": 1}], [{"Filter": 2, "Wrapper": 2}])
+        one = self._form([{"Filter": 1}], [{"Filter": 2}], touched=self.TOUCHED[:1])
+        jar = _jar(self.dir / "renamed.jar", {"Other": 0})
+        for form, side, state in ((both, "vuln", "affected"), (both, "fixed", "in_triage"), (one, "fixed", "resolved_with_pedigree")):
+            for kind, forms in (("norm_class_hashes", form.norm_class_forms), ("class_hashes", form.class_forms)):
+                hashes = set(form.norm_class_forms[side][:1])
+                forms[side] = sorted(hashes)
+                self.assertEqual(self._verdict(form, jar, **{kind: hashes}).state, state, (side, kind))
 
 
 class BuildVariantTests(_Fixture):

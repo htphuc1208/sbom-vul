@@ -158,13 +158,13 @@
   >
   > Thứ nhất, trên tập mù 17 JAR, khi đưa SBOM và VEX chạy thật qua OSV-Scanner, Trivy và Grype, cả ba đều đạt ép một bằng không phẩy chín năm hai, so với Syft không phẩy hai tám sáu và Unshade không phẩy bốn. Riêng so với cách làm kiểu CENTRIS thì chưa có khác biệt.
   >
-  > Thứ hai, trên 42 CVE của bộ chuẩn Vul4J với bốn điều kiện, hệ thống đưa ra kết luận cho 92,6 phần trăm số ca và đúng 95,8 phần trăm khi kết luận. Bản kiểu Jaralyzer do em cài lại chỉ kết luận được 83,3 phần trăm số ca với độ chính xác tương đương. Tính theo từng CVE thì khác biệt này chưa có ý nghĩa thống kê, nên em không nói là chính xác hơn Jaralyzer.
+  > Thứ hai, trên 42 CVE của bộ chuẩn Vul4J với bốn điều kiện, hệ thống đưa ra kết luận cho 92,6 phần trăm số ca và đúng 95,8 phần trăm khi kết luận. Em cũng chạy Jaralyzer gốc của tác giả, một lần duy nhất, trên 22 CVE mới có nhãn từ test khai thác. Jaralyzer kết luận được 83 phần trăm số ca, nhiều hơn hẳn mức 29 phần trăm của em, vì kho bản vá của họ được thu thập thủ công. Hệ thống của em đúng cả 22 ca đã kết luận, còn Jaralyzer báo nhầm 5 trên 62 ca. Như vậy em chưa hơn Jaralyzer, và điểm cần cải thiện nhất là khâu tự tìm bản vá.
   >
   > Thứ ba, về bản vá backport của Red Hat, hệ thống nhận ra đúng 17 trên 28 bản đã vá mà cả ba scanner đều báo nhầm. Quan trọng hơn, trong 57 ca còn lỗi thật, hệ thống không gỡ nhầm ca nào.
   >
   > Thứ tư, khi khảo sát thực địa, hệ thống tìm thêm 31 phát hiện còn lỗi trong 246 uber-JAR và 24 phát hiện trong 21 ảnh Docker chính thức mà cả ba scanner đều bỏ sót. Trên các ảnh Docker này, hệ thống xác nhận được 69 phần trăm cảnh báo có sẵn nhưng không gỡ được cảnh báo nào.
   >
-  > Hệ thống còn bốn hạn chế rõ. Một là độ phủ tự động tạo chữ ký bản vá còn thấp, mới đạt 21,2 phần trăm trên 1.000 CVE Maven, do nhiều bản tin thiếu link commit, không tải được JAR hoặc bản vá không sửa hàm Java. Hai là nếu mã bị ProGuard đổi toàn bộ tên class và tên hàm thì hệ thống mới dừng ở phát hiện và chuyển sang cần rà soát. Ba là trên các fat JAR lớn vẫn còn một ít thành phần dư, và phân tích đường gọi hàm chưa nối xuyên nhiều file JAR rời trong ảnh Docker. Bốn là các tập dữ liệu trên đã được dùng để tìm và sửa lỗi, nên em cần đóng băng lại mã nguồn rồi chạy một lần trên tập CVE mới.
+  > Hệ thống còn bốn hạn chế rõ. Một là độ phủ tự động tạo chữ ký bản vá còn thấp, mới đạt 21,2 phần trăm trên 1.000 CVE Maven, do nhiều bản tin thiếu link commit, không tải được JAR hoặc bản vá không sửa hàm Java. Hai là nếu mã bị ProGuard đổi toàn bộ tên class và tên hàm thì hệ thống mới dừng ở phát hiện và chuyển sang cần rà soát. Ba là trên các fat JAR lớn vẫn còn một ít thành phần dư, và phân tích đường gọi hàm chưa nối xuyên nhiều file JAR rời trong ảnh Docker. Bốn là khi đóng băng mã nguồn rồi chạy một lần trên 102 CVE mới, hệ thống chỉ kết luận được cho 55 CVE và có một ca còn lỗi bị gọi nhầm là an toàn. Em đã sửa quy tắc gây ra ca này, nhưng bản sửa cần được kiểm thử lại trên dữ liệu mới.
   >
   > Bước tiếp theo, em rất mong cô xem qua bản tổng quan em gửi kèm và cho em lời khuyên nên chọn hướng mũi nhọn nào cho giai đoạn sau: nâng độ phủ tự động tạo chữ ký bản vá, xử lý mã bị làm rối tên, hay mở rộng phân tích đường gọi hàm xuyên toàn bộ ảnh Docker; và nên định vị đóng góp chính theo hướng phương pháp kỹ thuật hay kết hợp với khảo sát thực địa. Em cảm ơn cô đã dành thời gian xem video ạ."
 
@@ -210,6 +210,6 @@ rm -rf /tmp/demo_q07 /tmp/demo_v28
 - Studio và dòng lệnh cho số khác nhau trên `q07.jar` vì dùng hai kho khác nhau: Studio dùng kho lớn 4.985 JAR (23 thư viện, `215/218` lớp cho `netty-codec-http2`), lệnh `hunt` trong kịch bản dùng kho nhỏ 183 bản tham chiếu (1 thư viện, `216/219` lớp).
 - Số cảnh báo phụ thuộc dữ liệu lỗ hổng trên máy (số trong kịch bản đo ngày 22/12/2026). Nếu cập nhật dữ liệu scanner thì chạy lại và sửa số trong lời thoại.
 - Ví dụ 2 là file JAR **đã lấy ra khỏi gói Debian**. Không nói "scanner sai trên Debian": khi còn đủ dữ liệu `dpkg`, Trivy và Grype đúng 34/34 cặp.
-- Không nói "chính xác hơn Jaralyzer", "nhanh hơn hàng trăm lần", "đã đóng băng mã nguồn trước khi chạy" hay "kiểm toán độc lập".
+- Không nói "chính xác hơn Jaralyzer", "nhanh hơn hàng trăm lần", "đã đóng băng mã nguồn trước khi chạy" (chỉ đúng với kiểm thử chính trên 102 CVE, commit `2c49b09`) hay "kiểm toán độc lập".
 - Danh sách 7 tệp của lệnh `verify`: `bom.cdx.json`, `bom.vex.cdx.json`, `bom.openvex.json`, `osv-scanner.toml`, `results.sarif`, `proof-report.json`, `proof-trace.json`.
-- Bộ kiểm thử tự động hiện có **124 test**, đều chạy qua (`.studio-venv/bin/python -m unittest discover -s studio/tests`).
+- Bộ kiểm thử tự động hiện có **139 test**, đều chạy qua (`.studio-venv/bin/python -m unittest discover -s studio/tests`).

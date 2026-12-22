@@ -1,0 +1,366 @@
+{
+  "tool": "Jaralyzer v0.0.1 (authors' release)",
+  "split": "test_main",
+  "registered": {
+    "registered_at": "2026-12-22T23:55:45+07:00",
+    "reading": {
+      "cases": "undisputed releases of the main-test CVEs in Jaralyzer's knowledge base, without the releases this project's signatures were built from",
+      "answer": "default scan decides; repackaging mode only for a CVE the default scan did not report; UNDECIDED or not reported = no answer",
+      "primary": "correct answers per CVE, exact two-sided sign test (ours_vs_jaralyzer)",
+      "secondary": "wrong answers per CVE; answered and correct releases of each tool; CVEs for which this project has a signature; with reference releases",
+      "disputed": "reported separately, never in the primary result",
+      "failures": "an error of the tool on a JAR = no answer; if the process is killed, only the JARs without a result are scanned again",
+      "size": "at most 22 CVEs: fewer than 6 differing CVEs cannot reach p < 0.05, and no significant difference does not mean equal",
+      "after_the_run": "reported as it is; no rule is changed and nothing is scanned a second time"
+    },
+    "sha256": {
+      "eval_jaralyzer_test_main.py": "fcc8b7371cc051f73cf7825455a65b1c6f33dc4669d882769dd56dd4de04c627",
+      "eval_jaralyzer_official.py": "14a3505b4f923ff7efebf91ea5cbc1e3446aac3d5f79604add2f6dad2a6b13bc",
+      "JaralyzerOfficialRunner.java": "1a422a64f5f0bff527b0d1a1ce4d4d5789de58bbe5af77d8673db13eb3e0fd5e",
+      "exploit_eval_test_main.csv": "815aea6accc976e9b051e6dc545314d0215557b09ff17c6d3479275ca554bf8f",
+      "exploit_labels_lock.json": "3bb4a39ee5d8178ed0b458b98fb0e3e2639f448fe1458c31b263d1052ac5be16",
+      "jaralyzer-cli-0.0.1.jar": "d4c8aadb8ae5b32d30eede69a1266b77a19def1a851575e42e80f52a180b3baa",
+      "jaralyzer-knowledge-base.db": "aec3e836ce7e834ada9653a8c508a25657ff516d975adeb9827ecba6c6e3fa54"
+    },
+    "our_engine_sha256": "fcdc3065d37cff6c07ca71747af0e05d859db80b53c13f04391d07722005bf0f",
+    "counts": {
+      "cves": 22,
+      "releases": 101,
+      "jars": 98,
+      "primary_cves": 22,
+      "primary_releases": 75,
+      "disputed_releases": 3
+    }
+  },
+  "tool_errors": 0,
+  "results": {
+    "shared CVEs": {
+      "cves": 22,
+      "ours": {
+        "cases": 75,
+        "answered": 22,
+        "correct": 22,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 29.3,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 29.3
+      },
+      "jaralyzer": {
+        "cases": 75,
+        "answered": 62,
+        "correct": 57,
+        "wrongly_safe": 0,
+        "false_alarm": 5,
+        "answered_pct": 82.7,
+        "correct_when_answered_pct": 91.9,
+        "correct_overall_pct": 76.0
+      },
+      "jaralyzer_as_released": {
+        "cases": 75,
+        "answered": 32,
+        "correct": 32,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 42.7,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 42.7
+      },
+      "jaralyzer_default_mode": {
+        "cases": 75,
+        "answered": 62,
+        "correct": 57,
+        "wrongly_safe": 0,
+        "false_alarm": 5,
+        "answered_pct": 82.7,
+        "correct_when_answered_pct": 91.9,
+        "correct_overall_pct": 76.0
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 22,
+        "libraries": 18,
+        "wins": 0,
+        "losses": 10,
+        "ties": 12,
+        "p_sign_test": 0.002,
+        "mean_difference_points": -36.8,
+        "ci95_by_library": [
+          -58.3,
+          -17.8
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 22,
+        "libraries": 18,
+        "wins": 3,
+        "losses": 0,
+        "ties": 19,
+        "p_sign_test": 0.25,
+        "mean_difference_points": 7.1,
+        "ci95_by_library": [
+          0.0,
+          15.4
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 22,
+        "libraries": 18,
+        "wins": 5,
+        "losses": 7,
+        "ties": 10,
+        "p_sign_test": 0.7744,
+        "mean_difference_points": -4.9,
+        "ci95_by_library": [
+          -31.0,
+          21.3
+        ]
+      }
+    },
+    "shared CVEs for which this project has a signature": {
+      "cves": 13,
+      "ours": {
+        "cases": 32,
+        "answered": 22,
+        "correct": 22,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 68.8,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 68.8
+      },
+      "jaralyzer": {
+        "cases": 32,
+        "answered": 27,
+        "correct": 24,
+        "wrongly_safe": 0,
+        "false_alarm": 3,
+        "answered_pct": 84.4,
+        "correct_when_answered_pct": 88.9,
+        "correct_overall_pct": 75.0
+      },
+      "jaralyzer_as_released": {
+        "cases": 32,
+        "answered": 12,
+        "correct": 12,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 37.5,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 37.5
+      },
+      "jaralyzer_default_mode": {
+        "cases": 32,
+        "answered": 27,
+        "correct": 24,
+        "wrongly_safe": 0,
+        "false_alarm": 3,
+        "answered_pct": 84.4,
+        "correct_when_answered_pct": 88.9,
+        "correct_overall_pct": 75.0
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 13,
+        "libraries": 10,
+        "wins": 0,
+        "losses": 2,
+        "ties": 11,
+        "p_sign_test": 0.5,
+        "mean_difference_points": -7.7,
+        "ci95_by_library": [
+          -17.9,
+          0.0
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 13,
+        "libraries": 10,
+        "wins": 2,
+        "losses": 0,
+        "ties": 11,
+        "p_sign_test": 0.5,
+        "mean_difference_points": 9.0,
+        "ci95_by_library": [
+          0.0,
+          22.2
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 13,
+        "libraries": 10,
+        "wins": 5,
+        "losses": 1,
+        "ties": 7,
+        "p_sign_test": 0.2188,
+        "mean_difference_points": 26.3,
+        "ci95_by_library": [
+          0.0,
+          52.8
+        ]
+      }
+    },
+    "shared CVEs, with this project's reference releases (sensitivity)": {
+      "cves": 22,
+      "ours": {
+        "cases": 98,
+        "answered": 44,
+        "correct": 44,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 44.9,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 44.9
+      },
+      "jaralyzer": {
+        "cases": 98,
+        "answered": 83,
+        "correct": 77,
+        "wrongly_safe": 1,
+        "false_alarm": 5,
+        "answered_pct": 84.7,
+        "correct_when_answered_pct": 92.8,
+        "correct_overall_pct": 78.6
+      },
+      "jaralyzer_as_released": {
+        "cases": 98,
+        "answered": 45,
+        "correct": 44,
+        "wrongly_safe": 1,
+        "false_alarm": 0,
+        "answered_pct": 45.9,
+        "correct_when_answered_pct": 97.8,
+        "correct_overall_pct": 44.9
+      },
+      "jaralyzer_default_mode": {
+        "cases": 98,
+        "answered": 83,
+        "correct": 77,
+        "wrongly_safe": 1,
+        "false_alarm": 5,
+        "answered_pct": 84.7,
+        "correct_when_answered_pct": 92.8,
+        "correct_overall_pct": 78.6
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 22,
+        "libraries": 18,
+        "wins": 0,
+        "losses": 8,
+        "ties": 14,
+        "p_sign_test": 0.0078,
+        "mean_difference_points": -32.3,
+        "ci95_by_library": [
+          -55.2,
+          -12.9
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 22,
+        "libraries": 18,
+        "wins": 4,
+        "losses": 0,
+        "ties": 18,
+        "p_sign_test": 0.125,
+        "mean_difference_points": 5.9,
+        "ci95_by_library": [
+          1.1,
+          11.9
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 22,
+        "libraries": 18,
+        "wins": 7,
+        "losses": 6,
+        "ties": 9,
+        "p_sign_test": 1.0,
+        "mean_difference_points": 1.6,
+        "ci95_by_library": [
+          -26.7,
+          28.4
+        ]
+      }
+    },
+    "disputed releases": {
+      "cves": 3,
+      "ours": {
+        "cases": 3,
+        "answered": 1,
+        "correct": 1,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 33.3,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 33.3
+      },
+      "jaralyzer": {
+        "cases": 3,
+        "answered": 3,
+        "correct": 3,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 100.0,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 100.0
+      },
+      "jaralyzer_as_released": {
+        "cases": 3,
+        "answered": 1,
+        "correct": 1,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 33.3,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 33.3
+      },
+      "jaralyzer_default_mode": {
+        "cases": 3,
+        "answered": 3,
+        "correct": 3,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 100.0,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 100.0
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 3,
+        "libraries": 3,
+        "wins": 0,
+        "losses": 2,
+        "ties": 1,
+        "p_sign_test": 0.5,
+        "mean_difference_points": -66.7,
+        "ci95_by_library": [
+          -100.0,
+          0.0
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 3,
+        "libraries": 3,
+        "wins": 0,
+        "losses": 0,
+        "ties": 3,
+        "p_sign_test": 1.0,
+        "mean_difference_points": 0.0,
+        "ci95_by_library": [
+          0.0,
+          0.0
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 3,
+        "libraries": 3,
+        "wins": 1,
+        "losses": 1,
+        "ties": 1,
+        "p_sign_test": 1.0,
+        "mean_difference_points": 0.0,
+        "ci95_by_library": [
+          -100.0,
+          100.0
+        ]
+      }
+    }
+  }
+}

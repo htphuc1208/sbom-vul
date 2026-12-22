@@ -213,6 +213,8 @@ class MethodSignatureForm:
     source: str = "curated"
     # Vulnerable reference version -> fix classes it contains. Needed to read a missing class as evidence.
     vuln_ref_classes: dict[str, list[str]] = field(default_factory=dict)
+    # Class hashes found in both a vulnerable and a fixed reference: such a class says nothing either way.
+    shared_class_hashes: list[int] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -236,6 +238,7 @@ class MethodSignatureForm:
             branch_tags=data.get("branch_tags", []),
             source=data.get("source", "curated"),
             vuln_ref_classes=data.get("vuln_ref_classes", {}),
+            shared_class_hashes=data.get("shared_class_hashes", []),
         )
 
 
@@ -466,6 +469,7 @@ def build_signature_form(
         branch_tags=list(branch_tags or []),
         source=source,
         vuln_ref_classes=vuln_ref_classes,
+        shared_class_hashes=sorted(v_norm_cls & f_norm_cls),
     )
 
 
@@ -740,6 +744,9 @@ class BytecodeMethodEvidenceProvider:
         all_margins: list[float] = []
         matched_details: list[str] = []
         observed_norm_cls_hashes: set[int] = set()
+        changed_classes = {key.split("#", 1)[0] for forms in (form.forms, form.norm_forms) for key in forms}
+        fixed_or_shared = set(form.norm_class_forms.get("fixed", [])) | set(form.shared_class_hashes)
+        unproven_copies = 0  # copies of a class the fix changed that nothing shows to be fixed
 
         for sn in sorted(simple_names):
             for ci in extracted.get(sn, []):
@@ -781,6 +788,9 @@ class BytecodeMethodEvidenceProvider:
                     fixed_triplet_copies += 1
                 elif pm > 0:
                     ambiguous_copies += 1
+                fixed_by_methods = ef + tf > 0 and ev + tv + hv == 0
+                if sn in changed_classes and not fixed_by_methods and ci.norm_class_hash not in fixed_or_shared:
+                    unproven_copies += 1
                 if trace is not None:
                     trace.append({
                         "kind": "copy",
@@ -871,7 +881,10 @@ class BytecodeMethodEvidenceProvider:
                 matched_methods=matched_details,
             )
 
-        # 3. Class-level normalized/raw fallback (exact class identity)
+        # 3. Class-level normalized/raw fallback (exact class identity). One matching class proves a vulnerable
+        #    JAR, but not a fixed one: a small helper can equal the fixed release by chance, so every changed
+        #    class in the JAR must be shown to be fixed.
+        may_clear = unproven_copies == 0 and (any(extracted.values()) or len(simple_names) == 1)
         eff_norm_cls = (norm_class_hashes or set()) | observed_norm_cls_hashes
         if eff_norm_cls and (form.norm_class_forms.get("vuln") or form.norm_class_forms.get("fixed")):
             cv = len(eff_norm_cls & set(form.norm_class_forms.get("vuln", [])))
@@ -882,7 +895,7 @@ class BytecodeMethodEvidenceProvider:
                     confidence=0.95, evidence_tier="EXACT_HASH", vuln_votes=cv, fixed_votes=0,
                     provider=self.name, detail=f"normalized class fallback ({cv} vulnerable, 0 fixed)",
                 )
-            if cf > 0 and cv == 0:
+            if cf > 0 and cv == 0 and may_clear:
                 state = "resolved_with_pedigree" if declared_affected else "not_affected"
                 return VexEvidence(
                     cve=form.cve, osv_id=form.osv_id, ga=form.ga, state=state,
@@ -899,7 +912,7 @@ class BytecodeMethodEvidenceProvider:
                     confidence=0.95, evidence_tier="EXACT_HASH", vuln_votes=cv, fixed_votes=0,
                     provider=self.name, detail=f"class-level fallback ({cv} vulnerable, 0 fixed)",
                 )
-            if cf > 0 and cv == 0:
+            if cf > 0 and cv == 0 and may_clear:
                 state = "resolved_with_pedigree" if declared_affected else "not_affected"
                 return VexEvidence(
                     cve=form.cve, osv_id=form.osv_id, ga=form.ga, state=state,
@@ -973,7 +986,7 @@ class BytecodeMethodEvidenceProvider:
             weak_vuln_votes=tot_hv,
             present_methods=tot_pm,
             provider=self.name,
-            detail=f"ambiguous/modified method bytecode (ev={tot_ev}, ef={tot_ef}, tv={tot_tv}, tf={tot_tf}, hv={tot_hv}, present={tot_pm}, ambig={ambiguous_copies})",
+            detail=f"ambiguous/modified method bytecode (ev={tot_ev}, ef={tot_ef}, tv={tot_tv}, tf={tot_tf}, hv={tot_hv}, present={tot_pm}, ambig={ambiguous_copies}, unproven={unproven_copies})",
             matched_methods=matched_details,
         )
 

@@ -122,9 +122,10 @@ Phương pháp, bảng tham số và kết quả của đợt đo v5 nằm tại
 ## Kết quả thực nghiệm
 
 > **Cách đọc số liệu**
-> - Ngày 22/12/2026 đã sửa năm lỗi trong lõi và trong script đánh giá, rồi chạy lại các khảo sát bị ảnh hưởng: [`docs/RERUN_AFTER_FIX_2026-12-22.md`](docs/RERUN_AFTER_FIX_2026-12-22.md). Các bảng dưới dùng số **sau khi sửa**.
-> - Mọi tập dưới đây nay là **tập phát triển**, vì lỗi được tìm ra khi đã xem chúng. Kết luận cuối cùng cần một tập kiểm thử mới.
-> - Mã nguồn hiện tại **không khớp** các manifest đóng băng v5.1–v5.1.2, và bản đã đóng băng không được lưu đủ trong git. Cần đóng băng lại bằng tag git công khai trước lần kiểm thử tiếp theo.
+> - Ngày 22/12/2026 đã sửa năm lỗi (D1–D5) trong lõi và trong script đánh giá, rồi chạy lại các khảo sát bị ảnh hưởng: [`docs/RERUN_AFTER_FIX_2026-12-22.md`](docs/RERUN_AFTER_FIX_2026-12-22.md). Các bảng dưới dùng số **sau khi sửa**.
+> - Sau đó sửa thêm bốn lỗi (D6–D9, [chi tiết](docs/RND_GUIDE_THESIS.md#11-defects-in-the-method)). Với bản mới nhất chỉ mới chạy lại tập phát triển có nhãn từ test khai thác và phần Red Hat; các khảo sát còn lại là số của bản đã sửa D1–D5.
+> - Trừ dòng **Kiểm thử chính**, mọi tập dưới đây nay là **tập phát triển**, vì lỗi được tìm ra khi đã xem chúng.
+> - Kiểm thử chính dùng bản đóng băng ở commit `2c49b09`. Mã hiện tại đã sửa thêm lỗi D9 và **chưa được đóng băng**, nên số của kiểm thử chính không áp dụng cho nó. Các manifest v5.1–v5.1.2 cũng **không khớp** mã hiện tại, và bản mã tương ứng không được lưu đủ trong git.
 
 | Thí nghiệm | Dữ liệu | Báo cáo chi tiết | Kết quả |
 |---|---|---|---|
@@ -133,9 +134,10 @@ Phương pháp, bảng tham số và kết quả của đợt đo v5 nằm tại
 | **E2E, tập phát triển** | `heldout` (30 JAR)<br>`real` (79 JAR: 65 phát hành thật, trong đó có 30 JAR `heldout`, và 14 dựng tổng hợp) | [docs/e2e_heldout_report.md](docs/e2e_heldout_report.md), [docs/e2e_real_report.md](docs/e2e_real_report.md) | Giống nhau trên **OSV, Trivy, Grype**. `heldout`: `11 TP / 0 FP / 0 FN`, 19 JAR sạch đúng. `real`: `37 TP / 0 FP / 0 FN`; trong 42 JAR sạch, 38 đúng và 4 cần rà soát. |
 | **E2E, tập mù `blind_v5`** | 17 JAR, không trùng SHA-256 | [docs/e2e_blind_v5_report.md](docs/e2e_blind_v5_report.md) | **`F1 = 0.952`** (`10 TP, 1 FP, 0 FN`) trên cả **OSV, Trivy, Grype**, không đổi sau khi sửa lỗi. Vượt `Syft` (`F1 = 0.286`, `p = 0.0039`) và `Unshade` (`F1 = 0.400`, `p = 0.0078`); **không khác** baseline kiểu CENTRIS (`p = 1.0`). |
 | **Tự tạo chữ ký on-demand** | Tập phát triển 120 CVE<br>Tập Blind-C 120 CVE (110 thư viện) | [docs/RERUN_AFTER_FIX_2026-12-22.md](docs/RERUN_AFTER_FIX_2026-12-22.md) | Tập phát triển: 48/120 có chữ ký, đúng **83/85** khi kết luận.<br>Blind-C: 45/120 (**37.5%**) có chữ ký, đúng **73/76 (96.1%)** khi kết luận, 5/81 ca cần rà soát. Một trong 3 ca sai là do bản tin GHSA ghi nhầm phiên bản vá. |
+| **Kiểm thử chính, nhãn từ test khai thác** | 102 CVE (73 nhóm thư viện) công cụ chưa từng chấm; nhãn lấy từ [bộ dữ liệu ASE 2026](https://doi.org/10.5281/zenodo.21702313) (CC-BY-4.0) | [docs/RND_GUIDE_THESIS.md](docs/RND_GUIDE_THESIS.md#44-main-test-exploit-backed-labels) | Đóng băng mã trước, chấm **một lần**. Có kết luận cho **55/102 CVE (53.9%)**, dưới mục tiêu 60. Trên các bản không dùng để tạo chữ ký: **0/37** bản còn lỗi bị gọi nhầm là an toàn, **1/52** bản sạch bị báo nhầm. **Có một ca sai thật nằm trong nhóm nhãn còn tranh chấp:** `spring-web 3.2.6` / CVE-2018-11039 còn lỗi nhưng bị gọi là an toàn. Tính cả ca này là **1/38 (2.6%, khoảng tin cậy 95%: 0.5–13.5%)**. |
 | **So sánh trên Vul4J** | 42 CVE × 4 điều kiện (chuẩn, xóa debug, đổi tên gói, ProGuard) = 311 nhị phân | [docs/wild_census_report.md](docs/wild_census_report.md) | Xem bảng riêng ngay dưới. |
 
-**Vul4J: kết luận được nhiều ca hơn, độ chính xác tương đương**
+**Vul4J: so với các baseline (bản kiểu Jaralyzer là bản tự cài lại)**
 
 | Phương pháp | Tỉ lệ kết luận | Đúng khi kết luận | Đúng trên toàn bộ | Theo từng CVE: hệ thống thắng / thua / hòa |
 |---|---:|---:|---:|---|
@@ -144,6 +146,7 @@ Phương pháp, bảng tham số và kết quả của đợt đo v5 nằm tại
 | jNorm + băm method | 71.7% | **98.2%** (219/223) | 70.4% | 16 / 0 / 26, `p = 3.1e-5` |
 | PPT4J (công cụ gốc) | 79.4% | 69.2% (171/247) | 55.0% | 39 / 3 / 0, `p = 5.6e-9` |
 
+- **So với Jaralyzer gốc của tác giả** (bản phát hành v0.0.1, [chi tiết](docs/JARALYZER_COMPARISON.md)): hệ thống **không hơn Jaralyzer**. Trên 29 CVE Vul4J mà cả hai cùng hỗ trợ, với JAR nguyên bản: 6 thắng / 1 thua / 22 hòa (`p = 0.125`). Trên 35 CVE phát triển có nhãn từ test khai thác: 2 thắng / 13 thua / 20 hòa (`p = 0.007`). **Kiểm thử chính, chạy một lần trên 22 CVE chưa từng dùng để chỉnh công cụ, xác nhận điều này**: 0 thắng / 10 thua / 12 hòa (`p = 0.002`). Jaralyzer kết luận 82.7% số ca, hệ thống chỉ 29.3%, chủ yếu do hệ thống không tạo được chữ ký cho 9 CVE. Hệ thống đúng 22/22 ca kết luận, Jaralyzer báo nhầm 5/62, nhưng khác biệt về số CVE trả lời sai chưa có ý nghĩa thống kê (`p = 0.25`).
 - 311 nhị phân là biến thể của 42 CVE nên không độc lập; vì vậy kiểm định được tính theo CVE (kiểm định dấu hai phía).
 - **30 CVE đã được đánh giá trước khi có v5.1, chỉ 12 CVE là mới.** 30 CVE cũ: kết luận 96.0%, đúng 94.4% (202/214). 12 CVE mới: kết luận 84.1%, đúng 74/74.
 - Không nêu tỉ lệ tốc độ: `8.3 ms` chỉ là bước ra kết luận, còn tạo chữ ký mất trung vị `4.2 s`; thời gian của các baseline đã gồm phần khởi động JVM.
@@ -159,7 +162,7 @@ Số trong bảng là số chạy lại ngày 22/12/2026. Kết luận của t�
 | **Production Watchlist DB** (`norm_watchlist_prod.db`) | **2.212 GAs** (`1.812` OSV + `400` hub POM) / **4.985 JARs** (`199.8 MB` SQLite v2) | Mở nguội **15.2 ms**, Peak `VmHWM` **64.7 MB**, truy vấn `5.6 ms` (JAR nhỏ) / `46.7 ms` (fat JAR); Clean-500: **0 xung đột băm ngẫu nhiên** | Ablation v1 (`1.800` OSV-only) vs v2 (`2.212` GAs) |
 | **1.000 CVE Maven** | 1.000 CVE lấy mẫu (750 thư viện) | Tự tạo chữ ký cho **212 (21.2%)**, hay 35.9% khi có link commit. Trên các bản lân cận: đúng **354/364 (97.3%)** khi kết luận, Precision 96.4%, Recall 98.4%, 26 ca cần rà soát | Bản công bố là 165 (16.5%). 37 trong 47 chữ ký tăng thêm là nhờ tải lại được tệp, 10 là nhờ sửa lỗi |
 | **Backport Debian** | 34 cặp (68 JAR) từ 20 gói nguồn | Có chữ ký cho **17/34** cặp: 13 bản lỗi xác nhận, 13 bản đã vá nhận đúng, **0 kết luận sai**, còn lại cần rà soát | Chỉ có ích khi JAR tách khỏi gói. Còn dữ liệu `dpkg` thì Trivy và Grype đúng **34/34** |
-| **Backport Red Hat** | 28 bản build đã xác minh có vá ngược; 57 ca còn lỗi thật | Nhận đúng **17/28** ca đã vá, 4 ca báo còn lỗi, 7 ca cần rà soát. **0/57** ca còn lỗi bị gỡ nhầm (43 xác nhận, 14 rà soát) | Cả ba scanner báo nhầm 28/28. Trong mẫu ngẫu nhiên, 57/58 cảnh báo xác định được là **đúng**. Nhãn do AI đọc mã, [chi tiết](docs/KET_QUA_RED_HAT_3_BUOC.md) |
+| **Backport Red Hat** | 28 bản build đã xác minh có vá ngược; 57 ca còn lỗi thật | Nhận đúng **17/28** ca đã vá, 4 ca báo còn lỗi, 7 ca cần rà soát. **0/57** ca còn lỗi bị gỡ nhầm (43 xác nhận, 14 rà soát) | Chạy lại toàn bộ với bản mới nhất ngày 23/12/2026. Cả ba scanner báo nhầm 28/28. Trong mẫu ngẫu nhiên, 57/58 cảnh báo xác định được là **đúng**. Nhãn do AI đọc mã, [chi tiết](docs/KET_QUA_RED_HAT_3_BUOC.md) |
 | **Uber-JAR trên Maven Central** | 246 JAR (2020–2026) | **33.3%** (82/246) có thư viện ẩn (461 thành phần); **31 phát hiện còn lỗi** (16 CVE khác nhau, 14 JAR) bị cả Trivy, Grype và OSV-Scanner bỏ sót | Tập được chọn ưu tiên uber/shaded JAR. Chưa có người kiểm tra nhãn độc lập |
 | **21 ảnh Docker chính thức** | 4.289 JAR, 2,22 triệu lớp | **20/21** ảnh có thư viện ẩn; **24 phát hiện còn lỗi** (22 CVE khác nhau, 7 ảnh) bị cả ba scanner bỏ sót. Với 332 cảnh báo có sẵn: xác nhận **229 (69%)**, 103 cần rà soát, **không gỡ được cảnh báo nào** | 2 trong 24 phát hiện là bản đóng gói khác của cùng thư viện (`bcprov`), không phải thư viện bị shade |
 | **Thư viện nhúng không có metadata** | 514 JAR | 162 thư viện nhúng trong 34 JAR: Syft, Trivy và OSV-Scanner **nhận đúng 0/162** | Tập ưu tiên shaded JAR, không phải tỉ lệ của Maven Central. [Chi tiết](docs/kiem_chung_scanner_2026-12-20.md) |
@@ -184,12 +187,15 @@ docker compose up --build
 ## Tái lập Benchmark & Bộ kiểm thử
 
 ```bash
-# Chạy toàn bộ 124 kiểm thử (bytecode, matcher, reachability, on-demand, quy tắc nhánh và lớp vắng mặt, container, CLI, Studio API)
+# Chạy toàn bộ 139 kiểm thử (bytecode, matcher, reachability, on-demand, quy tắc nhánh và lớp vắng mặt, container, CLI, Studio API)
 .studio-venv/bin/python -m unittest discover -s studio/tests -v
 
 # Chạy lại các khảo sát sau khi sửa lỗi: xem mục "Reproduce" trong docs/RERUN_AFTER_FIX_2026-12-22.md
 
-# Kiểm tra manifest đóng băng: hiện báo FAIL vì lõi đã được sửa sau v5.1.2
+# Chạy lại tập phát triển có nhãn từ test khai thác (kiểm thử chính chỉ được chấm một lần, xem tệp kết quả đã lưu)
+.studio-venv/bin/python pilot/eval_exploit_cases.py dev
+
+# Kiểm tra manifest đóng băng v5.1.2: hiện báo FAIL vì lõi đã được sửa sau v5.1.2
 .studio-venv/bin/python pilot/freeze_v5.py --tag v5.1.2 --verify
 
 # Sinh lại hai báo cáo gốc từ dữ liệu công bố (số cũ, ghi đè lên tệp trong docs/)
@@ -213,3 +219,5 @@ Kết quả thí nghiệm pilot gốc nằm tại [`pilot/results/ablation_unsha
 | `pilot/corpus_real.py` | Dựng tập phát triển (79 JAR: 65 phát hành thật, 14 dựng tổng hợp) |
 | `pilot/eval_e2e.py` | Benchmark E2E Strict Zero-Oracle qua OSV-Scanner, Trivy, Grype |
 | `pilot/eval_ondemand_scale.py` | Benchmark mở rộng 120 CVE Maven thật qua pipeline on-demand |
+| `pilot/build_exploit_labels.py` | Dựng và khóa bảng nhãn từ test khai thác (tập phát triển, kiểm thử chính, dự trữ) |
+| `pilot/eval_exploit_cases.py` | Đóng băng và chấm công cụ trên bảng nhãn đó |

@@ -67,7 +67,8 @@ MAX_BRANCH_PAIRS = 6
 # 2: reads every `affected` entry of a library and records which vulnerable releases contain the fix classes.
 # 3: pairs references within one build variant and rejects incomplete downloads.
 # 4: uses the version names Maven publishes and reads fix commits from Project KB.
-RESOLVER_VERSION = 4
+# 5: records the classes that are the same in vulnerable and fixed releases.
+RESOLVER_VERSION = 5
 
 _GH_COMMIT_RE = re.compile(r"https?://github\.com/([^/\s]+)/([^/\s]+)/commit/([0-9a-fA-F]{7,40})")
 _GH_PR_RE = re.compile(r"https?://github\.com/([^/\s]+)/([^/\s]+)/pull/(\d+)")

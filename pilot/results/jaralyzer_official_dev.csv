@@ -1,0 +1,654 @@
+set,cve,library,version,condition,truth,reference,ours,jaralyzer,jaralyzer_why,jaralyzer_as_released,jaralyzer_default_mode,reimplementation,jaralyzer_ms
+vul4j,CVE-2017-1000498,com.caverock:androidsvg,1.2.1,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-1000498,com.caverock:androidsvg,1.2.1,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-1000498,com.caverock:androidsvg,1.2.1,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-1000498,com.caverock:androidsvg,1.2.1,C4_proguard_opt,vulnerable,,review,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-1000498,com.caverock:androidsvg,1.4,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2017-1000498,com.caverock:androidsvg,1.4,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2017-1000498,com.caverock:androidsvg,1.4,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.4.1,C1_standard,vulnerable,,safe,safe,default: FIXED,safe,safe,safe,368
+vul4j,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.4.1,C2_debug_stripped,vulnerable,,safe,safe,default: FIXED,safe,safe,safe,301
+vul4j,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.4.1,C3_shaded_relocated,vulnerable,,safe,safe,repackaging: FIXED,safe,review,safe,514
+vul4j,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.4.1,C4_proguard_opt,vulnerable,,safe,safe,default: FIXED,safe,safe,safe,347
+vul4j,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.7.0,C1_standard,safe,,review,review,default: UNDECIDED,review,review,review,47
+vul4j,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.7.0,C2_debug_stripped,safe,,review,review,default: UNDECIDED,review,review,review,34
+vul4j,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.7.0,C3_shaded_relocated,safe,,review,review,not reported,review,review,review,74
+vul4j,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.7.0,C4_proguard_opt,safe,,review,review,default: UNDECIDED,review,review,review,45
+vul4j,CVE-2015-3253,org.codehaus.groovy:groovy,2.4.2,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,review,1968
+vul4j,CVE-2015-3253,org.codehaus.groovy:groovy,2.4.2,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,review,2086
+vul4j,CVE-2015-3253,org.codehaus.groovy:groovy,2.4.2,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,review,review,review,2026
+vul4j,CVE-2015-3253,org.codehaus.groovy:groovy,2.4.5,C1_standard,safe,,safe,safe,default: FIXED,review,safe,safe,2276
+vul4j,CVE-2015-3253,org.codehaus.groovy:groovy,2.4.5,C2_debug_stripped,safe,,safe,safe,default: FIXED,review,safe,safe,1569
+vul4j,CVE-2015-3253,org.codehaus.groovy:groovy,2.4.5,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,review,review,safe,3145
+vul4j,CVE-2013-6429,org.springframework:spring-web,3.2.3.RELEASE,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,21513
+vul4j,CVE-2013-6429,org.springframework:spring-web,3.2.3.RELEASE,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,18185
+vul4j,CVE-2013-6429,org.springframework:spring-web,3.2.3.RELEASE,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,11253
+vul4j,CVE-2013-6429,org.springframework:spring-web,3.2.6.RELEASE,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,18875
+vul4j,CVE-2013-6429,org.springframework:spring-web,3.2.6.RELEASE,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,17978
+vul4j,CVE-2013-6429,org.springframework:spring-web,3.2.6.RELEASE,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,11067
+vul4j,CVE-2015-5253,org.apache.cxf:cxf-rt-rs-security-sso-saml,2.7.16,C1_standard,vulnerable,,vulnerable,review,default: UNDECIDED,review,review,vulnerable,157
+vul4j,CVE-2015-5253,org.apache.cxf:cxf-rt-rs-security-sso-saml,2.7.16,C2_debug_stripped,vulnerable,,vulnerable,review,default: UNDECIDED,review,review,vulnerable,384
+vul4j,CVE-2015-5253,org.apache.cxf:cxf-rt-rs-security-sso-saml,2.7.16,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,221
+vul4j,CVE-2015-5253,org.apache.cxf:cxf-rt-rs-security-sso-saml,2.7.16,C4_proguard_opt,vulnerable,,vulnerable,review,default: UNDECIDED,review,review,vulnerable,258
+vul4j,CVE-2015-5253,org.apache.cxf:cxf-rt-rs-security-sso-saml,3.0.0-milestone1,C1_standard,safe,,vulnerable,review,default: UNDECIDED,review,review,vulnerable,165
+vul4j,CVE-2015-5253,org.apache.cxf:cxf-rt-rs-security-sso-saml,3.0.0-milestone1,C2_debug_stripped,safe,,vulnerable,review,default: UNDECIDED,review,review,vulnerable,164
+vul4j,CVE-2015-5253,org.apache.cxf:cxf-rt-rs-security-sso-saml,3.0.0-milestone1,C3_shaded_relocated,safe,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,332
+vul4j,CVE-2015-5253,org.apache.cxf:cxf-rt-rs-security-sso-saml,3.0.0-milestone1,C4_proguard_opt,safe,,vulnerable,review,default: UNDECIDED,review,review,vulnerable,161
+vul4j,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.14,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,2648
+vul4j,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.14,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,2724
+vul4j,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.14,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,1407
+vul4j,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.14,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,2779
+vul4j,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.17,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,4199
+vul4j,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.17,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,4661
+vul4j,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.17,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,1942
+vul4j,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.17,C4_proguard_opt,safe,,safe,safe,default: FIXED,safe,safe,safe,3445
+vul4j,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.11,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,805
+vul4j,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.11,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,734
+vul4j,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.11,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,review,review,vulnerable,458
+vul4j,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.11,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1072
+vul4j,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.14,C1_standard,safe,,review,vulnerable,default: VULNERABLE,review,vulnerable,review,721
+vul4j,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.14,C2_debug_stripped,safe,,review,vulnerable,default: VULNERABLE,review,vulnerable,review,682
+vul4j,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.14,C3_shaded_relocated,safe,,review,vulnerable,repackaging: VULNERABLE,review,review,review,380
+vul4j,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.14,C4_proguard_opt,safe,,review,vulnerable,default: VULNERABLE,review,vulnerable,review,794
+vul4j,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.3.1,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.3.1,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.3.1,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.3.1,C4_proguard_opt,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.4,C1_standard,safe,,vulnerable,review,CVE not in its knowledge base,review,review,review,
+vul4j,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.4,C2_debug_stripped,safe,,vulnerable,review,CVE not in its knowledge base,review,review,review,
+vul4j,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.4,C3_shaded_relocated,safe,,vulnerable,review,CVE not in its knowledge base,review,review,review,
+vul4j,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.4,C4_proguard_opt,safe,,vulnerable,review,CVE not in its knowledge base,review,review,review,
+vul4j,CVE-2019-10173,com.thoughtworks.xstream:xstream,1.4.10,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,17473
+vul4j,CVE-2019-10173,com.thoughtworks.xstream:xstream,1.4.10,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,18439
+vul4j,CVE-2019-10173,com.thoughtworks.xstream:xstream,1.4.10,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,review,review,vulnerable,14969
+vul4j,CVE-2019-10173,com.thoughtworks.xstream:xstream,1.4.10,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,18128
+vul4j,CVE-2019-10173,com.thoughtworks.xstream:xstream,1.4.11-java7,C1_standard,safe,,safe,safe,default: FIXED,review,safe,safe,18448
+vul4j,CVE-2019-10173,com.thoughtworks.xstream:xstream,1.4.11-java7,C2_debug_stripped,safe,,safe,safe,default: FIXED,review,safe,safe,17837
+vul4j,CVE-2019-10173,com.thoughtworks.xstream:xstream,1.4.11-java7,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,review,review,safe,10751
+vul4j,CVE-2019-10173,com.thoughtworks.xstream:xstream,1.4.11-java7,C4_proguard_opt,safe,,safe,safe,default: FIXED,review,safe,safe,17421
+vul4j,CVE-2014-0113,org.apache.struts:struts2-core,2.3.16.2,C1_standard,vulnerable,,vulnerable,review,not reported,review,review,review,28033
+vul4j,CVE-2014-0113,org.apache.struts:struts2-core,2.3.16.2,C2_debug_stripped,vulnerable,,vulnerable,review,not reported,review,review,review,25412
+vul4j,CVE-2014-0113,org.apache.struts:struts2-core,2.3.16.2,C3_shaded_relocated,vulnerable,,vulnerable,review,not reported,review,review,review,17290
+vul4j,CVE-2014-0113,org.apache.struts:struts2-core,2.3.16.2,C4_proguard_opt,vulnerable,,vulnerable,review,not reported,review,review,review,33399
+vul4j,CVE-2014-0113,org.apache.struts:struts2-core,2.3.24.1,C1_standard,safe,,safe,review,not reported,review,review,safe,34268
+vul4j,CVE-2014-0113,org.apache.struts:struts2-core,2.3.24.1,C2_debug_stripped,safe,,safe,review,not reported,review,review,safe,24939
+vul4j,CVE-2014-0113,org.apache.struts:struts2-core,2.3.24.1,C3_shaded_relocated,safe,,safe,review,not reported,review,review,safe,15860
+vul4j,CVE-2014-0113,org.apache.struts:struts2-core,2.3.24.1,C4_proguard_opt,safe,,safe,review,not reported,review,review,safe,25919
+vul4j,CVE-2018-1000820,org.neo4j.procedure:apoc,3.4.0.2,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,502
+vul4j,CVE-2018-1000820,org.neo4j.procedure:apoc,3.4.0.2,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,502
+vul4j,CVE-2018-1000820,org.neo4j.procedure:apoc,3.4.0.2,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,613
+vul4j,CVE-2018-1000820,org.neo4j.procedure:apoc,3.4.0.5,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,508
+vul4j,CVE-2018-1000820,org.neo4j.procedure:apoc,3.4.0.5,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,505
+vul4j,CVE-2018-1000820,org.neo4j.procedure:apoc,3.4.0.5,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,317
+vul4j,CVE-2017-14735,org.owasp.antisamy:antisamy,1.5.5,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-14735,org.owasp.antisamy:antisamy,1.5.5,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-14735,org.owasp.antisamy:antisamy,1.5.5,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-14735,org.owasp.antisamy:antisamy,1.5.5,C4_proguard_opt,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-14735,org.owasp.antisamy:antisamy,1.5.8,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2017-14735,org.owasp.antisamy:antisamy,1.5.8,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2017-14735,org.owasp.antisamy:antisamy,1.5.8,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2017-14735,org.owasp.antisamy:antisamy,1.5.8,C4_proguard_opt,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2014-0112,org.apache.struts:struts2-core,2.3.16.2,C1_standard,vulnerable,,vulnerable,review,not reported,review,review,review,28033
+vul4j,CVE-2014-0112,org.apache.struts:struts2-core,2.3.16.2,C2_debug_stripped,vulnerable,,vulnerable,review,not reported,review,review,review,27756
+vul4j,CVE-2014-0112,org.apache.struts:struts2-core,2.3.16.2,C3_shaded_relocated,vulnerable,,vulnerable,review,not reported,review,review,review,15005
+vul4j,CVE-2014-0112,org.apache.struts:struts2-core,2.3.16.2,C4_proguard_opt,vulnerable,,vulnerable,review,not reported,review,review,review,27470
+vul4j,CVE-2014-0112,org.apache.struts:struts2-core,2.3.24.1,C1_standard,safe,,safe,review,not reported,review,review,safe,34268
+vul4j,CVE-2014-0112,org.apache.struts:struts2-core,2.3.24.1,C2_debug_stripped,safe,,safe,review,not reported,review,review,safe,26804
+vul4j,CVE-2014-0112,org.apache.struts:struts2-core,2.3.24.1,C3_shaded_relocated,safe,,safe,review,not reported,review,review,safe,14925
+vul4j,CVE-2014-0112,org.apache.struts:struts2-core,2.3.24.1,C4_proguard_opt,safe,,safe,review,not reported,review,review,safe,24569
+vul4j,CVE-2018-1000850,com.squareup.retrofit2:retrofit,2.3.0,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,694
+vul4j,CVE-2018-1000850,com.squareup.retrofit2:retrofit,2.3.0,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,561
+vul4j,CVE-2018-1000850,com.squareup.retrofit2:retrofit,2.3.0,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,503
+vul4j,CVE-2018-1000850,com.squareup.retrofit2:retrofit,2.3.0,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,535
+vul4j,CVE-2018-1000850,com.squareup.retrofit2:retrofit,2.6.0,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,884
+vul4j,CVE-2018-1000850,com.squareup.retrofit2:retrofit,2.6.0,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,833
+vul4j,CVE-2018-1000850,com.squareup.retrofit2:retrofit,2.6.0,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,469
+vul4j,CVE-2018-1000850,com.squareup.retrofit2:retrofit,2.6.0,C4_proguard_opt,safe,,safe,safe,default: FIXED,safe,safe,safe,519
+vul4j,CVE-2017-1000207,io.swagger:swagger-parser,1.0.29,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,1055
+vul4j,CVE-2017-1000207,io.swagger:swagger-parser,1.0.29,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,810
+vul4j,CVE-2017-1000207,io.swagger:swagger-parser,1.0.29,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,549
+vul4j,CVE-2017-1000207,io.swagger:swagger-parser,1.0.29,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,781
+vul4j,CVE-2017-1000207,io.swagger:swagger-parser,1.0.32,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,783
+vul4j,CVE-2017-1000207,io.swagger:swagger-parser,1.0.32,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,2309
+vul4j,CVE-2017-1000207,io.swagger:swagger-parser,1.0.32,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,416
+vul4j,CVE-2017-1000207,io.swagger:swagger-parser,1.0.32,C4_proguard_opt,safe,,safe,safe,default: FIXED,safe,safe,safe,1125
+vul4j,CVE-2014-7809,org.apache.struts:struts2-core,2.3.16.2,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,28033
+vul4j,CVE-2014-7809,org.apache.struts:struts2-core,2.3.16.2,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,25406
+vul4j,CVE-2014-7809,org.apache.struts:struts2-core,2.3.16.2,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,review,review,vulnerable,15897
+vul4j,CVE-2014-7809,org.apache.struts:struts2-core,2.3.16.2,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,27149
+vul4j,CVE-2014-7809,org.apache.struts:struts2-core,2.3.24.1,C1_standard,safe,,safe,safe,default: FIXED,review,safe,safe,34268
+vul4j,CVE-2014-7809,org.apache.struts:struts2-core,2.3.24.1,C2_debug_stripped,safe,,safe,safe,default: FIXED,review,safe,safe,32371
+vul4j,CVE-2014-7809,org.apache.struts:struts2-core,2.3.24.1,C3_shaded_relocated,safe,,safe,review,repackaging: UNDECIDED,review,review,safe,14889
+vul4j,CVE-2014-7809,org.apache.struts:struts2-core,2.3.24.1,C4_proguard_opt,safe,,safe,safe,default: FIXED,review,safe,safe,25986
+vul4j,CVE-2016-3720,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.2,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,801
+vul4j,CVE-2016-3720,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.2,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,574
+vul4j,CVE-2016-3720,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.2,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,355
+vul4j,CVE-2016-3720,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.2,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,675
+vul4j,CVE-2016-3720,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.5,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,859
+vul4j,CVE-2016-3720,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.5,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,435
+vul4j,CVE-2016-3720,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.5,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,383
+vul4j,CVE-2016-3720,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.5,C4_proguard_opt,safe,,safe,safe,default: FIXED,safe,safe,safe,674
+vul4j,CVE-2014-8152,org.apache.santuario:xmlsec,2.0.1,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,818
+vul4j,CVE-2014-8152,org.apache.santuario:xmlsec,2.0.1,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,879
+vul4j,CVE-2014-8152,org.apache.santuario:xmlsec,2.0.1,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,519
+vul4j,CVE-2014-8152,org.apache.santuario:xmlsec,2.0.1,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,851
+vul4j,CVE-2014-8152,org.apache.santuario:xmlsec,2.0.4,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,1132
+vul4j,CVE-2014-8152,org.apache.santuario:xmlsec,2.0.4,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,1068
+vul4j,CVE-2014-8152,org.apache.santuario:xmlsec,2.0.4,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,805
+vul4j,CVE-2014-8152,org.apache.santuario:xmlsec,2.0.4,C4_proguard_opt,safe,,safe,safe,default: FIXED,safe,safe,safe,1034
+vul4j,CVE-2018-12418,com.github.junrar:junrar,0.7,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,979
+vul4j,CVE-2018-12418,com.github.junrar:junrar,0.7,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,1104
+vul4j,CVE-2018-12418,com.github.junrar:junrar,0.7,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,419
+vul4j,CVE-2018-12418,com.github.junrar:junrar,2.0.0,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,1294
+vul4j,CVE-2018-12418,com.github.junrar:junrar,2.0.0,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,2462
+vul4j,CVE-2018-12418,com.github.junrar:junrar,2.0.0,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,602
+vul4j,CVE-2013-2186,commons-fileupload:commons-fileupload,1.2.2,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2013-2186,commons-fileupload:commons-fileupload,1.2.2,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2013-2186,commons-fileupload:commons-fileupload,1.2.2,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2013-2186,commons-fileupload:commons-fileupload,1.2.2,C4_proguard_opt,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2013-2186,commons-fileupload:commons-fileupload,1.3.2,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2013-2186,commons-fileupload:commons-fileupload,1.3.2,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2013-2186,commons-fileupload:commons-fileupload,1.3.2,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2013-2186,commons-fileupload:commons-fileupload,1.3.2,C4_proguard_opt,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-6802,org.apache.shiro:shiro-web,1.3.0,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1519
+vul4j,CVE-2016-6802,org.apache.shiro:shiro-web,1.3.0,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1637
+vul4j,CVE-2016-6802,org.apache.shiro:shiro-web,1.3.0,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,review,review,vulnerable,989
+vul4j,CVE-2016-6802,org.apache.shiro:shiro-web,1.3.0,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1658
+vul4j,CVE-2016-6802,org.apache.shiro:shiro-web,1.4.0-RC2,C1_standard,safe,,safe,safe,default: FIXED,review,safe,safe,1960
+vul4j,CVE-2016-6802,org.apache.shiro:shiro-web,1.4.0-RC2,C2_debug_stripped,safe,,safe,safe,default: FIXED,review,safe,safe,1618
+vul4j,CVE-2016-6802,org.apache.shiro:shiro-web,1.4.0-RC2,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,review,review,safe,1022
+vul4j,CVE-2016-6802,org.apache.shiro:shiro-web,1.4.0-RC2,C4_proguard_opt,safe,,safe,safe,default: FIXED,review,safe,safe,1841
+vul4j,CVE-2018-10237,com.google.guava:guava,24.1-android,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1495
+vul4j,CVE-2018-10237,com.google.guava:guava,24.1-android,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1140
+vul4j,CVE-2018-10237,com.google.guava:guava,24.1-android,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,review,review,vulnerable,1559
+vul4j,CVE-2018-10237,com.google.guava:guava,24.1-android,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1373
+vul4j,CVE-2018-10237,com.google.guava:guava,24.1.1-jre,C1_standard,safe,,safe,safe,default: FIXED,review,safe,safe,1557
+vul4j,CVE-2018-10237,com.google.guava:guava,24.1.1-jre,C2_debug_stripped,safe,,safe,safe,default: FIXED,review,safe,safe,1414
+vul4j,CVE-2018-10237,com.google.guava:guava,24.1.1-jre,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,review,review,safe,1399
+vul4j,CVE-2018-10237,com.google.guava:guava,24.1.1-jre,C4_proguard_opt,safe,,safe,safe,default: FIXED,review,safe,safe,2009
+vul4j,CVE-2016-6798,org.apache.sling:org.apache.sling.xss,1.0.6,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-6798,org.apache.sling:org.apache.sling.xss,1.0.6,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-6798,org.apache.sling:org.apache.sling.xss,1.0.6,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-6798,org.apache.sling:org.apache.sling.xss,1.0.14,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-6798,org.apache.sling:org.apache.sling.xss,1.0.14,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-6798,org.apache.sling:org.apache.sling.xss,1.0.14,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2019-12402,org.apache.commons:commons-compress,1.17,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,1223
+vul4j,CVE-2019-12402,org.apache.commons:commons-compress,1.17,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,1135
+vul4j,CVE-2019-12402,org.apache.commons:commons-compress,1.17,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,642
+vul4j,CVE-2019-12402,org.apache.commons:commons-compress,1.17,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,1187
+vul4j,CVE-2019-12402,org.apache.commons:commons-compress,1.20,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,2019
+vul4j,CVE-2019-12402,org.apache.commons:commons-compress,1.20,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,1155
+vul4j,CVE-2019-12402,org.apache.commons:commons-compress,1.20,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,651
+vul4j,CVE-2019-12402,org.apache.commons:commons-compress,1.20,C4_proguard_opt,safe,,safe,safe,default: FIXED,safe,safe,safe,1748
+vul4j,CVE-2014-0050,commons-fileupload:commons-fileupload,1.2.2,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2014-0050,commons-fileupload:commons-fileupload,1.2.2,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2014-0050,commons-fileupload:commons-fileupload,1.2.2,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2014-0050,commons-fileupload:commons-fileupload,1.2.2,C4_proguard_opt,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2014-0050,commons-fileupload:commons-fileupload,1.3.2,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2014-0050,commons-fileupload:commons-fileupload,1.3.2,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2014-0050,commons-fileupload:commons-fileupload,1.3.2,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2014-0050,commons-fileupload:commons-fileupload,1.3.2,C4_proguard_opt,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2014-0107,xalan:xalan,2.7.0,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2014-0107,xalan:xalan,2.7.0,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2014-0107,xalan:xalan,2.7.0,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2014-0107,xalan:xalan,2.7.3,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2014-0107,xalan:xalan,2.7.3,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2014-0107,xalan:xalan,2.7.3,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2018-1000632,org.dom4j:dom4j,2.0.1,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,2100
+vul4j,CVE-2018-1000632,org.dom4j:dom4j,2.0.1,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,2931
+vul4j,CVE-2018-1000632,org.dom4j:dom4j,2.0.1,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,review,review,vulnerable,1094
+vul4j,CVE-2018-1000632,org.dom4j:dom4j,2.1.1,C1_standard,safe,,safe,safe,default: FIXED,review,safe,safe,2257
+vul4j,CVE-2018-1000632,org.dom4j:dom4j,2.1.1,C2_debug_stripped,safe,,safe,safe,default: FIXED,review,safe,safe,2168
+vul4j,CVE-2018-1000632,org.dom4j:dom4j,2.1.1,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,review,review,safe,1677
+vul4j,CVE-2020-1953,org.apache.commons:commons-configuration2,2.5,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1314
+vul4j,CVE-2020-1953,org.apache.commons:commons-configuration2,2.5,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1333
+vul4j,CVE-2020-1953,org.apache.commons:commons-configuration2,2.5,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,review,review,vulnerable,1027
+vul4j,CVE-2020-1953,org.apache.commons:commons-configuration2,2.5,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,1906
+vul4j,CVE-2020-1953,org.apache.commons:commons-configuration2,2.8.0,C1_standard,safe,,safe,safe,default: FIXED,review,safe,safe,1603
+vul4j,CVE-2020-1953,org.apache.commons:commons-configuration2,2.8.0,C2_debug_stripped,safe,,safe,safe,default: FIXED,review,safe,safe,1501
+vul4j,CVE-2020-1953,org.apache.commons:commons-configuration2,2.8.0,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,review,review,safe,986
+vul4j,CVE-2020-1953,org.apache.commons:commons-configuration2,2.8.0,C4_proguard_opt,safe,,safe,safe,default: FIXED,review,safe,safe,1787
+vul4j,CVE-2018-11797,org.apache.pdfbox:pdfbox,1.8.14,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2018-11797,org.apache.pdfbox:pdfbox,1.8.14,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2018-11797,org.apache.pdfbox:pdfbox,1.8.14,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2018-11797,org.apache.pdfbox:pdfbox,1.8.14,C4_proguard_opt,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2018-11797,org.apache.pdfbox:pdfbox,1.8.17,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2018-11797,org.apache.pdfbox:pdfbox,1.8.17,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2018-11797,org.apache.pdfbox:pdfbox,1.8.17,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2018-11797,org.apache.pdfbox:pdfbox,1.8.17,C4_proguard_opt,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2014-0116,org.apache.struts:struts2-core,2.3.16.2,C1_standard,vulnerable,,review,review,not reported,review,review,review,28033
+vul4j,CVE-2014-0116,org.apache.struts:struts2-core,2.3.16.2,C2_debug_stripped,vulnerable,,review,review,not reported,review,review,review,25073
+vul4j,CVE-2014-0116,org.apache.struts:struts2-core,2.3.16.2,C3_shaded_relocated,vulnerable,,review,review,not reported,review,review,review,15692
+vul4j,CVE-2014-0116,org.apache.struts:struts2-core,2.3.16.2,C4_proguard_opt,vulnerable,,review,review,not reported,review,review,review,27068
+vul4j,CVE-2014-0116,org.apache.struts:struts2-core,2.3.24.1,C1_standard,safe,,review,review,not reported,review,review,review,34268
+vul4j,CVE-2014-0116,org.apache.struts:struts2-core,2.3.24.1,C2_debug_stripped,safe,,review,review,not reported,review,review,review,26375
+vul4j,CVE-2014-0116,org.apache.struts:struts2-core,2.3.24.1,C3_shaded_relocated,safe,,review,review,not reported,review,review,review,26631
+vul4j,CVE-2014-0116,org.apache.struts:struts2-core,2.3.24.1,C4_proguard_opt,safe,,review,review,not reported,review,review,review,36244
+vul4j,CVE-2013-4378,net.bull.javamelody:javamelody-core,1.45.0,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2013-4378,net.bull.javamelody:javamelody-core,1.45.0,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2013-4378,net.bull.javamelody:javamelody-core,1.45.0,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2013-4378,net.bull.javamelody:javamelody-core,1.48.0,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2013-4378,net.bull.javamelody:javamelody-core,1.48.0,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2013-4378,net.bull.javamelody:javamelody-core,1.48.0,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-2175,org.apache.pdfbox:pdfbox,1.8.10,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-2175,org.apache.pdfbox:pdfbox,1.8.10,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-2175,org.apache.pdfbox:pdfbox,1.8.10,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-2175,org.apache.pdfbox:pdfbox,1.8.10,C4_proguard_opt,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-2175,org.apache.pdfbox:pdfbox,1.8.13,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-2175,org.apache.pdfbox:pdfbox,1.8.13,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-2175,org.apache.pdfbox:pdfbox,1.8.13,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-2175,org.apache.pdfbox:pdfbox,1.8.13,C4_proguard_opt,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-6814,org.codehaus.groovy:groovy,2.4.6,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,review,2484
+vul4j,CVE-2016-6814,org.codehaus.groovy:groovy,2.4.6,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,review,1753
+vul4j,CVE-2016-6814,org.codehaus.groovy:groovy,2.4.6,C3_shaded_relocated,vulnerable,,vulnerable,review,not reported,review,review,review,6618
+vul4j,CVE-2016-6814,org.codehaus.groovy:groovy,2.4.9,C1_standard,safe,,safe,safe,default: FIXED,review,safe,safe,2137
+vul4j,CVE-2016-6814,org.codehaus.groovy:groovy,2.4.9,C2_debug_stripped,safe,,safe,safe,default: FIXED,review,safe,safe,1400
+vul4j,CVE-2016-6814,org.codehaus.groovy:groovy,2.4.9,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,review,review,safe,3159
+vul4j,CVE-2014-0193,io.netty:netty,3.6.7.Final,C1_standard,vulnerable,,vulnerable,review,not reported,review,review,vulnerable,1627
+vul4j,CVE-2014-0193,io.netty:netty,3.6.7.Final,C2_debug_stripped,vulnerable,,vulnerable,review,not reported,review,review,vulnerable,1342
+vul4j,CVE-2014-0193,io.netty:netty,3.6.7.Final,C3_shaded_relocated,vulnerable,,vulnerable,review,not reported,review,review,vulnerable,1516
+vul4j,CVE-2014-0193,io.netty:netty,3.6.7.Final,C4_proguard_opt,vulnerable,,vulnerable,review,not reported,review,review,vulnerable,1367
+vul4j,CVE-2014-0193,io.netty:netty,3.6.10.Final,C1_standard,safe,,safe,review,not reported,review,review,safe,1279
+vul4j,CVE-2014-0193,io.netty:netty,3.6.10.Final,C2_debug_stripped,safe,,safe,review,not reported,review,review,safe,1274
+vul4j,CVE-2014-0193,io.netty:netty,3.6.10.Final,C3_shaded_relocated,safe,,safe,review,not reported,review,review,safe,1286
+vul4j,CVE-2014-0193,io.netty:netty,3.6.10.Final,C4_proguard_opt,safe,,safe,review,not reported,review,review,safe,1295
+vul4j,CVE-2016-6801,org.apache.jackrabbit:jackrabbit-webdav,2.4.4,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-6801,org.apache.jackrabbit:jackrabbit-webdav,2.4.4,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-6801,org.apache.jackrabbit:jackrabbit-webdav,2.4.4,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-6801,org.apache.jackrabbit:jackrabbit-webdav,2.4.4,C4_proguard_opt,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-6801,org.apache.jackrabbit:jackrabbit-webdav,2.4.7,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-6801,org.apache.jackrabbit:jackrabbit-webdav,2.4.7,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-6801,org.apache.jackrabbit:jackrabbit-webdav,2.4.7,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-6801,org.apache.jackrabbit:jackrabbit-webdav,2.4.7,C4_proguard_opt,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2015-0264,org.apache.camel:camel-core,2.13.2,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,15630
+vul4j,CVE-2015-0264,org.apache.camel:camel-core,2.13.2,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,vulnerable,11198
+vul4j,CVE-2015-0264,org.apache.camel:camel-core,2.13.2,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,review,review,vulnerable,7767
+vul4j,CVE-2015-0264,org.apache.camel:camel-core,2.14.2,C1_standard,safe,,safe,review,default: UNDECIDED,review,review,review,15466
+vul4j,CVE-2015-0264,org.apache.camel:camel-core,2.14.2,C2_debug_stripped,safe,,safe,review,default: UNDECIDED,review,review,review,15936
+vul4j,CVE-2015-0264,org.apache.camel:camel-core,2.14.2,C3_shaded_relocated,safe,,safe,review,repackaging: UNDECIDED,review,review,review,8757
+vul4j,CVE-2015-0263,org.apache.camel:camel-core,2.13.2,C1_standard,vulnerable,,review,review,default: UNDECIDED,review,review,review,15630
+vul4j,CVE-2015-0263,org.apache.camel:camel-core,2.13.2,C2_debug_stripped,vulnerable,,review,review,default: UNDECIDED,review,review,review,58197
+vul4j,CVE-2015-0263,org.apache.camel:camel-core,2.13.2,C3_shaded_relocated,vulnerable,,review,review,not reported,review,review,review,7786
+vul4j,CVE-2015-0263,org.apache.camel:camel-core,2.14.2,C1_standard,safe,,review,safe,default: FIXED,review,safe,review,15466
+vul4j,CVE-2015-0263,org.apache.camel:camel-core,2.14.2,C2_debug_stripped,safe,,review,safe,default: FIXED,review,safe,review,57611
+vul4j,CVE-2015-0263,org.apache.camel:camel-core,2.14.2,C3_shaded_relocated,safe,,review,safe,repackaging: FIXED,review,review,review,8553
+vul4j,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.6,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,954
+vul4j,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.6,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,594
+vul4j,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.6,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,vulnerable,462
+vul4j,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.6,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,vulnerable,473
+vul4j,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.9,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,safe,791
+vul4j,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.9,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,safe,449
+vul4j,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.9,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,safe,422
+vul4j,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.9,C4_proguard_opt,safe,,safe,safe,default: FIXED,safe,safe,safe,493
+vul4j,CVE-2016-3092,commons-fileupload:commons-fileupload,1.3,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-3092,commons-fileupload:commons-fileupload,1.3,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-3092,commons-fileupload:commons-fileupload,1.3,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-3092,commons-fileupload:commons-fileupload,1.3,C4_proguard_opt,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2016-3092,commons-fileupload:commons-fileupload,1.3.3,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,review,
+vul4j,CVE-2016-3092,commons-fileupload:commons-fileupload,1.3.3,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-3092,commons-fileupload:commons-fileupload,1.3.3,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-3092,commons-fileupload:commons-fileupload,1.3.3,C4_proguard_opt,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2017-15717,org.apache.sling:org.apache.sling.xss,1.0.18,C1_standard,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-15717,org.apache.sling:org.apache.sling.xss,1.0.18,C2_debug_stripped,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-15717,org.apache.sling:org.apache.sling.xss,1.0.18,C3_shaded_relocated,vulnerable,,vulnerable,review,CVE not in its knowledge base,review,review,vulnerable,
+vul4j,CVE-2017-15717,org.apache.sling:org.apache.sling.xss,2.0.6,C1_standard,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2017-15717,org.apache.sling:org.apache.sling.xss,2.0.6,C2_debug_stripped,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2017-15717,org.apache.sling:org.apache.sling.xss,2.0.6,C3_shaded_relocated,safe,,safe,review,CVE not in its knowledge base,review,review,safe,
+vul4j,CVE-2016-4436,org.apache.struts:struts2-core,2.3.24,C1_standard,vulnerable,,vulnerable,safe,default: FIXED,review,safe,vulnerable,24222
+vul4j,CVE-2016-4436,org.apache.struts:struts2-core,2.3.24,C2_debug_stripped,vulnerable,,vulnerable,safe,default: FIXED,review,safe,vulnerable,26783
+vul4j,CVE-2016-4436,org.apache.struts:struts2-core,2.3.24,C3_shaded_relocated,vulnerable,,vulnerable,safe,repackaging: FIXED,review,review,vulnerable,14762
+vul4j,CVE-2016-4436,org.apache.struts:struts2-core,2.3.24,C4_proguard_opt,vulnerable,,vulnerable,safe,default: FIXED,review,safe,vulnerable,31966
+vul4j,CVE-2016-4436,org.apache.struts:struts2-core,2.3.30,C1_standard,safe,,safe,safe,default: FIXED,review,safe,safe,25876
+vul4j,CVE-2016-4436,org.apache.struts:struts2-core,2.3.30,C2_debug_stripped,safe,,safe,safe,default: FIXED,review,safe,safe,26983
+vul4j,CVE-2016-4436,org.apache.struts:struts2-core,2.3.30,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,review,review,safe,15923
+vul4j,CVE-2016-4436,org.apache.struts:struts2-core,2.3.30,C4_proguard_opt,safe,,safe,safe,default: FIXED,review,safe,safe,29203
+vul4j,CVE-2018-11771,org.apache.commons:commons-compress,1.16.1,C1_standard,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,review,1255
+vul4j,CVE-2018-11771,org.apache.commons:commons-compress,1.16.1,C2_debug_stripped,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,review,1071
+vul4j,CVE-2018-11771,org.apache.commons:commons-compress,1.16.1,C3_shaded_relocated,vulnerable,,vulnerable,vulnerable,repackaging: VULNERABLE,vulnerable,review,review,668
+vul4j,CVE-2018-11771,org.apache.commons:commons-compress,1.16.1,C4_proguard_opt,vulnerable,,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,review,1152
+vul4j,CVE-2018-11771,org.apache.commons:commons-compress,1.19,C1_standard,safe,,safe,safe,default: FIXED,safe,safe,review,1607
+vul4j,CVE-2018-11771,org.apache.commons:commons-compress,1.19,C2_debug_stripped,safe,,safe,safe,default: FIXED,safe,safe,review,1153
+vul4j,CVE-2018-11771,org.apache.commons:commons-compress,1.19,C3_shaded_relocated,safe,,safe,safe,repackaging: FIXED,safe,review,review,1144
+vul4j,CVE-2018-11771,org.apache.commons:commons-compress,1.19,C4_proguard_opt,safe,,safe,safe,default: FIXED,safe,safe,review,2131
+exploit,CVE-2013-7285,com.thoughtworks.xstream:xstream,1.4.9,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,16395
+exploit,CVE-2013-7285,com.thoughtworks.xstream:xstream,1.4.11,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,26321
+exploit,CVE-2013-7285,com.thoughtworks.xstream:xstream,1.4.18,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,32069
+exploit,CVE-2013-7285,com.thoughtworks.xstream:xstream,1.4.6,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,14276
+exploit,CVE-2013-7285,com.thoughtworks.xstream:xstream,1.4.3,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,8432
+exploit,CVE-2014-0050,commons-fileupload:commons-fileupload,1.3.1,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2014-0050,commons-fileupload:commons-fileupload,1.4,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2014-0050,commons-fileupload:commons-fileupload,1.3,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2014-0050,commons-fileupload:commons-fileupload,1.2.1,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2014-3625,org.springframework:spring-webmvc,3.2.17.RELEASE,C1_standard,safe,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,13213
+exploit,CVE-2014-3625,org.springframework:spring-webmvc,4.1.2.RELEASE,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,12193
+exploit,CVE-2014-3625,org.springframework:spring-webmvc,5.0.4.RELEASE,C1_standard,safe,False,safe,safe,default: FIXED,safe,safe,,12696
+exploit,CVE-2014-3625,org.springframework:spring-webmvc,4.1.1.RELEASE,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,10889
+exploit,CVE-2014-3625,org.springframework:spring-webmvc,3.1.1.RELEASE,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,9681
+exploit,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.3.3,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.6.0,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.3.2,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2016-1000031,commons-fileupload:commons-fileupload,1.3,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2016-4465,org.apache.struts.xwork:xwork-core,2.3.29,C1_standard,safe,False,review,safe,default: FIXED,review,safe,,32882
+exploit,CVE-2016-4465,org.apache.struts.xwork:xwork-core,2.3.32,C1_standard,safe,False,review,safe,default: FIXED,review,safe,,49880
+exploit,CVE-2016-4465,org.apache.struts.xwork:xwork-core,2.3.28.1,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,45235
+exploit,CVE-2016-4465,org.apache.struts.xwork:xwork-core,2.3.28,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,27982
+exploit,CVE-2016-6814,org.codehaus.groovy:groovy,2.4.8,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,5609
+exploit,CVE-2016-6814,org.codehaus.groovy:groovy,3.0.3,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,8998
+exploit,CVE-2016-6814,org.codehaus.groovy:groovy,2.4.7,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,5309
+exploit,CVE-2016-6814,org.codehaus.groovy:groovy,2.3.5,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,1785
+exploit,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.7.8,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,1163
+exploit,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.8.4,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,861
+exploit,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.9.10,C1_standard,safe,False,safe,safe,default: FIXED,safe,safe,,745
+exploit,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.8.3,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,1129
+exploit,CVE-2016-7051,com.fasterxml.jackson.dataformat:jackson-dataformat-xml,2.0.6,C1_standard,vulnerable,False,review,review,default: UNDECIDED,review,review,,17
+exploit,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.16,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,3895
+exploit,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.2.0,C1_standard,safe,False,safe,safe,default: FIXED,safe,safe,,3124
+exploit,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.15,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,3352
+exploit,CVE-2017-1000487,org.codehaus.plexus:plexus-utils,3.0.3,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,2760
+exploit,CVE-2017-7957,com.thoughtworks.xstream:xstream,1.4.10,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,21074
+exploit,CVE-2017-7957,com.thoughtworks.xstream:xstream,1.4.16,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,19158
+exploit,CVE-2017-7957,com.thoughtworks.xstream:xstream,1.4.9,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,16395
+exploit,CVE-2017-7957,com.thoughtworks.xstream:xstream,1.4.8,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,24132
+exploit,CVE-2018-1000632,org.dom4j:dom4j,2.0.3,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,2288
+exploit,CVE-2018-1000632,org.dom4j:dom4j,2.1.1,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,2021
+exploit,CVE-2018-1000632,org.dom4j:dom4j,2.2.0,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,2457
+exploit,CVE-2018-1000632,org.dom4j:dom4j,2.1.0,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,3293
+exploit,CVE-2018-1000632,org.dom4j:dom4j,2.0.0,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,1763
+exploit,CVE-2018-1000873,com.fasterxml.jackson.datatype:jackson-datatype-jsr310,2.9.8,C1_standard,safe,False,review,safe,default: FIXED,safe,safe,,1421
+exploit,CVE-2018-1000873,com.fasterxml.jackson.datatype:jackson-datatype-jsr310,2.16.2,C1_standard,safe,False,review,safe,default: FIXED,safe,safe,,1083
+exploit,CVE-2018-1000873,com.fasterxml.jackson.datatype:jackson-datatype-jsr310,2.9.7,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,1269
+exploit,CVE-2018-1000873,com.fasterxml.jackson.datatype:jackson-datatype-jsr310,2.7.4,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,942
+exploit,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.6.0,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,508
+exploit,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,4.8.0,C1_standard,safe,False,review,review,default: UNDECIDED,review,review,,98
+exploit,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,3.5,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,510
+exploit,CVE-2018-1002200,org.codehaus.plexus:plexus-archiver,2.8.4,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,322
+exploit,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.13,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,1089
+exploit,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.15,C1_standard,safe,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,577
+exploit,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.12,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,1447
+exploit,CVE-2018-1002201,org.zeroturnaround:zt-zip,1.5,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,608
+exploit,CVE-2018-12418,com.github.junrar:junrar,1.0.1,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,1815
+exploit,CVE-2018-12418,com.github.junrar:junrar,7.4.0,C1_standard,safe,False,safe,safe,default: FIXED,safe,safe,,1320
+exploit,CVE-2018-12418,com.github.junrar:junrar,1.0.0,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,1586
+exploit,CVE-2018-12418,com.github.junrar:junrar,0.7,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,754
+exploit,CVE-2018-1261,org.springframework.integration:spring-integration-zip,1.0.1.RELEASE,C1_standard,safe,False,review,safe,default: FIXED,safe,safe,,1249
+exploit,CVE-2018-1261,org.springframework.integration:spring-integration-zip,1.0.3.RELEASE,C1_standard,safe,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,935
+exploit,CVE-2018-1261,org.springframework.integration:spring-integration-zip,1.0.0.RELEASE,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,489
+exploit,CVE-2018-1324,org.apache.commons:commons-compress,1.5,C1_standard,safe,False,review,review,default: UNDECIDED,review,review,,680
+exploit,CVE-2018-1324,org.apache.commons:commons-compress,1.19,C1_standard,safe,False,review,safe,default: FIXED,safe,safe,,1475
+exploit,CVE-2018-1324,org.apache.commons:commons-compress,1.28.0,C1_standard,safe,False,review,review,default: UNDECIDED,review,review,,1128
+exploit,CVE-2018-1324,org.apache.commons:commons-compress,1.15,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,1089
+exploit,CVE-2018-1324,org.apache.commons:commons-compress,1.14,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,1279
+exploit,CVE-2018-19360,com.fasterxml.jackson.core:jackson-databind,2.6.7.5,C1_standard,safe,False,review,review,not reported,review,review,,2331
+exploit,CVE-2018-19360,com.fasterxml.jackson.core:jackson-databind,2.9.8,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,10220
+exploit,CVE-2018-19360,com.fasterxml.jackson.core:jackson-databind,2.12.7.2,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,10635
+exploit,CVE-2018-19360,com.fasterxml.jackson.core:jackson-databind,2.9.7,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,10651
+exploit,CVE-2018-19360,com.fasterxml.jackson.core:jackson-databind,2.7.2,C1_standard,vulnerable,False,review,review,not reported,review,review,,2013
+exploit,CVE-2018-21234,org.jodd:jodd-json,5.0.3,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,557
+exploit,CVE-2018-21234,org.jodd:jodd-json,4.3.1,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,383
+exploit,CVE-2019-10086,commons-beanutils:commons-beanutils,1.9.4,C1_standard,safe,False,review,safe,default: FIXED,safe,safe,,983
+exploit,CVE-2019-10086,commons-beanutils:commons-beanutils,1.11.0,C1_standard,safe,False,review,safe,default: FIXED,safe,safe,,1384
+exploit,CVE-2019-10086,commons-beanutils:commons-beanutils,1.9.3,C1_standard,vulnerable,False,review,safe,default: FIXED,safe,safe,,1266
+exploit,CVE-2019-10086,commons-beanutils:commons-beanutils,1.9.2,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,978
+exploit,CVE-2019-12402,org.apache.commons:commons-compress,1.2,C1_standard,safe,False,review,safe,default: FIXED,review,safe,,194
+exploit,CVE-2019-12402,org.apache.commons:commons-compress,1.19,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,1475
+exploit,CVE-2019-12402,org.apache.commons:commons-compress,1.28.0,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,1128
+exploit,CVE-2019-12402,org.apache.commons:commons-compress,1.18,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,1384
+exploit,CVE-2019-12402,org.apache.commons:commons-compress,1.16.1,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,1043
+exploit,CVE-2019-12415,org.apache.poi:poi-ooxml,4.1.1,C1_standard,safe,False,review,safe,default: FIXED,safe,safe,,1596
+exploit,CVE-2019-12415,org.apache.poi:poi-ooxml,5.2.4,C1_standard,safe,False,review,safe,default: FIXED,safe,safe,,1916
+exploit,CVE-2019-12415,org.apache.poi:poi-ooxml,4.0.1,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,1964
+exploit,CVE-2019-12415,org.apache.poi:poi-ooxml,3.8,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,1615
+exploit,CVE-2019-13990,org.quartz-scheduler:quartz,2.3.2,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,521
+exploit,CVE-2019-13990,org.quartz-scheduler:quartz,2.4.1,C1_standard,safe,False,safe,safe,default: FIXED,safe,safe,,731
+exploit,CVE-2019-13990,org.quartz-scheduler:quartz,2.3.1,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,521
+exploit,CVE-2019-13990,org.quartz-scheduler:quartz,2.2.2,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,680
+exploit,CVE-2019-14540,com.fasterxml.jackson.core:jackson-databind,2.9.10.1,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,9025
+exploit,CVE-2019-14540,com.fasterxml.jackson.core:jackson-databind,2.10.0,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,8974
+exploit,CVE-2019-14540,com.fasterxml.jackson.core:jackson-databind,2.10.5.1,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,9245
+exploit,CVE-2019-14540,com.fasterxml.jackson.core:jackson-databind,2.9.9.3,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,10242
+exploit,CVE-2019-14540,com.fasterxml.jackson.core:jackson-databind,2.1.3,C1_standard,vulnerable,False,review,review,not reported,review,review,,1775
+exploit,CVE-2019-16869,io.netty:netty-all,4.1.118.Final,C1_standard,safe,False,review,review,not reported,review,review,,2
+exploit,CVE-2019-16869,io.netty:netty-all,4.1.41.Final,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,22226
+exploit,CVE-2019-16869,io.netty:netty-all,4.1.7.Final,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,10566
+exploit,CVE-2019-16869,io.netty:netty-codec-http,4.1.111.Final,C1_standard,safe,False,review,review,default: UNDECIDED,review,review,,7547
+exploit,CVE-2019-16869,io.netty:netty-codec-http,4.1.41.Final,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,9934
+exploit,CVE-2019-16869,io.netty:netty-codec-http,4.1.32.Final,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,9618
+exploit,CVE-2019-20330,com.fasterxml.jackson.core:jackson-databind,2.9.10.4,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,9015
+exploit,CVE-2019-20330,com.fasterxml.jackson.core:jackson-databind,2.10.1,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,8675
+exploit,CVE-2019-20330,com.fasterxml.jackson.core:jackson-databind,2.11.4,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,9791
+exploit,CVE-2019-20330,com.fasterxml.jackson.core:jackson-databind,2.9.10.1,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,9025
+exploit,CVE-2019-20330,com.fasterxml.jackson.core:jackson-databind,2.1.3,C1_standard,vulnerable,False,review,review,not reported,review,review,,1775
+exploit,CVE-2019-20444,io.netty:netty-codec-http,4.1.119.Final,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2019-20444,io.netty:netty-codec-http,4.1.43.Final,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2019-20444,io.netty:netty-codec-http,4.1.27.Final,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2019-20445,io.netty:netty-all,4.1.53.Final,C1_standard,safe,False,review,safe,default: FIXED,review,safe,,18127
+exploit,CVE-2019-20445,io.netty:netty-all,4.1.43.Final,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,17541
+exploit,CVE-2019-20445,io.netty:netty-all,4.1.26.Final,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,11259
+exploit,CVE-2019-5427,com.mchange:c3p0,0.9.5.4,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,1987
+exploit,CVE-2019-5427,com.mchange:c3p0,0.10.0-pre1,C1_standard,safe,False,safe,safe,default: FIXED,safe,safe,,1960
+exploit,CVE-2019-5427,com.mchange:c3p0,0.9.5.3,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,1400
+exploit,CVE-2020-10683,org.dom4j:dom4j,2.0.3,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,2288
+exploit,CVE-2020-10683,org.dom4j:dom4j,2.1.3,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,2413
+exploit,CVE-2020-10683,org.dom4j:dom4j,2.1.4,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,2562
+exploit,CVE-2020-10683,org.dom4j:dom4j,2.1.0,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,3293
+exploit,CVE-2020-10683,org.dom4j:dom4j,2.0.0,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,1763
+exploit,CVE-2020-13956,org.apache.httpcomponents:httpclient,4.5.13,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-13956,org.apache.httpcomponents:httpclient,4.5.14,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-13956,org.apache.httpcomponents:httpclient,4.5.12,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-13956,org.apache.httpcomponents:httpclient,4.3.3,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-15250,junit:junit,4.13.1,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,797
+exploit,CVE-2020-15250,junit:junit,4.13.2,C1_standard,safe,False,safe,safe,default: FIXED,safe,safe,,691
+exploit,CVE-2020-15250,junit:junit,4.13,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,376
+exploit,CVE-2020-15250,junit:junit,4.11,C1_standard,vulnerable,False,review,review,default: UNDECIDED,review,review,,326
+exploit,CVE-2020-1953,org.apache.commons:commons-configuration2,2.7,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,1672
+exploit,CVE-2020-1953,org.apache.commons:commons-configuration2,2.12.0,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,2040
+exploit,CVE-2020-1953,org.apache.commons:commons-configuration2,2.6,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,1440
+exploit,CVE-2020-1953,org.apache.commons:commons-configuration2,2.2,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,1362
+exploit,CVE-2020-26217,com.thoughtworks.xstream:xstream,1.4.14,C1_standard,safe,False,safe,review,default: UNDECIDED,review,review,,20753
+exploit,CVE-2020-26217,com.thoughtworks.xstream:xstream,1.4.21,C1_standard,safe,False,review,review,default: UNDECIDED,review,review,,21219
+exploit,CVE-2020-26217,com.thoughtworks.xstream:xstream,1.4.13,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,26149
+exploit,CVE-2020-26217,com.thoughtworks.xstream:xstream,1.4.3,C1_standard,vulnerable,False,review,review,default: UNDECIDED,review,review,,8432
+exploit,CVE-2020-28052,org.bouncycastle:bcprov-jdk15to18,1.63,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-28052,org.bouncycastle:bcprov-jdk15to18,1.67,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-28052,org.bouncycastle:bcprov-jdk15to18,1.78.1,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-28052,org.bouncycastle:bcprov-jdk15to18,1.66,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-28052,org.bouncycastle:bcprov-jdk15to18,1.65,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36183,com.fasterxml.jackson.core:jackson-databind,2.6.7.5,C1_standard,safe,True,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36183,com.fasterxml.jackson.core:jackson-databind,2.12.1,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36183,com.fasterxml.jackson.core:jackson-databind,2.13.5,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36183,com.fasterxml.jackson.core:jackson-databind,2.9.10.7,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36183,com.fasterxml.jackson.core:jackson-databind,2.7.2,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36186,com.fasterxml.jackson.core:jackson-databind,2.9.10.8,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36186,com.fasterxml.jackson.core:jackson-databind,2.12.1,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36186,com.fasterxml.jackson.core:jackson-databind,2.12.3,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36186,com.fasterxml.jackson.core:jackson-databind,2.9.10.7,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36186,com.fasterxml.jackson.core:jackson-databind,2.8.11.2,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-36518,com.fasterxml.jackson.core:jackson-databind,2.13.2.1,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,12340
+exploit,CVE-2020-36518,com.fasterxml.jackson.core:jackson-databind,2.17.0,C1_standard,safe,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,9692
+exploit,CVE-2020-36518,com.fasterxml.jackson.core:jackson-databind,2.12.6,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,11765
+exploit,CVE-2020-36518,com.fasterxml.jackson.core:jackson-databind,2.10.4,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,9709
+exploit,CVE-2020-6858,com.hotels.styx:styx-api,v0.0.5,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-8929,com.google.crypto.tink:tink,1.5.0,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-8929,com.google.crypto.tink:tink,1.8.0,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-8929,com.google.crypto.tink:tink,1.4.0,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2020-8929,com.google.crypto.tink:tink,1.3.0,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-21345,com.thoughtworks.xstream:xstream,1.4.16,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-21345,com.thoughtworks.xstream:xstream,1.4.17,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-21345,com.thoughtworks.xstream:xstream,1.4.15,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-21345,com.thoughtworks.xstream:xstream,1.4.3,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-23792,com.twelvemonkeys.imageio:imageio-metadata,3.7.1,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-23792,com.twelvemonkeys.imageio:imageio-metadata,3.9.4,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-23792,com.twelvemonkeys.imageio:imageio-metadata,3.7.0,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-23792,com.twelvemonkeys.imageio:imageio-metadata,3.2,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-23900,com.mikesamuel:json-sanitizer,1.2.2,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-23900,com.mikesamuel:json-sanitizer,1.2.3,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-23900,com.mikesamuel:json-sanitizer,1.2.1,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-23900,com.mikesamuel:json-sanitizer,1.0,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-27568,net.minidev:json-smart,1.3.2,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-27568,net.minidev:json-smart,2.3.1,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-27568,net.minidev:json-smart,2.4.7,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-27568,net.minidev:json-smart,2.3,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-27568,net.minidev:json-smart,2.1.0,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-27807,org.apache.pdfbox:pdfbox,2.0.23,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-27807,org.apache.pdfbox:pdfbox,2.0.29,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-27807,org.apache.pdfbox:pdfbox,2.0.22,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-27807,org.apache.pdfbox:pdfbox,2.0.20,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-29425,commons-io:commons-io,2.7,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,1440
+exploit,CVE-2021-29425,commons-io:commons-io,2.9.0,C1_standard,safe,False,safe,safe,default: FIXED,safe,safe,,1320
+exploit,CVE-2021-29425,commons-io:commons-io,2.6,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,722
+exploit,CVE-2021-29425,commons-io:commons-io,2.2,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,541
+exploit,CVE-2021-29505,com.thoughtworks.xstream:xstream,1.4.17,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-29505,com.thoughtworks.xstream:xstream,1.4.21,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-29505,com.thoughtworks.xstream:xstream,1.4.16,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-29505,com.thoughtworks.xstream:xstream,1.4.13,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-30468,org.apache.cxf:cxf-rt-rs-json-basic,3.3.11,C1_standard,safe,False,review,review,default: UNDECIDED,review,review,,437
+exploit,CVE-2021-30468,org.apache.cxf:cxf-rt-rs-json-basic,3.4.4,C1_standard,safe,False,review,review,default: UNDECIDED,review,review,,584
+exploit,CVE-2021-30468,org.apache.cxf:cxf-rt-rs-json-basic,3.5.8,C1_standard,safe,False,review,review,default: UNDECIDED,review,review,,876
+exploit,CVE-2021-30468,org.apache.cxf:cxf-rt-rs-json-basic,3.4.3,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,721
+exploit,CVE-2021-30468,org.apache.cxf:cxf-rt-rs-json-basic,3.1.16,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,644
+exploit,CVE-2021-31684,net.minidev:json-smart,1.3.3,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-31684,net.minidev:json-smart,2.4.4,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-31684,net.minidev:json-smart,2.4.6,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-31684,net.minidev:json-smart,2.4.2,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-31684,net.minidev:json-smart,1.3.2,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-33813,org.jdom:jdom2,2.0.6.1,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-33813,org.jdom:jdom2,2.0.6,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-33813,org.jdom:jdom2,2.0.4,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39141,com.thoughtworks.xstream:xstream,1.4.18,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39141,com.thoughtworks.xstream:xstream,1.4.21,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39141,com.thoughtworks.xstream:xstream,1.4.17,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39141,com.thoughtworks.xstream:xstream,1.4.11.1,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39144,com.thoughtworks.xstream:xstream,1.4.18,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39144,com.thoughtworks.xstream:xstream,1.4.20,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39144,com.thoughtworks.xstream:xstream,1.4.17,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39144,com.thoughtworks.xstream:xstream,1.4.13,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39150,com.thoughtworks.xstream:xstream,1.4.18,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39150,com.thoughtworks.xstream:xstream,1.4.20,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39150,com.thoughtworks.xstream:xstream,1.4.17,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-39150,com.thoughtworks.xstream:xstream,1.4.10,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-43090,com.predic8:soa-model-core,1.6.4,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-43090,com.predic8:soa-model-core,2.1.0,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-43090,com.predic8:soa-model-core,1.6.3,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-43090,com.predic8:soa-model-core,1.6.1,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-43797,io.netty:netty-codec-http,4.2.1.Final,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-43797,io.netty:netty-codec-http,4.1.70.Final,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-43797,io.netty:netty-codec-http,4.1.43.Final,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2021-44228,org.apache.logging.log4j:log4j-core,2.3.2,C1_standard,safe,False,safe,vulnerable,default: VULNERABLE,review,vulnerable,,38930
+exploit,CVE-2021-44228,org.apache.logging.log4j:log4j-core,2.15.0,C1_standard,safe,True,safe,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,59857
+exploit,CVE-2021-44228,org.apache.logging.log4j:log4j-core,2.24.1,C1_standard,safe,False,safe,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,41948
+exploit,CVE-2021-44228,org.apache.logging.log4j:log4j-core,2.14.1,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,49116
+exploit,CVE-2021-44228,org.apache.logging.log4j:log4j-core,2.11.1,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,36977
+exploit,CVE-2021-45046,org.apache.logging.log4j:log4j-core,2.12.4,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,43311
+exploit,CVE-2021-45046,org.apache.logging.log4j:log4j-core,2.16.0,C1_standard,safe,True,safe,safe,default: FIXED,safe,safe,,71286
+exploit,CVE-2021-45046,org.apache.logging.log4j:log4j-core,2.24.0,C1_standard,safe,False,safe,safe,default: FIXED,safe,safe,,41920
+exploit,CVE-2021-45046,org.apache.logging.log4j:log4j-core,2.15.0,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,vulnerable,vulnerable,,59857
+exploit,CVE-2021-45046,org.apache.logging.log4j:log4j-core,2.6.1,C1_standard,vulnerable,False,review,vulnerable,default: VULNERABLE,review,vulnerable,,33115
+exploit,CVE-2022-0839,org.liquibase:liquibase-core,4.8.0,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-0839,org.liquibase:liquibase-core,4.29.1,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-0839,org.liquibase:liquibase-core,4.7.1,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-0839,org.liquibase:liquibase-core,3.8.2,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-1471,org.yaml:snakeyaml,2.0,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-1471,org.yaml:snakeyaml,2.4,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-1471,org.yaml:snakeyaml,1.33,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-1471,org.yaml:snakeyaml,1.26,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-1848,com.erudika:para-core,1.46.0,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-1848,com.erudika:para-core,1.49.5,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-1848,com.erudika:para-core,1.45.10,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-1848,com.erudika:para-core,1.45.2,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-22968,org.springframework:spring-context,5.2.22.RELEASE,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-22968,org.springframework:spring-context,5.3.19,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-22968,org.springframework:spring-context,5.3.32,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-22968,org.springframework:spring-context,5.3.18,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-22968,org.springframework:spring-context,3.2.13.RELEASE,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-23457,org.owasp.esapi:esapi,2.3.0.0,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-23457,org.owasp.esapi:esapi,2.4.0.0,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-23457,org.owasp.esapi:esapi,2.2.3.1,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-23457,org.owasp.esapi:esapi,2.2.1.0,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-25857,org.yaml:snakeyaml,1.31,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-25857,org.yaml:snakeyaml,2.1,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-25857,org.yaml:snakeyaml,1.30,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-25857,org.yaml:snakeyaml,1.22,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-29599,org.apache.maven.shared:maven-shared-utils,3.3.3,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-29599,org.apache.maven.shared:maven-shared-utils,3.4.1,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-29599,org.apache.maven.shared:maven-shared-utils,3.2.1,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-29599,org.apache.maven.shared:maven-shared-utils,3.0.0,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-34662,org.apache.dolphinscheduler:dolphinscheduler-api,2.0.9,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-34662,org.apache.dolphinscheduler:dolphinscheduler-api,3.0.0,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-34662,org.apache.dolphinscheduler:dolphinscheduler-api,3.1.3,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-34662,org.apache.dolphinscheduler:dolphinscheduler-api,2.0.5,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-34662,org.apache.dolphinscheduler:dolphinscheduler-api,2.0.1,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-36033,org.jsoup:jsoup,1.15.3,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-36033,org.jsoup:jsoup,1.19.1,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-36033,org.jsoup:jsoup,1.15.2,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-36033,org.jsoup:jsoup,1.14.2,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-38750,org.yaml:snakeyaml,1.31,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-38750,org.yaml:snakeyaml,2.4,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-38750,org.yaml:snakeyaml,1.30,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-38750,org.yaml:snakeyaml,1.23,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-38752,org.yaml:snakeyaml,1.32,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-38752,org.yaml:snakeyaml,2.2,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-38752,org.yaml:snakeyaml,1.31,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-38752,org.yaml:snakeyaml,1.5,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-41966,com.thoughtworks.xstream:xstream,1.4.20,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-41966,com.thoughtworks.xstream:xstream,1.4.21,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-41966,com.thoughtworks.xstream:xstream,1.4.19,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-41966,com.thoughtworks.xstream:xstream,1.4.3,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42003,com.fasterxml.jackson.core:jackson-databind,2.12.7.1,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42003,com.fasterxml.jackson.core:jackson-databind,2.13.4.2,C1_standard,safe,True,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42003,com.fasterxml.jackson.core:jackson-databind,2.19.4,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42003,com.fasterxml.jackson.core:jackson-databind,2.13.4,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42003,com.fasterxml.jackson.core:jackson-databind,2.9.9.1,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42004,com.fasterxml.jackson.core:jackson-databind,2.12.7.2,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42004,com.fasterxml.jackson.core:jackson-databind,2.13.4,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42004,com.fasterxml.jackson.core:jackson-databind,2.15.4,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42004,com.fasterxml.jackson.core:jackson-databind,2.13.3,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42004,com.fasterxml.jackson.core:jackson-databind,2.7.1,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-42889,org.apache.commons:commons-text,1.10.0,C1_standard,safe,True,safe,safe,default: FIXED,review,safe,,2818
+exploit,CVE-2022-42889,org.apache.commons:commons-text,1.11.0,C1_standard,safe,False,safe,safe,default: FIXED,review,safe,,2485
+exploit,CVE-2022-42889,org.apache.commons:commons-text,1.9,C1_standard,vulnerable,True,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,2612
+exploit,CVE-2022-42889,org.apache.commons:commons-text,1.8,C1_standard,vulnerable,False,vulnerable,vulnerable,default: VULNERABLE,review,vulnerable,,2382
+exploit,CVE-2022-4565,cn.hutool:hutool-core,5.8.11,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-4565,cn.hutool:hutool-core,5.8.34,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-4565,cn.hutool:hutool-core,5.8.10,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2022-4565,cn.hutool:hutool-core,5.2.1,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-1370,net.minidev:json-smart,2.4.9,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-1370,net.minidev:json-smart,2.5.2,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-1370,net.minidev:json-smart,2.6.0,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-1370,net.minidev:json-smart,2.4.8,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-1370,net.minidev:json-smart,2.3,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-24163,cn.hutool:hutool-all,5.8.21,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-24163,cn.hutool:hutool-all,5.8.30,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-24163,cn.hutool:hutool-all,5.8.20,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-24163,cn.hutool:hutool-all,5.5.5,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34454,org.xerial.snappy:snappy-java,1.1.10.1,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34454,org.xerial.snappy:snappy-java,1.1.10.7,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34454,org.xerial.snappy:snappy-java,1.1.10.0,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34454,org.xerial.snappy:snappy-java,1.1.2.6,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34455,org.xerial.snappy:snappy-java,1.1.10.1,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34455,org.xerial.snappy:snappy-java,1.1.10.4,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34455,org.xerial.snappy:snappy-java,1.1.10.0,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34455,org.xerial.snappy:snappy-java,1.1.9.0,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34624,net.sourceforge.htmlcleaner:htmlcleaner,2.29,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34624,net.sourceforge.htmlcleaner:htmlcleaner,2.28,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-34624,net.sourceforge.htmlcleaner:htmlcleaner,2.23,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-4043,org.eclipse.parsson:parsson,1.0.5,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-4043,org.eclipse.parsson:parsson,1.1.4,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-4043,org.eclipse.parsson:parsson,1.1.7,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-4043,org.eclipse.parsson:parsson,1.1.3,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-4043,org.eclipse.parsson:parsson,1.0.0,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-51080,cn.hutool:hutool-core,4.5.13,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-51080,cn.hutool:hutool-core,5.8.25,C1_standard,safe,True,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-51080,cn.hutool:hutool-core,5.8.42,C1_standard,safe,False,safe,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-51080,cn.hutool:hutool-core,5.8.24,C1_standard,vulnerable,True,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2023-51080,cn.hutool:hutool-core,5.8.23,C1_standard,vulnerable,False,vulnerable,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-25125,io.digdag:digdag-core,0.10.5.1,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-25125,io.digdag:digdag-core,0.10.5,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-25125,io.digdag:digdag-core,0.10.3,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-25710,org.apache.commons:commons-compress,1.26.0,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-25710,org.apache.commons:commons-compress,1.28.0,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-25710,org.apache.commons:commons-compress,1.25.0,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-25710,org.apache.commons:commons-compress,1.15,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-26308,org.apache.commons:commons-compress,1.26.0,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-26308,org.apache.commons:commons-compress,1.27.0,C1_standard,safe,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-26308,org.apache.commons:commons-compress,1.25.0,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,
+exploit,CVE-2024-26308,org.apache.commons:commons-compress,1.21,C1_standard,vulnerable,False,review,review,CVE not in its knowledge base,review,review,,

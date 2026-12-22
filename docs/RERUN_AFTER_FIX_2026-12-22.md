@@ -51,6 +51,17 @@ Most of the gain in confirmed cases comes from one advisory, Guava CVE-2026-1025
 
 **Not checked by hand:** the 33 hidden Docker findings and 12 uber-JAR findings still cleared.
 
+## Added 23 Dec 2026: four more defects (D6-D9)
+
+The exploit-backed labels exposed four more defects after Round 2; they are described in [the thesis guide](RND_GUIDE_THESIS.md#11-defects-in-the-method). Only two studies were run again with all of D1-D9 fixed:
+
+| Study | Result |
+|---|---|
+| Red Hat trial, 173 rows | 3 verdicts changed. `httpclient5 5.5.2.redhat-00002` goes from *patched* to *needs review* (D9). `undertow-core 2.2.13.SP2-redhat-00001` / CVE-2021-3859 and `hibernate-reactive-core 3.1.12.Final-redhat-00001` go from *needs review* to *patched* (D7). The total on the 28 verified backports stays 17 |
+| Exploit labels, 82 development CVEs | CVEs with an answer: 41 before D6-D8, 50 after. D9 changed none of the 364 answers |
+
+**The other studies on this page were not repeated.** D6 and D9 can only move cases to *needs review*. D7 and D8 can add signatures, so coverage there may now be higher.
+
 ## How to read the Round 1 columns
 
 | Column | Meaning |

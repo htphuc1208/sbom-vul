@@ -1,0 +1,31 @@
+{
+  "registered_at": "2026-12-22T23:55:45+07:00",
+  "reading": {
+    "cases": "undisputed releases of the main-test CVEs in Jaralyzer's knowledge base, without the releases this project's signatures were built from",
+    "answer": "default scan decides; repackaging mode only for a CVE the default scan did not report; UNDECIDED or not reported = no answer",
+    "primary": "correct answers per CVE, exact two-sided sign test (ours_vs_jaralyzer)",
+    "secondary": "wrong answers per CVE; answered and correct releases of each tool; CVEs for which this project has a signature; with reference releases",
+    "disputed": "reported separately, never in the primary result",
+    "failures": "an error of the tool on a JAR = no answer; if the process is killed, only the JARs without a result are scanned again",
+    "size": "at most 22 CVEs: fewer than 6 differing CVEs cannot reach p < 0.05, and no significant difference does not mean equal",
+    "after_the_run": "reported as it is; no rule is changed and nothing is scanned a second time"
+  },
+  "sha256": {
+    "eval_jaralyzer_test_main.py": "fcc8b7371cc051f73cf7825455a65b1c6f33dc4669d882769dd56dd4de04c627",
+    "eval_jaralyzer_official.py": "14a3505b4f923ff7efebf91ea5cbc1e3446aac3d5f79604add2f6dad2a6b13bc",
+    "JaralyzerOfficialRunner.java": "1a422a64f5f0bff527b0d1a1ce4d4d5789de58bbe5af77d8673db13eb3e0fd5e",
+    "exploit_eval_test_main.csv": "815aea6accc976e9b051e6dc545314d0215557b09ff17c6d3479275ca554bf8f",
+    "exploit_labels_lock.json": "3bb4a39ee5d8178ed0b458b98fb0e3e2639f448fe1458c31b263d1052ac5be16",
+    "jaralyzer-cli-0.0.1.jar": "d4c8aadb8ae5b32d30eede69a1266b77a19def1a851575e42e80f52a180b3baa",
+    "jaralyzer-knowledge-base.db": "aec3e836ce7e834ada9653a8c508a25657ff516d975adeb9827ecba6c6e3fa54"
+  },
+  "our_engine_sha256": "fcdc3065d37cff6c07ca71747af0e05d859db80b53c13f04391d07722005bf0f",
+  "counts": {
+    "cves": 22,
+    "releases": 101,
+    "jars": 98,
+    "primary_cves": 22,
+    "primary_releases": 75,
+    "disputed_releases": 3
+  }
+}

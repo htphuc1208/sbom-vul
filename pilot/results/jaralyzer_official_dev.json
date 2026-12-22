@@ -1,0 +1,910 @@
+{
+  "tool": "Jaralyzer v0.0.1 (authors' release)",
+  "sha256": {
+    "jaralyzer-cli-0.0.1.jar": "d4c8aadb8ae5b32d30eede69a1266b77a19def1a851575e42e80f52a180b3baa",
+    "jaralyzer-knowledge-base.db": "aec3e836ce7e834ada9653a8c508a25657ff516d975adeb9827ecba6c6e3fa54"
+  },
+  "development_data": true,
+  "cves": {
+    "exploit, not in Jaralyzer's knowledge base": 47,
+    "exploit, in Jaralyzer's knowledge base": 35,
+    "vul4j, not in Jaralyzer's knowledge base": 13,
+    "vul4j, in Jaralyzer's knowledge base": 29
+  },
+  "results": {
+    "vul4j, shared CVEs, all 4 conditions": {
+      "ours": {
+        "cases": 216,
+        "answered": 194,
+        "correct": 186,
+        "wrongly_safe": 4,
+        "false_alarm": 4,
+        "answered_pct": 89.8,
+        "correct_when_answered_pct": 95.9,
+        "correct_overall_pct": 86.1
+      },
+      "jaralyzer": {
+        "cases": 216,
+        "answered": 166,
+        "correct": 153,
+        "wrongly_safe": 8,
+        "false_alarm": 5,
+        "answered_pct": 76.9,
+        "correct_when_answered_pct": 92.2,
+        "correct_overall_pct": 70.8
+      },
+      "jaralyzer_as_released": {
+        "cases": 216,
+        "answered": 88,
+        "correct": 83,
+        "wrongly_safe": 4,
+        "false_alarm": 1,
+        "answered_pct": 40.7,
+        "correct_when_answered_pct": 94.3,
+        "correct_overall_pct": 38.4
+      },
+      "jaralyzer_default_mode": {
+        "cases": 216,
+        "answered": 121,
+        "correct": 112,
+        "wrongly_safe": 6,
+        "false_alarm": 3,
+        "answered_pct": 56.0,
+        "correct_when_answered_pct": 92.6,
+        "correct_overall_pct": 51.9
+      },
+      "reimplementation": {
+        "cases": 216,
+        "answered": 169,
+        "correct": 161,
+        "wrongly_safe": 4,
+        "false_alarm": 4,
+        "answered_pct": 78.2,
+        "correct_when_answered_pct": 95.3,
+        "correct_overall_pct": 74.5
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 8,
+        "losses": 1,
+        "ties": 20,
+        "p_sign_test": 0.0391,
+        "mean_difference_points": 14.4,
+        "ci95_by_library": [
+          1.2,
+          28.0
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 2,
+        "losses": 1,
+        "ties": 26,
+        "p_sign_test": 1.0,
+        "mean_difference_points": 2.2,
+        "ci95_by_library": [
+          -3.1,
+          7.1
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 15,
+        "losses": 0,
+        "ties": 14,
+        "p_sign_test": 0.0001,
+        "mean_difference_points": 47.8,
+        "ci95_by_library": [
+          26.1,
+          66.3
+        ]
+      }
+    },
+    "vul4j, shared CVEs, C1_standard": {
+      "ours": {
+        "cases": 58,
+        "answered": 52,
+        "correct": 50,
+        "wrongly_safe": 1,
+        "false_alarm": 1,
+        "answered_pct": 89.7,
+        "correct_when_answered_pct": 96.2,
+        "correct_overall_pct": 86.2
+      },
+      "jaralyzer": {
+        "cases": 58,
+        "answered": 45,
+        "correct": 42,
+        "wrongly_safe": 2,
+        "false_alarm": 1,
+        "answered_pct": 77.6,
+        "correct_when_answered_pct": 93.3,
+        "correct_overall_pct": 72.4
+      },
+      "jaralyzer_as_released": {
+        "cases": 58,
+        "answered": 23,
+        "correct": 22,
+        "wrongly_safe": 1,
+        "false_alarm": 0,
+        "answered_pct": 39.7,
+        "correct_when_answered_pct": 95.7,
+        "correct_overall_pct": 37.9
+      },
+      "jaralyzer_default_mode": {
+        "cases": 58,
+        "answered": 45,
+        "correct": 42,
+        "wrongly_safe": 2,
+        "false_alarm": 1,
+        "answered_pct": 77.6,
+        "correct_when_answered_pct": 93.3,
+        "correct_overall_pct": 72.4
+      },
+      "reimplementation": {
+        "cases": 58,
+        "answered": 45,
+        "correct": 43,
+        "wrongly_safe": 1,
+        "false_alarm": 1,
+        "answered_pct": 77.6,
+        "correct_when_answered_pct": 95.6,
+        "correct_overall_pct": 74.1
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 6,
+        "losses": 1,
+        "ties": 22,
+        "p_sign_test": 0.125,
+        "mean_difference_points": 13.8,
+        "ci95_by_library": [
+          0.0,
+          27.2
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 2,
+        "losses": 1,
+        "ties": 26,
+        "p_sign_test": 1.0,
+        "mean_difference_points": 1.7,
+        "ci95_by_library": [
+          -4.2,
+          6.9
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 15,
+        "losses": 0,
+        "ties": 14,
+        "p_sign_test": 0.0001,
+        "mean_difference_points": 48.3,
+        "ci95_by_library": [
+          26.7,
+          66.7
+        ]
+      }
+    },
+    "vul4j, shared CVEs, C2_debug_stripped": {
+      "ours": {
+        "cases": 58,
+        "answered": 52,
+        "correct": 50,
+        "wrongly_safe": 1,
+        "false_alarm": 1,
+        "answered_pct": 89.7,
+        "correct_when_answered_pct": 96.2,
+        "correct_overall_pct": 86.2
+      },
+      "jaralyzer": {
+        "cases": 58,
+        "answered": 45,
+        "correct": 42,
+        "wrongly_safe": 2,
+        "false_alarm": 1,
+        "answered_pct": 77.6,
+        "correct_when_answered_pct": 93.3,
+        "correct_overall_pct": 72.4
+      },
+      "jaralyzer_as_released": {
+        "cases": 58,
+        "answered": 23,
+        "correct": 22,
+        "wrongly_safe": 1,
+        "false_alarm": 0,
+        "answered_pct": 39.7,
+        "correct_when_answered_pct": 95.7,
+        "correct_overall_pct": 37.9
+      },
+      "jaralyzer_default_mode": {
+        "cases": 58,
+        "answered": 45,
+        "correct": 42,
+        "wrongly_safe": 2,
+        "false_alarm": 1,
+        "answered_pct": 77.6,
+        "correct_when_answered_pct": 93.3,
+        "correct_overall_pct": 72.4
+      },
+      "reimplementation": {
+        "cases": 58,
+        "answered": 45,
+        "correct": 43,
+        "wrongly_safe": 1,
+        "false_alarm": 1,
+        "answered_pct": 77.6,
+        "correct_when_answered_pct": 95.6,
+        "correct_overall_pct": 74.1
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 6,
+        "losses": 1,
+        "ties": 22,
+        "p_sign_test": 0.125,
+        "mean_difference_points": 13.8,
+        "ci95_by_library": [
+          0.0,
+          27.2
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 2,
+        "losses": 1,
+        "ties": 26,
+        "p_sign_test": 1.0,
+        "mean_difference_points": 1.7,
+        "ci95_by_library": [
+          -4.2,
+          6.9
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 15,
+        "losses": 0,
+        "ties": 14,
+        "p_sign_test": 0.0001,
+        "mean_difference_points": 48.3,
+        "ci95_by_library": [
+          26.7,
+          66.7
+        ]
+      }
+    },
+    "vul4j, shared CVEs, C3_shaded_relocated": {
+      "ours": {
+        "cases": 58,
+        "answered": 52,
+        "correct": 50,
+        "wrongly_safe": 1,
+        "false_alarm": 1,
+        "answered_pct": 89.7,
+        "correct_when_answered_pct": 96.2,
+        "correct_overall_pct": 86.2
+      },
+      "jaralyzer": {
+        "cases": 58,
+        "answered": 45,
+        "correct": 41,
+        "wrongly_safe": 2,
+        "false_alarm": 2,
+        "answered_pct": 77.6,
+        "correct_when_answered_pct": 91.1,
+        "correct_overall_pct": 70.7
+      },
+      "jaralyzer_as_released": {
+        "cases": 58,
+        "answered": 25,
+        "correct": 23,
+        "wrongly_safe": 1,
+        "false_alarm": 1,
+        "answered_pct": 43.1,
+        "correct_when_answered_pct": 92.0,
+        "correct_overall_pct": 39.7
+      },
+      "jaralyzer_default_mode": {
+        "cases": 58,
+        "answered": 0,
+        "correct": 0,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 0.0,
+        "correct_when_answered_pct": null,
+        "correct_overall_pct": 0.0
+      },
+      "reimplementation": {
+        "cases": 58,
+        "answered": 45,
+        "correct": 43,
+        "wrongly_safe": 1,
+        "false_alarm": 1,
+        "answered_pct": 77.6,
+        "correct_when_answered_pct": 95.6,
+        "correct_overall_pct": 74.1
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 7,
+        "losses": 1,
+        "ties": 21,
+        "p_sign_test": 0.0703,
+        "mean_difference_points": 15.5,
+        "ci95_by_library": [
+          0.0,
+          31.1
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 2,
+        "losses": 0,
+        "ties": 27,
+        "p_sign_test": 0.5,
+        "mean_difference_points": 3.4,
+        "ci95_by_library": [
+          0.0,
+          7.5
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 29,
+        "libraries": 21,
+        "wins": 14,
+        "losses": 0,
+        "ties": 15,
+        "p_sign_test": 0.0001,
+        "mean_difference_points": 46.6,
+        "ci95_by_library": [
+          25.0,
+          65.2
+        ]
+      }
+    },
+    "vul4j, shared CVEs, C4_proguard_opt": {
+      "ours": {
+        "cases": 42,
+        "answered": 38,
+        "correct": 36,
+        "wrongly_safe": 1,
+        "false_alarm": 1,
+        "answered_pct": 90.5,
+        "correct_when_answered_pct": 94.7,
+        "correct_overall_pct": 85.7
+      },
+      "jaralyzer": {
+        "cases": 42,
+        "answered": 31,
+        "correct": 28,
+        "wrongly_safe": 2,
+        "false_alarm": 1,
+        "answered_pct": 73.8,
+        "correct_when_answered_pct": 90.3,
+        "correct_overall_pct": 66.7
+      },
+      "jaralyzer_as_released": {
+        "cases": 42,
+        "answered": 17,
+        "correct": 16,
+        "wrongly_safe": 1,
+        "false_alarm": 0,
+        "answered_pct": 40.5,
+        "correct_when_answered_pct": 94.1,
+        "correct_overall_pct": 38.1
+      },
+      "jaralyzer_default_mode": {
+        "cases": 42,
+        "answered": 31,
+        "correct": 28,
+        "wrongly_safe": 2,
+        "false_alarm": 1,
+        "answered_pct": 73.8,
+        "correct_when_answered_pct": 90.3,
+        "correct_overall_pct": 66.7
+      },
+      "reimplementation": {
+        "cases": 42,
+        "answered": 34,
+        "correct": 32,
+        "wrongly_safe": 1,
+        "false_alarm": 1,
+        "answered_pct": 81.0,
+        "correct_when_answered_pct": 94.1,
+        "correct_overall_pct": 76.2
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 21,
+        "libraries": 15,
+        "wins": 5,
+        "losses": 0,
+        "ties": 16,
+        "p_sign_test": 0.0625,
+        "mean_difference_points": 19.0,
+        "ci95_by_library": [
+          0.0,
+          35.3
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 21,
+        "libraries": 15,
+        "wins": 2,
+        "losses": 1,
+        "ties": 18,
+        "p_sign_test": 1.0,
+        "mean_difference_points": 2.4,
+        "ci95_by_library": [
+          -6.2,
+          9.4
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 21,
+        "libraries": 15,
+        "wins": 11,
+        "losses": 0,
+        "ties": 10,
+        "p_sign_test": 0.001,
+        "mean_difference_points": 47.6,
+        "ci95_by_library": [
+          21.1,
+          69.6
+        ]
+      }
+    },
+    "vul4j, shared CVEs that Jaralyzer reports in at least one JAR": {
+      "ours": {
+        "cases": 184,
+        "answered": 170,
+        "correct": 162,
+        "wrongly_safe": 4,
+        "false_alarm": 4,
+        "answered_pct": 92.4,
+        "correct_when_answered_pct": 95.3,
+        "correct_overall_pct": 88.0
+      },
+      "jaralyzer": {
+        "cases": 184,
+        "answered": 166,
+        "correct": 153,
+        "wrongly_safe": 8,
+        "false_alarm": 5,
+        "answered_pct": 90.2,
+        "correct_when_answered_pct": 92.2,
+        "correct_overall_pct": 83.2
+      },
+      "jaralyzer_as_released": {
+        "cases": 184,
+        "answered": 88,
+        "correct": 83,
+        "wrongly_safe": 4,
+        "false_alarm": 1,
+        "answered_pct": 47.8,
+        "correct_when_answered_pct": 94.3,
+        "correct_overall_pct": 45.1
+      },
+      "jaralyzer_default_mode": {
+        "cases": 184,
+        "answered": 121,
+        "correct": 112,
+        "wrongly_safe": 6,
+        "false_alarm": 3,
+        "answered_pct": 65.8,
+        "correct_when_answered_pct": 92.6,
+        "correct_overall_pct": 60.9
+      },
+      "reimplementation": {
+        "cases": 184,
+        "answered": 153,
+        "correct": 145,
+        "wrongly_safe": 4,
+        "false_alarm": 4,
+        "answered_pct": 83.2,
+        "correct_when_answered_pct": 94.8,
+        "correct_overall_pct": 78.8
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 25,
+        "libraries": 20,
+        "wins": 5,
+        "losses": 1,
+        "ties": 19,
+        "p_sign_test": 0.2188,
+        "mean_difference_points": 4.7,
+        "ci95_by_library": [
+          0.0,
+          10.3
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 25,
+        "libraries": 20,
+        "wins": 2,
+        "losses": 1,
+        "ties": 22,
+        "p_sign_test": 1.0,
+        "mean_difference_points": 2.5,
+        "ci95_by_library": [
+          -3.1,
+          8.7
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 25,
+        "libraries": 20,
+        "wins": 12,
+        "losses": 0,
+        "ties": 13,
+        "p_sign_test": 0.0005,
+        "mean_difference_points": 43.5,
+        "ci95_by_library": [
+          22.8,
+          63.7
+        ]
+      }
+    },
+    "exploit labels, shared CVEs": {
+      "ours": {
+        "cases": 102,
+        "answered": 50,
+        "correct": 50,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 49.0,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 49.0
+      },
+      "jaralyzer": {
+        "cases": 102,
+        "answered": 85,
+        "correct": 78,
+        "wrongly_safe": 1,
+        "false_alarm": 6,
+        "answered_pct": 83.3,
+        "correct_when_answered_pct": 91.8,
+        "correct_overall_pct": 76.5
+      },
+      "jaralyzer_as_released": {
+        "cases": 102,
+        "answered": 40,
+        "correct": 37,
+        "wrongly_safe": 1,
+        "false_alarm": 2,
+        "answered_pct": 39.2,
+        "correct_when_answered_pct": 92.5,
+        "correct_overall_pct": 36.3
+      },
+      "jaralyzer_default_mode": {
+        "cases": 102,
+        "answered": 85,
+        "correct": 78,
+        "wrongly_safe": 1,
+        "false_alarm": 6,
+        "answered_pct": 83.3,
+        "correct_when_answered_pct": 91.8,
+        "correct_overall_pct": 76.5
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 35,
+        "libraries": 27,
+        "wins": 2,
+        "losses": 13,
+        "ties": 20,
+        "p_sign_test": 0.0074,
+        "mean_difference_points": -21.1,
+        "ci95_by_library": [
+          -36.6,
+          -9.0
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 35,
+        "libraries": 27,
+        "wins": 6,
+        "losses": 0,
+        "ties": 29,
+        "p_sign_test": 0.0312,
+        "mean_difference_points": 7.4,
+        "ci95_by_library": [
+          2.6,
+          12.8
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 35,
+        "libraries": 27,
+        "wins": 15,
+        "losses": 7,
+        "ties": 13,
+        "p_sign_test": 0.1338,
+        "mean_difference_points": 18.8,
+        "ci95_by_library": [
+          -6.2,
+          39.2
+        ]
+      }
+    },
+    "exploit labels, shared CVEs, with this tool's reference releases (sensitivity)": {
+      "ours": {
+        "cases": 150,
+        "answered": 98,
+        "correct": 98,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 65.3,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 65.3
+      },
+      "jaralyzer": {
+        "cases": 150,
+        "answered": 133,
+        "correct": 125,
+        "wrongly_safe": 1,
+        "false_alarm": 7,
+        "answered_pct": 88.7,
+        "correct_when_answered_pct": 94.0,
+        "correct_overall_pct": 83.3
+      },
+      "jaralyzer_as_released": {
+        "cases": 150,
+        "answered": 64,
+        "correct": 60,
+        "wrongly_safe": 1,
+        "false_alarm": 3,
+        "answered_pct": 42.7,
+        "correct_when_answered_pct": 93.8,
+        "correct_overall_pct": 40.0
+      },
+      "jaralyzer_default_mode": {
+        "cases": 150,
+        "answered": 133,
+        "correct": 125,
+        "wrongly_safe": 1,
+        "false_alarm": 7,
+        "answered_pct": 88.7,
+        "correct_when_answered_pct": 94.0,
+        "correct_overall_pct": 83.3
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 35,
+        "libraries": 27,
+        "wins": 2,
+        "losses": 13,
+        "ties": 20,
+        "p_sign_test": 0.0074,
+        "mean_difference_points": -19.3,
+        "ci95_by_library": [
+          -34.4,
+          -7.4
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 35,
+        "libraries": 27,
+        "wins": 6,
+        "losses": 0,
+        "ties": 29,
+        "p_sign_test": 0.0312,
+        "mean_difference_points": 5.4,
+        "ci95_by_library": [
+          1.7,
+          9.7
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 35,
+        "libraries": 27,
+        "wins": 16,
+        "losses": 6,
+        "ties": 13,
+        "p_sign_test": 0.0525,
+        "mean_difference_points": 22.5,
+        "ci95_by_library": [
+          -2.9,
+          43.5
+        ]
+      }
+    },
+    "vul4j, all CVEs": {
+      "ours": {
+        "cases": 311,
+        "answered": 288,
+        "correct": 276,
+        "wrongly_safe": 4,
+        "false_alarm": 8,
+        "answered_pct": 92.6,
+        "correct_when_answered_pct": 95.8,
+        "correct_overall_pct": 88.7
+      },
+      "jaralyzer": {
+        "cases": 311,
+        "answered": 166,
+        "correct": 153,
+        "wrongly_safe": 8,
+        "false_alarm": 5,
+        "answered_pct": 53.4,
+        "correct_when_answered_pct": 92.2,
+        "correct_overall_pct": 49.2
+      },
+      "jaralyzer_as_released": {
+        "cases": 311,
+        "answered": 88,
+        "correct": 83,
+        "wrongly_safe": 4,
+        "false_alarm": 1,
+        "answered_pct": 28.3,
+        "correct_when_answered_pct": 94.3,
+        "correct_overall_pct": 26.7
+      },
+      "jaralyzer_default_mode": {
+        "cases": 311,
+        "answered": 121,
+        "correct": 112,
+        "wrongly_safe": 6,
+        "false_alarm": 3,
+        "answered_pct": 38.9,
+        "correct_when_answered_pct": 92.6,
+        "correct_overall_pct": 36.0
+      },
+      "reimplementation": {
+        "cases": 311,
+        "answered": 259,
+        "correct": 251,
+        "wrongly_safe": 4,
+        "false_alarm": 4,
+        "answered_pct": 83.3,
+        "correct_when_answered_pct": 96.9,
+        "correct_overall_pct": 80.7
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 42,
+        "libraries": 29,
+        "wins": 21,
+        "losses": 1,
+        "ties": 20,
+        "p_sign_test": 0.0,
+        "mean_difference_points": 39.3,
+        "ci95_by_library": [
+          20.8,
+          55.8
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 42,
+        "libraries": 29,
+        "wins": 2,
+        "losses": 2,
+        "ties": 38,
+        "p_sign_test": 1.0,
+        "mean_difference_points": 0.3,
+        "ci95_by_library": [
+          -4.1,
+          4.6
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 42,
+        "libraries": 29,
+        "wins": 28,
+        "losses": 0,
+        "ties": 14,
+        "p_sign_test": 0.0,
+        "mean_difference_points": 62.5,
+        "ci95_by_library": [
+          45.1,
+          76.9
+        ]
+      }
+    },
+    "exploit labels, all CVEs": {
+      "ours": {
+        "cases": 250,
+        "answered": 92,
+        "correct": 92,
+        "wrongly_safe": 0,
+        "false_alarm": 0,
+        "answered_pct": 36.8,
+        "correct_when_answered_pct": 100.0,
+        "correct_overall_pct": 36.8
+      },
+      "jaralyzer": {
+        "cases": 250,
+        "answered": 85,
+        "correct": 78,
+        "wrongly_safe": 1,
+        "false_alarm": 6,
+        "answered_pct": 34.0,
+        "correct_when_answered_pct": 91.8,
+        "correct_overall_pct": 31.2
+      },
+      "jaralyzer_as_released": {
+        "cases": 250,
+        "answered": 40,
+        "correct": 37,
+        "wrongly_safe": 1,
+        "false_alarm": 2,
+        "answered_pct": 16.0,
+        "correct_when_answered_pct": 92.5,
+        "correct_overall_pct": 14.8
+      },
+      "jaralyzer_default_mode": {
+        "cases": 250,
+        "answered": 85,
+        "correct": 78,
+        "wrongly_safe": 1,
+        "false_alarm": 6,
+        "answered_pct": 34.0,
+        "correct_when_answered_pct": 91.8,
+        "correct_overall_pct": 31.2
+      },
+      "ours_vs_jaralyzer": {
+        "cves": 82,
+        "libraries": 52,
+        "wins": 24,
+        "losses": 13,
+        "ties": 45,
+        "p_sign_test": 0.0989,
+        "mean_difference_points": 13.5,
+        "ci95_by_library": [
+          1.5,
+          25.4
+        ]
+      },
+      "wrong_answers_jaralyzer_vs_ours": {
+        "cves": 82,
+        "libraries": 52,
+        "wins": 6,
+        "losses": 0,
+        "ties": 76,
+        "p_sign_test": 0.0312,
+        "mean_difference_points": 3.2,
+        "ci95_by_library": [
+          0.9,
+          6.0
+        ]
+      },
+      "ours_vs_jaralyzer_as_released": {
+        "cves": 82,
+        "libraries": 52,
+        "wins": 37,
+        "losses": 7,
+        "ties": 38,
+        "p_sign_test": 0.0,
+        "mean_difference_points": 30.6,
+        "ci95_by_library": [
+          17.7,
+          42.4
+        ]
+      }
+    }
+  },
+  "reimplementation_agrees_with_authors_tool": {
+    "same_answer_including_no_answer": "169/216",
+    "same_verdict_when_both_answer": "142/146",
+    "pairs (authors, reimplementation)": {
+      "safe / safe": 73,
+      "vulnerable / vulnerable": 69,
+      "review / review": 27,
+      "vulnerable / review": 13,
+      "review / safe": 13,
+      "review / vulnerable": 10,
+      "safe / review": 7,
+      "safe / vulnerable": 4
+    }
+  }
+}

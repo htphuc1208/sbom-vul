@@ -67,13 +67,18 @@ Ba scanner báo động cả 86 ca dưới đây.
 - 4 ca đã vá nhưng công cụ vẫn báo lỗi: cảnh báo được giữ nguyên, nên không nguy hiểm. Hai ca Undertow sai vì pull request vá gộp cả những thay đổi không liên quan.
 - Trong 7 ca "cần xem lại", `httpcore5` và `jakarta.el` chỉ đổi hằng số, loại bản vá mà công cụ chưa nhận ra.
 
-**Kiểm tra thêm trên ca mới:** 7 ca Keycloak đã vá tìm được ở Bước 2 chưa từng dùng khi phát triển. Công cụ xác nhận đúng 4 ca, để 3 ca "cần xem lại", không sai ca nào.
+**Chạy lại ngày 23/12/2026** với bản đã sửa thêm D6–D9 ([kết quả từng ca](../pilot/results/redhat_tool_trial_after_d9.csv)): các con số trong bảng **không đổi**, nhưng có hai ca đổi chỗ cho nhau.
+
+- `httpclient5 5.5.2.redhat-00002` / CVE-2026-64607: từ "đã vá" sang "cần xem lại", do quy tắc dự phòng nay chặt hơn (D9).
+- `undertow-core 2.2.13.SP2-redhat-00001` / CVE-2021-3859: từ "cần xem lại" sang "đã vá", do đã tìm được bản `2.2.15.Final` trên Maven (D7).
+
+**Kiểm tra thêm trên ca mới:** 7 ca Keycloak đã vá tìm được ở Bước 2 chưa từng dùng khi phát triển. Công cụ xác nhận đúng 4 ca, để 3 ca "cần xem lại", không sai ca nào. Bản ngày 23/12/2026 cho cùng kết quả.
 
 ## Giới hạn
 
 - **Đây chưa phải phép thử cuối.** 86 ca này đã được dùng để tìm và sửa lỗi của công cụ.
 - Việc đọc mã do trợ lý AI thực hiện. Sinh viên cần tự mở lại ít nhất 8 ca ở Bước 1 trước khi viết "kiểm tra thủ công" trong đồ án.
-- 9/18 ca gỡ đúng là cùng một thư viện (Undertow).
+- 9/18 ca gỡ đúng là cùng một thư viện (Undertow); với bản ngày 23/12/2026 là 10/18.
 - Ngày công khai có thể muộn hơn ngày Red Hat vá nội bộ. Trong 53 ca giữ lại được biên dịch trước, không ca nào chứa bản vá, nên quy tắc này có vẻ đáng tin.
 
 ## Chạy lại
