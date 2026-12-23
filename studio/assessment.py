@@ -38,6 +38,24 @@ def advisory_links(record: dict) -> list[str]:
     return links[:8]
 
 
+def advisory_row(entry: dict, key: str, identifier: str, score: str | None = None) -> dict:
+    """What the interface shows about one OSV entry for library `key`."""
+    fixes = [
+        event["fixed"]
+        for affected in entry.get("affected") or []
+        if affected.get("package", {}).get("name") == key and affected["package"].get("ecosystem") == "Maven"
+        for setting in affected.get("ranges") or [] for event in setting.get("events", []) if "fixed" in event
+    ]
+    severity = SEVERITY.get((entry.get("database_specific") or {}).get("severity", "").lower(), "Unknown")
+    if score is not None and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", str(score)):
+        value = float(score)
+        severity = "Critical" if value >= 9 else "High" if value >= 7 else "Medium" if value >= 4 else "Low"
+    return {
+        "id": identifier, "osv_id": entry["id"], "title": entry.get("summary", "") or identifier, "severity": severity,
+        "score": score, "links": advisory_links(entry), "fixed": list(dict.fromkeys(fixes)),
+    }
+
+
 def scanner_availability(runtime: Path) -> dict[str, bool]:
     return {
         "osv": OSVScannerAdapter(runtime / "osv-scanner", runtime / "osv").available(),
@@ -94,23 +112,10 @@ def scan(binary: Path, snapshot_dir: Path, coordinates: set[tuple[str, str]]) ->
         for entry in package.get("vulnerabilities") or []:
             osv_id = entry["id"]
             cid = aliases.get(osv_id, osv_id)
-            score = scores.get(osv_id)
-            fixes = []
-            for affected in entry.get("affected") or []:
-                if affected.get("package", {}).get("name") != key or affected["package"].get("ecosystem") != "Maven":
-                    continue
-                for setting in affected.get("ranges") or []:
-                    fixes.extend(event["fixed"] for event in setting.get("events", []) if "fixed" in event)
-            severity = SEVERITY.get((entry.get("database_specific") or {}).get("severity", "").lower(), "Unknown")
-            if score is not None and re.fullmatch(r"[0-9]+(?:\.[0-9]+)?", str(score)):
-                value = float(score)
-                severity = "Critical" if value >= 9 else "High" if value >= 7 else "Medium" if value >= 4 else "Low"
-            current = matched.setdefault(cid, {
-                "id": cid, "osv_id": osv_id, "title": entry.get("summary", "") or cid, "severity": severity,
-                "score": score, "links": [], "fixed": [],
-            })
-            current["links"] = list(dict.fromkeys([*current["links"], *advisory_links(entry)]))
-            current["fixed"] = list(dict.fromkeys([*current["fixed"], *fixes]))
+            row = advisory_row(entry, key, cid, scores.get(osv_id))
+            current = matched.setdefault(cid, row)
+            for field in ("links", "fixed"):
+                current[field] = list(dict.fromkeys([*current[field], *row[field]]))
         result[key, version] = list(matched.values())
     return result
 

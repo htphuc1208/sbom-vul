@@ -3,7 +3,8 @@
 Nothing is scored here. Every row restates scanner findings and method verdicts already stored in the
 payload, and combines them with the reviewer's decisions. Two rules keep the list honest:
 
-* an alert only leaves the open list after a person confirmed it, and only when the verdict clears it;
+* an alert only leaves the open list after a person confirmed it, and only when the verdict clears it
+  (one that no scanner reports, listed because the version was a guess, also leaves when a person states the version);
 * anything uncertain (no verdict, unsettled library version, disagreeing sources) goes to "review".
 """
 
@@ -35,6 +36,8 @@ REASONS = {
     "obfuscated": ("JAR bị làm rối tên nên không kết luận được", False),
     "unproven_absence": ("Không thấy lớp chứa lỗi, nhưng chưa đủ để kết luận là an toàn", False),
     "ambiguous": ("Mã không khớp rõ với bản lỗi hay bản đã vá", False),
+    "not_compared": ("JAR có quá nhiều lỗ hổng cần xét nên chưa so sánh mã cho cảnh báo này", False),
+    "guessed_version": ("Phiên bản chỉ là đoán, bản thật có thể còn lỗi này", False),
     "no_verdict": ("Chưa so sánh được mã cho cảnh báo này", False),
     "version_unsettled": ("Chưa chắc phiên bản thư viện, cần xác nhận trước", False),
     "bytecode_only": ("Mã giống bản còn lỗi nhưng không scanner nào báo", False),
@@ -42,6 +45,11 @@ REASONS = {
     "verdict_changed": ("Kết luận đã thay đổi sau khi bạn xác nhận", False),
     "kept": ("Bạn đã chọn giữ cảnh báo này", False),
 }
+
+
+def is_unlikely(verdict: dict) -> bool:
+    """A CVE that covers neither the guessed version nor its neighbours, and that the code does not prove either."""
+    return verdict.get("found_by") == "library" and verdict.get("state") != "affected"
 
 
 def alert_id(cve: str, ga: str) -> str:
@@ -170,6 +178,7 @@ def _libraries(payload: dict, decisions: dict) -> list[dict]:
             "unlisted": bool(p.get("unlisted")),
             "matched": matched, "reference_classes": int(top.get("reference_classes") or 0),
             "variant_of": (by_id.get(p.get("variant_of")) or {}).get("key") if status == "variant" else None,
+            "guess": status in {"pending", "unsettled"} and domain.is_guess(p), "guess_alerts": 0,
             "candidates": [{
                 "version": c["version"], "confidence": c["confidence"],
                 "check": (c.get("version_check") or {}).get("status", ""),
@@ -186,7 +195,7 @@ def _libraries(payload: dict, decisions: dict) -> list[dict]:
         rows += [{
             "id": "", "ga": ga, "name": ga.rpartition(":")[2], "status": "declared", "reason": "", "versions": sorted(versions),
             "version_source": "sbom", "previous": None, "hidden": False, "unlisted": False, "matched": 0, "reference_classes": 0,
-            "variant_of": None, "candidates": [], "action": None, "note": "",
+            "variant_of": None, "guess": False, "guess_alerts": 0, "candidates": [], "action": None, "note": "",
         } for ga, versions in sorted(listed.items())]
     return rows
 
@@ -220,6 +229,8 @@ def build_view(payload: dict, decisions: dict, config: dict, *, status: str = "c
     for v in payload.get("vex_evidence") or []:
         for ident in (v.get("cve"), v.get("osv_id")):
             verdicts.setdefault((v.get("ga", ""), ident), v)
+            if v.get("advisory"):
+                advisories.setdefault((v["ga"], ident), v["advisory"])
 
     multi = payload.get("multi_scanner") or {}
     preview, approved = multi.get("preview") or {}, multi.get("approved") or {}
@@ -255,7 +266,8 @@ def build_view(payload: dict, decisions: dict, config: dict, *, status: str = "c
                      "severity": item["advisory"]["severity"]}, "osv-snapshot", now=True)
     known = {(ga, ident) for cve, ga in found for ident in (cve,)}
     for v in payload.get("vex_evidence") or []:
-        if v.get("state") == "affected" and not {(v["ga"], v["cve"]), (v["ga"], v.get("osv_id"))} & known:
+        listed = v.get("state") == "affected" or (v.get("found_by") and v["state"] not in CLEARED)
+        if listed and not {(v["ga"], v["cve"]), (v["ga"], v.get("osv_id"))} & known:
             found[(v["cve"], v["ga"])] = {"scanners": set(), "now": True, "input": False, "version": "", "severity": "Unknown"}
 
     alerts = []
@@ -290,6 +302,14 @@ def build_view(payload: dict, decisions: dict, config: dict, *, status: str = "c
         else:
             group, code = "review", _reason(verdict)
         text, online = REASONS.get(code, ("", False))
+        guess = bool((verdict or {}).get("found_by")) and not hit["scanners"]
+        why = ""
+        if guess and state != "affected" and not decision:
+            if lib["guess"]:
+                why, code, text = text, "guessed_version", REASONS["guessed_version"][0]
+                lib["guess_alerts"] += verdict["found_by"] != "version"
+            elif verdict["found_by"] != "version":
+                continue  # a person stated the version, and it does not have this flaw
         if not code:
             text = _affected_text(verdict) if group == "fix" else _cleared_text(verdict, version)
         severity = _severity(adv.get("severity", ""))
@@ -308,6 +328,7 @@ def build_view(payload: dict, decisions: dict, config: dict, *, status: str = "c
             "reachability": (verdict or {}).get("reachability", ""),
             "reach_text": REACH_TEXT.get((verdict or {}).get("reachability", ""), ""),
             "has_verdict": verdict is not None, "note": decision.get("note", ""),
+            "guess": guess, "why": why, "possible_versions": adv.get("affected", []) if guess else [],
         })
     alerts.sort(key=lambda a: (SEVERITY_RANK[a["severity"]], REACH_RANK.get(a["reachability"], 3), a["ga"], a["cve"]))
 
@@ -318,6 +339,12 @@ def build_view(payload: dict, decisions: dict, config: dict, *, status: str = "c
 
     groups = {g: sum(a["group"] == g for a in alerts) for g in ("fix", "review", "suggested", "ignored")}
     open_libraries = [lib for lib in libraries if lib["status"] in {"pending", "unsettled"}]
+    other: dict[str, list[dict]] = {}
+    for v in payload.get("other_cves") or []:
+        # A cleared one needs nothing, and a person who states the version settles the undecided ones.
+        if v["state"] not in CLEARED and by_ga.get(v["ga"], {}).get("guess") and not {(v["cve"], v["ga"]), (v.get("osv_id"), v["ga"])} & found.keys():
+            other.setdefault(v["ga"], []).append(
+                {"cve": v["cve"], "severity": v["advisory"]["severity"], "title": v["advisory"]["title"]})
     return {
         "legacy": payload.get("schema", 1) < 2,
         "updating": status in {"queued", "running"},
@@ -326,10 +353,15 @@ def build_view(payload: dict, decisions: dict, config: dict, *, status: str = "c
             "libraries": sum(lib["status"] not in {"rejected", "variant"} for lib in libraries),
             "hidden": sum(lib["hidden"] and lib["status"] not in {"rejected", "variant"} for lib in libraries),
             "unconfirmed_libraries": len(open_libraries),
+            "guessed_libraries": sum(lib["guess"] for lib in libraries),
+            "guesses_not_looked_up": sum(lib["guess"] and lib["ga"] not in (payload.get("looked_up") or []) for lib in libraries),
+            "other": sum(map(len, other.values())),
             "checked": ran,
             "recognized": bool(libraries or ((payload.get("variants") or {}).get("preview") or {}).get("components") or outer_ga),
         },
         "alerts": alerts,
+        "other": [{"ga": ga, "name": by_ga[ga]["name"], "versions": by_ga[ga]["versions"],
+                   "cves": sorted(rows, key=lambda r: (SEVERITY_RANK[r["severity"]], r["cve"]))} for ga, rows in sorted(other.items())],
         "upgrades": upgrades(alerts),
         "libraries": libraries,
         "scanners": [{

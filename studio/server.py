@@ -361,6 +361,7 @@ def _record_evaluation(payload: dict, analysis_id: str | None, revision: int | N
         "created_utc": evtrace.utc_now(),
         "revision": revision,
         "step3": step3,
+        "other_cves": [{k: v.get(k) for k in ("cve", "osv_id", "ga", "state", "detail")} for v in payload.get("other_cves") or []],
         "step4": step4,
         "review": review,
         "files": files,
@@ -525,6 +526,7 @@ def evaluate(payload: dict, decisions: dict, snapshot: dict | None, config: dict
 
     results = {}
     scan_error = None
+    osv_zip = None
     if snapshot:
         root = DATA / "snapshots" / snapshot["sha256"]
         binary = DATA / "scanners" / snapshot["scanner_sha256"] / "osv-scanner"
@@ -534,6 +536,7 @@ def evaluate(payload: dict, decisions: dict, snapshot: dict | None, config: dict
             if recovery.digest(root / "osv-scalibr/Maven/all.zip") != snapshot["sha256"]:
                 raise ValueError("Snapshot OSV không khớp checksum đã lưu.")
             results = assessment.scan(binary, root, coords)
+            osv_zip = root / "osv-scalibr/Maven/all.zip"
         except (OSError, ValueError, subprocess.SubprocessError) as err:
             scan_error = str(err)
     elif coords:
@@ -544,6 +547,7 @@ def evaluate(payload: dict, decisions: dict, snapshot: dict | None, config: dict
 
     # 2) Run pluggable Method-Level VEX Evidence Engine when a JAR was supplied
     vex_evidence: list[dict] = []
+    guessed: dict[str, dict] = {}
     inputs = config.get("inputs") or {}
     if "jar" in inputs:
         artifact = DATA / "uploads" / inputs["jar"]["file"]
@@ -562,18 +566,29 @@ def evaluate(payload: dict, decisions: dict, snapshot: dict | None, config: dict
             versions_by_ga: dict[str, set[str]] = {}
             for key, ver in in_use:
                 versions_by_ga.setdefault(key, set()).add(ver)
+            guesses = {
+                p["key"]: (sorted(versions_by_ga[p["key"]]), bounds, (decisions.get(p["id"]) or {}).get("action") in {"accept", "edit"})
+                for p in proposals if (bounds := domain.guess_bounds(p)) and domain.chosen_candidates(p, decisions, preview=True)
+            }
+            if osv_zip and guesses:
+                reported: dict[str, set[str]] = {}
+                for (key, ver), advs in results.items():
+                    if (key, ver) in in_use:
+                        reported.setdefault(key, set()).update(i for a in advs for i in (a["id"], a["osv_id"]))
+                guessed = recovery.lookup_guessed(RUNTIME, osv_zip, guesses, reported, online=bool(config.get("registry")))
             forms = recovery.method_forms_path(RUNTIME)
             engine_state = (bool(config.get("registry")), recovery.digest(forms) if forms.is_file() else "", RESOLVER_VERSION)
             keys = {
                 ga: _fingerprint(ga in retrieved_gas, ga in declared_affected_gas, declared_cves_by_ga.get(ga, set()),
-                                 versions_by_ga.get(ga, set()), engine_state)
+                                 versions_by_ga.get(ga, set()), engine_state, guessed.get(ga))
                 for ga in retrieved_gas | declared_cves_by_ga.keys()
             }
             # Same library, version, CVEs and engine give the same verdicts, so a decision about one library
             # (or about an alert) does not repeat the comparison for the others.
             known = payload.get("_vex_keys") or {}
             changed = {ga for ga, key in keys.items() if known.get(ga) != key}
-            vex_evidence = [v for v in payload.get("vex_evidence") or [] if v["ga"] in keys and v["ga"] not in changed]
+            vex_evidence = [v for v in [*(payload.get("vex_evidence") or []), *(payload.get("other_cves") or [])]
+                            if v["ga"] in keys and v["ga"] not in changed]
             if changed:
                 report_step(analysis_id, 2)
                 vex_evidence += recovery.evaluate_method_vex(
@@ -588,10 +603,15 @@ def evaluate(payload: dict, decisions: dict, snapshot: dict | None, config: dict
                     allow_online_ondemand=bool(config.get("registry")),
                     report=lambda done, total: report_step(analysis_id, 2, done, total),
                     versions_by_ga=versions_by_ga,
+                    guessed={ga: found for ga, found in guessed.items() if ga in changed},
+                    osv_zip=osv_zip,
                 )
                 vex_evidence.sort(key=lambda v: (v.get("profile_source") != "curated", v["ga"]))
             payload["_vex_keys"] = keys
-    payload["vex_evidence"] = vex_evidence
+    # Far from the guessed version only a proven flaw is an alert; the rest is listed apart and stays out of the files.
+    payload["other_cves"] = [v for v in vex_evidence if triage.is_unlikely(v)]
+    payload["vex_evidence"] = vex_evidence = [v for v in vex_evidence if not triage.is_unlikely(v)]
+    payload["looked_up"] = sorted(guessed)
 
     # 3) Build pre-recovery baseline SBOM + post-recovery enriched CycloneDX 1.6 + VEX bundles
     #    and run multi-scanner comparison (OSV, Trivy, Grype) on BOTH before and after recovery.
@@ -1022,7 +1042,7 @@ def _decide(row: dict, target: str, action: str, decision: dict | None, reverse:
                           "undoes": reverse, "at": now(), "actor": "local"})
 
 
-def _decide_library(row: dict, item: Decision, note: str) -> None:
+def _decide_library(row: dict, item: Decision, note: str, guess_alerts: dict[str, int]) -> None:
     proposal = next((p for p in row["payload"]["proposals"] if p["id"] == item.proposal), None)
     if not proposal:
         raise HTTPException(404, "Không có đề xuất này.")
@@ -1033,6 +1053,8 @@ def _decide_library(row: dict, item: Decision, note: str) -> None:
         raise HTTPException(422, "Quyết định review không hợp lệ.")
     selected = None
     if item.action in {"accept", "edit"}:
+        if guess_alerts.get(item.proposal) and not note.strip():
+            raise HTTPException(422, f"Ghi vì sao bạn biết đúng phiên bản: việc này bỏ {guess_alerts[item.proposal]} cảnh báo của các phiên bản khác.")
         if item.candidate is not None and 0 <= item.candidate < len(proposal["candidates"]):
             selected = proposal["candidates"][item.candidate].copy()
         elif proposal["default"]:
@@ -1069,15 +1091,13 @@ def _review(id: str, revision: int, items: list[Decision], note: str) -> dict:
         row = decode_row(analysis_row(connection, id))
         if row["revision"] != revision or "before_after" not in (row["payload"] or {}):
             raise HTTPException(409, "Kết quả vừa thay đổi. Tải lại trang rồi thử lại.")
-        alerts = {}
-        if any(item.proposal is None for item in items):
-            view = triage.build_view(row["payload"], row["decisions"], row["config"])
-            alerts = {alert["id"]: alert for alert in view["alerts"]}
+        view = triage.build_view(row["payload"], row["decisions"], row["config"])
+        alerts = {alert["id"]: alert for alert in view["alerts"]}
         for item in items:
             if item.proposal is None:
                 _decide_alert(row, item, note, alerts)
             else:
-                _decide_library(row, item, note)
+                _decide_library(row, item, note, {lib["id"]: lib["guess_alerts"] for lib in view["libraries"]})
         connection.execute(
             "UPDATE analyses SET decisions=?, events=?, revision=?, status=CASE status WHEN 'running' THEN 'running' ELSE 'queued' END "
             "WHERE id=?",
@@ -1268,7 +1288,7 @@ def export(id: str, kind: str, target: str = "preview"):
     elif kind == "review":
         content, media, suffix = json_string({
             "revision": row["revision"], "config": row["config"], "outer_identity": payload.get("outer_identity"),
-            "proposals": payload["proposals"], "vex_evidence": payload.get("vex_evidence"),
+            "proposals": payload["proposals"], "vex_evidence": payload.get("vex_evidence"), "other_cves": payload.get("other_cves"),
             "decisions": row["decisions"], "history": row["events"],
         }), "application/json", "review.json"
     elif kind == "audit":
@@ -1286,7 +1306,7 @@ def export(id: str, kind: str, target: str = "preview"):
                 "revision": row["revision"], "snapshot": row["config"]["snapshot"], "target": target,
                 "emission_policy": payload.get("emission_policy"), "multi_scanner": (payload.get("multi_scanner") or {}).get(target),
                 "before_after": {"before": ba.get("before"), "after": (ba.get("after") or {}).get(target)} if ba else None,
-                "vex_evidence": payload.get("vex_evidence"), **impact,
+                "vex_evidence": payload.get("vex_evidence"), "other_cves": payload.get("other_cves"), **impact,
             })
             media, suffix = "application/json", "findings.json"
         else:

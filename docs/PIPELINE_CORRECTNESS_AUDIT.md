@@ -14,7 +14,7 @@ Script và kết quả thô nằm ở [pilot/audit_pipeline_correctness](../pilo
 
 ## Cập nhật: đã sửa F-01 đến F-06, F-14, F-15 và F-20
 
-Sửa ngày 23/12/2026 trên `6979b01`, **chưa commit**. Các mục A-J bên dưới mô tả `3b8089b`, trước khi sửa; số dòng trong liên kết cũng theo bản đó. Riêng bảng cổng G3, danh sách H.1 và các mục H.2.6, H.2.7 đã được cập nhật.
+Sửa ngày 23/12/2026, đã nằm trong commit `919ad07`; riêng phần Studio của F-06 nằm trong commit sau đó. Các mục A-J bên dưới mô tả `3b8089b`, trước khi sửa; số dòng trong liên kết cũng theo bản đó. Riêng bảng cổng G3, danh sách H.1 và các mục H.2.6, H.2.7 đã được cập nhật.
 
 ### Đã đổi gì
 
@@ -44,7 +44,7 @@ Khác với thiết kế C1: tôi không tạo `bom-ref` riêng cho từng bản
 | An toàn sai trên fixture của kiểm định (`d2`, `d4b`, `d8`), cài đặt mặc định | 12 | **0** (còn 1 trước khi sửa F-05) |
 | Tình huống VEX làm Trivy mất cảnh báo thật (5 tình huống, mỗi tình huống chạy 8 lần với OpenVEX; không file CycloneDX VEX nào được xuất) | có | **0** |
 | JAR đã vá thật vẫn được Trivy xóa cảnh báo | có | có, 8/8 |
-| Unit test | 158 | **210/215 đạt**, 5 test API của Studio chưa chạy lại sau F-06 (199/199 đạt sau F-05). 33 test mới cho C1/C2, 25 trong số đó hỏng trên engine cũ; 8 test mới cho F-05, 7 trong số đó hỏng trên engine ngay trước F-05; 16 test mới cho F-06, bắt được cả 16 lỗi tôi cố ý cài vào engine |
+| Unit test | 158 | **231/231 đạt**, gồm cả 5 test API của Studio (199/199 sau F-05, 215/215 sau F-06 ở `scan-image`). 33 test mới cho C1/C2, 25 trong số đó hỏng trên engine cũ; 8 test mới cho F-05, 7 trong số đó hỏng trên engine ngay trước F-05; 16 test mới cho F-06 ở `scan-image`, bắt được cả 16 lỗi tôi cố ý cài vào engine; 16 test mới cho F-06 ở Studio, bắt được cả 23 lỗi cố ý |
 
 - Nếu người dùng bật `--allow-absence-clear`, fixture "fork đổi tên lớp" vẫn bị báo an toàn. Phần trợ giúp của cờ này có cảnh báo.
 - Với chữ ký chọn tay không có mã GHSA, Grype vẫn giữ cảnh báo của JAR đã vá. Sai về phía an toàn, có từ trước.
@@ -109,7 +109,7 @@ Chạy lại offline cùng một dữ liệu với engine cũ và mới. CVE c�
 
 ### F-06: tìm CVE khi phiên bản chỉ là phỏng đoán
 
-**Đã đổi gì** (chỉ ở `scan-image`)
+**Đã đổi gì** (ở `scan-image`; Studio ở mục sau)
 
 | Phần | Trước | Sau |
 |---|---|---|
@@ -164,27 +164,58 @@ Không kết luận cũ nào mất hay đổi. Cả 10 cảnh báo mới nằm t
 
 **Còn hở**
 
-- **Studio chưa được sửa.** Nó vẫn hỏi scanner theo phiên bản đoán, nên có cùng lỗ hổng cho tới khi người dùng xác nhận phiên bản. `hunt` không bị, vì nó không lọc theo phiên bản.
+- `hunt` không bị lỗi này, vì nó không lọc theo phiên bản.
 - F-07 chưa sửa: SBOM vẫn ghi phiên bản đoán như phiên bản thật, và `certain_in_db` vẫn sai như cũ.
 - Thư viện không có trong DB, hoặc DB chỉ có bản fork (kịch bản E2 và F), vẫn cho danh sách rỗng.
 - Advisory chỉ nêu thư viện cha thì không được tìm thấy, ví dụ CVE-2023-4043 của `parsson` và CVE-2019-16869 của Netty.
 
+### F-06 trong Studio
+
+Trước đây Studio hỏi scanner theo phiên bản đoán, nên CVE của phiên bản thật không hiện ra và trang kết quả không nói gì. Giờ Studio dùng đúng hàm tìm CVE và quy tắc kết luận của `scan-image`.
+
+| | Trước | Sau |
+|---|---|---|
+| Thư viện chỉ đoán được phiên bản | Chỉ CVE của phiên bản đoán | Mọi CVE của thư viện, chia ba nhóm như trên |
+| CVE nhóm (2) | Không có | Vào *Cần xem lại*, kèm các phiên bản có thể là bản thật và có lỗi đó |
+| CVE nhóm (3) | Không có | Trùng khớp bản lỗi thì vào *Cần xem lại*. Còn lại nằm ở mục *Ít khả năng hơn*, không tính là cảnh báo và không vào file SBOM/VEX |
+| Người dùng bấm xác nhận phiên bản đoán | Không cần lý do | Trang nói rõ bao nhiêu cảnh báo sẽ mất và bắt buộc ghi lý do. Cảnh báo có mã trùng bản lỗi vẫn ở lại |
+| Chưa tra được (kết quả cũ, thiếu dữ liệu OSV) | Không báo | Trang nói danh sách có thể thiếu |
+| Giới hạn | - | 100 CVE tra thêm mỗi JAR. CVE do scanner báo luôn được so mã; phần dư vẫn được liệt kê |
+
+**[Quan sát]** Bốn JAR thật, chạy offline, chỉ OSV-Scanner, dữ liệu OSV đã bỏ các CVE bị khóa:
+
+| JAR | Cảnh báo | Cần sửa | Thêm: mã trùng hoặc rất giống bản lỗi | Thêm: chưa kết luận | Mục *Ít khả năng hơn* |
+|---|---:|---:|---:|---:|---:|
+| `wiremock-standalone 3.13.2` | 18 → 61 | 8 → 8 | 9 | 34 | 95 |
+| `shiro-all 1.13.0` | 7 → 13 | 1 → 1 | 0 | 6 | 11 |
+| `flink-shaded-netty` | 66 → 68 | 8 → 8 | 1 | 1 | 0 |
+| `activemq-all 6.4.0` | 2 → 2 | 0 → 0 | 0 | 0 | 1 |
+
+- Không cảnh báo cũ nào mất hay đổi nhóm.
+- 16 CVE thật của Jackson 2.20.1 trong WireMock: trước hiện 4, giờ đủ 16.
+- So với `scan-image` trên ba JAR đã chạy cả hai (WireMock, Shiro, ActiveMQ), tính các thư viện chỉ đoán được phiên bản: cùng 185 CVE, 181 kết luận giống hệt. Bốn ca khác nhau đều do Studio có thêm chữ ký chọn tay, hoặc do lần chạy `scan-image` chạm giới hạn; Studio thấy mã trùng bản đã vá.
+- Đã thử trên trình duyệt: nhập đúng phiên bản 2.20.1 cho `jackson-databind` thì scanner tự báo đủ 12 CVE thật.
+- **Cái giá:** nhiều cảnh báo cần xem hơn, và phân tích WireMock (46 thư viện) chậm hơn, khoảng 26 giây lên 41 giây khi chữ ký đã có sẵn.
+- **Còn hở:** phiên bản lấy từ `META-INF/DEPENDENCIES` được coi là JAR tự khai báo, nên không tra thêm, dù danh sách đó có thể khác mã thật trong JAR. `scan-image` không dùng danh sách này.
+
 ### Việc phải làm tiếp
 
-1. **E2E P4 đã chạy lại với scanner trên 79 và 17 JAR** (23/12/2026, engine đã có C1, C2 và F-05; F-06 không đổi phần này). Tập 30 JAR `heldout` chưa xong, nên chưa trích dẫn lại. Kết quả giống nhau ở OSV, Trivy và Grype:
+1. ✅ **E2E P4 đã chạy lại với scanner trên cả ba tập** (23/12/2026, engine đã có C1, C2 và F-05; F-06 không đổi phần này). Kết quả giống nhau ở OSV, Trivy và Grype:
 
    | Tập | | Báo đúng | Báo động sai | Bỏ sót | Sạch đúng | Cần xem |
    |---|---|---:|---:|---:|---:|---:|
    | 79 JAR `real` | Trước C1/C2 | 37 | 0 | 0 | 38 | 4 |
    | | Sau | 37 | 0 | 0 | 34 | 8 |
+   | 30 JAR `heldout` (nằm trong 79) | Trước C1/C2 | 11 | 0 | 0 | 19 | 0 |
+   | | Sau | 11 | 0 | 0 | 19 | 0 |
    | 17 JAR `blind_v5` | Trước C1/C2 | 10 | 1 | 0 | 6 | 0 |
    | | Sau | 10 | 1 | 0 | 5 | 1 |
 
-   "Bỏ sót 0" vẫn là kết quả thuận lợi: đánh giá này biết trước CVE đích và DB có sẵn bản thật (trừ 2 ca), xem mục B.5. Dữ liệu thô: `pilot/work/rerun_after_fix/audit/`.
-2. F-07 đến F-13 và F-16 đến F-19 chưa sửa. Studio còn cùng lỗ hổng với F-06.
+   "Bỏ sót 0" vẫn là kết quả thuận lợi: đánh giá này biết trước CVE đích và DB có sẵn bản thật (trừ 2 ca), xem mục B.5. Khi bỏ bản thật của 30 JAR ra khỏi DB thì OSV và Grype có 1 báo động sai (11/1/0/18/0), Trivy không có. Dữ liệu thô: [after_fix/audit](../pilot/results/after_fix/audit).
+2. F-07 đến F-13 và F-16 đến F-19 chưa sửa.
 3. **Cổng G3.5 không còn đạt trên Red Hat.** Cộng cả C1, C2 và F-05, kết luận an toàn đúng giảm từ 21 xuống 18 (14,3%); trên tập phát triển từ 124 xuống 115 (7,3%).
 4. Engine đã đổi nên phải đóng băng lại trước khi dùng 38 CVE dự trữ.
-5. Guide chưa được sửa. Nếu nhận bản sửa này thì con số 20/28 của Red Hat phải thành 17/28, và số báo động sai từ 4 thành 2.
+5. ✅ Guide đã có số mới (mục "Audit of the whole pipeline"): Red Hat 17/28 thay cho 20/28, báo động sai 2 thay cho 4.
 
 Script và kết quả thô: [after_fix](../pilot/audit_pipeline_correctness/after_fix).
 
@@ -862,14 +893,14 @@ Tìm kiếm trên web không thấy công trình nào kết hợp kiểm tra b�
 ### H.1 Trước khi báo cáo bất kỳ kết quả nào
 
 1. ✅ Đã sửa **F-01** (C1) và F-20. File VEX xuất ra trước bản sửa này không nên dùng.
-2. ✅ Đã siết R2 và tắt R4 theo mặc định (C2). E2E P4 đã chạy lại trên 79 và 17 JAR; còn tập 30 JAR.
+2. ✅ Đã siết R2 và tắt R4 theo mặc định (C2). E2E P4 đã chạy lại trên cả ba tập.
 3. Thống nhất **21,1%**, đếm 27 thay vì 31, bỏ nhãn "Zero-Oracle".
 4. Không trích 33 và 12 ca "đã xóa" trong nhóm thư viện ẩn như thành công: 24 trong 45 ca dựa vào R4.
 5. Sửa F-08 trong Studio.
 
 ### H.2 Trước khi bảo vệ
 
-6. ✅ `scan-image` đã tìm mọi CVE của thư viện (nửa đầu của C3). Còn lại: Studio, và không ghi phiên bản đoán như thật (F-07).
+6. ✅ `scan-image` và Studio đã tìm mọi CVE của thư viện (nửa đầu của C3). Còn lại: không ghi phiên bản đoán như thật (F-07).
 7. ✅ Đã đọc mọi commit vá (C4). Còn lại: không thất bại im lặng (C5).
 8. Đo end-to-end không cho biết trước CVE, dù chỉ 30-50 JAR (C7).
 9. Đóng băng lại, rồi mới dùng 38 CVE dự trữ **một lần**. Chỉ có 6 nhóm thư viện nên đây là bằng chứng yếu.

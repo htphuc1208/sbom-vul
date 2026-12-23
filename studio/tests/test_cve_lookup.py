@@ -15,6 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 from sbom_recovery import cli, ondemand
+from sbom_recovery.bytecode import analyze_jar
 from sbom_recovery.matcher import ReferenceEntry, ReferenceIndex
 from sbom_recovery.method_evidence import MethodSignatureForm, VexEvidence
 from sbom_recovery.ondemand import OnDemandMethodVerifier, ResolutionResult
@@ -35,6 +36,24 @@ def _osv_zip(path: Path, advisories: list[dict]) -> Path:
         for adv in advisories:
             zf.writestr(f"{adv['id']}.json", json.dumps(adv))
     return path
+
+
+def library_jar(path: Path, stated: str = "") -> Path:
+    """A JAR with the library inside, whose own metadata states version `stated`, or none."""
+    meta = {"META-INF/maven/org.example/library/pom.properties":
+            f"groupId=org.example\nartifactId=library\nversion={stated}\n".encode()} if stated else {}
+    return _jar(path, {c: {f"m{i}": 1, "run": 1} for i, c in enumerate(CLASSES)}, meta)
+
+
+def write_references(db: Path) -> None:
+    """A reference database without the version in `library_jar`: 1.6 is the most similar one, 1.2 and 1.8 match worse."""
+    entries = []
+    for version, changed in {"1.2": 4, "1.6": 1, "1.8": 3}.items():  # how many classes differ from the JAR
+        jar = _jar(db.parent / f"ref-{version}.jar", {c: {f"m{i}": 2 if i < changed else 1, "run": 1} for i, c in enumerate(CLASSES)})
+        prof = analyze_jar(jar)
+        entries.append(ReferenceEntry(group="org.example", artifact="library", version=version, unqualified_hashes=prof.norm_hashes,
+                                      hash_to_pkg=prof.hash_to_pkg, jar_sha256=version, informative_hashes=prof.informative_hashes))
+    ReferenceIndex(entries).save_sqlite(db)
 
 
 class VersionBoundsTests(_Fixture):
@@ -138,25 +157,16 @@ class VerdictNeedsSupportFromTheVersionTests(_Fixture):
 
 
 class ScanImageTests(_Fixture):
-    """The real version 1.4 is not a reference; 1.6 is the most similar one, and 1.2 and 1.8 match worse."""
+    """The real version is 1.4, which `write_references` leaves out."""
 
     REAL, NEAR, FAR = "CVE-2099-0001", "CVE-2099-0002", "CVE-2099-0003"
 
     def scan(self, *flags: str, verdicts: dict | None = None, files: dict[str, str] | None = None) -> tuple[dict, dict]:
         """`files` maps a JAR to the version its metadata states ("" for none). `verdicts` is keyed by CVE or (JAR, CVE)."""
-        from sbom_recovery.bytecode import analyze_jar
         root, out = self.dir / "root", self.dir / "out"
         for name, stated in (files or {"app.jar": ""}).items():
-            meta = {"META-INF/maven/org.example/library/pom.properties":
-                    f"groupId=org.example\nartifactId=library\nversion={stated}\n".encode()} if stated else {}
-            _jar(root / name, {c: {f"m{i}": 1, "run": 1} for i, c in enumerate(CLASSES)}, meta)
-        entries = []
-        for version, changed in {"1.2": 4, "1.6": 1, "1.8": 3}.items():  # how many classes differ from the JAR
-            jar = _jar(self.dir / f"ref-{version}.jar", {c: {f"m{i}": 2 if i < changed else 1, "run": 1} for i, c in enumerate(CLASSES)})
-            prof = analyze_jar(jar)
-            entries.append(ReferenceEntry(group="org.example", artifact="library", version=version, unqualified_hashes=prof.norm_hashes,
-                                          hash_to_pkg=prof.hash_to_pkg, jar_sha256=version, informative_hashes=prof.informative_hashes))
-        ReferenceIndex(entries).save_sqlite(self.dir / "refs.db")
+            library_jar(root / name, stated)
+        write_references(self.dir / "refs.db")
         advisories = _osv_zip(self.dir / "all.zip", [_advisory(self.FAR, "0", "1.1"), _advisory(self.NEAR, "1.3", "1.5"), _advisory(self.REAL, "1.0", "1.7")])
         self.asked: list[tuple[str, str]] = []
 

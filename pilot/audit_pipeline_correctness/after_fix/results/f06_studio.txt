@@ -1,0 +1,45 @@
+# Studio before/after
+JAR                                                     alerts     fix    review  new: proven  new: undecided  apart  old alerts lost/changed
+flink-shaded-netty                                  66 -> 68    8->8    58->60           1             1         0              0
+org.apache.activemq__activemq-all__6.4.0             2 -> 2     0->0     2->2            0             0         1              0
+org.apache.shiro__shiro-all__1.13.0                  7 -> 13    1->1     6->12           0             6        11              0
+org.wiremock__wiremock-standalone__3.13.2           18 -> 61    8->8    10->53           9            34        95              0
+
+# Real CVEs of Jackson 2.20.1 inside wiremock-standalone 3.13.2 (recovery_sbom2 = before, sbom_fix = after)
+recovery_sbom2 jackson-databind real 12 alerts 2 apart 0 [('fix', ''), ('fix', '')]
+recovery_sbom2 jackson-core real 4 alerts 2 apart 0 [('fix', ''), ('fix', '')]
+sbom_fix jackson-databind real 12 alerts 12 apart 0 [('fix', ''), ('fix', ''), ('review', 'bytecode_only'), ('review', 'bytecode_only'), ('review', 'bytecode_only'), ('review', 'bytecode_only'), ('review', 'bytecode_only'), ('review', 'bytecode_only'), ('review', 'guessed_version'), ('review', 'guessed_version'), ('review', 'guessed_version'), ('review', 'guessed_version')]
+sbom_fix jackson-core real 4 alerts 4 apart 0 [('fix', ''), ('fix', ''), ('review', 'bytecode_only'), ('review', 'bytecode_only')]
+
+# Studio against scan-image: same CVE, tier and verdict
+org.wiremock__wiremock-standalone__3.13.2 scan-image 158 studio 158 same 154 only scan-image 0 only studio 0
+   differ: Counter({(('library', 'in_triage'), ('library', 'resolved_with_pedigree')): 4}) []
+org.apache.shiro__shiro-all__1.13.0 scan-image 24 studio 24 same 24 only scan-image 0 only studio 0
+   differ: Counter() []
+org.apache.activemq__activemq-all__6.4.0 scan-image 3 studio 3 same 3 only scan-image 0 only studio 0
+   differ: Counter() []
+
+# Deliberate errors, noticed by the tests
+caught  bounds not stored  ['test_every_cve_of_a_guessed_library_is_looked_up', 'test_hand_checked_signature_follows_the_rules_for_a_guess', 'test_limit_leaves_out_the_least_likely_and_says_so']
+caught  stated version treated as a guess  ['test_only_an_unsupported_bytecode_match_is_a_guess', 'test_version_stated_by_the_jar_is_not_a_guess']
+caught  reviewer's choice ignored  ['test_confirming_the_guess_drops_the_cves_of_other_versions']
+caught  likely versions kept after a review (equivalent for tier library)  ['test_cve_of_the_guessed_version_that_the_scanner_misses']
+caught  scanner alerts looked up twice  ['test_limit_leaves_out_the_least_likely_and_says_so']
+caught  limit cuts the likeliest  ['test_limit_leaves_out_the_least_likely_and_says_so']
+caught  curated forms skip the rules  ['test_hand_checked_signature_follows_the_rules_for_a_guess']
+caught  limit applies to curated  ['test_hand_checked_signature_follows_the_rules_for_a_guess']
+caught  limit ignored  ['test_limit_leaves_out_the_least_likely_and_says_so']
+caught  tier not passed on  ['test_every_cve_of_a_guessed_library_is_looked_up', 'test_hand_checked_signature_follows_the_rules_for_a_guess', 'test_limit_leaves_out_the_least_likely_and_says_so']
+caught  proven far flaw hidden  ['test_proven_flaw_survives_the_confirmation', 'test_proven_flaw_is_an_alert_however_far_it_is']
+caught  unlikely CVEs become alerts  ['test_every_cve_of_a_guessed_library_is_looked_up', 'test_limit_leaves_out_the_least_likely_and_says_so', 'test_unlikely_cves_stay_out_of_the_files']
+caught  undecided guesses hidden  ['test_hand_checked_signature_follows_the_rules_for_a_guess', 'test_limit_leaves_out_the_least_likely_and_says_so', 'test_possible_versions_are_named']
+caught  cleared guesses listed  ['test_proven_flaw_is_an_alert_however_far_it_is']
+caught  alerts stay after the version is stated  ['test_confirming_the_guess_drops_the_cves_of_other_versions', 'test_cve_of_the_guessed_version_that_the_scanner_misses']
+caught  apart list survives a review  ['test_confirming_the_guess_drops_the_cves_of_other_versions', 'test_cve_of_the_guessed_version_that_the_scanner_misses', 'test_naming_the_real_version_moves_its_cves_to_the_scanner_alerts']
+caught  guess_alerts counts the wrong ones (only version tier differs)  ['test_cve_of_the_guessed_version_that_the_scanner_misses']
+caught  missing lookup not reported  ['test_missing_lookup_is_reported']
+caught  cache ignores the lookup  ['test_confirming_the_guess_drops_the_cves_of_other_versions', 'test_cve_of_the_guessed_version_that_the_scanner_misses']
+caught  apart list lost when cached  ['test_same_choice_does_not_repeat_the_comparison']
+caught  unlikely CVEs exported  ['test_every_cve_of_a_guessed_library_is_looked_up', 'test_limit_leaves_out_the_least_likely_and_says_so', 'test_unlikely_cves_stay_out_of_the_files']
+caught  no reason needed  ['test_confirming_a_guess_that_drops_alerts_needs_a_reason']
+caught  rejected library looked up  ['test_rejected_library_is_not_looked_up']

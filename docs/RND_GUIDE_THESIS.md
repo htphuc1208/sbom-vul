@@ -43,7 +43,7 @@ These are the points a careful committee member could use to discredit the whole
 | Result | Code with these defects fixed |
 |---|---|
 | Main test and the comparison with Jaralyzer | D1-D8 (commit `2c49b09`) |
-| Exploit-label development set, Red Hat, Debian, uber-JARs, Docker, the three end-to-end sets, 107 method variants | D1-D16 and the audit findings, except F-06. That one was fixed later, changes only how `scan-image` looks up CVEs, and moves none of these verdicts |
+| Exploit-label development set, Red Hat, Debian, uber-JARs, Docker, the three end-to-end sets, 107 method variants | D1-D16 and the audit findings, except F-06. That one was fixed later, changes only how `scan-image` and Studio look up CVEs, and moves none of these verdicts |
 | Vul4J | D1-D16 (no verdict changed) |
 | Every other study, see [the re-run report](RERUN_AFTER_FIX_2026-12-22.md) | D1-D5 |
 
@@ -124,7 +124,9 @@ The [audit report](PIPELINE_CORRECTNESS_AUDIT.md) (in Vietnamese) lists 20 findi
 
 **F-06** was fixed after the runs above. `scan-image` looked up only the CVEs of the best-matching version, so it missed most real ones when the reference database lacks the installed version. It now looks up every CVE of a recognised library, most likely first. On 406 JARs of that kind, recall of the CVE list went from 42% to 88%, at the price of more cases to review. The final rule was chosen after seeing that sample, so it is development data.
 
-**Still open:** the other findings the report lists as not fixed. Studio has the same gap as F-06.
+Studio had the same gap and now uses the same lookup and rules. On four real JARs run offline with OSV-Scanner only, no earlier alert was lost, and the new ones go to *needs review* (for example `wiremock-standalone 3.13.2`: 18 alerts before, 61 after). CVEs that are unlikely for the guessed version are listed apart and are not exported.
+
+**Still open:** the other findings the report lists as not fixed.
 
 **First two defects**
 

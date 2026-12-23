@@ -233,6 +233,19 @@ def is_inactive_variant(proposal: dict, decisions: dict) -> bool:
     return bool(primary) and (decisions.get(primary) or {}).get("action") != "reject"
 
 
+def is_guess(proposal: dict) -> bool:
+    """The version is only the closest match in the reference database: nothing in the JAR states one."""
+    return any(c.get("matched") for c in proposal["candidates"]) and not any(
+        (c.get("version_check") or {}).get("status") == "confirmed" for c in proposal["candidates"])
+
+
+def guess_bounds(proposal: dict) -> list[str] | None:
+    """The indexed releases just older and newer than a guessed version; the real one can be any release between them."""
+    if not is_guess(proposal):
+        return None
+    return next((list(c["version_bounds"]) for c in proposal["candidates"] if c.get("version_bounds")), None)
+
+
 def chosen_candidates(proposal: dict, decisions: dict, *, preview: bool) -> list[dict]:
     """Candidates of one proposal that belong in the SBOM.
 

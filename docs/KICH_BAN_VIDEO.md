@@ -50,7 +50,7 @@ Quay mỗi cảnh thành một tệp riêng: `canh1.mkv`, `canh2.mkv`, `canh3.mk
 
 Chỉ chuột vào hình bên trái.
 
-> Trường hợp đầu là bỏ sót. File flink-shaded-netty có chứa Netty, nhưng Netty đã bị đổi tên package và không có khai báo Maven, nên công cụ quét báo 0 lỗ hổng. Em thử với 162 thư viện bị nhúng như vậy thì Syft, Trivy và OSV-Scanner không nhận đúng cái nào.
+> Trường hợp đầu là bỏ sót. File flink-shaded-netty có chứa Netty, nhưng Netty đã bị đổi tên package và không có khai báo Maven, nên công cụ quét báo 0 lỗ hổng. Lý do là công cụ phải nhận ra trong file có thư viện nào rồi mới tra lỗ hổng được. Em thử riêng bước nhận ra thư viện này với Trivy, OSV-Scanner và Syft, là công cụ liệt kê thư viện mà Grype dùng. Có 162 lượt thư viện bị nhúng mà không có khai báo Maven, cả ba không nhận ra đúng lượt nào.
 
 Chỉ chuột vào hình bên phải.
 
@@ -77,13 +77,13 @@ Màn hình hiện 4 bước và số giây đã chạy. Nói trong lúc chờ:
 
 Nói xong mà chưa có kết quả thì cứ im lặng chờ, không dừng quay. Đoạn chờ sẽ tua nhanh sau. Khi có kết quả:
 
-3. Chỉ vào câu tóm tắt "66 cảnh báo: 17 cần sửa và 49 cần xem lại".
+3. Chỉ vào câu tóm tắt "68 cảnh báo: 17 cần sửa và 51 cần xem lại".
 4. Cuộn xuống cuối trang, mở "Số cảnh báo từ từng scanner". Chỉ cột 0 và cột 66.
 5. Cuộn lên, gõ `55163` vào ô tìm, bấm vào dòng CVE. Chỉ dòng "1 hàm khớp bản còn lỗi".
 
 > Công cụ tìm ra 23 thư viện bị giấu trong file này. Nếu chỉ đọc khai báo thì cả ba công cụ quét đều báo 0. Sau khi thêm các thư viện vừa tìm được thì chúng báo 66 cảnh báo.
 >
-> Trong đó có 17 cảnh báo được xác nhận là còn lỗi. Ví dụ CVE này, hàm trong file trùng với bản còn lỗi. 49 cảnh báo còn lại chưa đủ bằng chứng nên để cần xem lại.
+> Công cụ của em tra thêm được 2 cảnh báo, tổng cộng là 68. Trong đó có 17 cảnh báo được xác nhận là còn lỗi. Ví dụ CVE này, hàm trong file trùng với bản còn lỗi. 51 cảnh báo còn lại chưa đủ bằng chứng nên để cần xem lại.
 
 ### Cảnh 4: Chạy trực tiếp với hai file cùng phiên bản (tab 3)
 
@@ -159,7 +159,7 @@ Xem lại `video_gui_co.mp4` một lượt, rồi gửi kèm báo cáo. Tin nh�
 |---|---|
 | "Hơn Jaralyzer" hoặc "an toàn hơn Jaralyzer" | Jaralyzer hơn ở 10 CVE. Số lần sai ít hơn chưa có ý nghĩa thống kê |
 | "Đã sửa nên không còn báo an toàn sai" | Bản sửa chưa được thử trên dữ liệu mới |
-| "Xác minh được cả 66 cảnh báo" | Chỉ 17 cảnh báo được xác nhận |
+| "Xác minh được cả 68 cảnh báo" | Chỉ 17 cảnh báo được xác nhận |
 | "Tìm ra phiên bản Netty nhờ bytecode" | Bytecode cho biết có Netty. Số 4.1.100 lấy từ `META-INF/DEPENDENCIES` trong JAR |
 | "Công cụ quét sai trên Debian" | Chỉ sai khi JAR bị lấy ra khỏi gói. Còn đủ thông tin gói thì Trivy và Grype đúng 34/34 cặp |
 

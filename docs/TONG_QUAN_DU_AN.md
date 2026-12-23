@@ -127,7 +127,7 @@ Các phép đo dưới đây không dùng chung tệp giữa tập thử và kho
 Ba điểm cần nói rõ khi trích dẫn:
 
 - **Đóng băng mã nguồn:** chỉ kiểm thử chính (mức 6) có bản đóng băng kiểm chứng được, ở commit `2c49b09`. Các đợt đo trước có ghi mã băm, nhưng bản mã tương ứng không được lưu đủ trong git. Mã hiện tại đã sửa thêm nhiều lỗi sau kiểm thử chính ([D9–D16](RND_GUIDE_THESIS.md#11-defects-in-the-method) và các phát hiện F-01 đến F-06, F-14, F-15 và F-20 của đợt [kiểm định pipeline](PIPELINE_CORRECTNESS_AUDIT.md)) và chưa được đóng băng.
-- **Số nào thuộc mã nào:** mức 2, mức 4, bước kiểm tra hàm ở mức 1, phần uber-JAR và ảnh Docker ở mức 5 là số của mã hiện tại, chạy lại ngày 23/12/2026. Riêng F-06 (cách `scan-image` tìm CVE) được sửa sau đợt chạy này; nó không đổi các kết luận ở đây. Mức 3 và phần 1.000 CVE là số của các bản trước. Ở mức 2, CVE cần kiểm tra được cho trước, nên phép đo này không nói gì về khâu tìm CVE.
+- **Số nào thuộc mã nào:** mức 2, mức 4, bước kiểm tra hàm ở mức 1, phần uber-JAR và ảnh Docker ở mức 5 là số của mã hiện tại, chạy lại ngày 23/12/2026. Riêng F-06 (cách `scan-image` và Studio tìm CVE) được sửa sau đợt chạy này; nó không đổi các kết luận ở đây. Mức 3 và phần 1.000 CVE là số của các bản trước. Ở mức 2, CVE cần kiểm tra được cho trước, nên phép đo này không nói gì về khâu tìm CVE.
 - **Nguồn của nhãn:** nhãn của kiểm thử chính đến từ test khai thác do nhóm tác giả khác chạy ([bộ dữ liệu ASE 2026](https://doi.org/10.5281/zenodo.21702313)). Nhãn thực địa do quy tắc tự động gán, riêng nhãn Red Hat do AI đọc mã và đối chiếu tuyên bố của Red Hat. Hai loại sau chưa có người kiểm tra độc lập.
 
 | Mức kiểm chứng | Dữ liệu thử nghiệm | Kết quả chính của hệ thống | So sánh với đối chứng |

@@ -21,16 +21,18 @@ from typing import Any, Callable, Protocol
 
 from sbom_recovery.bytecode import analyze_jar, parse_classfile
 from sbom_recovery.matcher import ReferenceEntry, ReferenceIndex
-from sbom_recovery.method_evidence import BytecodeMethodEvidenceProvider
-from sbom_recovery.ondemand import OnDemandMethodVerifier, evaluate_with_installed_proof
+from sbom_recovery.method_evidence import BytecodeMethodEvidenceProvider, VexEvidence
+from sbom_recovery.ondemand import OnDemandMethodVerifier, advisory_affects_version, evaluate_with_installed_proof
 from sbom_recovery.outer_identity import OuterIdentity, inspect_outer_identity
 from sbom_recovery.reachability import analyze_reachability
 
+from .assessment import advisory_row
 from .domain import DEPENDENCIES_KIND, exact_version, issue, parse_purl, purl_for, valid_part
 
 MAVEN = "https://repo.maven.apache.org/maven2/"
 MAX_EXPANDED = 500 * 1024 * 1024
 MAX_NESTED = 24
+MAX_OTHER_CHECKS = 100  # code comparisons per JAR for CVEs that do not cover the guessed versions; the rest is listed unchecked
 PROP_PATH = re.compile(r"META-INF/maven/([^/]+)/([^/]+)/pom\.properties\Z")
 
 
@@ -184,6 +186,7 @@ class PurePythonNormFingerprint:
                 match["affinity"] = comp.affinity
                 match["confidence_score"] = comp.confidence_score
                 match["certain_in_db"] = comp.certain_in_db
+                match["version_bounds"] = comp.version_bounds
                 result.append(match)
         return result
 
@@ -283,8 +286,43 @@ class DockerFingerprint:
                 match["affinity"] = comp.affinity
                 match["confidence_score"] = comp.confidence_score
                 match["certain_in_db"] = comp.certain_in_db
+                match["version_bounds"] = comp.version_bounds
                 result.append(match)
         return result
+
+
+def lookup_guessed(
+    runtime: Path, osv_zip: Path, guesses: dict[str, tuple[list[str], list[str], bool]], reported: dict[str, set[str]],
+    *, online: bool = False,
+) -> dict[str, dict[str, Any]]:
+    """The other vulnerabilities of libraries whose version is only a guess, by the rules of `scan-image`.
+
+    A scanner only reports what covers the guessed version, so it says nothing about a real version that is not in
+    the reference database. `guesses` maps a library to (versions in use, bounds, chosen by a reviewer) and `reported`
+    to the advisories already known for those versions. Only identical code speaks against a reviewer's choice.
+    """
+    verifier = OnDemandMethodVerifier(cache_dir=runtime / "ondemand-cache", osv_zip=osv_zip, online=online)
+    out: dict[str, dict[str, Any]] = {}
+    ranked = []
+    for ga, (versions, bounds, reviewed) in sorted(guesses.items()):
+        found, likely = verifier.advisories_to_check(ga, versions, (bounds[0], bounds[1]))
+        out[ga] = {"likely": [] if reviewed else likely, "rows": []}
+        for cve, adv, found_by in found:
+            if {cve, adv.get("id"), *(adv.get("aliases") or [])} & reported.get(ga, set()):
+                continue
+            affected = [v for v in likely if advisory_affects_version(adv, ga, v)]
+            in_use = [v for v in versions if v in affected]
+            row = {
+                "cve": cve, "found_by": "library" if reviewed and found_by == "neighbours" else found_by,
+                "installed_version": [*in_use, *reversed(affected), *versions][0],
+                "advisory": {**advisory_row(adv, ga, cve), "affected": affected},
+            }
+            out[ga]["rows"].append(row)
+            ranked.append(row)
+    ranked.sort(key=lambda row: ("version", "neighbours", "library").index(row["found_by"]))
+    for position, row in enumerate(ranked):
+        row["compare"] = position < MAX_OTHER_CHECKS
+    return out
 
 
 def evaluate_method_vex(
@@ -302,25 +340,31 @@ def evaluate_method_vex(
     allow_online_ondemand: bool = False,
     report: Callable[[int, int], None] | None = None,
     versions_by_ga: dict[str, set[str]] | None = None,
+    guessed: dict[str, dict[str, Any]] | None = None,
+    osv_zip: Path | None = None,
 ) -> list[dict[str, Any]]:
-    """Run pluggable method-level bytecode VEX + static reachability (plus optional on-demand OSV resolution)."""
+    """Run pluggable method-level bytecode VEX + static reachability (plus optional on-demand OSV resolution).
+
+    `guessed` comes from `lookup_guessed`; its verdicts also carry `found_by` and `advisory`.
+    """
     forms_path = method_forms_path(runtime)
     provider = BytecodeMethodEvidenceProvider.from_json(forms_path) if forms_path.is_file() else BytecodeMethodEvidenceProvider({})
     out: list[dict[str, Any]] = []
     aff_gas = declared_affected_gas or set()
     installed = {ga: sorted(versions) for ga, versions in (versions_by_ga or {}).items()}
+    others = {(ga, row["cve"]): row for ga, found in (guessed or {}).items() for row in found["rows"]}
     seen_ga_cve: set[tuple[str, str]] = set()
 
     # Reuse or lazily compute call-graph profile once for reachability across all CVEs
     prof = bytecode_profile
-    if prof is None and (retrieved_gas & set(provider.forms_by_ga.keys()) or declared_cves_by_ga):
+    if prof is None and (retrieved_gas & set(provider.forms_by_ga.keys()) or declared_cves_by_ga or others):
         try:
             prof = analyze_jar(artifact, inspect_nested=True, collect_calls=True, keep_classes=True)
         except Exception:
             prof = None
     eff_obf = jar_obfuscated if jar_obfuscated is not None else (prof.obfuscated if prof is not None else None)
 
-    total = sum(len(provider.forms_by_ga.get(ga, ())) for ga in retrieved_gas) + sum(map(len, (declared_cves_by_ga or {}).values()))
+    total = sum(len(provider.forms_by_ga.get(ga, ())) for ga in retrieved_gas) + sum(map(len, (declared_cves_by_ga or {}).values())) + len(others)
     done = 0
 
     def tick() -> None:
@@ -334,6 +378,8 @@ def evaluate_method_vex(
             continue
         for form in provider.forms_by_ga[ga]:
             tick()
+            if (ga, form.cve) in others:
+                continue  # needs the stricter rules for a guessed version, below
             ev = evaluate_with_installed_proof(
                 provider,
                 artifact,
@@ -355,38 +401,54 @@ def evaluate_method_vex(
             d["profile_source"] = "curated"
             out.append(d)
 
-    # On-demand fallback for scanner-reported CVEs outside the curated seed forms
-    if declared_cves_by_ga:
-        osv_zip = runtime / "osv" / "osv-scalibr" / "Maven" / "all.zip"
+    # On-demand fallback for CVEs outside the curated seed forms: those reported for the versions in use, then the
+    # other ones of libraries whose version is only a guess.
+    pending = [(ga, cve, None) for ga, cves in sorted((declared_cves_by_ga or {}).items()) for cve in sorted(cves)]
+    pending += [(ga, cve, row) for (ga, cve), row in others.items()]
+    if pending:
+        osv_zip = osv_zip or runtime / "osv" / "osv-scalibr" / "Maven" / "all.zip"
         od_verifier = OnDemandMethodVerifier(
             cache_dir=runtime / "ondemand-cache",
             osv_zip=osv_zip if osv_zip.is_file() else None,
             seed_forms_path=forms_path if forms_path.is_file() else None,
             online=allow_online_ondemand,
         )
-        for ga, cves in sorted(declared_cves_by_ga.items()):
-            for cve in sorted(cves):
-                tick()
-                if (ga, cve) in seen_ga_cve:
-                    continue
+        curated = {(ga, form.cve) for ga, forms in provider.forms_by_ga.items() for form in forms}
+        for ga, cve, row in pending:
+            tick()
+            if (ga, cve) in seen_ga_cve:
+                continue
+            if row and not row["compare"] and (ga, cve) not in curated:
+                ev = VexEvidence(cve=cve, osv_id=row["advisory"]["osv_id"], ga=ga, state="in_triage",
+                                 detail=f"not compared: over the limit of {MAX_OTHER_CHECKS} for this JAR")
+                resolution = {"status": "not_compared"}
+            else:
                 ev, res = od_verifier.verify_finding(
                     artifact,
                     ga,
                     cve,
                     declared_affected=True,
                     jar_obfuscated=eff_obf,
-                    installed_version=installed[ga][0] if len(installed.get(ga, ())) == 1 else "",
+                    installed_version=row["installed_version"] if row else installed[ga][0] if len(installed.get(ga, ())) == 1 else "",
                     candidate_versions=installed.get(ga),
+                    likely_versions=guessed[ga]["likely"] if row else None,
+                    found_by=row["found_by"] if row else "version",
                 )
-                if res.form is not None and prof is not None:
+                unlikely = row is not None and row["found_by"] == "library" and ev.state != "affected"  # its reachability is not shown
+                if res.form is not None and prof is not None and not unlikely:
                     rr = analyze_reachability(artifact, res.form.touched_methods, outer=outer, profile=prof)
                     ev.reachability = rr.status
                     ev.call_chain = rr.call_chain
-                seen_ga_cve.add((ga, ev.cve))
-                d = ev.to_dict()
-                d["profile_source"] = "on-demand"
-                d["resolution"] = res.to_dict()
-                out.append(d)
+                resolution = res.to_dict()
+            seen_ga_cve.add((ga, ev.cve))
+            d = ev.to_dict()
+            d["profile_source"] = "on-demand"
+            d["resolution"] = resolution
+            if row:
+                d["found_by"], d["advisory"] = row["found_by"], row["advisory"]
+                if row["found_by"] != "version":
+                    d["detail"] += f" [the advisory does not cover {', '.join(installed.get(ga, [])[:3])}, but that version is only the closest match]"
+            out.append(d)
     return out
 
 

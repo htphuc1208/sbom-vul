@@ -344,15 +344,18 @@
     const s = v.summary;
     const parts = [s.fix && count(s.fix, 'cần sửa'), s.review && count(s.review, 'cần xem lại'), s.suggested && count(s.suggested, 'có thể bỏ qua')].filter(Boolean);
     const title = parts.length ? `${s.open} cảnh báo: ${joinWords(parts)}` : quiet(s);
-    const fresh = v.alerts.filter(a => a.new && a.group !== 'ignored').length;
+    const fresh = v.alerts.filter(a => a.new && !a.guess && a.group !== 'ignored').length;
+    const guessed = v.alerts.filter(a => a.guess).length;
     const lines = [];
     if (!parts.length && s.recognized === false) lines.push('Vì vậy chưa thể kết luận tệp này an toàn.');
     if (s.hidden) lines.push(`Tìm thấy ${s.hidden} thư viện không có trong khai báo Maven của JAR${fresh ? `, làm lộ ra ${fresh} cảnh báo mà scanner bỏ sót` : ''}.`);
+    if (guessed || s.other) lines.push(`${s.guessed_libraries} thư viện chỉ đoán được phiên bản, nên công cụ tra mọi lỗ hổng của chúng${guessed ? ` và thêm ${guessed} cảnh báo mà scanner không báo` : ''}.${s.other ? ` Còn ${s.other} lỗ hổng ít khả năng hơn được liệt kê riêng ở cuối mục Cảnh báo.` : ''}`);
     if (s.ignored) lines.push(`Bạn đã bỏ qua ${s.ignored} cảnh báo.`);
     const broken = v.scanners.filter(x => x.error);
     return `<section class="headline"><p class="headline-title">${title}</p>${lines.length ? `<p>${lines.join(' ')}</p>` : ''}
       ${v.updating ? '<p class="updating" role="status">Đang cập nhật số liệu scanner theo lựa chọn của bạn…</p>' : ''}
       ${v.legacy ? `<p class="callout warning">Kết quả này do phiên bản cũ tạo ra. ${btn('Chạy lại', 'rerun', '', 'concise')} để dùng phiên bản thư viện mà JAR tự khai báo.</p>` : ''}
+      ${s.guesses_not_looked_up && !v.updating && !v.legacy ? `<p class="callout warning">${s.guesses_not_looked_up} thư viện chỉ đoán được phiên bản và chưa được tra đủ lỗ hổng, nên danh sách dưới đây có thể thiếu.${v.scan_error ? ` ${esc(v.scan_error)}` : ` ${btn('Chạy lại', 'rerun', '', 'concise')} để tra đủ.`}</p>` : ''}
       ${broken.length ? `<p class="callout warning">${broken.map(x => `${esc(SCANNER[x.name] || x.name)}: ${esc(x.error)}`).join('<br>')}</p>` : ''}
       ${v.notes.length ? `<p class="callout warning">${v.notes.map(esc).join('<br>')}</p>` : ''}
       ${s.unconfirmed_libraries && route().tab !== 'libraries' ? `<p class="callout">${s.unconfirmed_libraries} thư viện chưa được bạn xác nhận nên chưa có trong kết quả chính thức. ${link('Xem và xác nhận', '#results/libraries', 'text-link')}</p>` : ''}</section>`;
@@ -374,7 +377,7 @@
       <label><span class="sr-only">Mức độ</span><select name="filter-severity"><option value="">Mọi mức độ</option>${Object.entries(SEVERITY).filter(([id]) => v.alerts.some(a => a.severity === id)).map(([id, [name]]) =>
         `<option value="${id}"${f.severity === id ? ' selected' : ''}>${name}</option>`).join('')}</select></label>
       ${v.alerts.some(a => a.hidden) && v.alerts.some(a => !a.hidden) ? `<label class="check-inline"><input type="checkbox" name="filter-hidden"${f.hidden ? ' checked' : ''}> Chỉ thư viện ẩn</label>` : ''}</div>` : '';
-    return `${tools}<div id="alert-list">${alertGroups(v)}</div>${scannerTable(v)}`;
+    return `${tools}<div id="alert-list">${alertGroups(v)}</div>${otherCves(v)}${scannerTable(v)}`;
   }
 
   function alertGroups(v) {
@@ -400,9 +403,10 @@
 
   function reviewGroup(alerts) {
     const byReason = Map.groupBy ? Map.groupBy(alerts, a => a.reason_code) : alerts.reduce((m, a) => m.set(a.reason_code, [...(m.get(a.reason_code) || []), a]), new Map());
-    const blocks = [...byReason.entries()].sort((a, b) => b[1].length - a[1].length).map(([codeName, rows]) =>
+    const last = codeName => codeName === 'guessed_version';  // no scanner reports these, so they come after the rest
+    const blocks = [...byReason.entries()].sort((a, b) => last(a[0]) - last(b[0]) || b[1].length - a[1].length).map(([codeName, rows]) =>
       row(`reason:${codeName}`, `<span class="grow">${esc(rows[0].reason)}</span><span class="muted">${rows.length} cảnh báo</span>`,
-        (codeName === 'version_unsettled' ? `<p>${link('Chọn phiên bản đúng ở mục Thư viện', '#results/libraries', 'text-link')}</p>` : '') + rows.map(a => alertRow(a, true)).join('')));
+        (codeName === 'version_unsettled' ? `<p>${link('Chọn phiên bản đúng ở mục Thư viện', '#results/libraries', 'text-link')}</p>` : codeName === 'guessed_version' ? `<p>Scanner chỉ xét phiên bản đoán được nên không báo các lỗi này. Nếu biết chắc phiên bản, ${link('hãy xác nhận ở mục Thư viện', '#results/libraries', 'text-link')}.</p>` : '') + rows.map(a => alertRow(a, true)).join('')));
     const online = alerts.filter(a => a.can_retry_online).length;
     return group('Cần xem lại', 'amber', alerts.length, 'Chưa đủ bằng chứng để kết luận, nên cảnh báo được giữ nguyên.', `<div class="card">${blocks.join('')}</div>`,
       online ? btn(`Tra cứu bản vá trên mạng (${online})`, 'online', '', 'concise') : '');
@@ -418,7 +422,10 @@
 
   function alertRow(a, nested = false) {
     const reports = a.scanners.map(s => SCANNER[s] || s);
+    const possible = a.possible_versions.length > 4 ? [...a.possible_versions.slice(0, 2), '…', a.possible_versions.at(-1)] : a.possible_versions;
     const facts = [
+      a.guess ? `${esc(a.version)} chỉ là bản gần giống nhất${possible.length ? `. Các bản có thể là bản thật và có lỗi này: ${esc(possible.join(', '))}` : ''}.` : '',
+      a.why ? `${esc(a.why)}.` : '',
       a.group === 'fix' && a.title ? `${esc(a.reason)}: ${esc(a.proof)}` : a.proof, a.reach_text,
       a.fixed_in ? `Bản đã sửa gần nhất theo OSV: ${esc(a.fixed_in)}.` : '',
       reports.length ? `${esc(joinWords(reports))} báo cảnh báo này${a.new ? ' sau khi thêm thư viện tìm được' : ''}.` : 'Không scanner nào báo cảnh báo này.',
@@ -435,10 +442,18 @@
     } else if (a.group === 'ignored' || a.reason_code === 'kept' || a.reason_code === 'verdict_changed') {
       actions = `<div class="actions">${btn('Hoàn tác', 'undo-alert', target, 'concise')}${evidence}${links}</div>`;
     }
-    const text = nested ? `<span class="muted">${esc(a.name)} ${esc(a.version)}</span>`
+    const text = nested ? `<span class="muted">${esc(a.name)} ${a.guess ? 'gần giống ' : ''}${esc(a.version)}</span>`
       : `${esc(a.group === 'fix' ? a.title || a.reason : a.reason)}${a.group === 'fix' ? '' : `<span class="subline">${esc(a.name)} ${esc(a.version)}</span>`}`;
     return row(a.id, `${severityPill(a)}<code>${esc(a.cve)}</code><span class="grow">${text}</span>`,
       `${a.title && a.group !== 'fix' ? `<p><strong>${esc(a.title)}</strong></p>` : ''}<ul class="facts">${facts.map(x => `<li>${x}</li>`).join('')}</ul>${actions}`, nested ? 'nested' : '');
+  }
+
+  function otherCves(v) {
+    if (!v.other.length) return '';
+    return `<section class="card section-gap">${row('other-cves', `<span class="grow">Ít khả năng hơn: lỗ hổng khác của thư viện chỉ đoán được phiên bản</span><span class="muted">${v.summary.other}</span>`,
+      `<p class="muted">Phiên bản đoán được và các bản lân cận không có những lỗi này, và chưa có bằng chứng nào trong mã. Chúng không được tính là cảnh báo, nhưng cũng chưa được loại trừ.</p>${table(['Thư viện', 'Lỗ hổng'],
+        v.other.map(o => [`<strong>${esc(o.name)}</strong><span class="subline">gần giống ${esc(o.versions.join(', '))}</span>`,
+          `<div class="cve-list">${o.cves.map(c => `<code title="${esc(c.title)}">${esc(c.cve)}</code>`).join(' ')}</div>`]))}`)}</section>`;
   }
 
   function scannerTable(v) {
@@ -479,7 +494,7 @@
     const note = [SOURCE[l.version_source], matchText(l), l.unlisted ? 'không có trong danh sách phụ thuộc của JAR' : ''].filter(Boolean).join(' · ');
     const choose = l.status === 'unsettled' || l.versions.length > 1;
     return `<div class="library-row"><div class="grow"><strong>${esc(l.name)}</strong> ${choose ? pill('Chưa rõ phiên bản', 'amber') : `<span>${esc(l.versions[0])}</span>`}<span class="subline">${esc(l.ga.split(':')[0])} · ${esc(note)}</span></div>
-      <div class="actions">${choose ? btn('Chọn phiên bản', 'library', l.id, 'concise') : btn('Đúng', 'accept', l.id, 'concise')}${btn('Không phải', 'reject', l.id, 'concise')}${choose ? '' : btn('Chi tiết', 'library', l.id, 'quiet concise')}</div></div>`;
+      <div class="actions">${choose ? btn('Chọn phiên bản', 'library', l.id, 'concise') : btn('Đúng', l.guess_alerts ? 'library' : 'accept', l.id, 'concise')}${btn('Không phải', 'reject', l.id, 'concise')}${choose ? '' : btn('Chi tiết', 'library', l.id, 'quiet concise')}</div></div>`;
   }
 
   function libraryDialog(id) {
@@ -492,7 +507,8 @@
           <span><strong>${esc(c.version)}</strong>${c.check === 'conflict' ? ' ' + pill('Khác khai báo của JAR', 'amber') : c.check === 'confirmed' ? ' ' + pill('Khớp khai báo của JAR', 'green') : ''}
           <small>${esc(c.check === 'confirmed' || c.check === 'conflict' ? c.detail : 'Đoán từ mã lớp, JAR không khai báo phiên bản.')}</small></span></label>`).join('')}
           <label class="check"><input type="radio" name="candidate" value="other"><span><strong>Phiên bản khác</strong><input name="version" maxlength="200" aria-label="Phiên bản khác" autocomplete="off"></span></label></div></fieldset>
-        <label class="field"><span class="field-label">Ghi chú</span><input name="note" maxlength="500" autocomplete="off"></label>${errorBox}
+        ${l.guess_alerts ? `<p class="callout warning">Công cụ chỉ tìm được bản gần giống nhất, có thể không phải bản thật. Xác nhận phiên bản sẽ bỏ các cảnh báo chỉ đúng với phiên bản khác (hiện có ${l.guess_alerts}).</p>` : ''}
+        <label class="field"><span class="field-label">${l.guess_alerts ? 'Vì sao bạn biết đúng phiên bản này?' : 'Ghi chú'}</span><input name="note" maxlength="500" autocomplete="off"${l.guess_alerts ? ' required' : ''}></label>${errorBox}
         <div class="actions"><button class="button primary">Dùng phiên bản này</button>${btn('Không phải thư viện này', 'reject', id)}</div></form>`);
   }
 
