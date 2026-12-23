@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any
 
 from .method_evidence import (
+    CLEARED_STATES,
     BytecodeMethodEvidenceProvider,
     MethodSignatureForm,
     VexEvidence,
@@ -68,6 +69,7 @@ UA = {"User-Agent": "sbom-proof/0.5.1 (bytecode-vex-verifier)"}
 MAX_REF_JAR_BYTES = 35 * 1024 * 1024
 MAX_TEXT_BYTES = 4 * 1024 * 1024
 MAX_BRANCH_PAIRS = 6
+MAX_FIX_COMMITS = 15  # 0.4% of the advisories name more; the rest then counts as unread
 MAX_PATCH_FILES = 40  # above this, methods are read from the section headers of the patch, which is less exact
 # Bump when signature synthesis changes, so signatures cached by older code are rebuilt.
 # 2: reads every `affected` entry of a library and records which vulnerable releases contain the fix classes.
@@ -76,7 +78,9 @@ MAX_PATCH_FILES = 40  # above this, methods are read from the section headers of
 # 5: records the classes that are the same in vulnerable and fixed releases.
 # 6: finds more fixes: version ranges of a sibling package, further commits and sources, whole pull requests,
 #    code in anonymous classes, changed primitive types.
-RESOLVER_VERSION = 6
+# 7: reads every fix commit a source names, not only the first, and records the touched methods of each fixed release
+#    and of each commit.
+RESOLVER_VERSION = 7
 
 _GH_COMMIT_RE = re.compile(r"https?://github\.com/([^/\s]+)/([^/\s]+)/commit/([0-9a-fA-F]{7,40})")
 _GH_PR_RE = re.compile(r"https?://github\.com/([^/\s]+)/([^/\s]+)/pull/(\d+)")
@@ -961,6 +965,26 @@ def advisory_affects_version(advisory: dict[str, Any], ga: str, version: str) ->
     return False
 
 
+def _affects_between(entry: dict[str, Any], after: str, before: str) -> bool:
+    """Whether an affected range of `entry` reaches between two releases. "" leaves that side open."""
+    lo, hi = _ver_sort_key(after), _ver_sort_key(before)
+    for rng in entry.get("ranges") or []:
+        start: str | None = None
+        for ev in [*(rng.get("events") or []), {"end": ""}]:
+            if "introduced" in ev:
+                start = str(ev["introduced"])
+                continue
+            end = str(ev.get("fixed") or ev.get("last_affected") or "")
+            if (
+                start is not None
+                and (not before or start == "0" or _ver_sort_key(start) < hi)
+                and (not after or not end or _ver_sort_key(end) > lo)
+            ):
+                return True
+            start = None
+    return False
+
+
 def reopened_after_fix(advisory: dict[str, Any], ga: str, versions: list[str] | None) -> str:
     """Return the first of `versions` that is affected although its branch was fixed earlier, else "".
 
@@ -1318,6 +1342,12 @@ class OnDemandMethodVerifier:
                 ):
                     return None  # the branch cap may have dropped this JAR's own branch
             form = MethodSignatureForm.from_dict(json.loads(form_json)) if form_json else None
+            if form and form.unread_fix_commits and self.online:
+                return None  # try again to read them
+            if form and meta.get("resolver_version", 0) < 7:  # built from the first commit alone
+                adv = self.catalog.get_advisory(cve) or {}
+                form.unread_fix_commits = [c["url"] for c in extract_commit_refs(adv)
+                                           if not _is_release_diff(c) and c["url"] not in meta.get("commit_urls", [])]
             return ResolutionResult(
                 ga=ga,
                 cve=cve,
@@ -1409,9 +1439,9 @@ class OnDemandMethodVerifier:
                 detail="offline mode; patch/JARs not cached",
             )
 
-        # Take the first commit that gives a signature. The advisory's own commits come first; the other sources
-        # are read only if those fail, e.g. because they change only tests or were made for another branch.
-        # Comparing whole releases brings in unrelated methods, so that comes last.
+        # A fix is often split over several commits, so all commits that one source names are read together. The
+        # advisory's own commits come first; the next source is read only if they give no signature, e.g. because
+        # they change only tests. Comparing whole releases brings in unrelated methods, so that comes last.
         failed = ResolutionResult(
             ga=ga, cve=canon_cve, osv_id=osv_id, status="no_fix_commit",
             detail="no commit/PR reference in OSV, GHSA, NVD, Project KB or Debian",
@@ -1419,31 +1449,38 @@ class OnDemandMethodVerifier:
         refs: tuple[list[str], list[tuple[str, Path]], list[str], list[Path], list[str]] | None = None
         tried: set[str] = set()
         used_urls: list[str] = []
-        sources = [commits] if not self.online else itertools.chain(
-            [commits], _extra_commit_refs(osv_id, canon_cve, aliases, self.cache_dir, online=True)
-        )
+        unread: list[str] = []
+        sources = itertools.chain([commits], _extra_commit_refs(osv_id, canon_cve, aliases, self.cache_dir, online=True))
 
-        def candidates() -> Iterator[dict[str, str]]:
+        def candidates() -> Iterator[list[dict[str, str]]]:
             release_diffs: list[dict[str, str]] = []
-            for found in sources:
+            for found in sources if self.online else [commits]:
                 release_diffs += filter(_is_release_diff, found)
-                yield from list(itertools.filterfalse(_is_release_diff, found))[:3]
+                yield list(itertools.filterfalse(_is_release_diff, found))
             if failed.status in ("no_fix_commit", "non_method_patch"):
-                yield from release_diffs[:3]
+                yield from ([cref] for cref in release_diffs[:3])
 
-        for cref in candidates():
-            if cref["patch_url"] in tried:
+        for group in candidates():
+            group = [c for c in group if c["patch_url"] not in tried]
+            if not group:
                 continue
-            tried.add(cref["patch_url"])
-            touched_list = self._touched_methods(cref)
-            if touched_list is not None:
-                used_urls.append(cref["url"])
+            tried.update(c["patch_url"] for c in group)
+            with ThreadPoolExecutor(4) as pool:
+                per_commit = list(pool.map(self._touched_methods, group[:MAX_FIX_COMMITS]))
+            read = [(c, touched) for c, touched in zip(group, per_commit) if touched is not None]
+            unread += [c["url"] for c, touched in zip(group, per_commit) if touched is None]
+            unread += [c["url"] for c in group[MAX_FIX_COMMITS:]]
+            used_urls.extend(c["url"] for c, _ in read)
+            merged: dict[tuple[str, str], dict[str, str]] = {}
+            for m in itertools.chain.from_iterable(touched for _, touched in read):
+                merged.setdefault((m["class"], m["method"]), m)
+            touched_list = list(merged.values())
             if not touched_list:
                 if failed.status in ("no_fix_commit", "non_method_patch"):
                     failed = ResolutionResult(
                         ga=ga, cve=canon_cve, osv_id=osv_id, status="non_method_patch",
-                        commit_urls=used_urls or [cref["url"]],
-                        commit_channel=cref["channel"],
+                        commit_urls=used_urls or [group[0]["url"]],
+                        commit_channel=group[0]["channel"],
                         detail="fix patch touched no semantically modified Java method/initializer bodies",
                     )
                 continue
@@ -1462,7 +1499,7 @@ class OnDemandMethodVerifier:
             branch_tags, vuln_refs, vuln_vs, fixed_jars, fixed_vs = refs
             res = ResolutionResult(
                 ga=ga, cve=canon_cve, osv_id=osv_id,
-                commit_urls=list(used_urls), commit_channel=cref["channel"], source_branches=branch_tags,
+                commit_urls=list(used_urls), commit_channel=group[0]["channel"], source_branches=branch_tags,
                 vuln_versions=vuln_vs, fixed_versions=fixed_vs,
                 touched_methods_count=len(touched_list),
             )
@@ -1470,7 +1507,7 @@ class OnDemandMethodVerifier:
                 res.status = "no_version_pair"
                 res.detail = "could not determine branch-consistent (vuln, fixed) version boundaries from OSV/Maven"
                 failed = res
-                break  # another commit would not change this
+                break  # other commits would not change this
             if not vuln_refs or not fixed_jars:
                 res.status = "jar_download_failed"
                 res.detail = "could not download reference Maven Central JAR pair (missing/non-JAR/oversized)"
@@ -1489,8 +1526,16 @@ class OnDemandMethodVerifier:
                 source="ondemand",
             )
             if form.forms or form.norm_forms:
+                form.unread_fix_commits = unread
+                if len(read) > 1:
+                    form.fix_commit_methods = [
+                        [f"{m['class'].rsplit('/', 1)[-1]}#{m['method']}" for m in touched] for _, touched in read if touched
+                    ]
                 res.status, res.form = "resolved", form
-                res.detail = f"synthesized {len(form.norm_forms)} method signatures across {len(branch_tags)} branch(es)"
+                res.detail = (f"synthesized {len(form.norm_forms)} method signatures from {len(read)} commit(s) "
+                              f"across {len(branch_tags)} branch(es)")
+                if unread:
+                    res.detail += f"; {len(unread)} more commit(s) could not be read, so no JAR is cleared"
                 if borrowed := sorted({a["borrowed_from"] for a in adv["affected"] if a.get("borrowed_from")}):
                     res.detail += f"; the advisory names only {', '.join(borrowed)}, whose version range is used"
                 self._save_cached(res, installed_version=installed_version)
@@ -1534,6 +1579,46 @@ class OnDemandMethodVerifier:
                         sources[fpath] = txt
         return extract_methods_from_patch_and_sources(patch_text, post_sources, pre_sources)
 
+    def advisories_to_check(
+        self, ga: str, matched: list[str], bounds: tuple[str, str] | None = None
+    ) -> tuple[list[tuple[str, dict[str, Any], str]], list[str]]:
+        """Find the vulnerabilities that `ga` may have, most likely first, when its version may only be a guess.
+
+        `matched` are the versions it looks like. With `bounds` they are a guess, since the real version need not be a
+        reference; it is then probably a release strictly between those two ("" leaves that side open).
+        Returns `(CVE, advisory, found_by)` once per CVE, and the known releases the library probably is. `found_by`:
+          version    - the advisory covers a version in `matched`;
+          neighbours - it covers only another release between `bounds`;
+          library    - neither. Still possible: the most similar reference is not always the closest release.
+        """
+        order = ("version", "neighbours", "library")
+        advisories = [a for a in self.catalog.get_advisories_for_ga(ga) if not a.get("withdrawn")]
+        entries = [_merged_affected_entry(a, ga) or {} for a in advisories]
+        likely, published = set(matched), []
+        if bounds is not None:
+            after, before = bounds
+            published = _fetch_maven_versions(ga, self.cache_dir, online=self.online)
+            for v in {*published, *(v for entry in entries for v in entry.get("versions") or [])}:
+                key = _ver_sort_key(v)
+                if (not after or key > _ver_sort_key(after)) and (not before or key < _ver_sort_key(before)):
+                    likely.add(v)
+        found: dict[str, tuple[str, dict[str, Any], str]] = {}
+        for adv, entry in zip(advisories, entries):
+            cve = next((a for a in adv.get("aliases") or [] if a.startswith("CVE-")), adv.get("id", ""))
+            if any(advisory_affects_version(adv, ga, v) for v in matched):
+                found_by = "version"
+            elif bounds is None:
+                continue
+            elif any(advisory_affects_version(adv, ga, v) for v in likely) or (
+                not published and not entry.get("versions") and _affects_between(entry, *bounds)  # no releases to test
+            ):
+                found_by = "neighbours"
+            else:
+                found_by = "library"
+            if cve and (cve not in found or order.index(found_by) < order.index(found[cve][2])):
+                found[cve] = (cve, adv, found_by)
+        return sorted(found.values(), key=lambda row: order.index(row[2])), sorted(likely, key=_ver_sort_key)
+
     def verify_finding(
         self,
         jar_path: Path,
@@ -1542,14 +1627,20 @@ class OnDemandMethodVerifier:
         *,
         installed_version: str = "",
         declared_affected: bool = True,
-        allow_class_absence_clear: bool = True,
+        allow_class_absence_clear: bool = False,
+        version_confirmed: bool = False,
         jar_obfuscated: bool | None = None,
         inspect_nested: bool = True,
         candidate_versions: list[str] | None = None,
+        likely_versions: list[str] | None = None,
+        found_by: str = "version",
     ) -> tuple[VexEvidence, ResolutionResult]:
         """Verify a single scanner finding (ga, cve) against `jar_path` using on-demand bytecode proof.
 
-        `candidate_versions` lists every version the component may be when its identity is a tie.
+        `candidate_versions` lists every version the component may be when its identity is a tie. `likely_versions` and
+        `found_by` come from `advisories_to_check` when the version is a guess. Code that only resembles the fix then
+        clears nothing unless a matched version is affected, and far from the guess only identical code is a finding.
+        A missing class clears the JAR only with `allow_class_absence_clear` and `version_confirmed`.
         """
         res = self.resolve_form(ga, cve, installed_version=installed_version)
         if res.form is None:
@@ -1574,13 +1665,23 @@ class OnDemandMethodVerifier:
             online=self.online,
             declared_affected=declared_affected,
             allow_class_absence_clear=allow_class_absence_clear,
+            version_confirmed=version_confirmed,
             jar_obfuscated=jar_obfuscated,
             inspect_nested=inspect_nested,
             installed_versions=candidate_versions or ([installed_version] if installed_version else []),
         )
         ev.provider = f"ondemand:{res.form.source}"
+        weak = ev.evidence_tier != "EXACT_HASH"
+        if weak and (
+            (found_by != "version" and ev.state in CLEARED_STATES) or (found_by == "library" and ev.state == "affected")
+        ):
+            ev.state, ev.justification, ev.confidence, ev.evidence_tier = "in_triage", "", 0.0, "ABSTAIN"
+            ev.detail = f"only similar code, and the likely version does not support it ({ev.detail})"
+            ev.rule = verdict_rule(ev.detail)
         if ev.state in ("not_affected", "resolved_with_pedigree"):
-            versions = candidate_versions or ([installed_version] if installed_version else [])
+            versions = likely_versions or candidate_versions or ([installed_version] if installed_version else [])
+            if found_by == "library":
+                versions = []  # none of these can be the real one, so any reopened release counts
             again = reopened_after_fix(self._advisory(cve, ga) or {}, ga, versions)
             if again:
                 ev.state, ev.justification, ev.confidence, ev.evidence_tier = "in_triage", "", 0.0, "ABSTAIN"

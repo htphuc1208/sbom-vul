@@ -1,0 +1,21 @@
+* normal, one commit
+    first try: resolved | synthesized 1 method signatures from 1 commit(s) across 2 branch(es) | vuln=['3.5.8', '2.7.13'] fixed=['3.5.9', '2.7.14'] classes=['Alpha']
+    vulnerable references really used: ['3.5.8', '2.7.13'] | branches stored: ['3.5', '2.7']
+    verdict on 3.5.8 (truth vulnerable): affected R1_ANY_COPY_VULNERABLE_EXACT 1.0
+    verdict on 3.5.9 (truth fixed): resolved_with_pedigree R2_CLEAN_FIXED_EXACT 1.0
+* patch download fails once (outage / rate limit)
+    first try: non_method_patch | fix patch touched no semantically modified Java method/initializer bodies | vuln=[] fixed=[] classes=None
+    network back, same cache: non_method_patch | has form: False | vulnerable references: None
+* fixed 3.5.9 and vulnerable 2.7.13 fail once -> pair becomes 3.5.8 vs 2.7.14
+    first try: resolved | synthesized 1 method signatures from 1 commit(s) across 2 branch(es) | vuln=['3.5.8', '2.7.13'] fixed=['3.5.9', '2.7.14'] classes=['Alpha']
+    vulnerable references really used: ['3.5.8'] | branches stored: ['3.5', '2.7']
+    verdict on 3.5.8 (truth vulnerable): affected R1_ANY_COPY_VULNERABLE_EXACT 1.0
+    verdict on 3.5.9 (truth fixed): in_triage R5_AMBIGUOUS_ABSTAIN 0.0
+    verdict on 2.7.13 (truth vulnerable): in_triage R5_AMBIGUOUS_ABSTAIN 0.0
+    verdict on 2.7.14 (truth fixed): resolved_with_pedigree R2_CLEAN_FIXED_EXACT 1.0
+    network back, same cache: cached | has form: True | vulnerable references: ['3.5.8']
+* fix has TWO commits (Alpha, Beta); JAR carries only the first
+    first try: resolved | synthesized 2 method signatures from 2 commit(s) across 2 branch(es) | vuln=['3.5.8', '2.7.13'] fixed=['3.5.9', '2.7.14'] classes=['Alpha', 'Beta']
+    vulnerable references really used: ['3.5.8', '2.7.13'] | branches stored: ['3.5', '2.7']
+    verdict on 3.5.8 + first commit only (truth vulnerable): in_triage R5_PARTLY_FIXED_ABSTAIN 0.0
+    verdict on 3.5.9 (truth fixed): resolved_with_pedigree R2_CLEAN_FIXED_EXACT 1.0

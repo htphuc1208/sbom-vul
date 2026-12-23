@@ -1,5 +1,7 @@
 # Đánh giá End-to-End Chuẩn v5 (`DEV / LEGACY BENCHMARK`, Zero-Oracle, Zero-Leakage) — Tập `heldout` (30 JAR)
 
+> **Số cũ (bản v5.1).** Kết quả với mã hiện tại: [báo cáo chạy lại](RERUN_AFTER_FIX_2026-12-22.md#added-23-dec-2026-end-to-end-study-with-the-audit-findings-fixed). Cách gọi "Zero-Oracle" dưới đây không đúng: CVE cần kiểm tra được cho công cụ biết trước. "Zero-Leakage" chỉ có nghĩa là không trùng tệp (SHA-256).
+
 - **Profile bytecode:** `norm` (`PyNorm v5` + `Origin-Aware v5` + `PatchEvidence v5`, thuần Python 0 Docker; đối chứng trực tiếp với `Syft`, `Unshade`, `CENTRIS-Java`, `v3 Legacy`).
 - **Kiểm định Zero-Leakage SHA-256:** `PASS (0 trùng khớp giữa query và reference DB)` · **Phân tách tập:** `heldout`=30
 

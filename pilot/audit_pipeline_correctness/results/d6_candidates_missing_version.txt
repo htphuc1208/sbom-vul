@@ -1,0 +1,35 @@
+JARs 164 errors 0 GAs 135
+
+## ALL: 164 JARs / 135 libs
+ library found 144/164=87.8% [82.1-92.7]
+ exact single version 0/164=0.0% | truth among candidates 0/164=0.0% | tie size>1 32 | certain_in_db=True 12 of which WRONG version 12 | containment>=0.95 & wrong 14 | conf>=0.8 & wrong 40/40=100.0%
+ direction when wrong: only newer picked 107 only older 37
+  CLI rule (advisories of matched versions)    recall 208/666=31.2%         [22.3-42.9] precision 208/247=84.2%        checks/JAR 1.5
+  interval between neighbouring DB versions    recall 587/666=88.1%         [78.6-95.3] precision 587/1068=55.0%       checks/JAR 6.5
+  all advisories of the library                recall 594/666=89.2%         [79.5-96.3] precision 594/1231=48.3%       checks/JAR 7.5
+  affected JARs 124 | at least one real CVE never becomes a candidate 84/124=67.7% | found but EMPTY candidate list 16 | library not found 15
+
+## true version MISSING from DB: 164 JARs / 135 libs
+ library found 144/164=87.8% [82.1-92.7]
+ exact single version 0/164=0.0% | truth among candidates 0/164=0.0% | tie size>1 32 | certain_in_db=True 12 of which WRONG version 12 | containment>=0.95 & wrong 14 | conf>=0.8 & wrong 40/40=100.0%
+ direction when wrong: only newer picked 107 only older 37
+  CLI rule (advisories of matched versions)    recall 208/666=31.2%         [22.3-42.9] precision 208/247=84.2%        checks/JAR 1.5
+  interval between neighbouring DB versions    recall 587/666=88.1%         [78.6-95.3] precision 587/1068=55.0%       checks/JAR 6.5
+  all advisories of the library                recall 594/666=89.2%         [79.5-96.3] precision 594/1231=48.3%       checks/JAR 7.5
+  affected JARs 124 | at least one real CVE never becomes a candidate 84/124=67.7% | found but EMPTY candidate list 16 | library not found 15
+
+examples missing-version, found, empty list:
+   org.apache.wicket:wicket-core 10.7.0 -> ['11.0.0'] conf 0.7865 certain False oracle 1 ['CVE-2026-43975']
+   org.apache.tika:tika-core 1.19.1 -> ['3.2.2'] conf 0.2625 certain False oracle 4 ['CVE-2019-10088', 'CVE-2022-30126', 'CVE-2022-30973']
+   io.netty:netty-handler 4.1.136.Final -> ['4.2.17.Final'] conf 0.6578 certain False oracle 2 ['CVE-2026-75595', 'CVE-2026-75596']
+   org.eclipse.jetty:jetty-server 12.0.34 -> ['12.1.16'] conf 0.4493 certain False oracle 2 ['CVE-2026-10051', 'CVE-2026-6790']
+   com.liferay:com.liferay.object.service 1.0.195 -> ['1.0.219'] conf 0.4641 certain False oracle 2 ['CVE-2025-43763', 'CVE-2025-43790']
+   org.kohsuke:libpam4j 1.8 -> ['1.11'] conf 0.4357 certain False oracle 1 ['CVE-2017-12197']
+   io.dropwizard:dropwizard-validation 2.0.1 -> ['5.0.2'] conf 0.7692 certain False oracle 1 ['CVE-2020-11002']
+   com.linecorp.armeria:armeria 0.96.0 -> ['1.24.3'] conf 0.3169 certain False oracle 1 ['CVE-2023-38493']
+   org.apache.cassandra:cassandra-all 5.0.1 -> ['5.0.9'] conf 0.7405 certain False oracle 5 ['CVE-2024-27137', 'CVE-2025-23015', 'CVE-2025-24860']
+   org.apache.camel:camel-iggy 4.18.2 -> ['4.18.3'] conf 0.4167 certain False oracle 1 ['CVE-2026-55994']
+   org.apache.sshd:sshd-common 2.10.0 -> ['2.12.0'] conf 0.7769 certain False oracle 1 ['CVE-2024-41909']
+   pl.allegro.tech.hermes:hermes-management 2.2.8 -> ['2.22.3'] conf 0.3178 certain False oracle 1 ['GHSA-2gh6-wc3m-g37f']
+others per jar [(0, 122), (1, 28), (8, 6), (2, 3), (3, 3), (7, 1), (5, 1)]
+ndb Counter({3: 118, 2: 33, 1: 9, 8: 1, 18: 1, 12: 1, 5: 1})

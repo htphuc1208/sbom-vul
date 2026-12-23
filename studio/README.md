@@ -56,12 +56,12 @@ Lượt chạy do phiên bản cũ tạo ra vẫn mở được; bấm **Chạy 
 - **Đối chiếu SBOM & Quét lỗ hổng Trước / Sau (API):** Tự động dựng SBOM trước khi khôi phục (giữ nguyên SBOM tải lên hoặc tạo SBOM *metadata-only* cho JAR-only) và chạy đồng thời **OSV-Scanner / Trivy / Grype** trên cả SBOM trước và sau khi khôi phục + VEX (`/api/v1/analyses/{id}/sbom-diff`, xuất `cyclonedx-before`).
 - **Khám phá cấu trúc thư mục JAR (API, không có trong giao diện):** Duyệt cây thư mục JAR không cần giải nén (`POST /api/v1/inspect-jar-tree`, `GET /api/v1/analyses/{id}/jar-tree`, `/jar-entry`), lọc nhanh `META-INF` / `Relocated` / `.class` / `Nested JAR`, đọc trực tiếp `MANIFEST.MF`, `pom.properties` và giải mã bytecode `.class` (phiên bản JDK, package bị relocate, danh sách method & hash chuẩn hóa).
 - **Multi-Scanner Offline:** OSV-Scanner 2.7.1, Trivy 0.76.2 và Grype 0.122.1 chạy offline với DB cục bộ kiểm tra SHA-256.
-- **Số liệu thực nghiệm (API `/api/v1/research/suites`, không có trong giao diện)** gồm 7 bộ đã đóng băng trong repo:
+- **Số liệu thực nghiệm (API `/api/v1/research/suites`, không có trong giao diện)** gồm 7 bộ của đợt đo v5.1 lưu trong repo. **Đây là số cũ**; số hiện hành ở [README chính](../README.md#kết-quả-thực-nghiệm):
   - `census-v51`: Khảo sát thực địa `v5.1` (Watchlist Prod 4.985 JARs + 1.000 unseen OSV CVEs + 34 cặp Debian backport + 246 Maven Uber-JARs + kiểm toán 21 Official Docker Images).
   - `vul4j-sota`: Đối đầu trực diện SOTA trên Vul4J Full (`42` CVE × `4` điều kiện gồm ProGuard 7.10.0 = `311` nhị phân, so với `Jaralyzer-CPG`, `PPT4J`, `jNorm`).
   - `blind-v5`: Frozen Blind Test (`17` JAR chưa thấy, `0%` trùng SHA-256) trên OSV / Trivy / Grype.
-  - `real-e2e`: Strict Zero-Oracle E2E trên 79 JAR Zero-Leakage kèm phân tách 3 split độc lập (`real_new`, `synthetic_shade`, `heldout_overlap`).
-  - `heldout-e2e`: Strict Zero-Oracle E2E trên 30 JAR + held-back 16 phiên bản.
+  - `real-e2e`: E2E trên 79 JAR (cho trước CVE, không trùng tệp với kho mẫu) kèm phân tách 3 split độc lập (`real_new`, `synthetic_shade`, `heldout_overlap`).
+  - `heldout-e2e`: E2E trên 30 JAR (cho trước CVE) + held-back 16 phiên bản.
   - `ondemand-scale`: Đánh giá tự động hóa 120 CVE Maven thật trên 111 thư viện.
   - `pilot-ablation`: Ablation công bằng 2×2 với Unshade (`binary` & `source` truth).
 

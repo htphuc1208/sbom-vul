@@ -1628,6 +1628,25 @@ def _safe_zip_infolist(zf: zipfile.ZipFile, budget: list[int]) -> list[zipfile.Z
     return out
 
 
+_ARCHIVE_EXTS = (".jar", ".war", ".ear", ".zip", ".aar", ".hpi", ".jpi", ".rar", ".sar", ".par", ".kar")
+
+
+def _hides_classes(zf: zipfile.ZipFile, entry: zipfile.ZipInfo) -> bool:
+    """Whether `entry` is an archive, under any file name, that holds classes or further archives."""
+    if entry.is_dir() or entry.file_size < 4:
+        return False
+    try:
+        with zf.open(entry) as f:
+            if f.read(4) != b"PK\x03\x04":
+                return False
+        if entry.file_size > 128 * 1024 * 1024:
+            return True
+        with zipfile.ZipFile(io.BytesIO(zf.read(entry))) as inner:
+            return any(n.lower().endswith((".class", *_ARCHIVE_EXTS)) for n in inner.namelist())
+    except Exception:
+        return True  # unreadable, so nobody can say what is inside
+
+
 def iter_jar_classes(
     jar_path: Path,
     *,
@@ -1635,8 +1654,13 @@ def iter_jar_classes(
     max_nested: int = MAX_NESTED_JARS,
     only_simple_names: set[str] | None = None,
     stats_out: dict[str, int] | None = None,
+    unread_out: list[str] | None = None,
 ) -> Iterator[tuple[str, bytes, str]]:
-    """Yield (internal_class_path, raw_bytes, origin_label) across a JAR/WAR/Spring Boot fat JAR."""
+    """Yield (internal_class_path, raw_bytes, origin_label) across a JAR/WAR/Spring Boot fat JAR.
+
+    `unread_out` collects the entries that may hold wanted classes but were not read. Looking for them opens
+    every other entry, so only callers that must know whether the reading was complete should pass it.
+    """
     budget = [MAX_EXPANDED_BYTES]
     if stats_out is not None:
         stats_out.setdefault("nested_jars_scanned", 0)
@@ -1665,13 +1689,18 @@ def iter_jar_classes(
                     if sn not in only_simple_names:
                         continue
                 try:
-                    yield (canon, zf.read(e), jar_path.name)
+                    raw = zf.read(e)
                 except Exception:
+                    if unread_out is not None:
+                        unread_out.append(fn)
                     continue
+                yield (canon, raw, jar_path.name)
             elif inspect_nested and fn.lower().endswith(".jar"):
                 if nested_count >= max_nested or e.file_size > 128 * 1024 * 1024:
                     if stats_out is not None:
                         stats_out["nested_jars_truncated"] += 1
+                    if unread_out is not None:
+                        unread_out.append(fn)
                     continue
                 nested_count += 1
                 if stats_out is not None:
@@ -1682,6 +1711,8 @@ def iter_jar_classes(
                         inner_infos = _safe_zip_infolist(inner, budget)
                         for ie in inner_infos:
                             if not ie.filename.endswith(".class"):
+                                if unread_out is not None and _hides_classes(inner, ie):
+                                    unread_out.append(f"{fn}!/{ie.filename}")
                                 continue
                             canon = _canonical_class_entry(ie.filename)
                             if only_simple_names is not None:
@@ -1689,11 +1720,18 @@ def iter_jar_classes(
                                 if sn not in only_simple_names:
                                     continue
                             try:
-                                yield (canon, inner.read(ie), fn)
+                                raw = inner.read(ie)
                             except Exception:
+                                if unread_out is not None:
+                                    unread_out.append(f"{fn}!/{ie.filename}")
                                 continue
+                            yield (canon, raw, fn)
                 except Exception:
+                    if unread_out is not None:
+                        unread_out.append(fn)
                     continue
+            elif inspect_nested and unread_out is not None and _hides_classes(zf, e):
+                unread_out.append(fn)
 
 
 @dataclass
@@ -1784,13 +1822,18 @@ def extract_classes_by_simple_name(
     collect_calls: bool = False,
     keep_tokens: bool = False,
     keep_graph: bool = False,
+    unread_out: list[str] | None = None,
 ) -> dict[str, list[ClassInfo]]:
-    """Fast targeted extraction of ClassInfo objects matching any name in `simple_names`."""
+    """Fast targeted extraction of ClassInfo objects matching any name in `simple_names`.
+
+    `unread_out` collects what could not be read or parsed (see `iter_jar_classes`).
+    """
     out: dict[str, list[ClassInfo]] = collections.defaultdict(list)
-    for _canon, raw, origin in iter_jar_classes(
+    for canon, raw, origin in iter_jar_classes(
         jar_path,
         inspect_nested=inspect_nested,
         only_simple_names=simple_names,
+        unread_out=unread_out,
     ):
         try:
             ci = parse_classfile(
@@ -1801,6 +1844,8 @@ def extract_classes_by_simple_name(
                 origin=origin,
             )
         except Exception:
+            if unread_out is not None:
+                unread_out.append(canon if origin == jar_path.name else f"{origin}!/{canon}")
             continue
         if ci.simple_name in simple_names:
             out[ci.simple_name].append(ci)

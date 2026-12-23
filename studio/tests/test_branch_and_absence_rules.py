@@ -169,6 +169,8 @@ class ResolverEndToEndTests(_Fixture):
     # The fix commit patches a 2.7-only class; 3.x has a different layout.
     OLD_LAYOUT = {"2.7.12": {"OldProtocol": 1}, "2.7.13": {"OldProtocol": 1}, "2.7.14": {"OldProtocol": 2}, "3.3.4": {"NewClient": 1},
                   "3.3.5": {"NewClient": 2}, "3.5.8": {"NewClient": 1}, "3.5.9": {"NewClient": 2}}
+    # What a user must state before a missing class can clear a JAR
+    ABSENCE = {"jar_obfuscated": False, "allow_class_absence_clear": True, "version_confirmed": True}
 
     def test_jar_is_compared_with_its_own_branch(self):
         verifier = self._verifier("Client", self.SHARED)
@@ -182,31 +184,37 @@ class ResolverEndToEndTests(_Fixture):
         jar = _jar(self.dir / "app.jar", {"NewClient": 1})
         for version in ("3.5.3", ""):
             with self.subTest(installed_version=version):
-                ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version=version, jar_obfuscated=False)
+                ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version=version, **self.ABSENCE)
                 self.assertEqual(ev.state, "in_triage", ev.detail)
 
-    def test_class_stripped_from_its_own_branch_is_still_cleared(self):
+    def test_class_stripped_from_its_own_branch_is_cleared_only_on_request(self):
         verifier = self._verifier("OldProtocol", self.OLD_LAYOUT)
         jar = _jar(self.dir / "app.jar", {"Unrelated": 1})
-        ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version="2.7.12", jar_obfuscated=False)
+        ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version="2.7.12", **self.ABSENCE)
         self.assertEqual((ev.state, ev.justification), ("not_affected", "code_not_present"), ev.detail)
+        for left_out, rule in (("allow_class_absence_clear", "R4_ABSENT_ABSTAIN"),
+                               ("version_confirmed", "R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN")):
+            with self.subTest(left_out=left_out):
+                stated = {k: v for k, v in self.ABSENCE.items() if k != left_out}
+                ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version="2.7.12", **stated)
+                self.assertEqual((ev.state, ev.rule), ("in_triage", rule), ev.detail)
 
     def test_class_added_later_on_the_same_branch_is_not_cleared(self):
         verifier = self._verifier("OldProtocol", {**self.OLD_LAYOUT, "2.7.12": {"Unrelated": 1}})
         jar = _jar(self.dir / "app.jar", {"Unrelated": 1})
-        ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version="2.7.12", jar_obfuscated=False)
+        ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version="2.7.12", **self.ABSENCE)
         self.assertEqual(ev.rule, "R4_ABSENT_UNPROVEN_ABSTAIN", ev.detail)
 
     def test_unavailable_installed_release_is_not_cleared(self):
         verifier = self._verifier("OldProtocol", {k: v for k, v in self.OLD_LAYOUT.items() if k != "2.7.12"})
         jar = _jar(self.dir / "app.jar", {"Unrelated": 1})
-        ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version="2.7.12", jar_obfuscated=False)
+        ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version="2.7.12", **self.ABSENCE)
         self.assertEqual(ev.rule, "R4_ABSENT_UNPROVEN_ABSTAIN", ev.detail)
 
     def test_vendor_rebuild_is_checked_against_its_upstream_release(self):
         verifier = self._verifier("OldProtocol", self.OLD_LAYOUT)
         jar = _jar(self.dir / "app.jar", {"Unrelated": 1})
-        ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version="2.7.12.redhat-00001", jar_obfuscated=False)
+        ev, _ = verifier.verify_finding(jar, GA, CVE, installed_version="2.7.12.redhat-00001", **self.ABSENCE)
         self.assertEqual(ev.state, "not_affected", ev.detail)
 
     def test_signatures_cached_before_the_fix_are_rebuilt(self):
@@ -237,7 +245,8 @@ class ClassAbsenceRuleTests(_Fixture):
     def _verdict(self, form: MethodSignatureForm, versions: list[str]):
         jar = _jar(self.dir / "target.jar", {"Unrelated": 1})
         return BytecodeMethodEvidenceProvider({GA: [form]}).evaluate_form(
-            jar, form, declared_affected=True, allow_class_absence_clear=True, jar_obfuscated=False, installed_versions=versions)
+            jar, form, declared_affected=True, allow_class_absence_clear=True, version_confirmed=True, jar_obfuscated=False,
+            installed_versions=versions)
 
     def assertUnproven(self, ev) -> None:
         self.assertEqual((ev.state, ev.evidence_tier, ev.rule), ("in_triage", "ABSTAIN", "R4_ABSENT_UNPROVEN_ABSTAIN"), ev.detail)
@@ -261,7 +270,7 @@ class ClassAbsenceRuleTests(_Fixture):
         jar = _jar(self.dir / "target.jar", {"Unrelated": 1})
         for present, state in ((["Core"], "not_affected"), ([], "in_triage")):
             ev = BytecodeMethodEvidenceProvider({GA: [form]}).evaluate_form(
-                jar, form, allow_class_absence_clear=True, jar_obfuscated=False,
+                jar, form, allow_class_absence_clear=True, version_confirmed=True, jar_obfuscated=False,
                 installed_versions=["1.2.3"], installed_ref_classes={"1.2.3": present})
             self.assertEqual(ev.state, state, ev.detail)
 
@@ -282,7 +291,7 @@ class ClassAbsenceRuleTests(_Fixture):
     def test_unknown_or_tied_versions_need_proof_on_every_branch(self):
         form = self._form({"1.2.0": {"Core": 1}, "2.0.0": {"Renamed": 1}}, {"Core": 2})
         self.assertEqual(self._verdict(form, ["1.2.0"]).state, "not_affected")
-        self.assertUnproven(self._verdict(form, []))
+        self.assertEqual(self._verdict(form, []).rule, "R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN")
         self.assertUnproven(self._verdict(form, ["1.2.0", "2.0.1"]))
 
     def test_class_introduced_by_the_fix_is_not_evidence(self):
@@ -339,6 +348,8 @@ class ClassFallbackTests(_Fixture):
                           [{"Filter": 2, "Wrapper": 4}, {"Filter": 2, "Wrapper": 5}])
         jar = _jar(self.dir / "backport.jar", {"Filter": 2, "Wrapper": 4})
         data = json.loads(json.dumps(form.to_dict()))
+        self.assertEqual(self._verdict(MethodSignatureForm.from_dict(data), jar).rule, "R2_SAME_AS_FIXED_RELEASE")
+        data.pop("fixed_ref_methods")
         ev = self._verdict(MethodSignatureForm.from_dict(data), jar)
         self.assertEqual((ev.state, ev.rule), ("resolved_with_pedigree", "R3_NORMALIZED_CLASS_FALLBACK"), ev.detail)
         data.pop("shared_class_hashes")  # a signature saved by an older version cannot prove this

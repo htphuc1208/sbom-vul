@@ -37,9 +37,12 @@ import re
 import sqlite3
 import xml.etree.ElementTree as ET
 import zipfile
+from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
+
+from .method_evidence import version_key
 
 MIN_MATCH = 3
 MIN_CONTAIN = 0.10
@@ -295,9 +298,20 @@ class RecoveredComponent:
     confidence_score: float = 0.0
     matched_class_names: list[str] = field(default_factory=list)
     relocation_rule: str = ""
+    # Closest indexed releases (older, newer) that match worse; "" means there is none on that side. The real
+    # version may be any release between them, also one that is not indexed. None: the version was not guessed.
+    version_bounds: tuple[str, str] | None = None
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+def _version_bounds(indexed: Iterable[str], matched: list[str]) -> tuple[str, str]:
+    """The indexed releases just below and just above every matched version."""
+    keys = [version_key(v) for v in matched]
+    older = [v for v in indexed if version_key(v) < min(keys)]
+    newer = [v for v in indexed if version_key(v) > max(keys)]
+    return max(older, key=version_key, default=""), min(newer, key=version_key, default="")
 
 
 def _owns_any_package(ga: str, pkgs: set[str]) -> bool:
@@ -733,6 +747,7 @@ class ReferenceIndex:
                     confidence_score=round(min(1.0, best_cont), 4),
                     matched_class_names=class_names,
                     relocation_rule=rule_joined,
+                    version_bounds=_version_bounds({self.entries[i].version for i in self.by_ga[ga]}, versions),
                 )
             )
         return recovered
@@ -952,6 +967,7 @@ class SQLiteReferenceIndex:
         self.meta = meta
         self.refs: dict[int, dict[str, Any]] = {}
         self.ga_tokens: dict[str, set[str]] = {}
+        self.versions_by_ga: dict[str, set[str]] = collections.defaultdict(set)
         for (
             rid,
             g,
@@ -978,6 +994,7 @@ class SQLiteReferenceIndex:
                 "origin_count": int(orig_c or 0),
                 "origin_weight": float(orig_w or 0.0),
             }
+            self.versions_by_ga[ga].add(v)
             if ga not in self.ga_tokens:
                 self.ga_tokens[ga] = _ga_tokens(g, a)
 
@@ -1127,6 +1144,7 @@ class SQLiteReferenceIndex:
                     confidence_score=round(min(1.0, best_cont), 4),
                     matched_class_names=class_names,
                     relocation_rule=rule_joined,
+                    version_bounds=_version_bounds(self.versions_by_ga[ga], versions),
                 )
             )
         return recovered

@@ -1,0 +1,24 @@
+keys ['Guard#parse#(LString;)LString;', 'Guard#resolve#(LString;I)LString;', 'Helper#cap#(I)I'] diff ['Guard#parse#(LString;)LString;', 'Guard#resolve#(LString;I)LString;', 'Helper#cap#(I)I']
+all vulnerable                                              vulnerable affected                R1_ANY_COPY_VULNERABLE_EXACT      1.0   
+     exact normalized method match (3 vulnerable, 0 fixed)
+all fixed                                                   safe       not_affected            R2_CLEAN_FIXED_EXACT              1.0   
+     exact normalized method match (0 vulnerable, 3 fixed)
+partial patch: parse fixed, resolve still vulnerable        vulnerable in_triage               R5_AMBIGUOUS_ABSTAIN              0.0   
+     ambiguous/modified method bytecode (ev=1, ef=2, tv=0, tf=0, hv=0, present=3, ambig=1, unproven=1)
+partial patch: parse fixed, resolve vulnerable but LOCALLY MODIFIEDvulnerable in_triage               R5_AMBIGUOUS_ABSTAIN              0.0   
+     ambiguous/modified method bytecode (ev=0, ef=2, tv=1, tf=0, hv=0, present=3, ambig=0, unproven=1)
+     trace [{"method": "parse", "result": "fixed"}, {"method": "resolve", "result": "vulnerable"}, {"counts": {"exact_vulnerable": 0, "exact_fixed": 1, "triplet_vulnerable": 1, "triplet_fixed": 0, "missing_hook": 0, "signature_methods_present": 2}}, {"method": "cap", "result": "fixed"}, {"counts": {"exact_vulnerable": 0, "exact_fixed": 1, "triplet_vulnerable": 0, "triplet_fixed": 0, "missing_hook": 0, "signature_methods_present": 1}}]
+partial patch: only 1-line Helper.cap fixed, Guard modified vulnerable in_triage               R5_AMBIGUOUS_ABSTAIN              0.0   
+     ambiguous/modified method bytecode (ev=0, ef=1, tv=2, tf=0, hv=0, present=3, ambig=0, unproven=1)
+neither: both modified                                      vulnerable affected                R1_ANY_COPY_VULNERABLE_TRIPLET    0.9   
+     semantic graph triplet match (2 vulnerable, 0 fixed)
+resolve renamed (method missing), parse fixed               vulnerable in_triage               R5_AMBIGUOUS_ABSTAIN              0.0   
+     ambiguous/modified method bytecode (ev=0, ef=2, tv=0, tf=0, hv=0, present=2, ambig=0, unproven=1); not shown to be fixed: Guard.resolve (not found)
+only Helper kept & fixed (Guard stripped)                   safe       in_triage               R5_AMBIGUOUS_ABSTAIN              0.0   
+     ambiguous/modified method bytecode (ev=0, ef=1, tv=0, tf=0, hv=0, present=1, ambig=0, unproven=0); not shown to be fixed: Guard (class not found)
+two copies: fixed + vulnerable                              vulnerable affected                R1_ANY_COPY_VULNERABLE_EXACT      1.0   
+     exact normalized method match (3 vulnerable, 3 fixed)
+two copies: fixed + modified-vulnerable (parse fixed there) vulnerable in_triage               R5_AMBIGUOUS_ABSTAIN              0.0   
+     ambiguous/modified method bytecode (ev=0, ef=5, tv=1, tf=0, hv=0, present=6, ambig=0, unproven=1)
+two copies: fixed + all-modified vulnerable                 vulnerable affected                R1_ANY_COPY_VULNERABLE_TRIPLET    0.9   
+     semantic graph triplet match (2 vulnerable, 0 fixed)

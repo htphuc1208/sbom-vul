@@ -6,7 +6,7 @@ Ngày 22/12/2026. Tài liệu này sửa và bổ sung mục 2.4 của [kiem_chu
 
 1. Trong 8 ca "có thay đổi", **chỉ 1 ca là vá ngược thật** (`camel-sql`). Trong 58 ca xác định được, 57 cảnh báo là đúng.
 2. Tỷ lệ 1/58 **thấp hơn thực tế**, vì các ca bị loại có nhiều Keycloak, nơi Red Hat hay vá ngược. Tính trên cả mẫu, cảnh báo sai nằm trong khoảng **2% đến 10%**.
-3. Công cụ **không gọi nhầm ca còn lỗi nào là an toàn (0/57)** và gỡ đúng **18/29** ca đã vá.
+3. Công cụ **không gọi nhầm ca còn lỗi nào là an toàn (0/57)** và gỡ đúng **18/29** ca đã vá. Mã hiện tại cho cùng hai con số này; bảng mới nhất ở cuối Bước 3.
 
 ## Bước 1. Đọc từng ca trong 8 ca
 
@@ -82,13 +82,25 @@ Ba scanner báo động cả 86 ca dưới đây.
 - Nhận thêm 3 bản đã vá: Undertow / CVE-2022-4492, Netty / CVE-2025-55163 và `jakarta.el` / CVE-2021-28170. Vẫn không gỡ nhầm ca còn lỗi nào.
 - Đổi lại, hai bản ActiveMQ 5.11 / CVE-2026-49434 (ngoài 86 ca này) từ "còn lỗi" sang "cần xem lại", vì bằng chứng gần đúng của chúng mâu thuẫn nhau (D16).
 
-**Kiểm tra thêm trên ca mới:** 7 ca Keycloak đã vá tìm được ở Bước 2 chưa từng dùng khi phát triển. Công cụ xác nhận đúng 4 ca, để 3 ca "cần xem lại", không sai ca nào. Bản đã sửa D1–D9 cho cùng kết quả; phần này chưa chạy lại với D10–D16.
+**Chạy lại lần thứ ba, cùng ngày 23/12/2026,** sau khi sửa các lỗi do đợt [kiểm định pipeline](PIPELINE_CORRECTNESS_AUDIT.md) tìm ra ([kết quả từng ca](../pilot/results/redhat_tool_trial_after_audit.csv)). **Đây là số của mã hiện tại, dùng bảng này khi trích dẫn:**
+
+| Đáp án | Số ca | Công cụ nói "còn lỗi" | "Đã vá" | "Cần xem lại" |
+|---|---:|---:|---:|---:|
+| Còn lỗi | 57 | 49 | **0** | 8 |
+| Đã vá | 29 | 2 | **18** | 9 |
+
+- Tính riêng 28 bản vá ngược đã xác minh: 17 nhận đúng, 2 báo còn lỗi, 9 cần xem lại (trước đó 20/4/4).
+- Ba bản đã vá không còn được nhận ra: `undertow-core 2.2.23.SP2` (CVE-2022-4492, CVE-2023-1108) và `vertx-grpc-server 4.5.7` (CVE-2024-8391). Hai bản Undertow chỉ có một phần của các commit mà bản tin nêu, nên công cụ để người dùng xem lại.
+- Hai báo nhầm giảm thành "cần xem lại": `jackson-databind 2.12.7` / CVE-2022-42003 và `undertow-core 2.3.20.SP4` / CVE-2025-12543, cũng vì mới có một phần commit.
+- Xác nhận thêm 2 ca còn lỗi. Vẫn không gỡ nhầm ca còn lỗi nào.
+
+**Kiểm tra thêm trên ca mới:** 7 ca Keycloak đã vá tìm được ở Bước 2 chưa từng dùng khi phát triển. Công cụ xác nhận đúng 4 ca, để 3 ca "cần xem lại", không sai ca nào. Bản đã sửa D1–D9 cho cùng kết quả; phần này chưa chạy lại với mã mới hơn.
 
 ## Giới hạn
 
 - **Đây chưa phải phép thử cuối.** 86 ca này đã được dùng để tìm và sửa lỗi của công cụ.
 - Việc đọc mã do trợ lý AI thực hiện. Sinh viên cần tự mở lại ít nhất 8 ca ở Bước 1 trước khi viết "kiểm tra thủ công" trong đồ án.
-- 9/18 ca gỡ đúng là cùng một thư viện (Undertow); với bản ngày 23/12/2026 là 10/18.
+- 9/18 ca gỡ đúng là cùng một thư viện (Undertow); với mã hiện tại cũng là 9/18.
 - Ngày công khai có thể muộn hơn ngày Red Hat vá nội bộ. Trong 53 ca giữ lại được biên dịch trước, không ca nào chứa bản vá, nên quy tắc này có vẻ đáng tin.
 
 ## Chạy lại

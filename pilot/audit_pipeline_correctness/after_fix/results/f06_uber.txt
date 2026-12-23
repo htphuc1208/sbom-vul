@@ -1,0 +1,22 @@
+uber-JAR                                             hidden | before: CVEs aff clr rev | after: CVEs aff clr rev | unlikely | not checked
+io.grpc__grpc-netty-shaded__1.86.0                       14 |            0   0   0   0 |           1   0   0   1 |       57 | 0
+io.prometheus.jmx__jmx_prometheus_javaagent__1.0.1        3 |            2   2   0   0 |           6   2   0   4 |        4 | 0
+org.apache.activemq__activemq-all__6.4.0                 12 |            2   0   0   2 |           5   0   0   5 |       32 | 0
+org.apache.flink__flink-shaded-jackson__2.22.2-22.0       9 |            4   4   0   0 |          20   4   1  15 |       53 | 0
+org.apache.flink__flink-shaded-netty__4.2.21.Final-21.1     24 |            1   0   0   1 |           8   0   0   8 |       79 | 0
+org.apache.flink__flink-shaded-zookeeper-3__3.8.8-21.1     16 |            3   0   0   3 |          12   0   1  11 |       25 | 0
+org.apache.kudu__kudu-client__1.18.3                      4 |            3   0   0   3 |           4   0   0   4 |        7 | 0
+org.apache.shiro__shiro-all__1.13.0                       5 |            7   2   0   5 |          13   2   0  11 |       11 | 0
+org.apache.spark__spark-core_2.12__3.5.10                 6 |            3   2   0   1 |           9   2   0   7 |       10 | 0
+org.wiremock__wiremock-standalone__3.13.2                47 |           15   8   0   7 |          62  18   0  44 |       99 | 61
+newly affected:
+   wiremock-standalone jetty-util ['12.0.34', '12.0.35'] CVE-2026-8384 version EXACT_HASH
+   wiremock-standalone jackson-core ['2.21.6'] CVE-2026-18401 neighbours EXACT_HASH
+   wiremock-standalone jackson-core ['2.21.6'] CVE-2026-68494 neighbours SEMANTIC_TRIPLET
+   wiremock-standalone jackson-databind ['2.21.6'] CVE-2026-59888 neighbours EXACT_HASH
+   wiremock-standalone jackson-databind ['2.21.6'] CVE-2026-59889 neighbours EXACT_HASH
+   wiremock-standalone jackson-databind ['2.21.6'] CVE-2026-54512 neighbours EXACT_HASH
+   wiremock-standalone jackson-databind ['2.21.6'] GHSA-mhm7-754m-9p8w neighbours EXACT_HASH
+   wiremock-standalone jackson-databind ['2.21.6'] CVE-2026-68497 neighbours EXACT_HASH
+   wiremock-standalone jackson-databind ['2.21.6'] CVE-2026-54513 neighbours EXACT_HASH
+   wiremock-standalone jackson-databind ['2.21.6'] CVE-2026-19032 neighbours EXACT_HASH

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Re-run the published studies on identical inputs with the committed engine ("old"), with defects D1 and D2
-fixed ("new"), and with all known defects fixed ("fix2").
+fixed ("new"), with D1-D5 fixed ("fix2"), and with D1-D16 and the audit findings fixed ("audit").
 
 Each arm lives in its own tree under pilot/work/rerun_after_fix/<arm>/ with its own code, results, docs and
 signature databases, so published files are never written. All arms share one cache of downloads.
@@ -117,7 +117,8 @@ def _verify(job: dict) -> dict:
     kw = {"jar_obfuscated": job["obf"]} if "obf" in job else {}
     ev, res = ver.verify_finding(
         Path(job["jar"]), job["ga"], job["cve"], installed_version=job["ver"], declared_affected=True,
-        allow_class_absence_clear=job["absence"], **kw, **(extra(job["cands"]) if job.get("cands") else {}),
+        allow_class_absence_clear=job["absence"] and ARM != "audit",  # `hunt` and `scan-image` no longer accept it
+        **kw, **(extra(job["cands"]) if job.get("cands") else {}),
     )
     return {**job, "state": ev.state, "detail": ev.detail, "status": res.status,
             "vuln_versions": res.vuln_versions, "fixed_versions": res.fixed_versions}
@@ -204,8 +205,8 @@ def main() -> None:
                   for r in recs for p in r["hidden_cve_proofs"]], "s3_verdicts.json")
     elif STUDY == "s4":
         jobs, lost = [], []
-        # "fix2" judges the JAR that holds the alerted version; the others repeat the published choice
-        choice = {(i, ga, ver, old): new for i, ga, ver, old, new, *_ in json.loads((BASE / "jar_choice.json").read_text())} if ARM == "fix2" else {}
+        # "fix2" and "audit" judge the JAR that holds the alerted version; the others repeat the published choice
+        choice = {(i, ga, ver, old): new for i, ga, ver, old, new, *_ in json.loads((BASE / "jar_choice.json").read_text())} if ARM in ("fix2", "audit") else {}
         for line in (REPO / "pilot/work/census_s4/docker_22_results.jsonl").read_text().splitlines():
             r = json.loads(line)
             if r["status"] != "ok":

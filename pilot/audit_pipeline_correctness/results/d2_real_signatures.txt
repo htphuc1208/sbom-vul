@@ -1,0 +1,12 @@
+{'source': 5, 'rules': 3, 'sha256': 2, 'labels': 3, 'cases': 3, 'dropped_versions': 8, 'test_cves': 140}
+distinct non-locked signatures 392 resolver versions Counter({0: 337, 5: 50, 2: 5})
+touched-method keys 4253 both-sides raw-diff 2296 of which norm-equal 17 in 7 CVEs; signatures with raw diffs but NO norm form 3
+changed methods per signature (10=10+) [(0, 3), (1, 136), (2, 51), (3, 41), (4, 20), (5, 25), (6, 18), (7, 11), (8, 5), (9, 9), (10, 73)]
+median 3.0 >=2: 253 of 392
+('org.apache.sshd:sshd-common', 'CVE-2023-35887', 1, 1, ['HostConfigEntry#append#(LAppendable;)LAppendable;'])
+('io.antmedia:ant-media-server', 'CVE-2024-35371', 2, 4, ['RestServiceBase#playNextItem#(LString;LInteger;)LResult;', 'RestServiceBase#startRecord#(LString;LRecordType;I)LRecordMuxer;'])
+('org.apache.ignite:ignite-core', 'CVE-2024-52577', 2, 15, ['CheckpointMarkersStorage#onEarliestCheckpointMapChanged#()V', 'IgniteKernal#checkPhysicalRam#()V'])
+('xalan:xalan', 'CVE-2022-34169', 1, 1169, ['ObjectType#<init>#(LClass;)V'])
+('io.projectreactor.netty:reactor-netty-core', 'CVE-2023-34054', 1, 1, ['PooledConnectionProvider#disposeInactivePoolsInBackground#()V'])
+('com.microsoft.sqlserver:mssql-jdbc', 'CVE-2025-59250', 9, 12, ['SQLServerConnection#Prelogin#(LString;I)V', 'SQLServerConnection#connectHelper#(LServerPortPlaceHolder;IIZZZI)LInetSocketAddress;'])
+('org.apache.sshd:sshd-common', 'CVE-2022-45047', 1, 1, ['HostConfigEntry#append#(LAppendable;)LAppendable;'])

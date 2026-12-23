@@ -2,7 +2,9 @@
 """Compare published numbers with the re-runs; `--save` writes pilot/results/after_fix/.
 
   rerun_compare.py [study ...]      published | old code | new code (D1, D2 fixed)
-  rerun_compare.py --fix2 [study]   published | new code | fix2 (every known defect fixed)
+  rerun_compare.py --fix2 [study]   published | new code | fix2 (D1-D5 fixed)
+  rerun_compare.py --audit [study]  published | d16 (commit 6979b01) | audit (its audit findings fixed too); heldout,
+                                    real, blind_e2e and method only
 """
 from __future__ import annotations
 
@@ -21,6 +23,9 @@ DIRS = {"published": PUB, "old": BASE / "old/pilot/results", "new": BASE / "new/
 if FIX2 := "--fix2" in sys.argv:
     sys.argv.remove("--fix2")
     DIRS = {"published": PUB, "new": BASE / "new/pilot/results", "fix2": BASE / "fix2/pilot/results"}
+if AUDIT := "--audit" in sys.argv:
+    sys.argv.remove("--audit")
+    DIRS = {"published": PUB, "d16": BASE / "d16/pilot/results", "audit": BASE / "audit/pilot/results"}
 _, BEFORE, AFTER = DIRS
 CLEAR = ("not_affected", "resolved_with_pedigree")
 
@@ -103,12 +108,13 @@ def e2e(ds: str) -> None:
 
 
 def method() -> None:
-    d = {a: load(a, "method_evidence_eval.json") for a in DIRS}
-    for ax in ("axis1_pilot_107", "axis2_ondemand_43_cves", "axis4_real_79"):
+    # the audit round repeated the controlled variants, the probes and the 79 JARs, not the unseen versions
+    d = {a: load(a, "method_evidence_eval_axes134.json" if AUDIT and a != "published" else "method_evidence_eval.json") for a in DIRS}
+    for ax in ("axis1_pilot_107", "axis4_real_79") if AUDIT else ("axis1_pilot_107", "axis2_ondemand_43_cves", "axis4_real_79"):
         m = "phase1_plus_phase2_diff"
         table(f"method evidence {ax}", {a: {k: d[a][ax]["modes"][m][k] for k in ("tp", "fp", "fn", "tn", "in_triage")} for a in DIRS})
     for ax in ("axis3_security_probes",):
-        print("probes identical old/new:", d["old"][ax] == d["new"][ax], "| published/new:", d["published"][ax] == d["new"][ax])
+        print(f"probes identical {BEFORE}/{AFTER}:", d[BEFORE][ax] == d[AFTER][ax], f"| published/{AFTER}:", d["published"][ax] == d[AFTER][ax])
 
 
 STUDIES = {
@@ -124,7 +130,11 @@ STUDIES = {
 if __name__ == "__main__":
     if sys.argv[1:] == ["--save"]:
         # fix2 re-ran only the studies its fixes can change, so files equal to "new" are not its results
-        for arm, bases in ({"fix2": (PUB, DIRS["new"])} if FIX2 else {"old": (PUB,), "new": (PUB,)}).items():
+        if AUDIT:  # both arms started from a copy of the "new" results
+            arms = dict.fromkeys(("d16", "audit"), (PUB, BASE / "new/pilot/results"))
+        else:
+            arms = {"fix2": (PUB, DIRS["new"])} if FIX2 else {"old": (PUB,), "new": (PUB,)}
+        for arm, bases in arms.items():
             (OUT / arm).mkdir(parents=True, exist_ok=True)
             for p in DIRS[arm].iterdir():
                 if p.is_file() and not any((b / p.name).is_file() and (b / p.name).read_bytes() == p.read_bytes() for b in bases):

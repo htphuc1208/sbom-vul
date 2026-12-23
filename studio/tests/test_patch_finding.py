@@ -10,6 +10,9 @@ D13: code inside an anonymous class was looked for in the outer class (CVE-2018-
 D14: using another variable, or another primitive type, was treated as a rename (CVE-2021-31684, CVE-2018-1324).
 D15: a link comparing two releases was used as if it were the fix (netty-all / CVE-2019-20445).
 D16: approximate evidence for both sides was reported as vulnerable (log4j-core 2.24.1 / CVE-2021-44228).
+
+F-05 (docs/PIPELINE_CORRECTNESS_AUDIT.md): the signature came from one fix commit, so a JAR with only that part of the
+    fix was cleared (CVE-2021-45046 has three commits; the first covers 5 of 18 methods).
 """
 
 from __future__ import annotations
@@ -69,12 +72,12 @@ class SiblingPackageTests(unittest.TestCase):
         self.assertEqual(self._names("org.a:core", "org.a:core"), ["org.a:core"])
 
 
-class ResolverTests(_Fixture):
+class _ResolverFixture(_Fixture):
     """Drive `resolve_form` with a table of pages in place of the network."""
 
     REFS = {"1.0": {"Flaw": 1, "Other": 1, "Same": 1}, "1.1": {"Flaw": 2, "Other": 2, "Same": 1}}
 
-    def _resolve(self, urls: list[str], pages: dict[str, str], *, listed: str = GA):
+    def _resolve(self, urls: list[str], pages: dict[str, str], *, listed: str = GA, online: bool = True):
         self.asked: list[str] = []
 
         def fetch(url, cache_file, **_):
@@ -86,10 +89,11 @@ class ResolverTests(_Fixture):
             patcher = mock.patch.object(ondemand, name, repl)
             patcher.start()
             self.addCleanup(patcher.stop)
-        verifier = OnDemandMethodVerifier(self.dir / "cache")
+        verifier = OnDemandMethodVerifier(self.dir / "cache", online=online)
         adv = {"id": "GHSA-test-test-test", "aliases": [CVE], "affected": [_entry("0", "1.1", ["1.0"], ga=listed)],
                "references": [{"url": u} for u in urls]}
         verifier.catalog = mock.Mock(get_advisory=lambda _id: adv)
+        self.verifier = verifier
         return verifier.resolve_form(GA, CVE)
 
     @staticmethod
@@ -104,6 +108,8 @@ class ResolverTests(_Fixture):
     def _classes(self, res) -> set[str]:
         return {k.split("#")[0] for k in res.form.norm_forms} if res.form else set()
 
+
+class ResolverTests(_ResolverFixture):
     def test_sibling_range_leads_to_a_signature(self):
         res = self._resolve([f"{GH}/commit/{A}"], self._commit(A, "Flaw"), listed="org.example:parent")
         self.assertEqual((res.status, res.vuln_versions, res.fixed_versions), ("resolved", ["1.0"], ["1.1"]))
@@ -170,6 +176,77 @@ class ResolverTests(_Fixture):
             self.assertIsNone(verifier._load_cached(GA, CVE))
 
 
+class SplitFixTests(_ResolverFixture):
+    """F-05: the fix is commit A (class `Flaw`) and commit B (class `Other`)."""
+
+    LINKS = [f"{GH}/commit/{A}", f"{GH}/commit/{B}"]
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.first, self.second = self._commit(A, "Flaw"), self._commit(B, "Other")
+
+    def _rule(self, flaw: int, other: int, more: dict[str, int] | None = None) -> tuple[str, str]:
+        jar = _jar(self.dir / "app.jar", {"Flaw": flaw, "Other": other, "Same": 1, **(more or {})})
+        ev, _ = self.verifier.verify_finding(jar, GA, CVE, installed_version="1.0", jar_obfuscated=False)
+        return ev.state, ev.rule
+
+    def test_half_of_the_fix_is_not_enough(self):
+        for links in (self.LINKS, self.LINKS[::-1]):
+            with self.subTest(first=links[0][-1]):
+                self._resolve(links, {**self.first, **self.second})
+                self.assertEqual(self._rule(1, 1), ("affected", "R1_ANY_COPY_VULNERABLE_EXACT"))
+                self.assertEqual(self._rule(2, 1), ("in_triage", "R5_PARTLY_FIXED_ABSTAIN"))
+                self.assertEqual(self._rule(1, 2), ("in_triage", "R5_PARTLY_FIXED_ABSTAIN"))
+                self.assertEqual(self._rule(2, 2), ("resolved_with_pedigree", "R2_CLEAN_FIXED_EXACT"))
+                (self.dir / "cache/forms_cache.db").unlink()
+
+    def test_second_vulnerable_copy_still_counts(self):
+        self._resolve(self.LINKS, {**self.first, **self.second})
+        self.assertEqual(self._rule(2, 1, {"shaded/Flaw": 1}), ("affected", "R1_ANY_COPY_VULNERABLE_EXACT"))
+
+    def test_every_linked_commit_is_read(self):
+        shas = [c * 40 for c in "123456"]
+        pages = [self._commit(sha, "Same") for sha in shas]
+        res = self._resolve([self.LINKS[0], *(f"{GH}/commit/{s}" for s in shas), self.LINKS[1]],
+                            {**self.first, **self.second, **{u: t for p in pages for u, t in p.items()}})
+        self.assertEqual((self._classes(res), res.form.unread_fix_commits), ({"Flaw", "Other"}, []))
+
+    def test_unread_commit_blocks_clearing_until_it_can_be_read(self):
+        res = self._resolve(self.LINKS, self.first)
+        self.assertEqual(res.form.unread_fix_commits, [self.LINKS[1]])
+        self.assertEqual(self._rule(2, 1), ("in_triage", "R5_FIX_UNREAD_ABSTAIN"))
+        self.assertEqual(self._rule(1, 1)[0], "affected")
+        self._resolve(self.LINKS, {**self.first, **self.second})  # same cache, the network is back
+        self.assertEqual(self._rule(2, 1), ("in_triage", "R5_PARTLY_FIXED_ABSTAIN"))
+        self.assertEqual(self._rule(2, 2)[0], "resolved_with_pedigree")
+
+    def test_unread_commit_is_not_forgotten_when_another_source_helps(self):
+        page = f"<h2>Notes</h2><p>Fixed by: {GH}/commit/{A}</p><hr/>"
+        res = self._resolve(self.LINKS[1:], {**self.first, f"{ondemand.DEBIAN_TRACKER}{CVE}": page})
+        self.assertEqual((res.commit_channel, res.form.unread_fix_commits), ("debian_tracker", [self.LINKS[1]]))
+        self.assertEqual(self._rule(2, 1)[1], "R5_FIX_UNREAD_ABSTAIN")
+
+    def test_commits_above_the_limit_count_as_unread(self):
+        with mock.patch.object(ondemand, "MAX_FIX_COMMITS", 1):
+            res = self._resolve(self.LINKS, {**self.first, **self.second})
+            self.assertEqual(res.form.unread_fix_commits, [self.LINKS[1]])
+            self.assertEqual(self._rule(2, 1)[1], "R5_FIX_UNREAD_ABSTAIN")
+
+    def test_signature_cached_by_an_older_version(self):
+        for links, rule in ((self.LINKS, "R5_FIX_UNREAD_ABSTAIN"), (self.LINKS[:1], "R2_CLEAN_FIXED_EXACT")):
+            with self.subTest(links=len(links)):
+                self._resolve(self.LINKS[:1], self.first)
+                with sqlite3.connect(self.dir / "cache/forms_cache.db") as db:
+                    meta, form = map(json.loads, db.execute("SELECT meta_json, form_json FROM resolved_forms").fetchone())
+                    meta["resolver_version"] = 6
+                    for name in ("unread_fix_commits", "fix_commit_methods", "fixed_ref_methods"):
+                        del form[name]
+                    db.execute("UPDATE resolved_forms SET meta_json=?, form_json=?", (json.dumps(meta), json.dumps(form)))
+                self._resolve(links, {}, online=False)
+                self.assertEqual(self._rule(2, 1)[1], rule)
+                (self.dir / "cache/forms_cache.db").unlink()
+
+
 class ChangedMethodTests(unittest.TestCase):
     def test_other_variable_or_primitive_type_is_a_change(self):
         loop = "int find(int pos, int len) {{\n for ({t} i = pos; {v} < len; i++)\n  if (i == 3) return 1;\n return 0; }}"
@@ -212,7 +289,7 @@ class SignatureTests(_Fixture):
 
         def copy(sn, ci, *a, **k):
             tv, tf = votes[ci.internal_name] if ci.internal_name in votes else votes[sn]
-            return 0, 0, tv, tf, 0, 1, [], []
+            return 0, 0, tv, tf, 0, 1, [], [], []
 
         with mock.patch.object(provider, "_score_single_class", copy):
             ev = provider.evaluate_form(jar, form, declared_affected=True)
@@ -224,6 +301,24 @@ class SignatureTests(_Fixture):
         self.assertEqual(self._verdict({"P": (1, 0), "Q": (1, 1)}, jar), ("in_triage", "R5_AMBIGUOUS_ABSTAIN"))
         self.assertEqual(self._verdict({"P": (1, 0), "Q": (0, 0)}, jar)[0], "affected")
         self.assertEqual(self._verdict({"P": (0, 1), "Q": (0, 1)}, jar)[0], "resolved_with_pedigree")
+
+    def test_official_fixed_release_is_recognised_before_resemblance_counts(self):
+        # The signature mixes branches: here the fixed release resembles the vulnerable code of another branch.
+        jars = {(f, o): _jar(self.dir / f"{f}{o}.jar", {"Flaw": f, "Other": o}) for f in (1, 2) for o in (1, 2)}
+        touched = [{"class": f"org/example/{c}", "method": "run", "kind": "changed"} for c in ("Flaw", "Other")]
+
+        def form(vulnerable, fixed):
+            return build_signature_form(CVE, CVE, GA, touched, [jars[v] for v in vulnerable], [jars[f] for f in fixed])
+
+        votes = {"Flaw": (0, 1, 0, 0), "Other": (0, 0, 1, 0)}  # exact match with fixed code; resemblance to vulnerable code
+        with (mock.patch.object(BytecodeMethodEvidenceProvider, "_score_single_class", lambda _s, sn, *a, **k: (*votes[sn], 0, 1, [0.5], [], [])),
+              mock.patch("sbom_recovery.method_evidence._complete_fix_commits", return_value=1)):
+            provider, mixed = BytecodeMethodEvidenceProvider({}), form([(1, 1)], [(2, 2)])
+            rule = {jar: provider.evaluate_form(path, mixed, declared_affected=True).rule for jar, path in jars.items()}
+        self.assertEqual(rule, {(1, 1): "R5_PARTLY_FIXED_ABSTAIN", (1, 2): "R5_PARTLY_FIXED_ABSTAIN",
+                                (2, 1): "R5_PARTLY_FIXED_ABSTAIN", (2, 2): "R2_SAME_AS_FIXED_RELEASE"})
+        # A "fixed" release with the same code as a vulnerable one proves nothing.
+        self.assertEqual(form([(1, 1), (2, 2)], [(2, 2)]).fixed_ref_methods, [])
 
     def test_second_vulnerable_copy_is_still_reported(self):
         import zipfile

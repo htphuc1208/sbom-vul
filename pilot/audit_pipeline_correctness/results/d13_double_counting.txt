@@ -1,0 +1,14 @@
+locked CVEs among docker/uber rows 0
+named in report, locked? ['CVE-2018-11039']
+uber: distinct (jar,CVE) 27 of 31 | duplicated under two library names: [('io.prometheus.jmx__jmx_prometheus_javaagent__1.0.1.jar', 'CVE-2024-7254', ['protobuf-java', 'protobuf-javalite']), ('io.prometheus__prometheus-metrics-shaded-protobuf__1.3.1.jar', 'CVE-2024-7254', ['protobuf-java', 'protobuf-javalite']), ('io.prometheus.jmx__jmx_prometheus_httpserver__1.0.1.jar', 'CVE-2024-7254', ['protobuf-java', 'protobuf-javalite']), ('org.apache.spark__spark-core_2.12__3.5.10.jar', 'CVE-2024-7254', ['protobuf-java', 'protobuf-javalite'])]
+docker: distinct (jar,CVE) 24 of 24
+ldapbrowser org.apache.directory.studio:org.apache.directory.studio.ldapbrowser.core ['2.0.0.v20210717-M17'] matched 132 / 135 contain 0.978 conf 0.9778 as 
+ldapbrowser org.apache.poi:poi ['4.1.0'] matched 350 / 1418 contain 0.247 conf 0.2465 as 
+ldapbrowser org.apache.sling:org.apache.sling.xss ['1.0.12', '1.0.8'] matched 240 / 1130 contain 0.205 conf 0.2048 as 
+ldapbrowser org.apache.sling:org.apache.sling.xss.compat ['1.0.0', '1.1.0'] matched 240 / 1128 contain 0.205 conf 0.2051 as 
+ldapbrowser xerces:xercesImpl ['2.11.0'] matched 470 / 480 contain 0.979 conf 0.9791 as 
+ldapbrowser xml-apis:xml-apis ['2.0.2'] matched 18 / 43 contain 0.407 conf 0.4066 as 
+ratis-thirdparty io.netty:netty-all ['4.0.19.Final'] matched 100 / 817 contain 0.107 conf 0.1075 as 
+[('CVE-2019-16869', 'semantic graph triplet match (1 vulnerable, 6 fixed)', ['4.0.19.Final'])]
+hidden rows 407 status of review rows Counter({'no_fix_commit': 124, 'no_version_pair': 80, 'no_discriminative_signature': 26, 'signature but unclear': 22, 'jar_download_failed': 21, 'resolved': 11, 'non_method_patch': 7})
+alert review status Counter({'no_fix_commit': 47, 'signature but unclear': 18, 'no_discriminative_signature': 17, 'non_method_patch': 12, 'resolved': 6, 'no_version_pair': 3})

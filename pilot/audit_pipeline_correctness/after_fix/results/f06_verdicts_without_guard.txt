@@ -1,0 +1,36 @@
+verdicts 533 errors 0 libraries 211 JARs 332
+## dev
+  found by version    | version really affected       51 -> affected  46  cleared   0  review   5
+  found by version    | version really not affected   13 -> affected   1  cleared   5  review   7
+  found by neighbours | version really affected       57 -> affected  46  cleared   1  review  10
+  found by neighbours | version really not affected   45 -> affected   1  cleared  21  review  23
+  found by library    | version really affected        1 -> affected   1  cleared   0  review   0
+  found by library    | version really not affected   28 -> affected   0  cleared   9  review  19
+## new
+  found by version    | version really affected      110 -> affected  96  cleared   0  review  14
+  found by version    | version really not affected   24 -> affected   3  cleared   9  review  12
+  found by neighbours | version really affected       71 -> affected  65  cleared   0  review   6
+  found by neighbours | version really not affected   79 -> affected   0  cleared  28  review  51
+  found by library    | version really affected        4 -> affected   3  cleared   1  review   0
+  found by library    | version really not affected   50 -> affected   3  cleared  28  review  19
+## all
+  found by version    | version really affected      161 -> affected 142  cleared   0  review  19
+  found by version    | version really not affected   37 -> affected   4  cleared  14  review  19
+  found by neighbours | version really affected      128 -> affected 111  cleared   1  review  16
+  found by neighbours | version really not affected  124 -> affected   1  cleared  49  review  74
+  found by library    | version really affected        5 -> affected   4  cleared   1  review   0
+  found by library    | version really not affected   78 -> affected   3  cleared  37  review  38
+
+false alarms:
+   new library com.fasterxml.jackson.core:jackson-databind 2.7.9.5 matched ['2.9.8'] CVE-2026-59888 R1_ANY_COPY_VULNERABLE_TRIPLET SEMANTIC_TRIPLET [1, 0]
+   new library com.fasterxml.jackson.core:jackson-databind 2.7.9.5 matched ['2.9.8'] GHSA-mhm7-754m-9p8w R1_ANY_COPY_VULNERABLE_TRIPLET SEMANTIC_TRIPLET [2, 0]
+   dev version org.apache.tomcat:tomcat-coyote 11.0.14 matched ['11.0.24'] CVE-2026-65637 R1_ANY_COPY_VULNERABLE_TRIPLET SEMANTIC_TRIPLET [1, 0]
+   new version org.glassfish:javax.faces 2.3.0-m01 matched ['2.2.19'] CVE-2019-17091 R1_ANY_COPY_VULNERABLE_EXACT EXACT_HASH [1, 0]
+   new version org.springframework:spring-expression 6.0.8 matched ['7.0.7'] CVE-2026-41851 R1_ANY_COPY_VULNERABLE_EXACT EXACT_HASH [23, 0]
+   new library com.fasterxml.jackson.core:jackson-databind 2.18.9 matched ['2.21.6'] CVE-2020-36518 R1_ANY_COPY_VULNERABLE_TRIPLET SEMANTIC_TRIPLET [1, 0]
+   dev neighbours org.apache.fory:fory-core 0.12.3 matched ['1.0.0', '1.1.0'] CVE-2025-59328 R1_ANY_COPY_VULNERABLE_TRIPLET SEMANTIC_TRIPLET [2, 40]
+   new version com.powsybl:powsybl-computation-local 7.3.0-RC2 matched ['7.2.1'] CVE-2026-55673 R1_ANY_COPY_VULNERABLE_EXACT EXACT_HASH [2, 0]
+
+wrongly cleared:
+   dev neighbours org.codehaus.plexus:plexus-archiver 3.4.1 matched ['4.7.1'] CVE-2018-1002200 R2_CLEAN_FIXED_TRIPLET [0, 1]
+   new library org.mariadb:r2dbc-mariadb 1.3.1 matched ['1.4.1'] CVE-2026-55860 R2_CLEAN_FIXED_EXACT [0, 6]

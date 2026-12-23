@@ -1,0 +1,27 @@
+real (79, contains the 30 heldout)
+  before: {'not vulnerable review': 10, 'not vulnerable safe': 32, 'vulnerable affected': 37}
+  after: {'not vulnerable review': 22, 'not vulnerable safe': 20, 'vulnerable affected': 37}
+  after, --allow-absence-clear and version: {'not vulnerable review': 22, 'not vulnerable safe': 20, 'vulnerable affected': 37}
+    r010_deb_protobuf_post CVE-2024-7254 not vulnerable: R2_CLEAN_FIXED_EXACT -> R5_AMBIGUOUS_ABSTAIN: ambiguous/modified method bytecode (ev=0, ef=12, tv=0, tf=3, hv=0, present=16, ambig=0, unproven=1); not shown to be fixed: ArrayDecoders.mergeGroupField
+    r022_grpc_netty CVE-2025-55163 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: Http2ConnectionHandler
+    r034_tika_compress CVE-2024-25710 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: DumpArchiveConstants$COMPRESSION_TYPE, DumpArchiveUtil, TapeInputStream
+    r037_tika_compress CVE-2024-25710 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: DumpArchiveConstants$COMPRESSION_TYPE, DumpArchiveUtil, TapeInputStream
+    r020_grpc_netty CVE-2025-55163 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: Http2ConnectionHandler
+    r023_grpc_netty CVE-2025-55163 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: Http2ConnectionHandler
+    r035_tika_compress CVE-2024-25710 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: DumpArchiveConstants$COMPRESSION_TYPE, DumpArchiveUtil, TapeInputStream
+    r006_deb_commons-collections_post CVE-2015-7501 not vulnerable: R2_CLEAN_FIXED_EXACT -> R5_AMBIGUOUS_ABSTAIN: ambiguous/modified method bytecode (ev=0, ef=9, tv=0, tf=2, hv=8, present=11, ambig=0, unproven=8); not shown to be fixed: CloneTransformer.writeObject (not found), ForClosure.writeObject (not found),
+    r021_grpc_netty CVE-2025-55163 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: Http2ConnectionHandler
+    r036_tika_compress CVE-2024-25710 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: DumpArchiveConstants$COMPRESSION_TYPE, DumpArchiveUtil, TapeInputStream
+    r042_tika_io CVE-2021-29425 not vulnerable: R2_CLEAN_FIXED_EXACT -> R5_AMBIGUOUS_ABSTAIN: ambiguous/modified method bytecode (ev=0, ef=5, tv=0, tf=0, hv=0, present=5, ambig=0, unproven=1); not shown to be fixed: FilenameUtils.getPrefixLength (not found), FilenameUtils.isIPv4Address (not fo
+    shade_io_2_6_min_unused CVE-2021-29425 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: FilenameUtils
+heldout (30)
+  before: {'not vulnerable review': 4, 'not vulnerable safe': 15, 'vulnerable affected': 11}
+  after: {'not vulnerable review': 8, 'not vulnerable safe': 11, 'vulnerable affected': 11}
+    q05 CVE-2025-55163 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: Http2ConnectionHandler
+    q06 CVE-2025-55163 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: Http2ConnectionHandler
+    q13 CVE-2024-25710 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: DumpArchiveConstants$COMPRESSION_TYPE, DumpArchiveUtil, TapeInputStream
+    q14 CVE-2024-25710 not vulnerable: R4_CLASS_ABSENCE_VERIFIED -> R4_ABSENT_VERSION_UNCONFIRMED_ABSTAIN: fix class(es) absent, but the installed version is not confirmed: DumpArchiveConstants$COMPRESSION_TYPE, DumpArchiveUtil, TapeInputStream
+blind_v5 (17)
+  before: {'not vulnerable affected': 1, 'not vulnerable review': 4, 'not vulnerable safe': 2, 'vulnerable affected': 10}
+  after: {'not vulnerable affected': 1, 'not vulnerable review': 5, 'not vulnerable safe': 1, 'vulnerable affected': 10}
+    b002_deb_libcommons-fileupload-java_post CVE-2023-24998 not vulnerable: R2_CLEAN_FIXED_EXACT -> R5_AMBIGUOUS_ABSTAIN: ambiguous/modified method bytecode (ev=0, ef=4, tv=0, tf=1, hv=0, present=6, ambig=0, unproven=1); not shown to be fixed: FileUploadBase.parseRequest

@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -29,7 +30,7 @@ from .bytecode import analyze_jar
 from .container import extract_java_archives
 from .emitter import emit_bundle, emit_sarif
 from .matcher import RecoveredComponent, ReferenceEntry, ReferenceIndex, SQLiteReferenceIndex, extract_jar_provenance_full
-from .method_evidence import BytecodeMethodEvidenceProvider, VexEvidence
+from .method_evidence import CLEARED_STATES, BytecodeMethodEvidenceProvider, VexEvidence
 from .ondemand import (
     OSVCatalog,
     OnDemandMethodVerifier,
@@ -186,6 +187,7 @@ def _write_outputs(
     components: list[RecoveredComponent],
     vex_items: list[VexEvidence],
     report_summary: dict[str, Any],
+    unchecked: list[VexEvidence] | None = None,
 ) -> None:
     emit_dir.mkdir(parents=True, exist_ok=True)
     bundle = emit_bundle(
@@ -194,14 +196,16 @@ def _write_outputs(
         components=components,
         vex_items=vex_items,
         policy="P4_representative_vex",
+        unchecked=unchecked,
     )
     (emit_dir / "bom.cdx.json").write_text(json.dumps(bundle["sbom"], indent=2), encoding="utf-8")
-    if bundle.get("cyclonedx_vex"):
-        (emit_dir / "bom.vex.cdx.json").write_text(json.dumps(bundle["cyclonedx_vex"], indent=2), encoding="utf-8")
-    if bundle.get("openvex"):
-        (emit_dir / "bom.openvex.json").write_text(json.dumps(bundle["openvex"], indent=2), encoding="utf-8")
-    if bundle.get("osv_toml"):
-        (emit_dir / "osv-scanner.toml").write_text(bundle["osv_toml"], encoding="utf-8")
+    for name, content in (("bom.vex.cdx.json", bundle.get("cyclonedx_vex")), ("bom.openvex.json", bundle.get("openvex")),
+                          ("osv-scanner.toml", bundle.get("osv_toml"))):
+        if content:
+            text = content if isinstance(content, str) else json.dumps(content, indent=2)
+            (emit_dir / name).write_text(text, encoding="utf-8")
+        else:
+            (emit_dir / name).unlink(missing_ok=True)  # one from an earlier run would keep hiding its alerts
     sarif = emit_sarif(artifact_uri=artifact_name, vex_items=vex_items)
     (emit_dir / "results.sarif").write_text(json.dumps(sarif, indent=2), encoding="utf-8")
     (emit_dir / "proof-report.json").write_text(json.dumps(report_summary, indent=2), encoding="utf-8")
@@ -210,6 +214,59 @@ def _write_outputs(
 # --------------------------------------------------------------------------- Subcommand: verify
 
 OUTPUT_FILES = ["bom.cdx.json", "bom.vex.cdx.json", "bom.openvex.json", "osv-scanner.toml", "results.sarif", "proof-report.json"]
+
+
+def _bundled_versions(outer: Any) -> dict[str, set[str]]:
+    """Library -> versions that the JAR's own metadata says are inside it."""
+    out: dict[str, set[str]] = {}
+    if outer is None:
+        return out
+    for gav in [outer.gav, *outer.pom_properties, *(n["gav"] for n in outer.nested_jars)]:
+        ga, _, ver = (gav or "").rpartition(":")
+        if ga.count(":") == 1 and ver:
+            out.setdefault(ga, set()).add(ver)
+    return out
+
+
+def _file_label(jar: Path, target: Path) -> str:
+    return str(jar.relative_to(target)) if target.is_dir() else jar.name
+
+
+def _unchecked_copies(
+    present: list[tuple[str, str, list[str]]], vex_items: list[VexEvidence], catalog: Any = None
+) -> list[VexEvidence]:
+    """Copies of a library that share a cleared vulnerability but were not verified themselves.
+
+    `present` lists (file, library, versions) for everything known to be in the scanned files. Without this,
+    clearing one file would also hide the alert of another file with the same library.
+    """
+    checked = {(ev.artifact, ev.ga, i) for ev in vex_items for i in (ev.cve, ev.osv_id) if i}
+    cleared = {(ev.cve, ev.osv_id): ev for ev in vex_items if ev.state in CLEARED_STATES}
+    out: dict[tuple, VexEvidence] = {}
+    for (cve, osv_id), ev in cleared.items():
+        adv = catalog.get_advisory(cve or osv_id) if catalog is not None else None
+        for artifact, ga, versions in present:
+            if {(artifact, ga, cve), (artifact, ga, osv_id)} & checked:
+                continue
+            if ga != ev.ga and not (adv and any(advisory_affects_version(adv, ga, v) for v in versions)):
+                continue
+            out.setdefault((artifact, ga, cve, tuple(versions)), VexEvidence(
+                cve=cve, osv_id=osv_id, ga=ga, state="in_triage", detail=f"not checked in {artifact}",
+                artifact=artifact, component_versions=list(versions),
+            ))
+    return list(out.values())
+
+
+def _is_about_this_jar(jar: Path, outer: Any, ga: str, version: str, ev: VexEvidence) -> bool:
+    """Whether the library of a finding is in this JAR. A vulnerable verdict always counts."""
+    if ev.state == "affected":
+        return True
+    declared = _bundled_versions(outer).get(ga)
+    if declared:
+        return not version or version in declared
+    if re.match(re.escape(ga.split(":", 1)[1]) + r"-\d", jar.name):
+        return True
+    return bool(ev.rule) and not ev.rule.startswith("R4_")  # the changed classes were found
 
 
 def _declared_versions(outer: Any) -> dict[str, set[str]]:
@@ -292,8 +349,10 @@ def cmd_verify(args: argparse.Namespace) -> int:
             print(f"[warn] ignoring malformed --cve spec: {spec} (expected group:artifact[:version]:CVE)", file=sys.stderr)
 
     all_vex: list[VexEvidence] = []
-    all_comps: dict[str, RecoveredComponent] = {}
+    all_comps: dict[tuple[str, tuple[str, ...]], RecoveredComponent] = {}
     records: list[dict[str, Any]] = []
+    checks: list[dict[str, Any]] = []
+    present: list[tuple[str, str, list[str]]] = []
     first_outer = None
     tracing = bool(args.emit_dir or getattr(args, "dump_dir", None))
     form_info = evtrace.load_form_provenance(seed_forms) if tracing else {}
@@ -304,6 +363,8 @@ def cmd_verify(args: argparse.Namespace) -> int:
         outer = inspect_outer_identity(jp, allow_checksum_lookup=False, inspect_nested=True)
         if first_outer is None:
             first_outer = outer
+        label = _file_label(jp, target)
+        present.extend((label, ga, sorted(vers)) for ga, vers in _bundled_versions(outer).items())
         jar_findings = list(findings)
         if not jar_findings and args.auto_scan:
             jar_findings = _auto_scan_jar_for_findings(jp, DEFAULT_RUNTIME, args.auto_scan.split(","))
@@ -313,7 +374,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
 
         # Parse bytecode + call graph once per JAR (single pass!)
         prof = analyze_jar(jp, inspect_nested=True, collect_calls=not args.no_reachability, keep_classes=tracing or not args.no_reachability)
-        jar_verdicts: list[dict[str, Any]] = []
+        jar_checks: list[dict[str, Any]] = []
 
         for f in jar_findings:
             ga, ver, cve = f["ga"], f.get("version", ""), f["cve"]
@@ -323,44 +384,65 @@ def cmd_verify(args: argparse.Namespace) -> int:
                 cve,
                 installed_version=ver,
                 declared_affected=True,
-                allow_class_absence_clear=not args.no_absence_clear,
+                allow_class_absence_clear=args.allow_absence_clear,
+                version_confirmed=args.allow_absence_clear and bool(ver),
                 jar_obfuscated=prof.obfuscated,
             )
+            ev.artifact = label
+            declared = sorted(_bundled_versions(outer).get(ga, ()))
+            ev.component_versions = [ver] if ver else (declared or res.vuln_versions[:1] or ["unknown"])
             if not args.no_reachability and res.form is not None:
                 rr = analyze_reachability(jp, res.form.touched_methods, outer=outer, profile=prof)
                 ev.reachability = rr.status
                 ev.call_chain = rr.call_chain
-            all_vex.append(ev)
-            if ga not in all_comps:
-                g, a = ga.split(":", 1)
-                all_comps[ga] = RecoveredComponent(
-                    group=g, artifact=a, ga=ga,
-                    candidate_versions=[ver] if ver else (res.vuln_versions[:1] or ["unknown"]),
-                    matched_classes=0, reference_classes=0, containment=1.0, affinity=1.0,
-                    certain_in_db=bool(ver), sources=["scanner-finding", "bytecode-proof"],
-                    confidence_score=ev.confidence,
-                )
-            records.append({
-                "jar": jp.name,
-                "ga": ga,
-                "version": ver,
-                "cve": ev.cve,
-                "osv_id": ev.osv_id,
-                "resolution": res.to_dict(),
-                "vex": ev.to_dict(),
+            jar_checks.append({
+                "jar": jp.name, "ga": ga, "version": ver, "cve": cve, "ev": ev, "res": res,
+                "in_jar": _is_about_this_jar(jp, outer, ga, ver, ev),
                 "elapsed_ms": round((time.perf_counter() - t0) * 1000.0, 1),
             })
-            if tracing:
-                jar_verdicts.append(evtrace.verdict_evidence(
-                    ev.to_dict(),
-                    profile_info=form_info.get((ga, ev.cve)) or form_info.get((ga, ev.osv_id)),
-                    resolution=res.to_dict(),
-                ))
+        checks.extend(jar_checks)
         if tracing:
+            jar_verdicts = [evtrace.verdict_evidence(
+                c["ev"].to_dict(),
+                profile_info=form_info.get((c["ga"], c["ev"].cve)) or form_info.get((c["ga"], c["ev"].osv_id)),
+                resolution=c["res"].to_dict(),
+            ) for c in jar_checks]
             art = _trace_artifact(jp, prof, outer, [], jar_verdicts, [])
             art["components_note"] = ("Lệnh verify nhận thành phần từ finding đầu vào (--cve/--from-*/--auto-scan), "
                                       "không qua so khớp bytecode; bước 2 không áp dụng.")
             trace_artifacts.append(art)
+
+    # A finding names a library, not a file. Files that do not hold the library say nothing about it, unless no file
+    # seems to hold it: then every result is kept, so that the finding does not vanish.
+    found = {(c["ga"], c["version"], c["cve"]) for c in checks if c["in_jar"]}
+    not_in_jar: list[dict[str, str]] = []
+    for c in checks:
+        ev, res, ga = c["ev"], c["res"], c["ga"]
+        if not c["in_jar"] and (ga, c["version"], c["cve"]) in found:
+            not_in_jar.append({"jar": c["jar"], "ga": ga, "version": c["version"], "cve": c["cve"]})
+            continue
+        all_vex.append(ev)
+        key = (ga, tuple(ev.component_versions))
+        if key not in all_comps:
+            g, a = ga.split(":", 1)
+            all_comps[key] = RecoveredComponent(
+                group=g, artifact=a, ga=ga, candidate_versions=list(ev.component_versions),
+                matched_classes=0, reference_classes=0, containment=1.0, affinity=1.0,
+                certain_in_db=bool(c["version"]), sources=["scanner-finding", "bytecode-proof"],
+                confidence_score=ev.confidence,
+            )
+        records.append({
+            "jar": c["jar"],
+            "ga": ga,
+            "version": c["version"],
+            "cve": ev.cve,
+            "osv_id": ev.osv_id,
+            "resolution": res.to_dict(),
+            "vex": ev.to_dict(),
+            "elapsed_ms": c["elapsed_ms"],
+        })
+    if not_in_jar:
+        print(f"[info] {len(not_in_jar)} check(s) left out: the library of the finding is not in that JAR (listed in proof-report.json)")
 
     # Print crisp terminal table
     print(f"\n{'JAR':28s} | {'COMPONENT':34s} | {'CVE':16s} | {'PROOF STATE':22s} | {'REACHABILITY':20s}")
@@ -384,6 +466,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
             st: sum(1 for r in records if r["vex"]["state"] == st)
             for st in ("affected", "resolved_with_pedigree", "not_affected", "in_triage")
         },
+        "library_not_in_jar": not_in_jar,
         "records": records,
     }
     trace_doc = None
@@ -405,6 +488,7 @@ def cmd_verify(args: argparse.Namespace) -> int:
             components=list(all_comps.values()),
             vex_items=all_vex,
             report_summary=summary,
+            unchecked=_unchecked_copies(present, all_vex, verifier.catalog),
         )
         print(f"\n[ok] Emitted CycloneDX 1.6 + VEX + SARIF 2.1.0 + proof-report.json to {args.emit_dir}")
     elif args.json:
@@ -459,6 +543,7 @@ def cmd_hunt(args: argparse.Namespace) -> int:
 
     all_comps: list[RecoveredComponent] = []
     all_vex: list[VexEvidence] = []
+    present: list[tuple[str, str, list[str]]] = []
     hunt_rows: list[dict[str, Any]] = []
     first_outer = None
     tracing = bool(args.emit_dir or getattr(args, "dump_dir", None))
@@ -480,6 +565,8 @@ def cmd_hunt(args: argparse.Namespace) -> int:
                 assert ram_index is not None
                 recovered = ram_index.match_scoped_origin5(prof.norm_hashes, query_hash_to_names=prof.hash_to_names)
             meta_gas = {":".join(g.split(":")[:2]) for g in outer.pom_properties}
+            label = _file_label(jp, target)
+            present.extend((label, ga, sorted(vers)) for ga, vers in _bundled_versions(outer).items())
             jar_comps: list[dict[str, Any]] = []
             jar_verdicts: list[dict[str, Any]] = []
 
@@ -489,11 +576,11 @@ def cmd_hunt(args: argparse.Namespace) -> int:
                     jp, comp.ga,
                     declared_affected=None,
                     norm_class_hashes=prof.norm_hashes,
-                    allow_class_absence_clear=True,
                     jar_obfuscated=prof.obfuscated,
                     installed_versions=comp.candidate_versions,
                 )
                 for ev in evs:
+                    ev.artifact, ev.component_versions = label, list(comp.candidate_versions)
                     if not args.no_reachability:
                         form = next((f for f in provider.forms_by_ga.get(comp.ga, []) if f.cve == ev.cve), None)
                         if form:
@@ -561,6 +648,7 @@ def cmd_hunt(args: argparse.Namespace) -> int:
             components=all_comps,
             vex_items=all_vex,
             report_summary=summary,
+            unchecked=_unchecked_copies(present, all_vex),
         )
         print(f"\n[ok] Emitted CycloneDX 1.6 + VEX + SARIF 2.1.0 to {args.emit_dir}")
     if trace_doc is not None:
@@ -704,20 +792,22 @@ def cmd_scan_image(args: argparse.Namespace) -> int:
         t_ext = time.perf_counter()
         extraction = extract_java_archives(args.target, tmp_dir, save_timeout=args.save_timeout)
         extract_ms = round((time.perf_counter() - t_ext) * 1000.0, 1)
-        archives = extraction.unique_archives
-        if args.max_jars > 0:
-            archives = archives[: args.max_jars]
+        all_archives = extraction.unique_archives
+        archives = all_archives[: args.max_jars] if args.max_jars > 0 else all_archives
 
         # Pass 1: collect image-wide declared metadata GAs & versions across every archive
         outer_by_sha: dict[str, Any] = {}
         image_meta_gas: set[str] = set()
         image_meta_gavs: set[str] = set()
-        for arc in archives:
+        present: list[tuple[str, str, list[str]]] = []
+        for arc in all_archives:
             try:
                 outer = inspect_outer_identity(arc.local_path, allow_checksum_lookup=False, inspect_nested=True)
             except Exception:
                 continue
             outer_by_sha[arc.sha256] = outer
+            label = arc.container_paths[0] if arc.container_paths else arc.sha256
+            present.extend((label, ga, sorted(vers)) for ga, vers in _bundled_versions(outer).items())
             for gav in outer.pom_properties + [n["gav"] for n in outer.nested_jars]:
                 if gav.count(":") >= 2:
                     g, a, v = gav.split(":", 2)
@@ -725,11 +815,13 @@ def cmd_scan_image(args: argparse.Namespace) -> int:
                     image_meta_gavs.add(f"{g}:{a}:{v}")
 
         # Pass 2: bytecode fingerprint matching + on-demand CVE proof + static CHA reachability
-        all_comps: dict[str, RecoveredComponent] = {}
+        all_comps: dict[tuple[str, tuple[str, ...]], RecoveredComponent] = {}
         all_vex: list[VexEvidence] = []
         archive_reports: list[dict[str, Any]] = []
         hidden_component_findings: list[dict[str, Any]] = []
         verified_cve_findings: list[dict[str, Any]] = []
+        unlikely_vex: list[VexEvidence] = []
+        unlikely_cves: list[dict[str, Any]] = []
         first_outer = next(iter(outer_by_sha.values()), None)
 
         for arc in archives:
@@ -737,6 +829,7 @@ def cmd_scan_image(args: argparse.Namespace) -> int:
             outer = outer_by_sha.get(arc.sha256)
             if outer is None:
                 continue
+            label = arc.container_paths[0] if arc.container_paths else arc.sha256
             try:
                 prof = analyze_jar(
                     arc.local_path,
@@ -767,76 +860,97 @@ def cmd_scan_image(args: argparse.Namespace) -> int:
                 if ":" in gav
             }
 
+            # Collect the CVEs of every component first, so that the limit per JAR cuts the least likely ones of the
+            # whole JAR and not those of whichever library comes last.
+            stated = _bundled_versions(outer)
+            lookups: list[tuple[RecoveredComponent, str, dict[str, Any], str, list[str]]] = []
+            for comp in recovered:
+                present.append((label, comp.ga, list(comp.candidate_versions)))
+                comp_key = (comp.ga, tuple(comp.candidate_versions))
+                if comp_key not in all_comps or comp.matched_classes > all_comps[comp_key].matched_classes:
+                    all_comps[comp_key] = comp
+                # Run CVE proof on hidden components (or all matched components when --verify-all-cves is set)
+                if not args.no_verify_cves and (comp.ga not in jar_meta_gas or args.verify_all_cves):
+                    versions = stated.get(comp.ga, set())
+                    rows, likely = verifier.advisories_to_check(
+                        comp.ga, sorted({*comp.candidate_versions, *versions}), None if versions else comp.version_bounds,
+                    )
+                    lookups.extend((comp, cve, adv, found_by, likely) for cve, adv, found_by in rows)
+            lookups.sort(key=lambda row: ("version", "neighbours", "library").index(row[3]))
+
+            vex_by_ga: dict[str, list[dict[str, Any]]] = {}
+            for n, (comp, cve, adv, found_by, likely) in enumerate(lookups):
+                if n < args.max_verify_per_jar:
+                    affected = [v for v in [*comp.candidate_versions, *reversed(likely)] if advisory_affects_version(adv, comp.ga, v)]
+                    ev, res = verifier.verify_finding(
+                        arc.local_path,
+                        comp.ga,
+                        cve,
+                        installed_version=(affected or comp.candidate_versions)[0],
+                        candidate_versions=comp.candidate_versions,
+                        likely_versions=likely,
+                        found_by=found_by,
+                        declared_affected=True,
+                        jar_obfuscated=prof.obfuscated,
+                    )
+                    if not args.no_reachability and res.form is not None:
+                        rr = analyze_reachability(arc.local_path, res.form.touched_methods, outer=outer, profile=prof)
+                        ev.reachability = rr.status
+                        ev.call_chain = rr.call_chain
+                    status, channel = res.status, res.commit_channel
+                else:
+                    ev = VexEvidence(
+                        cve=cve, osv_id=adv.get("id", cve), ga=comp.ga, state="in_triage",
+                        detail=f"not checked: this JAR has {len(lookups)} possible CVEs, over the limit of {args.max_verify_per_jar}",
+                    )
+                    status, channel = "not_checked", ""
+                if found_by != "version":
+                    ev.detail += f" [the advisory does not cover {', '.join(comp.candidate_versions[:3])}, but that version is only the closest match]"
+                ev.artifact, ev.component_versions = label, list(comp.candidate_versions)
+                v_rec = {
+                    "container_paths": arc.container_paths,
+                    "sha256": arc.sha256,
+                    "ga": comp.ga,
+                    "candidate_versions": comp.candidate_versions[:5],
+                    "found_by": found_by,
+                    "relocation_rule": comp.relocation_rule,
+                    "hidden_in_archive": comp.ga not in jar_meta_gas,
+                    "hidden_in_image": comp.ga not in image_meta_gas,
+                    "cve": ev.cve,
+                    "osv_id": ev.osv_id,
+                    "state": ev.state,
+                    "confidence": ev.confidence,
+                    "evidence_tier": ev.evidence_tier,
+                    "reachability": ev.reachability,
+                    "call_chain": ev.call_chain[:6],
+                    "detail": ev.detail,
+                    "resolution_status": status,
+                    "commit_channel": channel,
+                }
+                # Far from the likely version only a proven flaw is an alert. The rest is listed apart, but an
+                # undecided one still keeps the alert of another file with the same library.
+                if found_by == "library" and ev.state != "affected":
+                    unlikely_vex.append(ev)
+                    unlikely_cves.append(v_rec)
+                else:
+                    all_vex.append(ev)
+                    vex_by_ga.setdefault(comp.ga, []).append(v_rec)
+                    verified_cve_findings.append(v_rec)
+
             arc_recovered: list[dict[str, Any]] = []
-            verified_count = 0
             for comp in recovered:
                 hidden_in_archive = comp.ga not in jar_meta_gas
-                hidden_in_image = comp.ga not in image_meta_gas
-                if comp.ga not in all_comps or comp.matched_classes > all_comps[comp.ga].matched_classes:
-                    all_comps[comp.ga] = comp
-
-                comp_vex: list[dict[str, Any]] = []
-                # Run CVE proof on hidden components (or all matched components when --verify-all-cves is set)
-                if not args.no_verify_cves and (hidden_in_archive or args.verify_all_cves):
-                    advs = verifier.catalog.get_advisories_for_ga(comp.ga)
-                    for adv in advs:
-                        if verified_count >= args.max_verify_per_jar:
-                            break
-                        if not any(advisory_affects_version(adv, comp.ga, v) for v in comp.candidate_versions):
-                            continue
-                        osv_id = adv.get("id", "")
-                        aliases = adv.get("aliases") or []
-                        cve = next((a for a in aliases if a.startswith("CVE-")), osv_id)
-                        if not cve:
-                            continue
-                        verified_count += 1
-                        ev, res = verifier.verify_finding(
-                            arc.local_path,
-                            comp.ga,
-                            cve,
-                            installed_version=comp.candidate_versions[0] if comp.candidate_versions else "",
-                            candidate_versions=comp.candidate_versions,
-                            declared_affected=True,
-                            allow_class_absence_clear=True,
-                            jar_obfuscated=prof.obfuscated,
-                        )
-                        if not args.no_reachability and res.form is not None:
-                            rr = analyze_reachability(arc.local_path, res.form.touched_methods, outer=outer, profile=prof)
-                            ev.reachability = rr.status
-                            ev.call_chain = rr.call_chain
-                        all_vex.append(ev)
-                        v_rec = {
-                            "container_paths": arc.container_paths,
-                            "sha256": arc.sha256,
-                            "ga": comp.ga,
-                            "candidate_versions": comp.candidate_versions[:5],
-                            "relocation_rule": comp.relocation_rule,
-                            "hidden_in_archive": hidden_in_archive,
-                            "hidden_in_image": hidden_in_image,
-                            "cve": ev.cve,
-                            "osv_id": ev.osv_id,
-                            "state": ev.state,
-                            "confidence": ev.confidence,
-                            "evidence_tier": ev.evidence_tier,
-                            "reachability": ev.reachability,
-                            "call_chain": ev.call_chain[:6],
-                            "detail": ev.detail,
-                            "resolution_status": res.status,
-                            "commit_channel": res.commit_channel,
-                        }
-                        comp_vex.append(v_rec)
-                        verified_cve_findings.append(v_rec)
-
                 rec_entry = {
                     "ga": comp.ga,
                     "candidate_versions": comp.candidate_versions[:5],
+                    "version_bounds": list(comp.version_bounds) if comp.version_bounds else None,
                     "matched_classes": comp.matched_classes,
                     "reference_classes": comp.reference_classes,
                     "containment": comp.containment,
                     "relocation_rule": comp.relocation_rule,
                     "hidden_in_archive": hidden_in_archive,
-                    "hidden_in_image": hidden_in_image,
-                    "vex": comp_vex,
+                    "hidden_in_image": comp.ga not in image_meta_gas,
+                    "vex": vex_by_ga.get(comp.ga, []),
                 }
                 arc_recovered.append(rec_entry)
                 if hidden_in_archive:
@@ -858,6 +972,7 @@ def cmd_scan_image(args: argparse.Namespace) -> int:
                 })
 
         total_ms = round((time.perf_counter() - t_total) * 1000.0, 1)
+        not_checked = sum(1 for v in [*verified_cve_findings, *unlikely_cves] if v["resolution_status"] == "not_checked")
         summary: dict[str, Any] = {
             "command": "scan-image",
             "target": str(args.target),
@@ -872,15 +987,17 @@ def cmd_scan_image(args: argparse.Namespace) -> int:
                 "errors": extraction.errors[:20],
             },
             "image_declared_ga_count": len(image_meta_gas),
-            "recovered_unique_ga_count": len(all_comps),
+            "recovered_unique_ga_count": len({comp.ga for comp in all_comps.values()}),
             "hidden_in_archive_count": len(hidden_component_findings),
             "hidden_in_image_count": sum(1 for h in hidden_component_findings if h["hidden_in_image"]),
             "cve_proof_counts": {
                 st: sum(1 for v in verified_cve_findings if v["state"] == st)
                 for st in ("affected", "resolved_with_pedigree", "not_affected", "in_triage")
             },
+            "cves_not_checked": not_checked,
             "hidden_findings": hidden_component_findings,
             "verified_cves": verified_cve_findings,
+            "unlikely_cves": unlikely_cves,
             "archives": archive_reports,
             "total_elapsed_ms": total_ms,
         }
@@ -892,10 +1009,14 @@ def cmd_scan_image(args: argparse.Namespace) -> int:
                 f"watchlist={n_gas} GAs ({load_ms}ms) total={total_ms}ms"
             )
             print(
-                f"  declared GAs={len(image_meta_gas)} | recovered GAs={len(all_comps)} | "
+                f"  declared GAs={len(image_meta_gas)} | recovered GAs={summary['recovered_unique_ga_count']} | "
                 f"hidden_in_archive={summary['hidden_in_archive_count']} | "
                 f"hidden_in_image={summary['hidden_in_image_count']}"
             )
+            if unlikely_cves:
+                print(f"  {len(unlikely_cves)} more CVEs of these libraries do not fit the likely versions; see unlikely_cves in the report.")
+            if not_checked:
+                print(f"  [!] {not_checked} possible CVEs were not checked. Raise --max-verify-per-jar (now {args.max_verify_per_jar}) to check them.")
             if verified_cve_findings:
                 print(f"\n{'CONTAINER PATH':42s} | {'COMPONENT':30s} | {'CVE':16s} | {'STATE':22s} | {'REACHABILITY':16s}")
                 print("-" * 138)
@@ -917,6 +1038,10 @@ def cmd_scan_image(args: argparse.Namespace) -> int:
                 components=list(all_comps.values()),
                 vex_items=all_vex,
                 report_summary=summary,
+                unchecked=[
+                    *_unchecked_copies(present, [*all_vex, *unlikely_vex], verifier.catalog),
+                    *(ev for ev in unlikely_vex if ev.state == "in_triage"),
+                ],
             )
             (emit_dir / "image-audit-report.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
             if not args.json:
@@ -954,7 +1079,10 @@ def build_parser() -> argparse.ArgumentParser:
     pv.add_argument("--seed-forms", help="Optional curated method_forms.json seed file")
     pv.add_argument("--offline", action="store_true", help="Do not make network requests; use local cache only")
     pv.add_argument("--no-reachability", action="store_true", help="Skip static call-graph reachability analysis")
-    pv.add_argument("--no-absence-clear", action="store_true", help="Never emit code_not_present when fix classes are absent")
+    pv.add_argument("--allow-absence-clear", action="store_true",
+                    help="Accept a missing class as proof that the flaw is gone (code_not_present). Needs the version in "
+                         "the finding. Wrong if the class was renamed, so check such results yourself")
+    pv.add_argument("--no-absence-clear", action="store_true", help="No effect: this is now the default")
     pv.add_argument("--fail-on-affected", action="store_true", help="Exit 1 if any finding is confirmed affected")
     pv.add_argument("--json", action="store_true", help="Print JSON summary to stdout")
     pv.add_argument("--dump-dir", help="Write proof-trace.json (step-by-step evidence) to this directory")
@@ -981,7 +1109,7 @@ def build_parser() -> argparse.ArgumentParser:
     pi.add_argument("--offline", action="store_true", help="Do not make network requests; use local cache only")
     pi.add_argument("--no-verify-cves", action="store_true", help="Skip on-demand CVE bytecode proof synthesis")
     pi.add_argument("--verify-all-cves", action="store_true", help="Verify CVEs on both hidden and metadata-declared components")
-    pi.add_argument("--max-verify-per-jar", type=int, default=15, help="Cap on-demand CVE verifications per unique archive")
+    pi.add_argument("--max-verify-per-jar", type=int, default=100, help="Check at most this many CVEs per unique archive; the rest are reported as not checked")
     pi.add_argument("--max-jars", type=int, default=0, help="Optional cap on unique archives scanned (0 = unlimited)")
     pi.add_argument("--save-timeout", type=int, default=300, help="Timeout in seconds for docker save")
     pi.add_argument("--no-reachability", action="store_true", help="Skip static call-graph reachability analysis")

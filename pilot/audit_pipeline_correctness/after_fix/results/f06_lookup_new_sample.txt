@@ -1,0 +1,13 @@
+new online: 406 JARs, 238 libraries, errors 1, library found 358 (88.2%), real CVEs 863, 37s
+  matched versions only (before)   recall 363/863=42.1% [33.0-52.3]  precision 363/433=83.8%  CVEs per JAR 1.1, max 38, JARs over 15: 1
+  between the neighbours (after)   recall 729/863=84.5% [74.1-92.2]  precision 729/1383=52.7%  CVEs per JAR 3.4, max 54, JARs over 15: 21
+  every CVE of the library         recall 763/863=88.4% [81.2-94.6]  precision 763/1583=48.2%  CVEs per JAR 3.9, max 60, JARs over 15: 23
+  matched versions: JARs with a real CVE 269, missing at least one 161, recognised but empty list 25
+  neighbours: JARs with a real CVE 269, missing at least one 36, recognised but empty list 3
+  library: JARs with a real CVE 269, missing at least one 32, recognised but empty list 0
+  real CVEs actually checked with a limit of 15 per JAR: 665/863=77.1%, JARs cut: 23
+  real CVEs actually checked with a limit of 25 per JAR: 727/863=84.2%, JARs cut: 7
+  real CVEs actually checked with a limit of 40 per JAR: 757/863=87.7%, JARs cut: 4
+  real CVEs actually checked with a limit of 60 per JAR: 763/863=88.4%, JARs cut: 0
+  real CVEs actually checked with a limit of 100 per JAR: 763/863=88.4%, JARs cut: 0
+  recognised, still missing: 0

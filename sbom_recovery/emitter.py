@@ -12,13 +12,14 @@ Implements the four SBOM/VEX emission policies evaluated end-to-end on real scan
 from __future__ import annotations
 
 import uuid
+from dataclasses import replace
 from datetime import datetime, timezone
 from typing import Any
 
 from packageurl import PackageURL
 
 from .matcher import RecoveredComponent
-from .method_evidence import VexEvidence
+from .method_evidence import CLEARED_STATES, VexEvidence
 from .outer_identity import OuterIdentity
 
 EMISSION_POLICIES = (
@@ -136,6 +137,51 @@ def _build_evidence_identity(comp: RecoveredComponent) -> list[dict[str, Any]]:
     return entries
 
 
+def _vuln_ids(ev: VexEvidence) -> set[str]:
+    return {i for i in (ev.cve, ev.osv_id) if i}
+
+
+def merge_verdicts(
+    vex_items: list[VexEvidence],
+    purls_by_ga: dict[str, dict[str, str]],
+    unchecked: list[VexEvidence] | None = None,
+) -> list[tuple[VexEvidence, list[str]]]:
+    """Return one verdict per component and vulnerability, with the PURLs it holds for.
+
+    Scanners match a VEX statement by name and version, so they cannot tell two JARs with the same PURL apart.
+    An alert may therefore be dropped only if every copy is cleared: the worst verdict wins, and a copy that was
+    not checked (`unchecked`) counts as needing review. `purls_by_ga` maps GA -> {purl: version}.
+    """
+    per_purl: dict[str, list[list[VexEvidence]]] = {}  # purl -> groups of verdicts about the same vulnerability
+    skipped = {id(ev) for ev in unchecked or []}
+    for ev in [*vex_items, *(unchecked or [])]:
+        purls = purls_by_ga.get(ev.ga, {})
+        named = [p for p, version in purls.items() if version in ev.component_versions]
+        for purl in named or ([] if id(ev) in skipped else purls):
+            groups = per_purl.setdefault(purl, [])
+            same = [g for g in groups if any(_vuln_ids(ev) & _vuln_ids(other) for other in g)]
+            groups[:] = [g for g in groups if not any(g is s for s in same)] + [[*(e for g in same for e in g), ev]]
+
+    def severity(ev: VexEvidence) -> tuple[int, float]:
+        rank = 0 if ev.state in ("affected", "exploitable") else 2 if ev.state in CLEARED_STATES else 1
+        return rank, ev.confidence if rank == 2 else 0.0
+
+    merged: dict[tuple[int, str], tuple[VexEvidence, list[str]]] = {}
+    for purl, groups in per_purl.items():
+        for group in groups:
+            if all(id(ev) in skipped for ev in group):
+                continue
+            worst = min(group, key=severity)
+            detail = worst.detail
+            if len({ev.state for ev in group}) > 1:
+                detail += " | per file: " + "; ".join(f"{ev.artifact or 'unnamed file'}: {ev.state}" for ev in group)
+            shown = next(ev for ev in group if id(ev) not in skipped) if id(worst) in skipped else worst
+            merged.setdefault((id(worst), detail), (replace(shown, state=worst.state, detail=detail,
+                              justification=worst.justification), []))[1].append(purl)
+    order = {id(ev): i for i, ev in enumerate([*vex_items, *(unchecked or [])])}
+    return [merged[k] for k in sorted(merged, key=lambda k: order[k[0]])]
+
+
 def emit_bundle(
     *,
     artifact_name: str,
@@ -145,8 +191,12 @@ def emit_bundle(
     policy: str = "P4_representative_vex",
     serial_uuid: str | None = None,
     timestamp: str | None = None,
+    unchecked: list[VexEvidence] | None = None,
 ) -> dict[str, Any]:
     """Emit a complete bundle of CycloneDX 1.6 SBOM + companion VEX artifacts for a given policy.
+
+    `unchecked` lists copies known to be present but not verified. They are not written out as verdicts, but they
+    keep an alert that they share with a cleared copy.
 
     Returns:
       {
@@ -163,7 +213,9 @@ def emit_bundle(
     ts = timestamp or _utc_now()
     serial = serial_uuid or f"urn:uuid:{uuid.uuid4()}"
 
-    # 1. Build metadata.component (outer distribution)
+    # 1. Build metadata.component (outer distribution). It has no purl, because the same library is also listed in
+    #    components[]: with one purl in both places Trivy v0.76.2 drops random alerts as soon as any --vex file is given.
+    root_purl = ""
     if outer and outer.gav:
         root_purl = purl_for(outer.group, outer.artifact, outer.version)
         # Always give metadata.component a distinct bom-ref so it never collides with components[] bom-ref
@@ -174,7 +226,6 @@ def emit_bundle(
             "group": outer.group,
             "name": outer.artifact,
             "version": outer.version,
-            "purl": root_purl,
         }
         if outer.digests.get("sha256"):
             root_comp["hashes"] = [{"alg": "SHA-256", "content": outer.digests["sha256"]}]
@@ -189,15 +240,9 @@ def emit_bundle(
         if outer and outer.digests.get("sha256"):
             root_comp["hashes"] = [{"alg": "SHA-256", "content": outer.digests["sha256"]}]
 
-    # Index VEX evidence by GA
-    vex_by_ga: dict[str, list[VexEvidence]] = {}
-    for ev in vex_items:
-        vex_by_ga.setdefault(ev.ga, []).append(ev)
-
     cdx_components: list[dict[str, Any]] = []
     dep_refs: list[str] = []
-    comp_refs_by_ga: dict[str, list[str]] = {}
-    comp_purls_by_ga: dict[str, list[str]] = {}
+    purls_by_ga: dict[str, dict[str, str]] = {}  # GA -> {purl: version}; the purl is also the bom-ref
     seen_purls: set[str] = set()
 
     for comp in components:
@@ -221,25 +266,11 @@ def emit_bundle(
             if policy in ("P2_multi_version", "P3_representative_pedigree", "P4_representative_vex"):
                 entry["evidence"] = {"identity": _build_evidence_identity(comp)}
 
-            if policy in ("P3_representative_pedigree", "P4_representative_vex"):
-                patches = []
-                for ev in vex_by_ga.get(comp.ga, []):
-                    if ev.state == "resolved_with_pedigree":
-                        patches.append(
-                            {
-                                "type": "backport",
-                                "resolves": [{"type": "security", "id": ev.cve, "description": ev.detail}],
-                            }
-                        )
-                if patches:
-                    entry["pedigree"] = {"patches": patches}
-
             cdx_components.append(entry)
             dep_refs.append(bom_ref)
-            comp_refs_by_ga.setdefault(comp.ga, []).append(bom_ref)
-            comp_purls_by_ga.setdefault(comp.ga, []).append(purl)
+            purls_by_ga.setdefault(comp.ga, {})[purl] = v
 
-    # Also include outer itself in comp_refs_by_ga if outer matches a VEX GA (e.g. Debian libjackson2-databind)
+    # Also include outer itself in purls_by_ga if outer matches a VEX GA (e.g. Debian libjackson2-databind)
     if outer and outer.gav:
         outer_ga = f"{outer.group}:{outer.artifact}"
         outer_purl = purl_for(outer.group, outer.artifact, outer.version)
@@ -255,24 +286,26 @@ def emit_bundle(
                 "version": outer.version,
                 "purl": outer_purl,
             }
-            if policy in ("P3_representative_pedigree", "P4_representative_vex"):
-                patches = [
-                    {
-                        "type": "backport",
-                        "resolves": [{"type": "security", "id": ev.cve, "description": ev.detail}],
-                    }
-                    for ev in vex_by_ga.get(outer_ga, [])
-                    if ev.state == "resolved_with_pedigree"
-                ]
-                if patches:
-                    outer_entry["pedigree"] = {"patches": patches}
             # Avoid duplicate bom-ref with metadata.component by giving root a distinct ref
             root_comp["bom-ref"] = f"urn:sbom-recovery:distribution:{outer.group}:{outer.artifact}:{outer.version}"
             root_ref = root_comp["bom-ref"]
             cdx_components.insert(0, outer_entry)
             dep_refs.insert(0, outer_purl)
-            comp_refs_by_ga.setdefault(outer_ga, []).append(outer_purl)
-            comp_purls_by_ga.setdefault(outer_ga, []).append(outer_purl)
+            purls_by_ga.setdefault(outer_ga, {})[outer_purl] = outer.version
+
+    verdicts = merge_verdicts(vex_items, purls_by_ga, unchecked)
+    if policy in ("P3_representative_pedigree", "P4_representative_vex"):
+        patches: dict[str, list[dict[str, Any]]] = {}
+        for ev, purls in verdicts:
+            if ev.state == "resolved_with_pedigree":
+                for purl in purls:
+                    patches.setdefault(purl, []).append({
+                        "type": "backport",
+                        "resolves": [{"type": "security", "id": ev.cve, "description": ev.detail}],
+                    })
+        for entry in cdx_components:
+            if entry["purl"] in patches:
+                entry["pedigree"] = {"patches": patches[entry["purl"]]}
 
     dependencies = [{"ref": root_ref, "dependsOn": dep_refs}] + [
         {"ref": r, "dependsOn": []} for r in dep_refs
@@ -311,12 +344,8 @@ def emit_bundle(
         toml_lines: list[str] = ["# Auto-generated from sbom-recovery method-level VEX evidence\n"]
 
         serial_uuid_only = serial.removeprefix("urn:uuid:")
-        for ev in vex_items:
-            refs = comp_refs_by_ga.get(ev.ga, [])
-            purls = comp_purls_by_ga.get(ev.ga, [])
-            if not refs:
-                continue
-
+        for ev, purls in verdicts:
+            refs = purls
             # CycloneDX 1.6 valid analysis object (maps internal "affected" -> schema enum "exploitable")
             cdx_state = INTERNAL_TO_CDX_STATE.get(ev.state, "in_triage")
             reach_note = ""
@@ -349,16 +378,12 @@ def emit_bundle(
                 # placing `exploitable` entries in a standalone CycloneDX --vex file triggers a Trivy
                 # defect that suppresses all findings for the target. Full states (including exploitable
                 # and in_triage) are preserved in embedded SBOM vulnerabilities[] and in OpenVEX.
-                if ev.state in ("not_affected", "resolved_with_pedigree", "resolved"):
-                    trivy_analysis = dict(analysis)
-                    if ev.state == "resolved_with_pedigree":
-                        trivy_analysis["state"] = "not_affected"
-                        trivy_analysis["justification"] = "protected_at_runtime"
-                        trivy_analysis["detail"] = f"resolved_with_pedigree (backport verified): {analysis['detail']}"
+                # Trivy also accepts `resolved_with_pedigree` as it is, so a backport is not reworded.
+                if ev.state in CLEARED_STATES:
                     cdx_vex_vulns.append(
                         {
                             "id": vid,
-                            "analysis": trivy_analysis,
+                            "analysis": analysis,
                             "affects": [{"ref": link} for link in bom_links],
                         }
                     )
@@ -368,11 +393,8 @@ def emit_bundle(
             # `products[].subcomponents[].@id` to carry the component PURL (with `products[].@id`
             # matching the root product PURL or component PURL).
             ov_status = CDX_TO_OPENVEX_STATUS.get(ev.state, "under_investigation")
-            # For Grype suppression of verified backports, use `not_affected` with justification
-            # (Grype suppresses both `not_affected` and `fixed`, and `not_affected` works uniformly across tools).
-            if ev.state == "resolved_with_pedigree":
-                ov_status = "not_affected"
-            product_id = root_comp.get("purl") or (purls[0] if purls else root_ref)
+            # A verified backport is `fixed`: verified on Trivy v0.76.2 and Grype v0.122.1, both drop such alerts.
+            product_id = root_purl or purls[0]
             ov_products = [
                 {
                     "@id": product_id,
@@ -395,22 +417,20 @@ def emit_bundle(
                 if ov_status == "not_affected":
                     stmt["justification"] = CDX_TO_OPENVEX_JUSTIFICATION.get(ev.justification, "vulnerable_code_not_present")
                     stmt["impact_statement"] = ev.detail
-                elif ov_status == "fixed":
-                    stmt["action_statement"] = f"Patch verified in bytecode ({ev.detail})"
+                elif ov_status == "affected":  # OpenVEX requires an action for this status
+                    stmt["action_statement"] = "Update to a release that contains the fix, or apply the vendor's patch."
                 openvex_stmts.append(stmt)
 
             # OSV-Scanner TOML suppression for verified not_affected / backported CVEs.
             # Safety guard: OSV-Scanner [[IgnoredVulns]] suppresses a CVE GLOBALLY across the SBOM.
-            # Refuse global suppression if multiple versions of the same GA exist in the SBOM OR
-            # another VEX item for the same CVE is affected/in_triage (prevents hiding a real alert!).
-            if ev.state in ("not_affected", "resolved_with_pedigree", "resolved"):
+            # Refuse global suppression if multiple versions of the same GA exist in the SBOM OR any other
+            # copy or library with the same CVE is not cleared or was not checked (prevents hiding a real alert!).
+            if ev.state in CLEARED_STATES:
                 same_cve_conflict = any(
-                    other is not ev
-                    and (other.cve == ev.cve or (ev.osv_id and other.osv_id == ev.osv_id))
-                    and other.state in ("affected", "exploitable", "in_triage")
-                    for other in vex_items
+                    _vuln_ids(other) & _vuln_ids(ev) and other.state not in CLEARED_STATES
+                    for other in [*vex_items, *(unchecked or [])]
                 )
-                multi_ver_same_ga = len(set(purls)) > 1
+                multi_ver_same_ga = len(purls_by_ga[ev.ga]) > 1
                 if same_cve_conflict or multi_ver_same_ga:
                     toml_lines.append(
                         f"# SKIPPED global suppression for {ev.cve}: "

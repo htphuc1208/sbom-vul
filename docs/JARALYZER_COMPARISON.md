@@ -34,11 +34,13 @@ The sections below describe the earlier **development data**. For that run, all 
 | 102 releases | Answered | Correct when answered | Per CVE against Jaralyzer: better / worse / tie | p |
 |---|---:|---:|---:|---:|
 | This tool, as compared below | 50 (49.0%) | 50/50 | 2 / 13 / 20 | 0.007 |
-| This tool, improved | 72 (70.6%) | 72/72 | 3 / 6 / 26 | 0.51 |
+| This tool, improved (D10-D16) | 72 (70.6%) | 72/72 | 3 / 6 / 26 | 0.51 |
+| This tool, [audit findings](PIPELINE_CORRECTNESS_AUDIT.md) fixed too (current code) | 68 (66.7%) | 67/68 | 3 / 10 / 22 | 0.09 |
 | Jaralyzer | 85 (83.3%) | 78/85 | | |
 
 - **This does not show that the tool caught up.** It was improved on these very CVEs, and Jaralyzer was not. The main-test result, 0 to 10, stands.
-- 13 of the 102 releases now build a signature themselves. Without them the improved tool answers 59 of 89, all correct, and the count is 2 / 6 / 27.
+- **The stricter rules of the current code cost answers.** It says "safe" only when the whole fix is present, so four releases fewer are answered and it falls further behind on this count.
+- 13 of the 102 releases now build a signature themselves. Without them the current code answers 55 of 89, 54 correctly, and the count is 2 / 10 / 23 (p = 0.04). With D10-D16 only: 59 of 89, all correct, 2 / 6 / 27.
 - The main test cannot be repeated for the new version, because its answers have been seen. Only the 38 reserve CVEs could show a real gain, and few of them may be in Jaralyzer's database.
 
 ## What was run

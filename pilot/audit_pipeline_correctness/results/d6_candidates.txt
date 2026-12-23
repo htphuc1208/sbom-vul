@@ -1,0 +1,35 @@
+JARs 374 errors 0 GAs 344
+
+## ALL: 374 JARs / 344 libs
+ library found 347/374=92.8% [89.6-95.4]
+ exact single version 251/374=67.1% | truth among candidates 292/374=78.1% | tie size>1 54 | certain_in_db=True 88 of which WRONG version 5 | containment>=0.95 & wrong 7 | conf>=0.8 & wrong 18/234=7.7%
+ direction when wrong: only newer picked 38 only older 17
+  CLI rule (advisories of matched versions)    recall 215/439=49.0%         [36.9-68.0] precision 215/250=86.0%        checks/JAR 0.7
+  interval between neighbouring DB versions    recall 377/439=85.9%         [74.1-94.2] precision 377/723=52.1%        checks/JAR 1.9
+  all advisories of the library                recall 383/439=87.2%         [75.6-95.4] precision 383/1115=34.3%       checks/JAR 3.0
+  affected JARs 178 | at least one real CVE never becomes a candidate 39/178=21.9% | found but EMPTY candidate list 3 | library not found 17
+
+## true version in DB: 309 JARs / 290 libs
+ library found 292/309=94.5% [91.5-97.1]
+ exact single version 251/309=81.2% | truth among candidates 292/309=94.5% | tie size>1 41 | certain_in_db=True 83 of which WRONG version 0 | containment>=0.95 & wrong 0 | conf>=0.8 & wrong 0/216=0.0%
+ direction when wrong: only newer picked 0 only older 0
+  CLI rule (advisories of matched versions)    recall 152/163=93.3%         [88.9-97.0] precision 152/168=90.5%        checks/JAR 0.5
+  interval between neighbouring DB versions    recall 152/163=93.3%         [88.9-97.0] precision 152/324=46.9%        checks/JAR 1.0
+  all advisories of the library                recall 152/163=93.3%         [88.9-97.0] precision 152/646=23.5%        checks/JAR 2.1
+  affected JARs 132 | at least one real CVE never becomes a candidate 10/132=7.6% | found but EMPTY candidate list 0 | library not found 10
+
+## true version MISSING from DB: 65 JARs / 62 libs
+ library found 55/65=84.6% [75.0-93.8]
+ exact single version 0/65=0.0% | truth among candidates 0/65=0.0% | tie size>1 13 | certain_in_db=True 5 of which WRONG version 5 | containment>=0.95 & wrong 7 | conf>=0.8 & wrong 18/18=100.0%
+ direction when wrong: only newer picked 38 only older 17
+  CLI rule (advisories of matched versions)    recall 63/276=22.8%          [16.3-36.0] precision 63/82=76.8%          checks/JAR 1.3
+  interval between neighbouring DB versions    recall 225/276=81.5%         [60.3-94.7] precision 225/399=56.4%        checks/JAR 6.1
+  all advisories of the library                recall 231/276=83.7%         [63.1-96.8] precision 231/469=49.3%        checks/JAR 7.2
+  affected JARs 46 | at least one real CVE never becomes a candidate 29/46=63.0% | found but EMPTY candidate list 3 | library not found 7
+
+examples missing-version, found, empty list:
+   org.apache.wicket:wicket-core 10.7.0 -> ['11.0.0'] conf 0.7865 certain False oracle 1 ['CVE-2026-43975']
+   org.apache.tika:tika-core 1.19.1 -> ['3.2.2'] conf 0.2625 certain False oracle 4 ['CVE-2019-10088', 'CVE-2022-30126', 'CVE-2022-30973']
+   io.netty:netty-handler 4.1.136.Final -> ['4.2.17.Final'] conf 0.6578 certain False oracle 2 ['CVE-2026-75595', 'CVE-2026-75596']
+others per jar [(0, 301), (1, 41), (2, 15), (3, 6), (8, 5), (7, 4), (5, 2)]
+ndb Counter({3: 283, 2: 73, 1: 15, 8: 1, 14: 1, 18: 1})

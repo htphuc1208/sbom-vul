@@ -1,10 +1,12 @@
 # Re-run of the published studies after fixing the known defects
 
-Run on 2026-12-22. The published files in `pilot/results/` were not changed; the re-run outputs are in `pilot/results/after_fix/` (`old`, `new` for Round 1, `fix2` for Round 2).
+Run on 2026-12-22, with later runs on 2026-12-23. The published end-to-end and census files in `pilot/results/` were not changed; the re-run outputs are in `pilot/results/after_fix/` (`old`, `new` for Round 1, `fix2` for Round 2, `audit` for the current code).
+
+**For the current code, quote the [last run](#added-23-dec-2026-end-to-end-study-with-the-audit-findings-fixed).** The older rounds below show how each fix changed the numbers.
 
 **All of these sets are development data.** The defects were found and fixed while looking at them, so they cannot replace a new frozen test.
 
-The work had two rounds. **Round 1** fixed D1 and D2 and re-ran every affected study; it exposed four more defects. **Round 2** fixed those four and re-ran only the studies they can change. **Quote Round 2 where it exists**, and Round 1 for the rest.
+The first day had two rounds. **Round 1** fixed D1 and D2 and re-ran every affected study; it exposed four more defects. **Round 2** fixed those four and re-ran only the studies they can change.
 
 ## Round 2: all known defects fixed
 
@@ -74,6 +76,54 @@ Seven more defects, all in finding the fix or reading weak evidence, are describ
 
 **The other studies on this page were not repeated.** Their coverage would probably be higher now, because more fixes are found. D16 can move a *vulnerable* answer to *needs review* there.
 
+## Added 23 Dec 2026: end-to-end study with the audit findings fixed
+
+The [pipeline audit](PIPELINE_CORRECTNESS_AUDIT.md) found further defects. F-01 to F-05, F-14, F-15 and F-20 were fixed, which makes the "safe" rules stricter. These studies were run again with that code (all real scanner runs repeated: OSV-Scanner, Trivy and Grype):
+
+| Set (final output, the same on all three scanners unless named) | Measure | Published | Round 1 | Current code |
+|---|---|---:|---:|---:|
+| **79 development JARs** (37 vulnerable, 42 clean) | TP/FP/FN/TN/review | 37/0/0/42/0 | 37/0/0/38/4 | **37/0/0/34/8** |
+| **30 JARs** (part of the 79, with their own reference database) | TP/FP/FN/TN/review | 11/0/0/19/0 | 11/0/0/19/0 | **11/0/0/19/0** |
+| The same 30, with the real versions removed from the database | OSV-Scanner and Grype | 11/1/0/18/0 | 11/1/0/18/0 | **11/1/0/18/0** |
+| | Trivy | 10/0/1/19/0 | 11/0/0/19/0 | **11/0/0/19/0** |
+| **17 blind JARs** (10 vulnerable, 7 clean) | TP/FP/FN/TN/review | 10/1/0/6/0 | 10/1/0/6/0 | **10/1/0/5/1** |
+| Hidden libraries recovered | 79 JARs / 17 JARs | 52/52, 9/9 | 52/52, 9/9 | 52/52, 9/9 |
+
+- **No vulnerable JAR is called safe**, and none is missed.
+- **Fewer clean JARs are confirmed.** Four more of the 79 go to *needs review*: the patched Debian builds of `commons-collections` and `protobuf`, a Tika JAR, and `shade_io_2_6_min_unused`. On the 17 blind JARs it is the patched Debian build of `commons-fileupload`.
+- **The VEX files now remove fewer wrong alerts.** On the 79 JARs, an SBOM without separate VEX files leaves 6 wrong alerts. VEX removes 3 of them (`jackson-databind`, `commons-io` and `gson` from Debian); the other 3 stay visible, marked for review. Before the audit fixes it removed 5. On the 17 blind JARs it now removes neither of the 2 wrong alerts: one is marked for review, the other is still reported as vulnerable.
+- *Needs review* is not counted as a false alarm in the table, so "0 false alarms" on the 79 JARs does not mean that no alert is left.
+
+**Significance on the 17 blind JARs** (McNemar, two-sided; one JAR is left out because the tool now gives no verdict on it): against Syft 8 to 0, p = 0.0078; against Unshade 7 to 0, p = 0.016; against the CENTRIS-style baseline 0 to 0, p = 1.0. Before: 0.0039, 0.0078 and 1.0.
+
+**What this study does not show.** The CVE to check is given to the tool, and the reference database nearly always holds the real version. It measures the verdict and the exported SBOM and VEX, not whether the tool finds the CVE by itself (audit finding F-10). Apart from the test with versions removed, the three scanners agree on every JAR, so they are not three independent confirmations. All three sets have been used for fixing defects.
+
+### Other studies with the same code
+
+| Study | Measure | Last quoted | Current code |
+|---|---|---:|---:|
+| Method, 107 variants | TP/FP/FN/TN/review | 72/0/0/26/9 | **72/0/0/16/19** |
+| Exploit labels, 82 development CVEs | CVEs with a signature | 64 | **64** |
+| | undisputed releases answered, correct | 237/342, 237 | **231/342, 230** |
+| | vulnerable releases called safe | 0/113 | **0/115** |
+| Red Hat, 28 verified backports | patched / wrongly affected / review | 20/4/4 | **17/2/9** |
+| Red Hat, 57 vulnerable builds | confirmed / cleared / review | 47/0/10 | **49/0/8** |
+| Debian, 34 pairs | pairs with a signature | 17 | **25** |
+| | vulnerable JARs: confirmed / called safe / review | 13/0/21 | **20/0/14** |
+| | patched JARs: recognised / wrongly affected / review | 13/0/21 | **13/1/20** |
+| Uber-JARs, 159 checks | confirmed / cleared / review | 33/12/114 | **38/8/113** |
+| | confirmed and missed by all 3 scanners | 31 | **34** |
+| Docker alerts, 332 | confirmed / cleared / review | 229/0/103 | **234/0/98** |
+| Docker hidden, 407 | confirmed / cleared / review | 83/33/291 | **97/10/300** |
+| | confirmed and missed by all scanners | 24 | **31** |
+
+- **Debian** gains from the better patch finding (D10-D16) and from reading every fix commit. Four pairs are newly recognised as patched and four earlier ones now need review, among them `commons-lang3 3.17.0-1+deb13u1`, which the slides used as an example. The false alarm is `jetty9 9.4.50-4+deb12u2` / CVE-2023-36478: 7 methods equal the fixed release and 1 equals the vulnerable one.
+- **Uber-JARs and Docker:** the 34 uber-JAR findings are 30 different pairs of JAR and CVE, because `protobuf-java` and `protobuf-javalite` share code. The candidate CVEs are those of the published run. F-06, fixed after these runs, makes `scan-image` list more of them, so a new scan would find more to check.
+- **Repeated once** after the first pass, because some patch downloads fail the first time: Debian did not change, one uber-JAR check went from *needs review* to *patched* (`nacos-client 3.3.1`, `protobuf-java` / CVE-2024-7254); no Docker verdict changed.
+- **Not repeated:** the 1,000-CVE and the two 120-CVE studies. Their numbers belong to Round 1.
+
+Per-case files: `pilot/results/after_fix/audit/`, [Red Hat](../pilot/results/redhat_tool_trial_after_audit.csv), [exploit labels](../pilot/results/exploit_eval_dev.csv).
+
 ## How to read the Round 1 columns
 
 | Column | Meaning |
@@ -88,7 +138,7 @@ Seven more defects, all in finding the fix or reading weak evidence, are describ
 
 | Study | Measure | Published | Old | New |
 |---|---|---:|---:|---:|
-| 1,000 CVEs | usable signatures | 165 | 202 | 212 |
+| 1,000 CVEs | usable signatures | 165 | 201 | 211 |
 | | accuracy when decided | 96.2% (279/290) | 96.7% (350/362) | 97.3% (354/364) |
 | | decided / tested | 290/306 | 362/383 | 364/390 |
 | | errors left after excluding wrong test labels | 5 | 5 | 5 |
@@ -148,4 +198,4 @@ TP/FP/FN/TN for the labelled sets (last figure = needs review, where the study r
 .studio-venv/bin/python pilot/rerun_after_fix.py new s1
 ```
 
-Replace `new` with `old` for the committed code or `fix2` for Round 2, and `s1` with another study name (listed at the top of the script). Compare with `pilot/rerun_compare.py` (add `--fix2` for Round 2). The JAR chosen for each corrected Docker alert is in `pilot/results/after_fix/fix2/s4_jar_choice.json`. The sandboxes in `pilot/work/rerun_after_fix/` are not in git.
+Replace `new` with `old` for the committed code, `fix2` for Round 2 or `audit` for the current code, and `s1` with another study name (listed at the top of the script). Each name is a folder with a copy of the code in `pilot/work/rerun_after_fix/`. Compare with `pilot/rerun_compare.py` (add `--fix2` for Round 2 or `--audit` for the current code). The JAR chosen for each corrected Docker alert is in `pilot/results/after_fix/fix2/s4_jar_choice.json`. The sandboxes in `pilot/work/rerun_after_fix/` are not in git.

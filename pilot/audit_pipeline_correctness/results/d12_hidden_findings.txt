@@ -1,0 +1,51 @@
+cassandra jar netty modules: ['4.1.94.Final netty-resolver', '4.1.94.Final netty-transport-classes-epoll', '4.1.94.Final netty-transport-native-unix-common']
+  relocated netty pkgs ['com/datastax/shaded/netty/util/internal'] | verdict not_affected fix class(es) absent from verified non-obfuscated JAR: BoundedInputStream | obf False
+  advisory affects 4.1.94.Final: True explicitly listed: True
+   Denial of Service attack on windows app using Netty
+ldapbrowser packages [('org/apache/directory/studio', 161)]
+
+## docker hidden: affected & missed by all: 24; distinct (jar,ga) 16 distinct GA 14
+  4x com.fasterxml.jackson.core:jackson-databind    est=['2.14.1', '2.15.3'] | opt/flink/lib/flink-dist-1.20.6.jar | meta [] | semantic graph triplet match (2 vulnerable, 0 fixed)
+  3x at.yawk.lz4:lz4-java                           est=['1.11.3'] | opt/flink/lib/flink-dist-1.20.6.jar | meta [] | semantic graph triplet match (1 vulnerable, 0 fixed)
+  2x com.fasterxml.jackson.core:jackson-core        est=['2.14.2', '2.15.3'] | opt/flink/lib/flink-dist-1.20.6.jar | meta [] | exact normalized method match (4 vulnerable, 0 fixed)
+  2x org.bouncycastle:bcprov-jdk14                  est=['1.67'] | opt/solr-9.7.0/modules/extraction/lib/bcprov-jdk15on-1.70.jar | meta [] | exact normalized method match (2 vulnerable, 0 fixed)
+  2x com.github.junrar:junrar                       est=['7.6.0', '7.6.1'] | opt/solr-9.7.0/modules/extraction/lib/junrar-7.5.3.jar | meta [] | semantic graph triplet match (1 vulnerable, 0 fixed)
+  1x com.google.guava:guava                         est=['33.7.1-jre'] | opt/gradle/lib/kotlin-compiler-embeddable-2.0.21.jar | meta [] | exact normalized method match (2 vulnerable, 0 fixed)
+  1x com.google.protobuf:protobuf-java              est=['3.7.0'] | opt/gradle/lib/kotlin-compiler-embeddable-2.0.21.jar | meta [] | exact normalized method match (5 vulnerable, 0 fixed)
+  1x org.jline:jline-reader                         est=['4.3.0', '4.3.1'] | opt/gradle/lib/kotlin-compiler-embeddable-2.0.21.jar | meta [] | exact normalized method match (3 vulnerable, 0 fixed)
+  1x xalan:xalan                                    est=['2.7.2'] | 0/support/org.glassfish.web.jakarta.servlet.jsp.jstl-3.0.1.jar | meta [] | exact normalized method match (1225 vulnerable, 0 fixed)
+  1x xalan:xalan                                    est=['2.7.2'] | ee8/support/org.glassfish.web.javax.servlet.jsp.jstl-1.2.5.jar | meta [] | exact normalized method match (1225 vulnerable, 0 fixed)
+  1x xalan:xalan                                    est=['2.7.2'] | 9/support/org.glassfish.web.jakarta.servlet.jsp.jstl-2.0.0.jar | meta [] | exact normalized method match (1225 vulnerable, 0 fixed)
+  1x org.apache.kafka:kafka-clients                 est=['4.1.1', '4.1.2'] | opt/flink/examples/streaming/StateMachineExample.jar | meta [] | exact normalized method match (6 vulnerable, 0 fixed)
+  1x com.google.code.gson:gson                      est=['2.8.5'] | opt/spark/jars/gson-2.2.4.jar | meta [] | missing guarded Serializable hook(s) in verified class (1)
+  1x io.opentelemetry:opentelemetry-api             est=['1.66.0'] | sr/lib/trino/lib/io.opentelemetry_opentelemetry-api-1.44.1.jar | meta [] | exact normalized method match (2 vulnerable, 0 fixed)
+  1x com.github.jknack:handlebars                   est=['4.5.1'] | home/webgoat/webgoat.jar | meta [] | exact normalized method match (7 vulnerable, 0 fixed)
+  1x org.apache.httpcomponents.client5:httpclient5  est=['5.6.2'] | home/webgoat/webgoat.jar | meta [] | exact normalized method match (1 vulnerable, 0 fixed)
+
+## uber: affected & missed by all: 31; distinct (jar,ga) 26 distinct GA 14
+  2x com.fasterxml.jackson.core:jackson-core        est=['2.21.6'] | org.apache.flink:flink-shaded-jackson:2.22.2-22.0 | meta [] | exact normalized method match (5 vulnerable, 0 fixed)
+  2x com.fasterxml.jackson.core:jackson-databind    est=['2.21.6'] | org.apache.flink:flink-shaded-jackson:2.22.2-22.0 | meta [] | exact normalized method match (10 vulnerable, 0 fixed)
+  2x com.fasterxml.jackson.core:jackson-core        est=['2.21.6'] | org.wiremock:wiremock-standalone:3.13.2 | meta [] | exact normalized method match (5 vulnerable, 0 fixed)
+  2x com.fasterxml.jackson.core:jackson-databind    est=['2.21.6'] | org.wiremock:wiremock-standalone:3.13.2 | meta [] | exact normalized method match (10 vulnerable, 0 fixed)
+  2x xerces:xercesImpl                              est=['2.11.0'] | g.apache.directory.studio.ldapbrowser.core:2.0.0.v20210717-M17 | meta [] | normalized class fallback (1 vulnerable, 0 fixed)
+  1x com.google.protobuf:protobuf-java              est=['3.25.2', '3.25.3'] | io.prometheus.jmx:jmx_prometheus_javaagent:1.0.1 | meta [] | exact normalized method match (7 vulnerable, 0 fixed)
+  1x com.google.protobuf:protobuf-javalite          est=['3.25.4'] | io.prometheus.jmx:jmx_prometheus_javaagent:1.0.1 | meta [] | exact normalized method match (7 vulnerable, 0 fixed)
+  1x com.google.protobuf:protobuf-java              est=['3.25.2', '3.25.3'] | io.prometheus:prometheus-metrics-shaded-protobuf:1.3.1 | meta [] | exact normalized method match (7 vulnerable, 0 fixed)
+  1x com.google.protobuf:protobuf-javalite          est=['3.25.4'] | io.prometheus:prometheus-metrics-shaded-protobuf:1.3.1 | meta [] | exact normalized method match (7 vulnerable, 0 fixed)
+  1x com.google.guava:guava                         est=['33.7.1-jre'] | org.apache.curator:curator-client:5.9.0 | meta [] | exact normalized method match (3 vulnerable, 0 fixed)
+  1x com.google.guava:guava                         est=['33.7.1-jre'] | org.apache.flink:flink-shaded-zookeeper-3:3.8.8-21.1 | meta [] | exact normalized method match (3 vulnerable, 3 fixed)
+  1x io.airlift:aircompressor                       est=['2.0.2'] | org.apache.flink:flink-runtime:2.3.1 | meta [] | exact normalized method match (1 vulnerable, 0 fixed)
+  1x io.netty:netty-all                             est=['4.0.19.Final'] | org.apache.ratis:ratis-thirdparty-misc:1.1.1 | meta ['~netty-buffer:4.1.139.Final', '~netty-codec-dns:4.1.139.Final', '~netty-codec-http2:4.1.139.Final'] | semantic graph triplet match (1 vulnerable, 6 fixed)
+  1x com.google.guava:guava                         est=['33.7.1-jre'] | org.apache.pulsar:pulsar-client-admin:5.0.1 | meta [] | exact normalized method match (3 vulnerable, 0 fixed)
+  1x com.google.guava:guava                         est=['33.7.1-jre'] | org.apache.pulsar:pulsar-client:5.0.1 | meta [] | exact normalized method match (3 vulnerable, 0 fixed)
+  1x org.apache.shiro:shiro-core                    est=['3.0.0-alpha-1'] | org.apache.shiro:shiro-all:1.13.0 | meta [] | exact normalized method match (2 vulnerable, 0 fixed)
+  1x org.apache.shiro:shiro-guice                   est=['3.0.0', '3.0.0-alpha-1'] | org.apache.shiro:shiro-all:1.13.0 | meta [] | semantic graph triplet match (1 vulnerable, 0 fixed)
+  1x org.apache.shiro:shiro-spring                  est=['2.0.6', '2.1.0'] | org.apache.shiro:shiro-all:1.13.0 | meta [] | exact normalized method match (1 vulnerable, 0 fixed)
+  1x com.github.jknack:handlebars                   est=['4.5.1'] | org.wiremock:wiremock-standalone:3.13.2 | meta [] | exact normalized method match (7 vulnerable, 0 fixed)
+  1x com.google.guava:guava                         est=['33.7.1-jre'] | org.wiremock:wiremock-standalone:3.13.2 | meta [] | exact normalized method match (3 vulnerable, 0 fixed)
+  1x org.apache.httpcomponents.client5:httpclient5  est=['5.6.2'] | org.wiremock:wiremock-standalone:3.13.2 | meta [] | exact normalized method match (1 vulnerable, 0 fixed)
+  1x org.eclipse.jetty.ee8:jetty-ee8-security       est=['12.0.35'] | org.wiremock:wiremock-standalone:3.13.2 | meta [] | exact normalized method match (5 vulnerable, 0 fixed)
+  1x com.google.protobuf:protobuf-java              est=['3.25.2', '3.25.3'] | io.prometheus.jmx:jmx_prometheus_httpserver:1.0.1 | meta [] | exact normalized method match (7 vulnerable, 0 fixed)
+  1x com.google.protobuf:protobuf-javalite          est=['3.25.4'] | io.prometheus.jmx:jmx_prometheus_httpserver:1.0.1 | meta [] | exact normalized method match (7 vulnerable, 0 fixed)
+  1x com.google.protobuf:protobuf-java              est=['3.25.2', '3.25.3'] | org.apache.spark:spark-core_2.12:3.5.10 | meta [] | exact normalized method match (6 vulnerable, 0 fixed)
+  1x com.google.protobuf:protobuf-javalite          est=['3.25.4'] | org.apache.spark:spark-core_2.12:3.5.10 | meta [] | exact normalized method match (6 vulnerable, 0 fixed)

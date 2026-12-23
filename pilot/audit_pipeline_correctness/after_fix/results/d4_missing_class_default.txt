@@ -1,0 +1,14 @@
+vulnerable class present                                          vulnerable affected      R1_ANY_COPY_VULNERABLE_EXACT  1.0    | analyze: classes=? {'parse_errors': 0}
+class truly removed                                               safe       in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}
+vulnerable class present, classfile major version bumped to 99    vulnerable affected      R1_ANY_COPY_VULNERABLE_EXACT  1.0    | analyze: classes=? {'parse_errors': 0}
+vulnerable class present but unparseable (unknown CP tag)         vulnerable in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 1}
+vulnerable copy in nested JAR, 1 level (BOOT-INF/lib)             vulnerable affected      R1_ANY_COPY_VULNERABLE_EXACT  1.0    | analyze: classes=? {'parse_errors': 0}
+vulnerable copy in nested JAR, 2 levels                           vulnerable in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}
+vulnerable copy in nested .war/.zip                               vulnerable in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}
+vulnerable copy as nested .jarjar / renamed .bin                  vulnerable in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}
+nested JAR corrupt (truncated bytes)                              vulnerable in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}
+entry with bad CRC (read error)                                   vulnerable in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}
+fork renamed the vulnerable class (Parser->PayloadReader)         vulnerable in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}
+older release: flaw lived in Client, version UNKNOWN              vulnerable in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}
+older release: flaw lived in Client, version known 0.9            vulnerable in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}
+unrelated wrapper keeping only 1 class of lib, version unknown    safe       in_triage     R4_ABSENT_ABSTAIN             0.0    | analyze: classes=? {'parse_errors': 0}

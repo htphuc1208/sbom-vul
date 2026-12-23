@@ -1,0 +1,17 @@
+{'cassandra': 'opt__cassandra__lib__cassandra-driver-core-3.12.1-shaded.jar'}
+  cassandra io.netty:netty-buffer                est ['4.2.22.Final'] conf 0.2318 certain False | real CVEs 0 found 0 missed 0 wrong extra 0 | DB has ['4.2.22.Final']
+  cassandra io.netty:netty-codec                 est ['4.1.135.Final'] conf 0.7714 certain False | real CVEs 3 found 1 missed 2 wrong extra 0 | DB has ['4.1.135.Final', '4.1.136.Final', '4.2.22.Final']
+  cassandra io.netty:netty-codec-compression     est ['4.2.15.Final'] conf 0.5218 certain False | real CVEs 1 found 0 missed 1 wrong extra 1 | DB has ['4.2.15.Final', '4.2.16.Final', '4.2.22.Final']
+  cassandra io.netty:netty-common                est ['4.1.117.Final'] conf 0.8758 certain False | real CVEs 2 found 1 missed 1 wrong extra 0 | DB has ['4.1.117.Final', '4.1.118.Final', '4.2.22.Final']
+  cassandra io.netty:netty-handler               est ['4.2.17.Final'] conf 0.4945 certain False | real CVEs 7 found 0 missed 7 wrong extra 0 | DB has ['4.2.16.Final', '4.2.17.Final', '4.2.22.Final']
+  cassandra io.netty:netty-resolver              est ['4.2.22.Final'] conf 0.5251 certain False | real CVEs 0 found 0 missed 0 wrong extra 0 | DB has ['4.2.22.Final']
+  cassandra io.netty:netty-transport             est ['4.2.22.Final'] conf 0.4598 certain False | real CVEs 0 found 0 missed 0 wrong extra 0 | DB has ['4.2.22.Final']
+  cassandra io.netty:netty-transport-classes-epoll est ['4.2.12.Final', '4.2.13.Final'] conf 0.3347 certain False | real CVEs 0 found 0 missed 0 wrong extra 1 | DB has ['4.2.12.Final', '4.2.13.Final', '4.2.22.Final']
+  cassandra io.netty:netty-transport-native-unix-common est ['4.2.22.Final'] conf 0.5977 certain False | real CVEs 0 found 0 missed 0 wrong extra 0 | DB has ['4.2.22.Final']
+  total real 13 found 2 extra 2
+S1 bom.cdx.json schema errors: 0
+S1 bom.vex.cdx.json schema errors: 0
+S2 bom.cdx.json schema errors: 0
+S2 bom.vex.cdx.json schema errors: 0
+S3 bom.cdx.json schema errors: 0
+S3 bom.vex.cdx.json schema errors: 0

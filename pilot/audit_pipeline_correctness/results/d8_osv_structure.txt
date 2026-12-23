@@ -1,0 +1,16 @@
+advisories 7268 withdrawn still in snapshot 122
+commit refs per advisory (4=4+) [(0, 3465), (1, 2311), (2, 800), (3, 340), (4, 352)]
+affected entries of one library per advisory (4=4+) [(1, 5041), (2, 1257), (3, 628), (4, 342)]
+range-vs-explicit version disagreements 15176 of 697367 in 580 advisories
+   ('GHSA-236h-r3w7-c85c', 'org.apache.atlas:atlas-common', '0.6-incubating', [[{'introduced': '0.6.0-incubating'}, {'fixed': '0.7.1-incubating'}]])
+   ('GHSA-23hv-mwm6-g8jf', 'org.apache.tomcat:tomcat-catalina', '11.0.0', [[{'introduced': '11.0.0-M1'}, {'fixed': '11.0.8'}]])
+   ('GHSA-23hv-mwm6-g8jf', 'org.apache.tomcat:tomcat-catalina', '10.1.0', [[{'introduced': '10.1.0-M1'}, {'fixed': '10.1.42'}]])
+   ('GHSA-23hv-mwm6-g8jf', 'org.apache.tomcat.embed:tomcat-embed-core', '11.0.0', [[{'introduced': '11.0.0-M1'}, {'fixed': '11.0.8'}]])
+   ('GHSA-23hv-mwm6-g8jf', 'org.apache.tomcat.embed:tomcat-embed-core', '10.1.0', [[{'introduced': '10.1.0-M1'}, {'fixed': '10.1.42'}]])
+   ('GHSA-244g-8368-6wr9', 'org.apache.wicket:wicket-core', '6.0.0', [[{'introduced': '6.0.0-beta1'}, {'fixed': '6.14.0'}]])
+   ('GHSA-244r-fcj3-ghjq', 'org.jboss.resteasy:resteasy-core', '4.6.1.Alpha1', [[{'introduced': '4.6.0'}, {'fixed': '4.6.1'}]])
+   ('GHSA-244r-fcj3-ghjq', 'org.jboss.resteasy:resteasy-core', '4.6.1.Beta1', [[{'introduced': '4.6.0'}, {'fixed': '4.6.1'}]])
+   ('GHSA-244r-fcj3-ghjq', 'org.jboss.resteasy:resteasy-core', '4.6.1.Beta2', [[{'introduced': '4.6.0'}, {'fixed': '4.6.1'}]])
+   ('GHSA-244r-fcj3-ghjq', 'org.jboss.resteasy:resteasy-core', '4.6.1.Beta3', [[{'introduced': '4.6.0'}, {'fixed': '4.6.1'}]])
+   ('GHSA-244r-fcj3-ghjq', 'org.jboss.resteasy:resteasy-core', '4.6.1.Beta5', [[{'introduced': '4.6.0'}, {'fixed': '4.6.1'}]])
+   ('GHSA-244r-fcj3-ghjq', 'org.jboss.resteasy:resteasy-core', '4.6.1.Beta6', [[{'introduced': '4.6.0'}, {'fixed': '4.6.1'}]])

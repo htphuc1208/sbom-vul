@@ -86,7 +86,7 @@ class EmitterVexTests(unittest.TestCase):
         # OpenVEX v0.2.0 format check (with subcomponents for Grype Maven matching)
         ov = bundle["openvex"]
         self.assertEqual(ov["@context"], "https://openvex.dev/ns/v0.2.0")
-        self.assertEqual(ov["statements"][0]["status"], "not_affected")
+        self.assertEqual(ov["statements"][0]["status"], "fixed")  # a verified backport
         self.assertEqual(ov["statements"][0]["vulnerability"]["name"], "CVE-2024-25710")
         self.assertTrue(ov["statements"][0]["products"][0]["subcomponents"])
         # OSV TOML suppression generated

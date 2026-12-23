@@ -1,0 +1,18 @@
+wiremock/com/fasterxml/jackson/datatype/jsr310/PackageVersion.class ['2.20.1']
+wiremock/com/fasterxml/jackson/dataformat/yaml/PackageVersion.class ['2.20.1']
+wiremock/com/fasterxml/jackson/databind/cfg/PackageVersion.class ['2.20.1']
+wiremock/com/fasterxml/jackson/core/json/PackageVersion.class ['2.20.1']
+wiremock/org/eclipse/jetty/util/Jetty.class []
+wiremock/org/eclipse/jetty/version/build.properties [b'11.0.26']
+
+com.fasterxml.jackson.core:jackson-core: real version 2.20.1, best match ['2.21.6'] | real CVEs 4 | listed before 2 | listed after 4
+   affected and really affected: ['CVE-2026-18401', 'CVE-2026-68494', 'CVE-2026-89407', 'CVE-2026-89425']
+   affected but not in OSV for this version: []
+   before, affected: ['CVE-2026-89407', 'CVE-2026-89425']
+   really affected but cleared: []
+
+com.fasterxml.jackson.core:jackson-databind: real version 2.20.1, best match ['2.21.6'] | real CVEs 12 | listed before 2 | listed after 12
+   affected and really affected: ['CVE-2026-19032', 'CVE-2026-54512', 'CVE-2026-54513', 'CVE-2026-59888', 'CVE-2026-59889', 'CVE-2026-68497', 'CVE-2026-91776', 'CVE-2026-91777']
+   affected but not in OSV for this version: ['GHSA-mhm7-754m-9p8w']
+   before, affected: ['CVE-2026-91776', 'CVE-2026-91777']
+   really affected but cleared: []

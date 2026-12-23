@@ -343,7 +343,6 @@ def evaluate_method_vex(
                 declared_affected=(ga in aff_gas),
                 class_hashes=class_hashes,
                 norm_class_hashes=norm_class_hashes or (prof.norm_hashes if prof else None),
-                allow_class_absence_clear=True,
                 jar_obfuscated=eff_obf,
                 installed_versions=installed.get(ga),
             )
@@ -375,7 +374,6 @@ def evaluate_method_vex(
                     ga,
                     cve,
                     declared_affected=True,
-                    allow_class_absence_clear=True,
                     jar_obfuscated=eff_obf,
                     installed_version=installed[ga][0] if len(installed.get(ga, ())) == 1 else "",
                     candidate_versions=installed.get(ga),

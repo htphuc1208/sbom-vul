@@ -166,16 +166,17 @@ class ScopedMatcherAndEquivalenceTests(unittest.TestCase):
         ev_cons = prov.evaluate(jar, form.ga, allow_class_absence_clear=False)[0]
         self.assertEqual(ev_cons.state, "in_triage")
         # A missing class proves nothing until a vulnerable release is known to contain it
-        ev_unproven = prov.evaluate(jar, form.ga, allow_class_absence_clear=True)[0]
+        known = {"allow_class_absence_clear": True, "version_confirmed": True, "installed_versions": ["2.12.1"]}
+        ev_unproven = prov.evaluate(jar, form.ga, **known)[0]
         self.assertEqual(ev_unproven.state, "in_triage")
         form.vuln_ref_classes = {"2.12.1": ["UntypedObjectDeserializer"]}
-        ev_clear = prov.evaluate(jar, form.ga, allow_class_absence_clear=True)[0]
+        ev_clear = prov.evaluate(jar, form.ga, **known)[0]
         self.assertEqual(ev_clear.state, "not_affected")
         self.assertEqual(ev_clear.justification, "code_not_present")
 
         # Obfuscation guard: refuse code_not_present when jar_obfuscated=True!
-        ev_obf = prov.evaluate(jar, form.ga, allow_class_absence_clear=True, jar_obfuscated=True)[0]
-        self.assertEqual(ev_obf.state, "in_triage")
+        ev_obf = prov.evaluate(jar, form.ga, **known, jar_obfuscated=True)[0]
+        self.assertEqual(ev_obf.rule, "R4_ABSENT_BUT_OBFUSCATED_ABSTAIN")
 
     def test_relocation_coherence_kills_cross_library_hallucination(self):
         # 100-class library commons-text; query fat JAR hits 18 hashes scattered across 3 unrelated packages

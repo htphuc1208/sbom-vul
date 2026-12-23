@@ -1,0 +1,44 @@
+=== S1
+exit 0 
+parse substring not found 
+JAR                          | COMPONENT                          | CVE              | PROOF STATE            | REACHABILITY        
+------------------------------------------------------------------------------------------------------------------------------------
+app-lib-commons-text-1.9.jar | org.apache.commons:commons-text    | CVE-2022-42889   | affected               | —                   
+commons-io-2.11.0.jar        | org.apache.commons:commons-text    | CVE-2022-42889   | not_affected           | —                   
+    detail: fix class(es) absent from verified non-obfuscated JAR: 
+  files ['bom.cdx.json', 'bom.openvex.json', 'bom.vex.cdx.json', 'proof-report.json', 'proof-trace.json', 'results.sarif']
+  SBOM comps ['pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'exploitable'), ('CVE-2022-42889', 'not_affected')]
+  CDX-VEX [('CVE-2022-42889', 'not_affected', 'code_not_present')]
+  OpenVEX [('CVE-2022-42889', 'affected', None), ('CVE-2022-42889', 'not_affected', 'vulnerable_code_not_present')]
+  Trivy  no VEX ['CVE-2022-42889'] | with our CDX-VEX [] | with OpenVEX ['CVE-2022-42889']
+  Grype  no VEX ['GHSA-599f-7c49-w659'] | with OpenVEX ['GHSA-599f-7c49-w659']
+=== S2
+exit 0 
+parse substring not found 
+JAR                          | COMPONENT                          | CVE              | PROOF STATE            | REACHABILITY        
+------------------------------------------------------------------------------------------------------------------------------------
+commons-text-1.9.jar         | org.apache.commons:commons-text    | CVE-2022-42889   | affected               | —                   
+commons-text-1.9.jar         | org.apache.commons:commons-text    | CVE-2022-42889   | resolved_with_pedigree | —                   
+    detail: exact normalized method match (0 vulnerable, 7 fixed) —
+  files ['bom.cdx.json', 'bom.openvex.json', 'bom.vex.cdx.json', 'proof-report.json', 'proof-trace.json', 'results.sarif']
+  SBOM comps ['pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'exploitable'), ('CVE-2022-42889', 'resolved_with_pedigree')]
+  CDX-VEX [('CVE-2022-42889', 'not_affected', 'protected_at_runtime')]
+  OpenVEX [('CVE-2022-42889', 'affected', None), ('CVE-2022-42889', 'not_affected', 'vulnerable_code_not_present')]
+  Trivy  no VEX ['CVE-2022-42889'] | with our CDX-VEX [] | with OpenVEX ['CVE-2022-42889']
+  Grype  no VEX ['GHSA-599f-7c49-w659'] | with OpenVEX ['GHSA-599f-7c49-w659']
+=== S3
+exit 0 
+parse substring not found 
+  files ['bom.cdx.json', 'bom.openvex.json', 'bom.vex.cdx.json', 'image-audit-report.json', 'proof-report.json', 'results.sarif']
+  SBOM comps ['pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'exploitable'), ('CVE-2022-42889', 'resolved_with_pedigree')]
+  CDX-VEX [('CVE-2022-42889', 'not_affected', 'protected_at_runtime')]
+  OpenVEX [('CVE-2022-42889', 'affected', None), ('CVE-2022-42889', 'not_affected', 'vulnerable_code_not_present')]
+  Trivy  no VEX ['CVE-2022-42889'] | with our CDX-VEX [] | with OpenVEX ['CVE-2022-42889']
+  Grype  no VEX ['GHSA-599f-7c49-w659'] | with OpenVEX ['GHSA-599f-7c49-w659']
+=== S1, JARs in reverse order
+commons-io-2.11.0.jar        | org.apache.commons:commons-text    | CVE-2022-42889   | not_affected           | —                   
+  SBOM comps ['pkg:maven/commons-io/commons-io@2.11.0', 'pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'not_affected'), ('CVE-2022-42889', 'exploitable')]
+  CDX-VEX [('CVE-2022-42889', 'not_affected', 'code_not_present')]
+  OpenVEX [('CVE-2022-42889', 'not_affected', 'vulnerable_code_not_present'), ('CVE-2022-42889', 'affected', None)]
+  Trivy  no VEX ['CVE-2022-42889'] | with our CDX-VEX [] | with OpenVEX []
+  Grype  no VEX ['GHSA-599f-7c49-w659'] | with OpenVEX ['GHSA-599f-7c49-w659']

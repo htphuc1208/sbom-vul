@@ -1,0 +1,129 @@
+# Evidence per fix commit for JARs called affected, before the rule R5_PARTLY_FIXED_ABSTAIN was added. '**': one commit is fully present, another is not.
+   dev CVE-2019-14540 jackson-databind 2.9.9.3 vulnerable vulnerable_last EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2018-12418 junrar 1.0.0 vulnerable vulnerable_last EXACT {'vulnerable': 2} {'vulnerable': 2}
+   dev CVE-2018-12418 junrar 0.7 vulnerable vulnerable_other EXACT {'vulnerable~': 1, 'vulnerable': 1} {'vulnerable~': 1, 'vulnerable': 1}
+   dev CVE-2022-42004 jackson-databind 2.13.3 vulnerable vulnerable_last EXACT {'vulnerable': 1} {'no_match': 2, 'vulnerable~': 5} {} {'vulnerable~': 9, 'vulnerable': 1}
+   dev CVE-2019-20330 jackson-databind 2.9.10.1 vulnerable vulnerable_last EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2022-42003 jackson-databind 2.13.4 vulnerable vulnerable_last EXACT {'vulnerable': 3, 'vulnerable~': 4} {'vulnerable': 3, 'vulnerable~': 6} {} {'vulnerable': 3, 'vulnerable~': 6, 'fixed~': 1} {'vulnerable': 3, 'vulnerable~': 4} {'vulnerable': 3, 'vulnerable~': 6}
+   dev CVE-2022-42003 jackson-databind 2.9.9.1 vulnerable vulnerable_other TRIPLET {'no_match': 2, 'abstain~': 3, 'vulnerable~': 2} {'abstain~': 5, 'vulnerable~': 4} {} {'abstain~': 5, 'vulnerable~': 4} {'no_match': 2, 'abstain~': 3, 'vulnerable~': 2} {'abstain~': 5, 'vulnerable~': 4}
+   dev CVE-2019-16869 netty-all 4.1.41.Final vulnerable vulnerable_last EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2019-16869 netty-all 4.1.7.Final vulnerable vulnerable_other TRIPLET {'vulnerable~': 1} {'vulnerable~': 1}
+   dev CVE-2021-27568 json-smart 2.3 vulnerable vulnerable_last EXACT {} {'vulnerable': 1}
+   dev CVE-2021-27568 json-smart 2.1.0 vulnerable vulnerable_other EXACT {} {'vulnerable': 1}
+   dev CVE-2021-27568 json-smart 2.0 vulnerable disputed EXACT {} {'vulnerable': 1}
+   dev CVE-2021-23900 json-sanitizer 1.2.1 vulnerable vulnerable_last EXACT {} {'vulnerable': 6}
+   dev CVE-2021-23900 json-sanitizer 1.0 vulnerable vulnerable_other EXACT {} {'vulnerable': 3, 'vulnerable~': 2, 'abstain~': 1}
+   dev CVE-2021-29505 xstream 1.4.16 vulnerable vulnerable_last EXACT {} {'vulnerable': 2}
+   dev CVE-2019-10086 commons-beanutils 1.9.3 vulnerable vulnerable_last EXACT {} {} {'vulnerable': 1}
+   dev CVE-2019-10086 commons-beanutils 1.9.2 vulnerable vulnerable_other EXACT {} {} {'vulnerable': 1}
+   dev CVE-2021-31684 json-smart 2.4.2 vulnerable vulnerable_last EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2021-31684 json-smart 1.3.2 vulnerable vulnerable_other EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2021-31684 json-smart 1.3 vulnerable disputed EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2014-0050 commons-fileupload 1.3 vulnerable vulnerable_last EXACT {'vulnerable': 2} {'vulnerable': 2}
+   dev CVE-2014-0050 commons-fileupload 1.2.1 vulnerable vulnerable_other EXACT {'abstain~': 1, 'vulnerable': 1} {'abstain~': 1, 'vulnerable': 1}
+   dev CVE-2019-16869 netty-codec-http 4.1.41.Final vulnerable vulnerable_last EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2019-16869 netty-codec-http 4.1.32.Final vulnerable vulnerable_other TRIPLET {'vulnerable~': 1} {'vulnerable~': 1}
+   dev CVE-2021-44228 log4j-core 2.14.1 vulnerable vulnerable_last EXACT {'vulnerable~': 3, 'vulnerable': 2} {}
+   dev CVE-2021-44228 log4j-core 2.11.1 vulnerable vulnerable_other EXACT {'vulnerable~': 3, 'vulnerable': 2} {}
+   dev CVE-2023-1370 json-smart 2.4.8 vulnerable vulnerable_last EXACT {'vulnerable': 4} {'vulnerable': 1}
+   dev CVE-2023-1370 json-smart 2.3 vulnerable vulnerable_other EXACT {'vulnerable': 2, 'vulnerable~': 2} {'vulnerable~': 1}
+   dev CVE-2021-45046 log4j-core 2.15.0 vulnerable vulnerable_last EXACT {'vulnerable': 5} {'vulnerable~': 2, 'vulnerable': 2, 'abstain~': 1} {'vulnerable': 4}
+   dev CVE-2021-45046 log4j-core 2.6.1 vulnerable vulnerable_other EXACT {'no_match': 1} {'vulnerable~': 4, 'abstain~': 1, 'no_match': 1} {'vulnerable~': 1, 'vulnerable': 3}
+   dev CVE-2019-13990 quartz 2.3.1 vulnerable vulnerable_last EXACT {'vulnerable': 1} {}
+   dev CVE-2019-13990 quartz 2.2.2 vulnerable vulnerable_other EXACT {'vulnerable': 1} {}
+   dev CVE-2021-33813 jdom2 2.0.6 vulnerable vulnerable_last EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2021-33813 jdom2 2.0.4 vulnerable vulnerable_other EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2022-25857 snakeyaml 1.30 vulnerable vulnerable_last EXACT {'vulnerable': 3} {}
+   dev CVE-2020-36518 jackson-databind 2.12.6 vulnerable vulnerable_last EXACT {} {'vulnerable': 3} {'vulnerable': 2} {} {'vulnerable': 4}
+   dev CVE-2020-36518 jackson-databind 2.10.4 vulnerable vulnerable_other EXACT {} {'vulnerable': 2, 'no_match': 1} {'vulnerable': 1, 'no_match': 1} {} {'vulnerable~': 1, 'vulnerable': 2, 'no_match': 1}
+   dev CVE-2020-36518 jackson-databind 2.17.0 not_vulnerable fixed_other TRIPLET ('c0a8157c', {}, '') ('c3cc52f8', {'no_match': 3}, '') ('c8238ab4', {'no_match': 2}, '') ('cb358792', {}, '') ('cfcfc499', {'vulnerable~': 1, 'no_match': 3}, '')
+   dev CVE-2020-36518 jackson-databind 2.13.2 not_vulnerable disputed EXACT ('c0a8157c', {}, '') ('c3cc52f8', {'vulnerable': 3}, '') ('c8238ab4', {'vulnerable': 2}, '') ('cb358792', {}, '') ('cfcfc499', {'vulnerable': 4}, '')
+   dev CVE-2018-1000632 dom4j 2.1.0 vulnerable vulnerable_last EXACT {'vulnerable': 5} {'vulnerable': 5}
+   dev CVE-2018-1000632 dom4j 2.0.0 vulnerable vulnerable_other EXACT {'vulnerable': 5} {'vulnerable': 5}
+   dev CVE-2017-7957 xstream 1.4.9 vulnerable vulnerable_last EXACT {'vulnerable': 2} {'vulnerable': 4} {'vulnerable': 2}
+   dev CVE-2017-7957 xstream 1.4.8 vulnerable vulnerable_other EXACT {'abstain~': 1, 'vulnerable': 1} {'vulnerable': 3, 'vulnerable~': 1} {'abstain~': 1, 'vulnerable': 1}
+   dev CVE-2018-1002200 plexus-archiver 3.5 vulnerable vulnerable_last EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2018-1002200 plexus-archiver 2.8.4 vulnerable vulnerable_other TRIPLET {'vulnerable~': 1} {'vulnerable~': 1}
+   dev CVE-2022-22968 spring-context 5.3.18 vulnerable vulnerable_last EXACT {'vulnerable': 2} {'vulnerable': 2}
+   dev CVE-2022-22968 spring-context 3.2.13.RELEASE vulnerable vulnerable_other EXACT {'vulnerable': 2} {'vulnerable': 2}
+   dev CVE-2016-4465 xwork-core 2.3.28.1 vulnerable vulnerable_last EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2016-4465 xwork-core 2.3.28 vulnerable vulnerable_other EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2021-43797 netty-codec-http 4.1.70.Final vulnerable vulnerable_last EXACT {'vulnerable': 4} {}
+   dev CVE-2021-43797 netty-codec-http 4.1.43.Final vulnerable vulnerable_other EXACT {'fixed~': 1, 'abstain~': 1, 'vulnerable': 2} {}
+   dev CVE-2020-10683 dom4j 2.1.0 vulnerable vulnerable_last EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2020-10683 dom4j 2.0.0 vulnerable vulnerable_other EXACT {'vulnerable': 1} {'vulnerable': 1}
+   dev CVE-2020-10683 dom4j 2.1.1 not_vulnerable disputed EXACT ('c1707bf3', {'vulnerable': 1}, '') ('ca822852', {'vulnerable': 1}, 'absent=1')
+   dev CVE-2021-30468 cxf-rt-rs-json-basic 3.4.3 vulnerable vulnerable_last EXACT {'vulnerable': 2} {'vulnerable': 2}
+   dev CVE-2021-30468 cxf-rt-rs-json-basic 3.1.16 vulnerable vulnerable_other EXACT {'vulnerable~': 1, 'vulnerable': 1} {'vulnerable~': 1, 'vulnerable': 1}
+   dev CVE-2014-3625 spring-webmvc 4.1.1.RELEASE vulnerable vulnerable_last EXACT {} {'vulnerable': 2} {'vulnerable': 2} {'vulnerable': 5}
+   dev CVE-2014-3625 spring-webmvc 3.1.1.RELEASE vulnerable vulnerable_other TRIPLET {} {'vulnerable~': 2} {'vulnerable~': 2} {'vulnerable~': 2}
+   rh CVE-2026-49432 activemq-stomp 5.11.0.redhat-630516 noisy_rebuild B_affected EXACT {'vulnerable~': 3, 'abstain~': 2, 'vulnerable': 10} {'vulnerable~': 3, 'abstain~': 2, 'vulnerable': 10} {'vulnerable~': 3, 'abstain~': 2, 'vulnerable': 10} {'vulnerable~': 3, 'abstain~': 2, 'vulnerable': 10}
+   rh CVE-2026-60093 camel-azure-storage-datalake 4.18.3.redhat-00001 unpatched B_affected EXACT {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1}
+   rh CVE-2026-49365 camel-netty-http 4.18.1.redhat-00026 noisy_rebuild B_affected EXACT {'vulnerable': 2} {'vulnerable': 2} {'vulnerable': 2} {'vulnerable': 2} {'vulnerable': 2} {'vulnerable': 2}
+   rh CVE-2026-49365 camel-netty-http 4.8.3.redhat-00004 unpatched random EXACT {'vulnerable~': 1, 'vulnerable': 1} {'vulnerable~': 1, 'vulnerable': 1} {'vulnerable~': 1, 'vulnerable': 1} {'vulnerable~': 1, 'vulnerable': 1} {'vulnerable~': 1, 'vulnerable': 1} {'vulnerable~': 1, 'vulnerable': 1}
+   rh CVE-2026-77423 jline-builtins 3.29.0.redhat-00002 unpatched B_affected EXACT {'vulnerable': 5} {'vulnerable': 5} {'vulnerable': 5} {'vulnerable': 5}
+   rh CVE-2026-77421 jline-builtins 3.30.8.redhat-00001 unpatched B_affected EXACT {'vulnerable': 6} {'vulnerable': 6} {'vulnerable': 6} {'vulnerable': 6}
+   rh CVE-2026-116590 snappy-java 1.1.10.8-redhat-00001 unpatched B_affected EXACT {'vulnerable': 17} {'vulnerable': 17}
+   rh CVE-2023-5384 infinispan-cachestore-remote 9.4.16.Final-redhat-00003 unpatched random EXACT {'no_match': 3, 'vulnerable~': 1, 'vulnerable': 1, 'abstain~': 1} {'vulnerable~': 1, 'abstain~': 1} {'vulnerable~': 1, 'abstain~': 1} {'no_match': 3, 'vulnerable~': 1, 'vulnerable': 1, 'abstain~': 1}
+   rh CVE-2026-77422 jline-builtins 3.30.8.redhat-00001 unpatched B_affected EXACT {'vulnerable': 6} {'vulnerable': 6} {'vulnerable': 6} {'vulnerable': 6}
+   rh CVE-2026-77422 jline-builtins 3.29.0.redhat-00002 unpatched random EXACT {'vulnerable': 5} {'vulnerable': 5} {'vulnerable': 5} {'vulnerable': 5}
+   rh CVE-2026-56745 netty-codec-http 4.1.63.Final-redhat-00001 unpatched random EXACT {'vulnerable': 10, 'vulnerable~': 5, 'abstain~': 1} {'vulnerable': 10, 'vulnerable~': 5, 'abstain~': 1}
+   rh CVE-2026-56745 netty-codec-http 4.1.114.Final-redhat-00001 unpatched random EXACT {'vulnerable': 13, 'vulnerable~': 3} {'vulnerable': 13, 'vulnerable~': 3}
+   rh CVE-2024-1635 undertow-core 2.2.26.SP1-redhat-00001 patched random EXACT ('c7d388c5', {'vulnerable': 7}, '') ('c3cdb104', {'vulnerable': 9, 'fixed': 1}, '')
+   rh CVE-2024-1459 undertow-core 2.0.21.Final-redhat-00001 patched random EXACT ('c40bb331', {'vulnerable': 1, 'vulnerable~': 1}, '') ('c54f3e43', {'vulnerable': 1, 'vulnerable~': 1}, '') ('p1556', {'vulnerable': 1, 'vulnerable~': 1}, '')
+   rh CVE-2024-7885 undertow-core 2.0.38.SP1-redhat-00001 unpatched random EXACT {'vulnerable': 2} {'vulnerable': 2}
+** rh CVE-2025-12543 undertow-core 2.3.20.SP4-redhat-00001 patched A_fixed EXACT ('p1860', {'vulnerable': 22, 'fixed': 12}, 'absent=3') ('p1857', {'fixed': 8}, '')
+   rh CVE-2024-3653 undertow-core 2.2.5.SP1-redhat-00001 unpatched random EXACT {'vulnerable': 8} {'vulnerable~': 1, 'vulnerable': 8} {'vulnerable~': 1, 'vulnerable': 8}
+   rh CVE-2023-1108 undertow-core 2.2.22.SP3-redhat-00001 unpatched A_fixed EXACT {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 9}
+** rh CVE-2023-1108 undertow-core 2.2.23.SP2-redhat-00001 patched A_fixed EXACT ('cccc053b', {'fixed': 1}, '') ('c1b76306', {'fixed': 1}, '') ('c1302c8c', {'fixed': 1}, '') ('p1457', {'fixed': 10, 'vulnerable': 2}, '')
+   rh CVE-2023-1973 undertow-core 1.3.25.Final-redhat-1 unpatched random EXACT {'vulnerable': 3} {'vulnerable': 3}
+   rh CVE-2026-49432 activemq-all 5.11.0.redhat-630516 patched B_affected EXACT ('c1493db9', {'vulnerable~': 3, 'abstain~': 2, 'vulnerable': 10}, 'absent=8') ('c63ca733', {'vulnerable~': 3, 'abstain~': 2, 'vulnerable': 10}, 'absent=8') ('c713cae9', {'vulnerable~': 3, 'abstain~': 2, 'vulnerable': 10}, 'absent=8') ('p2064', {'vulnerable~': 3, 'abstain~': 2, 'vulnerable': 10}, 'absent=8')
+   rh CVE-2022-23913 artemis-core-client 2.9.0.redhat-00010 unpatched random EXACT {'vulnerable': 1} {'vulnerable': 1}
+   rh CVE-2026-48206 camel-jira 4.18.1.redhat-00026 unpatched B_affected EXACT {'vulnerable': 6} {'vulnerable': 6} {'vulnerable': 6} {'vulnerable': 6} {'vulnerable': 6} {'vulnerable': 6}
+   rh CVE-2026-54475 activemq-all 5.11.0.redhat-630516 noisy_rebuild B_affected EXACT {'vulnerable': 5, 'abstain~': 2} {'vulnerable': 5, 'abstain~': 2} {'vulnerable': 5, 'abstain~': 2} {'vulnerable': 5, 'abstain~': 2}
+   rh CVE-2024-29736 cxf-rt-rs-service-description 3.3.9.redhat-00001 unpatched random TRIPLET {'vulnerable~': 1} {'vulnerable~': 1} {'vulnerable~': 1}
+   rh CVE-2026-77420 jline-reader 3.30.8.redhat-00001 unpatched B_affected EXACT {'vulnerable': 3} {'vulnerable': 3} {'vulnerable': 3} {'vulnerable': 3}
+** rh CVE-2022-4492 undertow-core 2.2.23.SP2-redhat-00001 patched A_fixed EXACT ('p1447', {'fixed': 9}, '') ('p1457', {'fixed': 10, 'vulnerable': 2}, '')
+   rh CVE-2022-4492 undertow-core 2.0.31.SP1-redhat-00001 unpatched random EXACT {'vulnerable~': 1, 'vulnerable': 5} {'vulnerable': 7, 'vulnerable~': 2}
+   rh CVE-2022-4492 undertow-core 2.2.19.SP2-redhat-00001 unpatched random EXACT {'vulnerable~': 1, 'vulnerable': 5} {'vulnerable': 8, 'vulnerable~': 1}
+   rh CVE-2024-3884 undertow-core 2.3.20.SP4-redhat-00001 patched A_fixed EXACT ('ccb854c7', {'vulnerable': 21, 'fixed': 11, 'vulnerable~': 2}, 'absent=3') ('p1894', {'vulnerable': 22, 'fixed': 11, 'vulnerable~': 2}, 'absent=3') ('p1882', {'vulnerable': 21, 'fixed': 11, 'vulnerable~': 2}, 'absent=3') ('p1860', {'vulnerable': 22, 'fixed': 12, 'vulnerable~': 2}, 'absent=3') ('p1856', {'vulnerable~': 1, 'fixed': 1}, '')
+   rh CVE-2026-28368 undertow-core 2.0.28.SP2-redhat-00001 unpatched random EXACT {'vulnerable': 4, 'no_match': 1, 'vulnerable~': 2, 'abstain~': 2} {'vulnerable': 4, 'no_match': 1, 'vulnerable~': 2, 'abstain~': 2} {'vulnerable': 4, 'no_match': 1, 'vulnerable~': 2, 'abstain~': 2}
+   rh CVE-2026-28368 undertow-core 2.0.28.SP1-redhat-00002 patched random EXACT ('c3ece0bf', {'vulnerable': 4, 'no_match': 1, 'vulnerable~': 2, 'abstain~': 2}, 'absent=3') ('c904e26f', {'vulnerable': 4, 'no_match': 1, 'vulnerable~': 2, 'abstain~': 2}, 'absent=3') ('cc5dc414', {'vulnerable': 4, 'no_match': 1, 'vulnerable~': 2, 'abstain~': 2}, 'absent=3')
+   rh CVE-2025-23368 wildfly-elytron-integration 9.0.2.Final-redhat-00001 unpatched random EXACT {'abstain~': 3, 'vulnerable~': 5, 'no_match': 5, 'vulnerable': 3} {'abstain~': 3, 'vulnerable~': 5, 'no_match': 5, 'vulnerable': 3} {'abstain~': 3, 'vulnerable~': 5, 'no_match': 5, 'vulnerable': 3} {'abstain~': 3, 'vulnerable~': 5, 'no_match': 5, 'vulnerable': 3}
+   rh CVE-2026-1002 vertx-core 4.5.22.redhat-00001 noisy_rebuild A_fixed EXACT {} {'vulnerable': 1} {} {'vulnerable': 1}
+   rh CVE-2026-35554 kafka-clients 4.0.0.redhat-00014 noisy_rebuild A_fixed EXACT {'vulnerable': 13} {'vulnerable': 13} {'vulnerable': 13} {'vulnerable': 13} {'vulnerable': 13} {'vulnerable': 13}
+   rh CVE-2025-14813 bcprov-jdk18on 1.82.0.redhat-00001 no_upstream_jar A_fixed EXACT {'vulnerable': 2} {}
+   rh CVE-2026-55856 mariadb-java-client 3.5.3.redhat-00001 unpatched B_affected TRIPLET {'no_match': 1, 'vulnerable~': 1} {'vulnerable~': 2, 'no_match': 1}
+   rh CVE-2026-119279 mariadb-java-client 3.5.3.redhat-00001 unpatched B_affected EXACT {} {'vulnerable': 2} {'vulnerable': 2}
+   rh CVE-2026-119280 mariadb-java-client 3.5.3.redhat-00001 noisy_rebuild B_affected EXACT {'vulnerable': 2} {'vulnerable': 2} {'vulnerable': 1}
+   rh CVE-2026-119210 mariadb-java-client 3.5.3.redhat-00001 unpatched B_affected TRIPLET {'vulnerable~': 1} {'vulnerable~': 1} {'vulnerable~': 1}
+   rh CVE-2026-119210 mariadb-java-client 3.0.8.redhat-00001 unpatched random TRIPLET {'vulnerable~': 1} {'vulnerable~': 1} {'vulnerable~': 1}
+   rh CVE-2026-55857 mariadb-java-client 3.5.3.redhat-00001 unpatched B_affected EXACT {'vulnerable~': 1} {'vulnerable': 2, 'vulnerable~': 1}
+   rh CVE-2026-59171 json 20240303.0.0.redhat-00001 no_upstream_jar B_affected EXACT {'vulnerable': 4, 'vulnerable~': 1} {'vulnerable': 2} {'vulnerable~': 1} {'vulnerable': 2} {'vulnerable': 4, 'vulnerable~': 1}
+   rh CVE-2026-119276 mariadb-java-client 3.5.3.redhat-00001 unpatched B_affected EXACT {'vulnerable~': 14, 'vulnerable': 1, 'no_match': 1} {} {'vulnerable': 3, 'vulnerable~': 4}
+   rh CVE-2026-55858 mariadb-java-client 3.5.3.redhat-00001 unpatched B_affected EXACT {} {'no_match': 1, 'vulnerable': 3, 'abstain~': 1} {'no_match': 2, 'vulnerable': 2} {'no_match': 2, 'vulnerable': 2}
+   rh CVE-2025-27427 artemis-server 2.28.0.redhat-00016 patched random EXACT ('c2216a75', {'vulnerable': 1}, '') ('c6ab4580', {}, '')
+   rh CVE-2026-119281 mariadb-java-client 3.5.3.redhat-00001 unpatched B_affected EXACT {'vulnerable~': 3, 'no_match': 1, 'abstain~': 1, 'vulnerable': 1} {'vulnerable~': 3, 'abstain~': 1, 'no_match': 1} {'vulnerable~': 1, 'abstain~': 1, 'no_match': 1}
+   rh CVE-2026-43866 camel-jms 4.0.0.redhat-00014 unpatched random EXACT {'vulnerable~': 7, 'abstain~': 1, 'vulnerable': 3} {'abstain~': 1, 'vulnerable': 3, 'vulnerable~': 1} {'vulnerable~': 7, 'abstain~': 1, 'vulnerable': 3} {'vulnerable~': 7, 'abstain~': 1, 'vulnerable': 3} {'abstain~': 1, 'vulnerable': 3, 'vulnerable~': 1} {'abstain~': 1, 'vulnerable': 3, 'vulnerable~': 1}
+   rh CVE-2020-14195 jackson-databind 2.9.10.redhat-00005 unpatched random TRIPLET {'vulnerable~': 1} {'vulnerable~': 1}
+   rh CVE-2019-20330 jackson-databind 2.9.8.redhat-00004 unpatched random TRIPLET {'vulnerable~': 1} {'vulnerable~': 1}
+   rh CVE-2022-42004 jackson-databind 2.9.5.redhat-2 unpatched random TRIPLET {} {'no_match': 2, 'abstain~': 3, 'vulnerable~': 2} {} {'abstain~': 6, 'vulnerable~': 3}
+   rh CVE-2026-19032 jackson-databind 2.22.1.redhat-00003 unpatched B_affected EXACT {'vulnerable': 3} {'vulnerable': 2} {'vulnerable': 2} {'vulnerable': 3}
+   rh CVE-2026-19032 jackson-databind 2.21.1.redhat-00013 unpatched random EXACT {'vulnerable': 3} {'vulnerable': 2} {'vulnerable': 2} {'vulnerable': 3}
+   rh CVE-2026-19032 jackson-databind 2.16.1.redhat-00003 unpatched random EXACT {'vulnerable': 3} {'vulnerable': 2} {'vulnerable': 2} {'vulnerable': 3}
+   rh CVE-2026-91777 jackson-databind 2.22.1.redhat-00003 unpatched random EXACT {'vulnerable': 10} {'vulnerable': 10}
+   rh CVE-2026-91777 jackson-databind 2.10.5.1-redhat-00001 unpatched random EXACT {'vulnerable': 10} {'vulnerable': 10}
+   rh CVE-2026-91777 jackson-databind 2.13.4.redhat-00004 unpatched random EXACT {'vulnerable': 10} {'vulnerable': 10}
+   rh CVE-2026-56818 netty-codec-redis 4.1.135.Final-redhat-00001 unpatched B_affected EXACT {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1}
+   rh CVE-2018-11775 activemq-client 5.11.0.redhat-630262 patched random EXACT ('c02971a4', {'vulnerable': 1, 'vulnerable~': 2}, '') ('cbde7097', {'vulnerable': 3, 'vulnerable~': 3}, 'absent=4')
+   rh CVE-2018-11775 activemq-client 5.11.0.redhat-630310 patched random EXACT ('c02971a4', {'vulnerable': 1, 'vulnerable~': 2}, '') ('cbde7097', {'vulnerable': 3, 'vulnerable~': 3}, 'absent=4')
+   rh CVE-2026-59230 camel-mail 4.0.0.redhat-00027 unpatched random EXACT {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 2} {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1}
+   rh CVE-2025-35036 hibernate-validator 6.0.23.SP2-redhat-00001 patched A_fixed EXACT ('c05f795b', {'abstain~': 5, 'no_match': 1, 'vulnerable': 1, 'fixed~': 1}, 'absent=10') ('c254858d', {}, '') ('cd2db40b', {'abstain~': 5, 'no_match': 1, 'vulnerable': 1, 'fixed~': 1}, 'absent=10') ('ce076293', {'abstain~': 13, 'no_match': 1, 'fixed~': 1}, 'absent=4') ('p1138', {'abstain~': 14, 'no_match': 1, 'vulnerable': 1, 'fixed~': 1}, 'absent=11')
+   rh CVE-2025-35036 hibernate-validator 6.0.21.Final-redhat-00001 unpatched random EXACT {'abstain~': 2, 'vulnerable': 13} {} {'abstain~': 2, 'vulnerable': 13} {'vulnerable': 20, 'abstain~': 1} {'vulnerable': 22, 'abstain~': 2}
+   rh CVE-2023-0482 resteasy-multipart-provider 2.3.7.Final-redhat-2 unpatched random TRIPLET {} {} {} {'vulnerable~': 1} {}
+   rh CVE-2026-9802 keycloak-services 26.4.4.redhat-00001 unpatched random EXACT {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1} {'vulnerable': 1}
+** rh CVE-2022-42003 jackson-databind 2.12.7.redhat-00003 patched A_fixed EXACT ('c0e37a39', {'vulnerable': 2, 'fixed~': 1, 'fixed': 4}, '') ('c2c4a601', {'fixed~': 3, 'fixed': 6}, '') ('c7ba9ac5', {}, '') ('ccd09097', {'fixed~': 4, 'fixed': 6}, '') ('cd499f2e', {'vulnerable': 2, 'fixed~': 1, 'fixed': 4}, '') ('cd78d00e', {'fixed~': 3, 'fixed': 6}, '')
+   rh CVE-2026-59889 jackson-databind 2.18.8.redhat-00003 unpatched A_fixed EXACT {'vulnerable': 1} {'vulnerable': 1}
+   rh CVE-2026-56820 netty-handler-ssl-ocsp 4.1.128.Final-redhat-00001 unpatched random EXACT {'vulnerable': 12} {'vulnerable': 14}
+   rh CVE-2024-12369 wildfly-elytron-http-oidc 2.2.4.SP01-redhat-00001 patched random EXACT ('c5ac5e6b', {'vulnerable': 9, 'no_match': 1, 'abstain~': 1}, 'absent=6') ('cd7754f5', {'vulnerable': 9, 'no_match': 1, 'abstain~': 1}, 'absent=3') ('p2253', {'vulnerable': 9, 'no_match': 1, 'abstain~': 1}, 'absent=6') ('p2261', {'vulnerable': 9, 'no_match': 1, 'abstain~': 1}, 'absent=3')
+   rh CVE-2026-56139 camel-undertow 4.18.1.redhat-00019 noisy_rebuild B_affected EXACT {'vulnerable': 3} {'vulnerable': 3} {'vulnerable': 3} {'vulnerable': 3} {'vulnerable': 3} {'vulnerable': 3}

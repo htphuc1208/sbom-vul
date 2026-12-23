@@ -141,23 +141,24 @@ def _scan_error(message: str, run: dict[str, Any]) -> RuntimeError:
     return err
 
 
-def _vex_state_map(vex_items: list[dict[str, Any]] | None) -> dict[str, dict[str, str]]:
-    """Map every CVE/OSV ID mentioned in VEX to its stated status and detail."""
-    out: dict[str, dict[str, str]] = {}
+def _vex_state_map(vex_items: list[dict[str, Any]] | None) -> dict[tuple[str, str], dict[str, str]]:
+    """Map (library, CVE/OSV ID) to its stated status and detail. An affected copy outweighs the others."""
+    out: dict[tuple[str, str], dict[str, str]] = {}
     if not vex_items:
         return out
     for item in vex_items:
         state = item.get("state", "")
         detail = item.get("detail", "")
-        for key in (item.get("cve"), item.get("osv_id")):
-            if key:
+        for vid in (item.get("cve"), item.get("osv_id")):
+            key = (item.get("ga") or "", vid or "")
+            if vid and out.get(key, {}).get("state") not in ("affected", "exploitable"):
                 out[key] = {"state": state, "detail": detail}
     return out
 
 
 def _apply_triage_annotation(
     findings: list[ScannerFinding],
-    vex_map: dict[str, dict[str, str]],
+    vex_map: dict[tuple[str, str], dict[str, str]],
 ) -> list[ScannerFinding]:
     """Separate confirmed alerts from `in_triage` / `under_investigation` findings.
 
@@ -169,9 +170,10 @@ def _apply_triage_annotation(
         return findings
     for f in findings:
         for vid in [f.cve_id, *f.aliases]:
-            if vid in vex_map and vex_map[vid]["state"] in ("in_triage", "under_investigation"):
+            stated = vex_map.get((f.component_ga, vid))
+            if stated and stated["state"] in ("in_triage", "under_investigation"):
                 f.status = "in_triage"
-                f.vex_reason = vex_map[vid]["detail"]
+                f.vex_reason = stated["detail"]
                 break
     return findings
 

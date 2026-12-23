@@ -1,0 +1,37 @@
+B. security-relevant changes: must be DISTINGUISHABLE
+change                                         raw  norm  triplet
+statement moved out of guard                  True False  False    <== COLLISION
+statement moved out of single guard, tail     True  True  False 
+early return vs nothing (else target)         True  True  True 
+break outer vs break inner                    True False  False    <== COLLISION
+continue vs break                             True  True  False 
+table switch: cases swapped                   True False  False    <== COLLISION
+table switch: case falls to deny/allow        True False  False    <== COLLISION
+lookup switch: deny group changed             True False  False    <== COLLISION
+int constant/threshold                        True  True  True 
+small constant                                True  True  True 
+comparison off by one                         True  True  True 
+condition negated                             True  True  True 
+string constant                               True  True  True 
+call target name                              True  True  True 
+exception type thrown                         True  True  True 
+caught type                                   True  True  True 
+try range widened                             True  True  True 
+null check added                              True  True  True 
+args swapped                                  True  True  False 
+int -> long arithmetic                        True  True  True 
+&& -> ||                                      True  True  True 
+synchronized added                           False False  class hash differs=False    <== invisible even raw
+public -> private                            False False  class hash differs=False    <== invisible even raw
+static final field constant                  False False  class hash differs=False    <== invisible even raw
+@Deprecated-like annotation (runtime)        False False  class hash differs=False    <== invisible even raw
+
+A. same source, different build: must be EQUAL
+debug info -g / -g:none                     raw equal=True   norm equal=True
+release 8 vs 17 (loops, ifs)                raw equal=True   norm equal=True
+string concat 8 vs 17                       raw equal=False  norm equal=True
+lambda 8 vs 17                              raw equal=True   norm equal=True
+string switch 8 vs 17                       raw equal=True   norm equal=True
+try-with-resources 8 vs 17                  raw equal=True   norm equal=True
+null-check requireNonNull 8 vs 17           raw equal=True   norm equal=True
+local renamed                                norm equal= True

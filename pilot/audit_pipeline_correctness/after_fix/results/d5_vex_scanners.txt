@@ -1,0 +1,79 @@
+=== S1
+exit 0 
+parse substring not found [info] 1 check(s) left out: the library of the finding is not in that JAR (listed in proof-report.json)
+
+JAR                          | COMPONENT                          | CVE              | PROOF STATE            | REACHABILITY        
+------------------------------------------------------------------------------------------------------------------------------------
+app-lib-commons-text-1.9.jar | org.apache.commons:commons-text    | CVE-2022-42889   | affected               | —                   
+
+[ok] Emitted CycloneDX 1.6 + VEX + SARIF 2.1.0 + proof-report.json to /tmp/sbom_fix_data/fx/d5/
+  files ['bom.cdx.json', 'bom.openvex.json', 'proof-report.json', 'proof-trace.json', 'results.sarif']
+  SBOM comps ['pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'exploitable')]
+  OpenVEX [('CVE-2022-42889', 'affected', None)]
+  Trivy  no VEX {'alert kept': 1} | CDX-VEX no file | OpenVEX {'alert kept': 8}
+  Grype  no VEX {'alert kept': 1} | OpenVEX {'alert kept': 1}
+=== S1r
+exit 0 
+parse substring not found [info] 1 check(s) left out: the library of the finding is not in that JAR (listed in proof-report.json)
+
+JAR                          | COMPONENT                          | CVE              | PROOF STATE            | REACHABILITY        
+------------------------------------------------------------------------------------------------------------------------------------
+z-commons-text-1.9.jar       | org.apache.commons:commons-text    | CVE-2022-42889   | affected               | —                   
+
+[ok] Emitted CycloneDX 1.6 + VEX + SARIF 2.1.0 + proof-report.json to /tmp/sbom_fix_data/fx/d5/
+  files ['bom.cdx.json', 'bom.openvex.json', 'proof-report.json', 'proof-trace.json', 'results.sarif']
+  SBOM comps ['pkg:maven/commons-io/commons-io@2.11.0', 'pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'exploitable')]
+  OpenVEX [('CVE-2022-42889', 'affected', None)]
+  Trivy  no VEX {'alert kept': 1} | CDX-VEX no file | OpenVEX {'alert kept': 8}
+  Grype  no VEX {'alert kept': 1} | OpenVEX {'alert kept': 1}
+=== S2
+exit 0 
+parse substring not found 
+JAR                          | COMPONENT                          | CVE              | PROOF STATE            | REACHABILITY        
+------------------------------------------------------------------------------------------------------------------------------------
+commons-text-1.9.jar         | org.apache.commons:commons-text    | CVE-2022-42889   | affected               | —                   
+commons-text-1.9.jar         | org.apache.commons:commons-text    | CVE-2022-42889   | resolved_with_pedigree | —                   
+    detail: exact normalized method match (0 vulnerable, 7 fixed) —
+  files ['bom.cdx.json', 'bom.openvex.json', 'proof-report.json', 'proof-trace.json', 'results.sarif']
+  SBOM comps ['pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'exploitable')]
+  OpenVEX [('CVE-2022-42889', 'affected', None)]
+  Trivy  no VEX {'alert kept': 1} | CDX-VEX no file | OpenVEX {'alert kept': 8}
+  Grype  no VEX {'alert kept': 1} | OpenVEX {'alert kept': 1}
+=== S2r
+exit 0 
+parse substring not found 
+JAR                          | COMPONENT                          | CVE              | PROOF STATE            | REACHABILITY        
+------------------------------------------------------------------------------------------------------------------------------------
+commons-text-1.9.jar         | org.apache.commons:commons-text    | CVE-2022-42889   | resolved_with_pedigree | —                   
+    detail: exact normalized method match (0 vulnerable, 7 fixed) — backport detected
+commons-text-1.9.jar         | org.apache.commons:commons-text    | CVE-2022-42889   | affected               | — 
+  files ['bom.cdx.json', 'bom.openvex.json', 'proof-report.json', 'proof-trace.json', 'results.sarif']
+  SBOM comps ['pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'exploitable')]
+  OpenVEX [('CVE-2022-42889', 'affected', None)]
+  Trivy  no VEX {'alert kept': 1} | CDX-VEX no file | OpenVEX {'alert kept': 8}
+  Grype  no VEX {'alert kept': 1} | OpenVEX {'alert kept': 1}
+=== S3
+exit 0 
+parse substring not found 
+  files ['bom.cdx.json', 'bom.openvex.json', 'image-audit-report.json', 'proof-report.json', 'results.sarif']
+  SBOM comps ['pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'exploitable')]
+  OpenVEX [('CVE-2022-42889', 'affected', None)]
+  Trivy  no VEX {'alert kept': 1} | CDX-VEX no file | OpenVEX {'alert kept': 8}
+  Grype  no VEX {'alert kept': 1} | OpenVEX {'alert kept': 1}
+=== S5
+exit 0 
+parse substring not found 
+JAR                          | COMPONENT                          | CVE              | PROOF STATE            | REACHABILITY        
+------------------------------------------------------------------------------------------------------------------------------------
+commons-text-1.9.jar         | org.apache.commons:commons-text    | CVE-2022-42889   | resolved_with_pedigree | —                   
+    detail: exact normalized method match (0 vulnerable, 7 fixed) — backport detected
+
+[ok] Emitted CycloneDX 1.6 + VEX + SARIF 2.1.0 + proof-report.json to /tmp/sbom_fix_data/fx/d5/S5/out
+[ok] Step-b
+  files ['bom.cdx.json', 'bom.openvex.json', 'bom.vex.cdx.json', 'osv-scanner.toml', 'proof-report.json', 'proof-trace.json', 'results.sarif']
+  SBOM comps ['pkg:maven/org.apache.commons/commons-text@1.9'] embedded [('CVE-2022-42889', 'resolved_with_pedigree')]
+  CDX-VEX [('CVE-2022-42889', 'resolved_with_pedigree', None)]
+  OpenVEX [('CVE-2022-42889', 'fixed', None)]
+  toml # Auto-generated from sbom-recovery method-level VEX evidence / [[IgnoredVulns]] / id = "CVE-2022-42889" / reason = "[ondemand:curated] resolved_with_pedigree: exact normalized method match (0 vulnerable, 7 fixed) — backport detected" /  / 
+  Trivy  no VEX {'alert kept': 1} | CDX-VEX {'alert gone': 8} | OpenVEX {'alert gone': 8}
+  Grype  no VEX {'alert kept': 1} | OpenVEX {'alert kept': 1}
